@@ -4,12 +4,15 @@ options {
 
 PARSER_BEGIN(Yal2jvm)
 import java.util.HashMap;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 public class Yal2jvm
 {
- public static void main(String args[]) throws ParseException {
- Yal2jvm parser = new Yal2jvm(System.in);
- SimpleNode root = parser.Module();
- root.dump("");
+ public static void main(String args[]) throws ParseException, FileNotFoundException {
+   FileInputStream input_file = new FileInputStream(args[0]);
+   Yal2jvm parser = new Yal2jvm(input_file);
+   SimpleNode root = parser.Module();
+   root.dump("");
  }
 }
 PARSER_END(Yal2jvm)
