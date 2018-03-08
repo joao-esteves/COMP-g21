@@ -275,8 +275,8 @@ void Lhs() : {/*@bgen(jjtree) Lhs */
 /*@egen*/} {/*@bgen(jjtree) Lhs */
     try {
 /*@egen*/
-    ArrayAccess()
-    | ScalarAccess()/*@bgen(jjtree)*/
+    ArrayAccess_notID()
+    | ScalarAccess_notID()/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -529,8 +529,8 @@ void Varlist(): {/*@bgen(jjtree) Varlist */
 /*@egen*/} {/*@bgen(jjtree) Varlist */
   try {
 /*@egen*/
-  ( ArrayElement() | ScalarElement() )
-  ( <VIRG> ( ArrayElement() | ScalarElement()) )*/*@bgen(jjtree)*/
+  ( ArrayElement_notID() | ScalarElement_notID() )
+  ( <VIRG> ( ArrayElement_notID() | ScalarElement_notID()) )*/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -598,7 +598,7 @@ void ScalarElement_notID(): {/*@bgen(jjtree) ScalarElement_notID */
       jjtree.closeNodeScope(jjtn000, true);
     }
   }
-/*@egen*/
+/*@egen*/ //check this
 }
 
 void ScalarElement(): {/*@bgen(jjtree) ScalarElement */
