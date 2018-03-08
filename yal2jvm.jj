@@ -143,8 +143,8 @@ void Function(): {/*@bgen(jjtree) Function */
 /*@egen*/
   (
     <FUNCTION>
-     (
-        ( ArrayElement() | ScalarElement() ) <ASSIGN> <ID>
+     (  <ID>
+        ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
        <LPAR> (Varlist() )? <RPAR>
      )
      | (
@@ -529,8 +529,8 @@ void Varlist(): {/*@bgen(jjtree) Varlist */
 /*@egen*/} {/*@bgen(jjtree) Varlist */
   try {
 /*@egen*/
-  ( ArrayElement_notID() | ScalarElement_notID() )
-  ( <VIRG> ( ArrayElement_notID() | ScalarElement_notID()) )*/*@bgen(jjtree)*/
+  <ID>( ArrayElement_notID() | ScalarElement_notID() )
+  ( <VIRG> <ID>( ArrayElement_notID() | ScalarElement_notID()) )*/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);

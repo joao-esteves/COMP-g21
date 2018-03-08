@@ -76,8 +76,8 @@ void Declaration(): {} {
 void Function(): {} {
   (
     <FUNCTION>
-     (
-        ( ArrayElement() | ScalarElement() ) <ASSIGN> <ID>
+     (  <ID>
+        ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
        <LPAR> (Varlist() )? <RPAR>
      )
      | (
