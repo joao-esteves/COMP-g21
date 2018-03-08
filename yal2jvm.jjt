@@ -25,7 +25,6 @@ PARSER_END(Yal2jvm)
   | <"//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")>
   | <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
 }
-
 /* reserved words */
 <DEFAULT> TOKEN : {
   <RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
@@ -88,7 +87,6 @@ void Function(): {} {
   )
   <LCHAVETA> Stmtlst() <RCHAVETA>
 }
-
 void Stmt() : {} {
     While()
     | If()
@@ -99,7 +97,6 @@ void Stmt() : {} {
     ))
     <PVIRG>
 }
-
 void Assign() : {} {
     Lhs() <ASSIGN> Rhs() <PVIRG>
 }
@@ -107,8 +104,8 @@ void Assign_notID() : {} {
     Lhs_notID() <ASSIGN> Rhs() <PVIRG>
 }
 void Lhs() : {} {
-    ArrayAccess()
-    | ScalarAccess()
+    ArrayAccess_notID()
+    | ScalarAccess_notID()
 }
 void Lhs_notID() : {} {
     ArrayAccess_notID()
@@ -141,8 +138,8 @@ void Exprtest() : {} {
     <LPAR> Lhs() <RELA_OP> Rhs() <RPAR>
 }
 void Varlist(): {} {
-  ( ArrayElement() | ScalarElement() )
-  ( <VIRG> ( ArrayElement() | ScalarElement()) )*
+  ( ArrayElement_notID() | ScalarElement_notID() )
+  ( <VIRG> ( ArrayElement_notID() | ScalarElement_notID()) )*
 }
 
 void ArrayElement_notID(): {} {
@@ -163,41 +160,28 @@ void ScalarElement(): {} {
 void Stmtlst(): {} {
  ( Stmt() )*
 }
-
 void While() : {}
   {
     <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
   }
-
 void If() : {} {
   <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]
 }
-
 void Call() : {} {
   <ID> ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>
 }
-
-void ArgumentList() : {}
-  {
+void ArgumentList() : {} {
     Argument()(<VIRG> Argument())*
-  }
-
-void Argument() : {}
-  {
+}
+void Argument() : {} {
     ( <ID> | <STRING> | <INTEGER> )
-  }
-
-void ArrayAccess() : {}
-  {
+}
+void ArrayAccess() : {} {
     <ID> "[" Index() "]"
-  }
-
-void ScalarAccess() : {}
-  {
+}
+void ScalarAccess() : {} {
     <ID> ( "." <SIZE> )?
   }
-
-void Index() : {}
-  {
+void Index() : {} {
     <ID> | <INTEGER>
   }
