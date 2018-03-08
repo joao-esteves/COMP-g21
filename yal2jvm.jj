@@ -29,7 +29,6 @@ PARSER_END(Yal2jvm)
   | <"//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")>
   | <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
 }
-
 /* reserved words */
 <DEFAULT> TOKEN : {
   <RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
@@ -174,7 +173,6 @@ void Function(): {/*@bgen(jjtree) Function */
   }
 /*@egen*/
 }
-
 void Stmt() : {/*@bgen(jjtree) Stmt */
   SimpleNode jjtn000 = new SimpleNode(JJTSTMT);
   boolean jjtc000 = true;
@@ -211,7 +209,6 @@ void Stmt() : {/*@bgen(jjtree) Stmt */
     }
 /*@egen*/
 }
-
 void Assign() : {/*@bgen(jjtree) Assign */
   SimpleNode jjtn000 = new SimpleNode(JJTASSIGN);
   boolean jjtc000 = true;
@@ -613,7 +610,6 @@ void Stmtlst(): {/*@bgen(jjtree) Stmtlst */
  }
 /*@egen*/
 }
-
 void While() : {/*@bgen(jjtree) While */
   SimpleNode jjtn000 = new SimpleNode(JJTWHILE);
   boolean jjtc000 = true;
@@ -644,7 +640,6 @@ void While() : {/*@bgen(jjtree) While */
     }
 /*@egen*/
   }
-
 void If() : {/*@bgen(jjtree) If */
   SimpleNode jjtn000 = new SimpleNode(JJTIF);
   boolean jjtc000 = true;
@@ -674,7 +669,6 @@ void If() : {/*@bgen(jjtree) If */
   }
 /*@egen*/
 }
-
 void Call() : {/*@bgen(jjtree) Call */
   SimpleNode jjtn000 = new SimpleNode(JJTCALL);
   boolean jjtc000 = true;
@@ -704,13 +698,11 @@ void Call() : {/*@bgen(jjtree) Call */
   }
 /*@egen*/
 }
-
 void ArgumentList() : {/*@bgen(jjtree) ArgumentList */
   SimpleNode jjtn000 = new SimpleNode(JJTARGUMENTLIST);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
-/*@egen*/}
-  {/*@bgen(jjtree) ArgumentList */
+/*@egen*/} {/*@bgen(jjtree) ArgumentList */
     try {
 /*@egen*/
     Argument()(<VIRG> Argument())*/*@bgen(jjtree)*/
@@ -734,14 +726,12 @@ void ArgumentList() : {/*@bgen(jjtree) ArgumentList */
       }
     }
 /*@egen*/
-  }
-
+}
 void Argument() : {/*@bgen(jjtree) Argument */
   SimpleNode jjtn000 = new SimpleNode(JJTARGUMENT);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
-/*@egen*/}
-  {/*@bgen(jjtree) Argument */
+/*@egen*/} {/*@bgen(jjtree) Argument */
     try {
 /*@egen*/
     ( <ID> | <STRING> | <INTEGER> )/*@bgen(jjtree)*/
@@ -751,14 +741,12 @@ void Argument() : {/*@bgen(jjtree) Argument */
       }
     }
 /*@egen*/
-  }
-
+}
 void ArrayAccess() : {/*@bgen(jjtree) ArrayAccess */
   SimpleNode jjtn000 = new SimpleNode(JJTARRAYACCESS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
-/*@egen*/}
-  {/*@bgen(jjtree) ArrayAccess */
+/*@egen*/} {/*@bgen(jjtree) ArrayAccess */
     try {
 /*@egen*/
     <ID> "[" Index() "]"/*@bgen(jjtree)*/
@@ -782,14 +770,12 @@ void ArrayAccess() : {/*@bgen(jjtree) ArrayAccess */
       }
     }
 /*@egen*/
-  }
-
+}
 void ScalarAccess() : {/*@bgen(jjtree) ScalarAccess */
   SimpleNode jjtn000 = new SimpleNode(JJTSCALARACCESS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
-/*@egen*/}
-  {/*@bgen(jjtree) ScalarAccess */
+/*@egen*/} {/*@bgen(jjtree) ScalarAccess */
     try {
 /*@egen*/
     <ID> ( "." <SIZE> )?/*@bgen(jjtree)*/
@@ -800,13 +786,11 @@ void ScalarAccess() : {/*@bgen(jjtree) ScalarAccess */
     }
 /*@egen*/
   }
-
 void Index() : {/*@bgen(jjtree) Index */
   SimpleNode jjtn000 = new SimpleNode(JJTINDEX);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
-/*@egen*/}
-  {/*@bgen(jjtree) Index */
+/*@egen*/} {/*@bgen(jjtree) Index */
     try {
 /*@egen*/
     <ID> | <INTEGER>/*@bgen(jjtree)*/
