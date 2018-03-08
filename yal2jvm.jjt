@@ -104,8 +104,8 @@ void Assign_notID() : {} {
     Lhs_notID() <ASSIGN> Rhs() <PVIRG>
 }
 void Lhs() : {} {
-    ArrayAccess_notID()
-    | ScalarAccess_notID()
+    <ID> (ArrayAccess_notID()
+    | ScalarAccess_notID())
 }
 void Lhs_notID() : {} {
     ArrayAccess_notID()
@@ -138,8 +138,8 @@ void Exprtest() : {} {
     <LPAR> Lhs() <RELA_OP> Rhs() <RPAR>
 }
 void Varlist(): {} {
-  ( ArrayElement_notID() | ScalarElement_notID() )
-  ( <VIRG> ( ArrayElement_notID() | ScalarElement_notID()) )*
+  <ID>( ArrayElement_notID() | ScalarElement_notID() )
+  ( <VIRG> <ID>( ArrayElement_notID() | ScalarElement_notID()) )*
 }
 
 void ArrayElement_notID(): {} {
@@ -151,7 +151,7 @@ void ArrayElement(): {} {
 }
 
 void ScalarElement_notID(): {}{
-  "" //check this
+  {System.out.print("e");}
 }
 
 void ScalarElement(): {} {
