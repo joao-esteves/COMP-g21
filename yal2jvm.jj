@@ -104,7 +104,8 @@ void Declaration(): {/*@bgen(jjtree) Declaration */
 /*@egen*/} {/*@bgen(jjtree) Declaration */
     try {
 /*@egen*/
-    (ArrayElement() | ScalarElement())
+    <ID>
+    (ArrayElement_notID() | ScalarElement_notID())
     (<ASSIGN>
       (
         ("[" ArraySize() "]" )
@@ -551,6 +552,23 @@ void Varlist(): {/*@bgen(jjtree) Varlist */
   }
 /*@egen*/
 }
+
+void ArrayElement_notID(): {/*@bgen(jjtree) ArrayElement_notID */
+  SimpleNode jjtn000 = new SimpleNode(JJTARRAYELEMENT_NOTID);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);
+/*@egen*/} {/*@bgen(jjtree) ArrayElement_notID */
+  try {
+/*@egen*/
+  "[" "]"/*@bgen(jjtree)*/
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
+  }
+/*@egen*/
+}
+
 void ArrayElement(): {/*@bgen(jjtree) ArrayElement */
   SimpleNode jjtn000 = new SimpleNode(JJTARRAYELEMENT);
   boolean jjtc000 = true;
@@ -566,6 +584,23 @@ void ArrayElement(): {/*@bgen(jjtree) ArrayElement */
   }
 /*@egen*/
 }
+
+void ScalarElement_notID(): {/*@bgen(jjtree) ScalarElement_notID */
+  SimpleNode jjtn000 = new SimpleNode(JJTSCALARELEMENT_NOTID);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);
+/*@egen*/}{/*@bgen(jjtree) ScalarElement_notID */
+  try {
+/*@egen*/
+  ""/*@bgen(jjtree)*/
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
+  }
+/*@egen*/
+}
+
 void ScalarElement(): {/*@bgen(jjtree) ScalarElement */
   SimpleNode jjtn000 = new SimpleNode(JJTSCALARELEMENT);
   boolean jjtc000 = true;

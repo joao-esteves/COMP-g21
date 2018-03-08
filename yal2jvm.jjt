@@ -63,7 +63,8 @@ SimpleNode Module():{} {
  <RCHAVETA> {return jjtThis;}
 }
 void Declaration(): {} {
-    (ArrayElement() | ScalarElement())
+    <ID>
+    (ArrayElement_notID() | ScalarElement_notID())
     (<ASSIGN>
       (
         ("[" ArraySize() "]" )
@@ -140,9 +141,19 @@ void Varlist(): {} {
   ( ArrayElement_notID() | ScalarElement_notID() )
   ( <VIRG> ( ArrayElement_notID() | ScalarElement_notID()) )*
 }
+
+void ArrayElement_notID(): {} {
+  "[" "]"
+}
+
 void ArrayElement(): {} {
   <ID> "[" "]"
 }
+
+void ScalarElement_notID(): {}{
+  "" //check this
+}
+
 void ScalarElement(): {} {
   <ID>
 }
