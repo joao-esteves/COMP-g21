@@ -9,6 +9,12 @@
      SimpleNode root = parser.Module();
      root.dump("");
    }
+   public static void skip_to(int kind){
+     Token t;
+     do {
+       t=getNextToken();
+     } while(t.kind!=kind);
+   }
 
   static final public SimpleNode Module() throws ParseException {
                      /*@bgen(jjtree) Module */
@@ -233,6 +239,7 @@
             case LPAR:
             case 33:
               Call_notID();
+              jj_consume_token(PVIRG);
               break;
             default:
               jj_la1[10] = jj_gen;
@@ -246,9 +253,9 @@
           jj_consume_token(-1);
           throw new ParseException();
         }
-        jj_consume_token(PVIRG);
       } catch (ParseException e) {
     System.out.println(e.getMessage());
+    skip_to(PVIRG);
       }
     } catch (Throwable jjte000) {
     if (jjtc000) {
@@ -1147,25 +1154,6 @@
     finally { jj_save(1, xla); }
   }
 
-  static private boolean jj_3R_17() {
-    if (jj_scan_token(31)) return true;
-    if (jj_3R_21()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_18() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_3R_22()) jj_scanpos = xsp;
-    return false;
-  }
-
-  static private boolean jj_3R_10() {
-    if (jj_scan_token(33)) return true;
-    if (jj_scan_token(ID)) return true;
-    return false;
-  }
-
   static private boolean jj_3R_7() {
     Token xsp;
     xsp = jj_scanpos;
@@ -1287,6 +1275,25 @@
     jj_scanpos = xsp;
     if (jj_scan_token(26)) return true;
     }
+    return false;
+  }
+
+  static private boolean jj_3R_17() {
+    if (jj_scan_token(31)) return true;
+    if (jj_3R_21()) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_18() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_3R_22()) jj_scanpos = xsp;
+    return false;
+  }
+
+  static private boolean jj_3R_10() {
+    if (jj_scan_token(33)) return true;
+    if (jj_scan_token(ID)) return true;
     return false;
   }
 

@@ -18,6 +18,12 @@ PARSER_BEGIN(Yal2jvm)
      SimpleNode root = parser.Module();
      root.dump("");
    }
+   public static void skip_to(int kind){
+     Token t;
+     do {
+       t=getNextToken();
+     } while(t.kind!=kind);
+   }
   }
 PARSER_END(Yal2jvm)
 
@@ -186,11 +192,11 @@ void Stmt() : {/*@bgen(jjtree) Stmt */
     |
     (<ID>
       (LOOKAHEAD(2) Assign_notID()
-      | Call_notID()
+      | Call_notID()<PVIRG>
     )))
-    <PVIRG>
   } catch(ParseException e) {
     System.out.println(e.getMessage());
+    skip_to(PVIRG);
   }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
