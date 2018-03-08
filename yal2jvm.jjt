@@ -63,12 +63,19 @@ PARSER_END(Yal2jvm)
 }
 
 SimpleNode Module():{} {
- <MODULE> <ID> <LCHAVETA>
- (Declaration())*
- (Function())*
- <RCHAVETA> {return jjtThis;}
+  try {
+   <MODULE> <ID> <LCHAVETA>
+   (Declaration())*
+   (Function())*
+   <RCHAVETA>
+  } catch(ParseException e) {
+   System.out.println(e.getMessage());
+   skip_to(RCHAVETA);
+  }
+  {return jjtThis;}
 }
 void Declaration(): {} {
+  try {
     <ID>
     (ArrayElement_notID() | ScalarElement_notID())
     (<ASSIGN>
@@ -78,19 +85,28 @@ void Declaration(): {} {
       )
     )?
     <PVIRG>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(PVIRG);
+  }
 }
 void Function(): {} {
-  (
-    <FUNCTION> <ID>
-     ((
-        ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
-       <LPAR> (Varlist() )? <RPAR>
-     )
-     | (
-        <LPAR> ( Varlist() )? <RPAR>
-     ))
-  )
-  <LCHAVETA> Stmtlst() <RCHAVETA>
+  try {
+    (
+      <FUNCTION> <ID>
+       ((
+          ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
+         <LPAR> (Varlist() )? <RPAR>
+       )
+       | (
+          <LPAR> ( Varlist() )? <RPAR>
+       ))
+    )
+    <LCHAVETA> Stmtlst() <RCHAVETA>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RCHAVETA);
+  }
 }
 void Stmt() : {} {
   try {
@@ -165,11 +181,21 @@ void Stmtlst(): {} {
  ( Stmt() )*
 }
 void While() : {}
-  {
+{
+  try {
     <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RCHAVETA);
   }
+}
 void If() : {} {
-  <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]
+  try {
+    <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RCHAVETA);
+  }
 }
 void Call() : {} {
   <ID> ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>

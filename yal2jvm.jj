@@ -71,36 +71,42 @@ SimpleNode Module():{/*@bgen(jjtree) Module */
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) Module */
- try {
+  try {
 /*@egen*/
- <MODULE> <ID> <LCHAVETA>
- (Declaration())*
- (Function())*
- <RCHAVETA>/*@bgen(jjtree)*/
-            {
-              jjtree.closeNodeScope(jjtn000, true);
-              jjtc000 = false;
-            }
-/*@egen*/ {return jjtn000;}/*@bgen(jjtree)*/
- } catch (Throwable jjte000) {
-   if (jjtc000) {
-     jjtree.clearNodeScope(jjtn000);
-     jjtc000 = false;
-   } else {
-     jjtree.popNode();
-   }
-   if (jjte000 instanceof RuntimeException) {
-     throw (RuntimeException)jjte000;
-   }
-   if (jjte000 instanceof ParseException) {
-     throw (ParseException)jjte000;
-   }
-   throw (Error)jjte000;
- } finally {
-   if (jjtc000) {
-     jjtree.closeNodeScope(jjtn000, true);
-   }
- }
+  try {
+   <MODULE> <ID> <LCHAVETA>
+   (Declaration())*
+   (Function())*
+   <RCHAVETA>
+  } catch(ParseException e) {
+   System.out.println(e.getMessage());
+   skip_to(RCHAVETA);
+  }/*@bgen(jjtree)*/
+  {
+    jjtree.closeNodeScope(jjtn000, true);
+    jjtc000 = false;
+  }
+/*@egen*/
+  {return jjtn000;}/*@bgen(jjtree)*/
+  } catch (Throwable jjte000) {
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
+    }
+    if (jjte000 instanceof RuntimeException) {
+      throw (RuntimeException)jjte000;
+    }
+    if (jjte000 instanceof ParseException) {
+      throw (ParseException)jjte000;
+    }
+    throw (Error)jjte000;
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
+  }
 /*@egen*/
 }
 void Declaration(): {/*@bgen(jjtree) Declaration */
@@ -108,8 +114,9 @@ void Declaration(): {/*@bgen(jjtree) Declaration */
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) Declaration */
-    try {
+  try {
 /*@egen*/
+  try {
     <ID>
     (ArrayElement_notID() | ScalarElement_notID())
     (<ASSIGN>
@@ -118,26 +125,30 @@ void Declaration(): {/*@bgen(jjtree) Declaration */
         | (<ADDSUB_OP> )? <INTEGER>
       )
     )?
-    <PVIRG>/*@bgen(jjtree)*/
-    } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        throw (RuntimeException)jjte000;
-      }
-      if (jjte000 instanceof ParseException) {
-        throw (ParseException)jjte000;
-      }
-      throw (Error)jjte000;
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+    <PVIRG>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(PVIRG);
+  }/*@bgen(jjtree)*/
+  } catch (Throwable jjte000) {
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
     }
+    if (jjte000 instanceof RuntimeException) {
+      throw (RuntimeException)jjte000;
+    }
+    if (jjte000 instanceof ParseException) {
+      throw (ParseException)jjte000;
+    }
+    throw (Error)jjte000;
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
+  }
 /*@egen*/
 }
 void Function(): {/*@bgen(jjtree) Function */
@@ -147,17 +158,22 @@ void Function(): {/*@bgen(jjtree) Function */
 /*@egen*/} {/*@bgen(jjtree) Function */
   try {
 /*@egen*/
-  (
-    <FUNCTION> <ID>
-     ((
-        ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
-       <LPAR> (Varlist() )? <RPAR>
-     )
-     | (
-        <LPAR> ( Varlist() )? <RPAR>
-     ))
-  )
-  <LCHAVETA> Stmtlst() <RCHAVETA>/*@bgen(jjtree)*/
+  try {
+    (
+      <FUNCTION> <ID>
+       ((
+          ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
+         <LPAR> (Varlist() )? <RPAR>
+       )
+       | (
+          <LPAR> ( Varlist() )? <RPAR>
+       ))
+    )
+    <LCHAVETA> Stmtlst() <RCHAVETA>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RCHAVETA);
+  }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -659,31 +675,36 @@ void While() : {/*@bgen(jjtree) While */
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/}
-  {/*@bgen(jjtree) While */
-    try {
+{/*@bgen(jjtree) While */
+  try {
 /*@egen*/
-    <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>/*@bgen(jjtree)*/
-    } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        throw (RuntimeException)jjte000;
-      }
-      if (jjte000 instanceof ParseException) {
-        throw (ParseException)jjte000;
-      }
-      throw (Error)jjte000;
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+  try {
+    <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RCHAVETA);
+  }/*@bgen(jjtree)*/
+  } catch (Throwable jjte000) {
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
     }
-/*@egen*/
+    if (jjte000 instanceof RuntimeException) {
+      throw (RuntimeException)jjte000;
+    }
+    if (jjte000 instanceof ParseException) {
+      throw (ParseException)jjte000;
+    }
+    throw (Error)jjte000;
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
   }
+/*@egen*/
+}
 void If() : {/*@bgen(jjtree) If */
   SimpleNode jjtn000 = new SimpleNode(JJTIF);
   boolean jjtc000 = true;
@@ -691,7 +712,12 @@ void If() : {/*@bgen(jjtree) If */
 /*@egen*/} {/*@bgen(jjtree) If */
   try {
 /*@egen*/
-  <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]/*@bgen(jjtree)*/
+  try {
+    <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RCHAVETA);
+  }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
