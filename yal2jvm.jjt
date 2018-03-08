@@ -1,71 +1,69 @@
 options {
- LOOKAHEAD=10;
+ LOOKAHEAD=1;
 }
 
 PARSER_BEGIN(Yal2jvm)
-import java.util.HashMap;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-public class Yal2jvm
-{
- public static void main(String args[]) throws ParseException, FileNotFoundException {
-   FileInputStream input_file = new FileInputStream(args[0]);
-   Yal2jvm parser = new Yal2jvm(input_file);
-   SimpleNode root = parser.Module();
-   root.dump("");
- }
-}
+  import java.util.HashMap;
+  import java.io.FileInputStream;
+  import java.io.FileNotFoundException;
+  public class Yal2jvm
+  {
+   public static void main(String args[]) throws ParseException, FileNotFoundException {
+     FileInputStream input_file = new FileInputStream(args[0]);
+     Yal2jvm parser = new Yal2jvm(input_file);
+     SimpleNode root = parser.Module();
+     root.dump("");
+   }
+  }
 PARSER_END(Yal2jvm)
 
 <DEFAULT> SKIP : {
-" "
-| "\t"
-| "\n"
-| "\r"
-| <"//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")>
-| <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
+  " "
+  | "\t"
+  | "\n"
+  | "\r"
+  | <"//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")>
+  | <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
 }
 
 /* reserved words */
 <DEFAULT> TOKEN : {
-<RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
-| <ADDSUB_OP: "+" | "-">
-| <ARITH_OP: "*" | "/" | "<<" | ">>" | ">>>">
-| <BITWISE_OP: "&" | "|" | "^">
-| <NOT_OP: "!">
-| <WHILE: "while">
-| <IF: "if">
-| <ELSE: "else">
-| <ASSIGN: "=">
-| <ASPA: "\"">
-| <LPAR: "(">
-| <RPAR: ")">
-| <VIRG: ",">
-| <PVIRG: ";">
-| <LCHAVETA: "{">
-| <RCHAVETA: "}">
-| <FUNCTION: "function">
-| <MODULE: "module">
-| <SIZE: "size">
+  <RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
+  | <ADDSUB_OP: "+" | "-">
+  | <ARITH_OP: "*" | "/" | "<<" | ">>" | ">>>">
+  | <BITWISE_OP: "&" | "|" | "^">
+  | <NOT_OP: "!">
+  | <WHILE: "while">
+  | <IF: "if">
+  | <ELSE: "else">
+  | <ASSIGN: "=">
+  | <ASPA: "\"">
+  | <LPAR: "(">
+  | <RPAR: ")">
+  | <VIRG: ",">
+  | <PVIRG: ";">
+  | <LCHAVETA: "{">
+  | <RCHAVETA: "}">
+  | <FUNCTION: "function">
+  | <MODULE: "module">
+  | <SIZE: "size">
 }
 
 <DEFAULT> TOKEN : {
-<INTEGER: (<DIGIT>)+>
-| <ID: <LETTER> (<LETTER> | <DIGIT>)*>
-| <#LETTER: ["$","A"-"Z","_","a"-"z"]>
-| <#DIGIT: ["0"-"9"]>
-| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
+  <INTEGER: (<DIGIT>)+>
+  | <ID: <LETTER> (<LETTER> | <DIGIT>)*>
+  | <#LETTER: ["$","A"-"Z","_","a"-"z"]>
+  | <#DIGIT: ["0"-"9"]>
+  | <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
-SimpleNode Module():{}
-{
+SimpleNode Module():{} {
  <MODULE> <ID> <LCHAVETA>
  (Declaration())*
  (Function())*
  <RCHAVETA> {return jjtThis;}
 }
-void Declaration(): {}
-{
+void Declaration(): {} {
     (ArrayElement() | ScalarElement())
     (<ASSIGN>
       (
@@ -75,78 +73,84 @@ void Declaration(): {}
     )?
     <PVIRG>
 }
-void Function(): {}
-{
+void Function(): {} {
   (
+    <FUNCTION>
      (
-       <FUNCTION> ( ArrayElement() | ScalarElement() ) <ASSIGN> <ID>
+        ( ArrayElement() | ScalarElement() ) <ASSIGN> <ID>
        <LPAR> (Varlist() )? <RPAR>
      )
      | (
-        <FUNCTION> <ID>
+         <ID>
         <LPAR> ( Varlist() )? <RPAR>
      )
   )
   <LCHAVETA> Stmtlst() <RCHAVETA>
 }
 
-void Stmt() : {}
-{
+void Stmt() : {} {
     While()
     | If()
-    | Assign()
-    | Call()
+    |
+    (<ID>
+      (Assign_notID()
+      | Call_notID()
+    ))
     <PVIRG>
 }
 
-void Assign() : {}
-{
+void Assign() : {} {
     Lhs() <ASSIGN> Rhs() <PVIRG>
 }
-
-void Lhs() : {}
-{
+void Assign_notID() : {} {
+    Lhs_notID() <ASSIGN> Rhs() <PVIRG>
+}
+void Lhs() : {} {
     ArrayAccess()
     | ScalarAccess()
 }
-
-void Rhs() : {}
-{
+void Lhs_notID() : {} {
+    ArrayAccess_notID()
+    | ScalarAccess_notID()
+}
+void Rhs() : {} {
     (Term() ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?)
     | "[" ArraySize() "]"
 }
-
-void ArraySize() : {}
-{
+void ArraySize() : {} {
     ScalarAccess()
     | <INTEGER>
 }
+void Term() : {} {
+    (<ADDSUB_OP>)?
+    (<INTEGER> |/* Call() | ArrayAccess() | ScalarAccess()*/ (<ID>(Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))  // <ID> (Call_ID()|ArrayAccess_ID()|ScalarAccess())
 
-void Term() : {}
-{
-    (<ADDSUB_OP>)? (<INTEGER> | Call() | ArrayAccess() | ScalarAccess())
+    )
 }
-
-void Exprtest() : {}
-{
+void Call_notID() : {} {
+  ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>
+}
+void ArrayAccess_notID() : {}  {
+     "[" Index() "]"
+  }
+void ScalarAccess_notID() : {} {
+  <ID> ( "." <SIZE> )?
+}
+void Exprtest() : {} {
     <LPAR> Lhs() <RELA_OP> Rhs() <RPAR>
 }
-void Varlist(): {}
-{
+void Varlist(): {} {
   ( ArrayElement() | ScalarElement() )
   ( <VIRG> ( ArrayElement() | ScalarElement()) )*
 }
-void ArrayElement(): {}
-{
+void ArrayElement(): {} {
   <ID> "[" "]"
 }
-void ScalarElement(): {}
-{
+void ScalarElement(): {} {
   <ID>
 }
-void Stmtlst(): {}
-{
-( Stmt() )*
+void Stmtlst(): {} {
+ ( Stmt() )*
 }
 
 void While() : {}
@@ -154,13 +158,11 @@ void While() : {}
     <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
   }
 
-void If() : {}
-{
+void If() : {} {
   <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]
 }
 
-void Call() : {}
-{
+void Call() : {} {
   <ID> ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>
 }
 
