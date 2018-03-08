@@ -142,15 +142,14 @@ void Function(): {/*@bgen(jjtree) Function */
   try {
 /*@egen*/
   (
-    <FUNCTION>
-     (  <ID>
+    <FUNCTION> <ID>
+     ((
         ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
        <LPAR> (Varlist() )? <RPAR>
      )
      | (
-         <ID>
         <LPAR> ( Varlist() )? <RPAR>
-     )
+     ))
   )
   <LCHAVETA> Stmtlst() <RCHAVETA>/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
@@ -179,35 +178,39 @@ void Stmt() : {/*@bgen(jjtree) Stmt */
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) Stmt */
-    try {
+  try {
 /*@egen*/
-    While()
+  try {
+    (While()
     | If()
     |
     (<ID>
-      (Assign_notID()
+      (LOOKAHEAD(2) Assign_notID()
       | Call_notID()
-    ))
-    <PVIRG>/*@bgen(jjtree)*/
-    } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        throw (RuntimeException)jjte000;
-      }
-      if (jjte000 instanceof ParseException) {
-        throw (ParseException)jjte000;
-      }
-      throw (Error)jjte000;
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+    )))
+    <PVIRG>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+  }/*@bgen(jjtree)*/
+  } catch (Throwable jjte000) {
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
     }
+    if (jjte000 instanceof RuntimeException) {
+      throw (RuntimeException)jjte000;
+    }
+    if (jjte000 instanceof ParseException) {
+      throw (ParseException)jjte000;
+    }
+    throw (Error)jjte000;
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
+  }
 /*@egen*/
 }
 void Assign() : {/*@bgen(jjtree) Assign */
@@ -275,8 +278,8 @@ void Lhs() : {/*@bgen(jjtree) Lhs */
 /*@egen*/} {/*@bgen(jjtree) Lhs */
     try {
 /*@egen*/
-    ArrayAccess_notID()
-    | ScalarAccess_notID()/*@bgen(jjtree)*/
+    <ID> ((ArrayAccess_notID()
+    | ScalarAccess_notID()))/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -396,8 +399,7 @@ void Term() : {/*@bgen(jjtree) Term */
     try {
 /*@egen*/
     (<ADDSUB_OP>)?
-    (<INTEGER> |/* Call() | ArrayAccess() | ScalarAccess()*/ (<ID>(Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))  // <ID> (Call_ID()|ArrayAccess_ID()|ScalarAccess())
-
+    (<INTEGER> | (<ID>(LOOKAHEAD(2) Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))
     )/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
@@ -485,7 +487,7 @@ void ScalarAccess_notID() : {/*@bgen(jjtree) ScalarAccess_notID */
 /*@egen*/} {/*@bgen(jjtree) ScalarAccess_notID */
   try {
 /*@egen*/
-  <ID> ( "." <SIZE> )?/*@bgen(jjtree)*/
+  ( "." <SIZE> )?/*@bgen(jjtree)*/
   } finally {
     if (jjtc000) {
       jjtree.closeNodeScope(jjtn000, true);
@@ -552,7 +554,6 @@ void Varlist(): {/*@bgen(jjtree) Varlist */
   }
 /*@egen*/
 }
-
 void ArrayElement_notID(): {/*@bgen(jjtree) ArrayElement_notID */
   SimpleNode jjtn000 = new SimpleNode(JJTARRAYELEMENT_NOTID);
   boolean jjtc000 = true;
@@ -568,7 +569,6 @@ void ArrayElement_notID(): {/*@bgen(jjtree) ArrayElement_notID */
   }
 /*@egen*/
 }
-
 void ArrayElement(): {/*@bgen(jjtree) ArrayElement */
   SimpleNode jjtn000 = new SimpleNode(JJTARRAYELEMENT);
   boolean jjtc000 = true;
@@ -584,23 +584,26 @@ void ArrayElement(): {/*@bgen(jjtree) ArrayElement */
   }
 /*@egen*/
 }
-
 void ScalarElement_notID(): {/*@bgen(jjtree) ScalarElement_notID */
   SimpleNode jjtn000 = new SimpleNode(JJTSCALARELEMENT_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/}{/*@bgen(jjtree) ScalarElement_notID */
   try {
+/*@egen*//*@bgen(jjtree)*/
+  {
+    jjtree.closeNodeScope(jjtn000, true);
+    jjtc000 = false;
+  }
 /*@egen*/
-  ""/*@bgen(jjtree)*/
+  {System.out.print("e");}/*@bgen(jjtree)*/
   } finally {
     if (jjtc000) {
       jjtree.closeNodeScope(jjtn000, true);
     }
   }
-/*@egen*/ //check this
+/*@egen*/
 }
-
 void ScalarElement(): {/*@bgen(jjtree) ScalarElement */
   SimpleNode jjtn000 = new SimpleNode(JJTSCALARELEMENT);
   boolean jjtc000 = true;

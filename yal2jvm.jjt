@@ -75,27 +75,30 @@ void Declaration(): {} {
 }
 void Function(): {} {
   (
-    <FUNCTION>
-     (  <ID>
+    <FUNCTION> <ID>
+     ((
         ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
        <LPAR> (Varlist() )? <RPAR>
      )
      | (
-         <ID>
         <LPAR> ( Varlist() )? <RPAR>
-     )
+     ))
   )
   <LCHAVETA> Stmtlst() <RCHAVETA>
 }
 void Stmt() : {} {
-    While()
+  try {
+    (While()
     | If()
     |
     (<ID>
-      (Assign_notID()
+      (LOOKAHEAD(2) Assign_notID()
       | Call_notID()
-    ))
+    )))
     <PVIRG>
+  } catch(ParseException e) {
+    System.out.println(e.getMessage());
+  }
 }
 void Assign() : {} {
     Lhs() <ASSIGN> Rhs() <PVIRG>
@@ -104,8 +107,8 @@ void Assign_notID() : {} {
     Lhs_notID() <ASSIGN> Rhs() <PVIRG>
 }
 void Lhs() : {} {
-    <ID> (ArrayAccess_notID()
-    | ScalarAccess_notID())
+    <ID> ((ArrayAccess_notID()
+    | ScalarAccess_notID()))
 }
 void Lhs_notID() : {} {
     ArrayAccess_notID()
@@ -121,8 +124,7 @@ void ArraySize() : {} {
 }
 void Term() : {} {
     (<ADDSUB_OP>)?
-    (<INTEGER> |/* Call() | ArrayAccess() | ScalarAccess()*/ (<ID>(Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))  // <ID> (Call_ID()|ArrayAccess_ID()|ScalarAccess())
-
+    (<INTEGER> | (<ID>(LOOKAHEAD(2) Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))
     )
 }
 void Call_notID() : {} {
@@ -132,7 +134,7 @@ void ArrayAccess_notID() : {}  {
      "[" Index() "]"
   }
 void ScalarAccess_notID() : {} {
-  <ID> ( "." <SIZE> )?
+  ( "." <SIZE> )?
 }
 void Exprtest() : {} {
     <LPAR> Lhs() <RELA_OP> Rhs() <RPAR>
@@ -141,19 +143,15 @@ void Varlist(): {} {
   <ID>( ArrayElement_notID() | ScalarElement_notID() )
   ( <VIRG> <ID>( ArrayElement_notID() | ScalarElement_notID()) )*
 }
-
 void ArrayElement_notID(): {} {
   "[" "]"
 }
-
 void ArrayElement(): {} {
   <ID> "[" "]"
 }
-
 void ScalarElement_notID(): {}{
   {System.out.print("e");}
 }
-
 void ScalarElement(): {} {
   <ID>
 }

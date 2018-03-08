@@ -96,7 +96,6 @@ public interface Yal2jvmConstants {
     "\"[\"",
     "\"]\"",
     "\".\"",
-    "\"\"",
   };
 
 }
