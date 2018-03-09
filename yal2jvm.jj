@@ -66,15 +66,38 @@ PARSER_END(Yal2jvm)
   | <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
-SimpleNode Module():{/*@bgen(jjtree) Module */
-  SimpleNode jjtn000 = new SimpleNode(JJTMODULE);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Module */
+SimpleNode Module(): {/*@bgen(jjtree) Module */
+                      SimpleNode jjtn000 = new SimpleNode(JJTMODULE);
+                      boolean jjtc000 = true;
+                      jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t;} {/*@bgen(jjtree) Module */
   try {
 /*@egen*/
   try {
-   <MODULE> <ID> <LCHAVETA>
+   <MODULE>
+   t = <ID>/*@bgen(jjtree) ModuleName */
+   {
+     SimpleNode jjtn001 = new SimpleNode(JJTMODULENAME);
+     boolean jjtc001 = true;
+     jjtree.openNodeScope(jjtn001);
+   }
+   try {
+/*@egen*//*@bgen(jjtree)*/
+   {
+     jjtree.closeNodeScope(jjtn001, true);
+     jjtc001 = false;
+   }
+/*@egen*/
+   {
+     jjtn001.module_name = t.image;
+    }/*@bgen(jjtree)*/
+   } finally {
+     if (jjtc001) {
+       jjtree.closeNodeScope(jjtn001, true);
+     }
+   }
+/*@egen*/            
+    <LCHAVETA>
    (Declaration())*
    (Function())*
    <RCHAVETA>
@@ -117,7 +140,7 @@ void Declaration(): {/*@bgen(jjtree) Declaration */
   try {
 /*@egen*/
   try {
-    <ID>
+    <ID> //#Attribute
     (ArrayElement_notID() | ScalarElement_notID())
     (<ASSIGN>
       (
@@ -208,7 +231,7 @@ void Stmt() : {/*@bgen(jjtree) Stmt */
     |
     (<ID>
       (LOOKAHEAD(2) Assign_notID()
-      | Call_notID()<PVIRG>
+      | (Call_notID()<PVIRG>)
     )))
   } catch(ParseException e) {
     System.out.println(e.getMessage());

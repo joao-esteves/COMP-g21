@@ -62,9 +62,14 @@ PARSER_END(Yal2jvm)
   | <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
-SimpleNode Module():{} {
+SimpleNode Module(): {Token t;} {
   try {
-   <MODULE> <ID> <LCHAVETA>
+   <MODULE>
+   t = <ID>
+   {
+     jjtThis.module_name = t.image;
+    } #ModuleName
+    <LCHAVETA>
    (Declaration())*
    (Function())*
    <RCHAVETA>
@@ -76,7 +81,7 @@ SimpleNode Module():{} {
 }
 void Declaration(): {} {
   try {
-    <ID>
+    <ID> //#Attribute
     (ArrayElement_notID() | ScalarElement_notID())
     (<ASSIGN>
       (
@@ -115,7 +120,7 @@ void Stmt() : {} {
     |
     (<ID>
       (LOOKAHEAD(2) Assign_notID()
-      | Call_notID()<PVIRG>
+      | (Call_notID()<PVIRG>)
     )))
   } catch(ParseException e) {
     System.out.println(e.getMessage());

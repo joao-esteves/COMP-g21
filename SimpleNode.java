@@ -9,6 +9,8 @@ class SimpleNode implements Node {
   protected Object value;
   protected Yal2jvm parser;
 
+  protected String module_name;
+
   public SimpleNode(int i) {
     id = i;
   }

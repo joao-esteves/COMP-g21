@@ -17,14 +17,26 @@
    }
 
   static final public SimpleNode Module() throws ParseException {
-                     /*@bgen(jjtree) Module */
-  SimpleNode jjtn000 = new SimpleNode(JJTMODULE);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
+                      /*@bgen(jjtree) Module */
+                      SimpleNode jjtn000 = new SimpleNode(JJTMODULE);
+                      boolean jjtc000 = true;
+                      jjtree.openNodeScope(jjtn000);Token t;
     try {
       try {
         jj_consume_token(MODULE);
-        jj_consume_token(ID);
+        t = jj_consume_token(ID);
+     SimpleNode jjtn001 = new SimpleNode(JJTMODULENAME);
+     boolean jjtc001 = true;
+     jjtree.openNodeScope(jjtn001);
+        try {
+     jjtree.closeNodeScope(jjtn001, true);
+     jjtc001 = false;
+     jjtn001.module_name = t.image;
+        } finally {
+     if (jjtc001) {
+       jjtree.closeNodeScope(jjtn001, true);
+     }
+        }
         jj_consume_token(LCHAVETA);
         label_1:
         while (true) {
