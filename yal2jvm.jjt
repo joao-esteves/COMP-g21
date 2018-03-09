@@ -175,9 +175,14 @@ void ScalarAccess_notID(Token t) : {} {
   ( "." <SIZE> )?
 }
 void Exprtest() : {Token t;} {
+	try {
     <LPAR> Lhs() t=<RELA_OP>
     {jjtThis.operation= t.image;}
      Rhs() <RPAR>
+     } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RPAR);
+  }
 }
 void Varlist(): {} {
   <ID>( ArrayElement_notID() | ScalarElement_notID() )
