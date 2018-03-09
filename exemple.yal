@@ -1,6 +1,6 @@
 module program1 {
   data=[100]; // vector of 100 integers
-  mx; // attribute mx
+  mx=-1; // attribute mx
   mn; // attribute mn
   function det(d[]) {
     i=0;

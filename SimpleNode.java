@@ -62,6 +62,7 @@ class SimpleNode implements Node {
     String res = new String();
     res = Yal2jvmTreeConstants.jjtNodeName[this.id];
     if(this.name != null) res += "("+ this.name+")";
+    if(this.value != null) res += "->"+ this.value;
     return res;
   }
   public String toString(String prefix) { return prefix + toString(); }

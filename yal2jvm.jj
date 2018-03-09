@@ -128,9 +128,9 @@ void Declaration(): {/*@bgen(jjtree) Declaration */
     (ArrayElement_notID() {jjtn000.isArray = true;}| ScalarElement_notID())
     (<ASSIGN>
       (
-        ("[" ArraySize() "]" )
+        ("[" ArraySize() "]" ) // TODO
         | ((sign = <ADDSUB_OP> )?
-         v = <INTEGER> {jjtn000.value = (((sign != null) && (sign.image == "-"))?-1:1) * Integer.valueOf(v.image);})
+         v = <INTEGER> {jjtn000.value = (((sign != null) && (sign.image.equals("-")))?-1:1) * Integer.valueOf(v.image);})
       )
     )?
     <PVIRG>
@@ -160,17 +160,20 @@ void Declaration(): {/*@bgen(jjtree) Declaration */
 /*@egen*/
 }
 void Function(): {/*@bgen(jjtree) Function */
-  ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Function */
+                  ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
+                  boolean jjtc000 = true;
+                  jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t, v;} {/*@bgen(jjtree) Function */
   try {
 /*@egen*/
   try {
     (
-      <FUNCTION> <ID>
+      <FUNCTION>
+      t=<ID> {jjtn000.name= t.image;}
        ((
-          ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
+          ( ArrayElement_notID() {jjtn000.isArray = true;} | ScalarElement_notID() )
+           <ASSIGN>
+           v=<ID> {jjtn000.name_func = v.image;}
          <LPAR> (Varlist() )? <RPAR>
        )
        | (
@@ -203,45 +206,19 @@ void Function(): {/*@bgen(jjtree) Function */
   }
 /*@egen*/
 }
-void Stmt() : {/*@bgen(jjtree) Stmt */
-  ASTStmt jjtn000 = new ASTStmt(JJTSTMT);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Stmt */
-  try {
-/*@egen*/
+void Stmt()      : {Token t;} {
   try {
     (While()
     | If()
     |
-    (<ID>
-      (LOOKAHEAD(2) Assign_notID()
-      | (Call_notID()<PVIRG>)
+    (t = <ID>
+      (LOOKAHEAD(2) Assign_notID(t)
+      | (Call_notID(t)<PVIRG>)
     )))
   } catch(ParseException e) {
     System.out.println(e.getMessage());
     skip_to(PVIRG);
-  }/*@bgen(jjtree)*/
-  } catch (Throwable jjte000) {
-    if (jjtc000) {
-      jjtree.clearNodeScope(jjtn000);
-      jjtc000 = false;
-    } else {
-      jjtree.popNode();
-    }
-    if (jjte000 instanceof RuntimeException) {
-      throw (RuntimeException)jjte000;
-    }
-    if (jjte000 instanceof ParseException) {
-      throw (ParseException)jjte000;
-    }
-    throw (Error)jjte000;
-  } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
   }
-/*@egen*/
 }
 void Assign() : {/*@bgen(jjtree) Assign */
   ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
@@ -272,14 +249,14 @@ void Assign() : {/*@bgen(jjtree) Assign */
     }
 /*@egen*/
 }
-void Assign_notID() : {/*@bgen(jjtree) Assign_notID */
+void Assign_notID(Token t) : {/*@bgen(jjtree) Assign_notID */
   ASTAssign_notID jjtn000 = new ASTAssign_notID(JJTASSIGN_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) Assign_notID */
     try {
 /*@egen*/
-    Lhs_notID() <ASSIGN> Rhs() <PVIRG>/*@bgen(jjtree)*/
+    Lhs_notID(t) <ASSIGN> Rhs() <PVIRG>/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -302,14 +279,14 @@ void Assign_notID() : {/*@bgen(jjtree) Assign_notID */
 /*@egen*/
 }
 void Lhs() : {/*@bgen(jjtree) Lhs */
-  ASTLhs jjtn000 = new ASTLhs(JJTLHS);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Lhs */
+              ASTLhs jjtn000 = new ASTLhs(JJTLHS);
+              boolean jjtc000 = true;
+              jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t;} {/*@bgen(jjtree) Lhs */
     try {
 /*@egen*/
-    <ID> ((ArrayAccess_notID()
-    | ScalarAccess_notID()))/*@bgen(jjtree)*/
+    t= <ID>  ((ArrayAccess_notID(t)
+    | ScalarAccess_notID(t)))/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -331,15 +308,15 @@ void Lhs() : {/*@bgen(jjtree) Lhs */
     }
 /*@egen*/
 }
-void Lhs_notID() : {/*@bgen(jjtree) Lhs_notID */
+void Lhs_notID(Token t) : {/*@bgen(jjtree) Lhs_notID */
   ASTLhs_notID jjtn000 = new ASTLhs_notID(JJTLHS_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) Lhs_notID */
     try {
 /*@egen*/
-    ArrayAccess_notID()
-    | ScalarAccess_notID()/*@bgen(jjtree)*/
+    ArrayAccess_notID(t)
+    | ScalarAccess_notID(t)/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -368,8 +345,9 @@ void Rhs() : {/*@bgen(jjtree) Rhs */
 /*@egen*/} {/*@bgen(jjtree) Rhs */
     try {
 /*@egen*/
-    (Term() ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?)
-    | "[" ArraySize() "]"/*@bgen(jjtree)*/
+    (Term()
+    ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?)
+    | ("[" ArraySize() "]")/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -422,14 +400,14 @@ void ArraySize() : {/*@bgen(jjtree) ArraySize */
 /*@egen*/
 }
 void Term() : {/*@bgen(jjtree) Term */
-  ASTTerm jjtn000 = new ASTTerm(JJTTERM);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Term */
+               ASTTerm jjtn000 = new ASTTerm(JJTTERM);
+               boolean jjtc000 = true;
+               jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t;} {/*@bgen(jjtree) Term */
     try {
 /*@egen*/
     (<ADDSUB_OP>)?
-    (<INTEGER> | (<ID>(LOOKAHEAD(2) Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))
+    (<INTEGER> | (t=<ID>(LOOKAHEAD(2) Call_notID(t)|ArrayAccess_notID(t)|ScalarAccess_notID(t)))
     )/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
@@ -452,14 +430,22 @@ void Term() : {/*@bgen(jjtree) Term */
     }
 /*@egen*/
 }
-void Call_notID() : {/*@bgen(jjtree) Call_notID */
-  ASTCall_notID jjtn000 = new ASTCall_notID(JJTCALL_NOTID);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Call_notID */
+
+void ArrayAccess_notID(Token t) : {/*@bgen(jjtree) ArrayAccess_notID */
+                                   ASTArrayAccess_notID jjtn000 = new ASTArrayAccess_notID(JJTARRAYACCESS_NOTID);
+                                   boolean jjtc000 = true;
+                                   jjtree.openNodeScope(jjtn000);
+/*@egen*/Token v;}  {/*@bgen(jjtree) ArrayAccess_notID */
   try {
 /*@egen*/
-  ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>/*@bgen(jjtree)*/
+  {jjtn000.name= t.image;}
+     "[" v=Index() "]"/*@bgen(jjtree)*/
+    {
+      jjtree.closeNodeScope(jjtn000, true);
+      jjtc000 = false;
+    }
+/*@egen*/
+    {jjtn000.position= v.image;}/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -480,43 +466,15 @@ void Call_notID() : {/*@bgen(jjtree) Call_notID */
     }
   }
 /*@egen*/
-}
-void ArrayAccess_notID() : {/*@bgen(jjtree) ArrayAccess_notID */
-  ASTArrayAccess_notID jjtn000 = new ASTArrayAccess_notID(JJTARRAYACCESS_NOTID);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/}  {/*@bgen(jjtree) ArrayAccess_notID */
-     try {
-/*@egen*/
-     "[" Index() "]"/*@bgen(jjtree)*/
-     } catch (Throwable jjte000) {
-       if (jjtc000) {
-         jjtree.clearNodeScope(jjtn000);
-         jjtc000 = false;
-       } else {
-         jjtree.popNode();
-       }
-       if (jjte000 instanceof RuntimeException) {
-         throw (RuntimeException)jjte000;
-       }
-       if (jjte000 instanceof ParseException) {
-         throw (ParseException)jjte000;
-       }
-       throw (Error)jjte000;
-     } finally {
-       if (jjtc000) {
-         jjtree.closeNodeScope(jjtn000, true);
-       }
-     }
-/*@egen*/
   }
-void ScalarAccess_notID() : {/*@bgen(jjtree) ScalarAccess_notID */
+void ScalarAccess_notID(Token t) : {/*@bgen(jjtree) ScalarAccess_notID */
   ASTScalarAccess_notID jjtn000 = new ASTScalarAccess_notID(JJTSCALARACCESS_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) ScalarAccess_notID */
   try {
 /*@egen*/
+  {jjtn000.name= t.image;}
   ( "." <SIZE> )?/*@bgen(jjtree)*/
   } finally {
     if (jjtc000) {
@@ -526,13 +484,15 @@ void ScalarAccess_notID() : {/*@bgen(jjtree) ScalarAccess_notID */
 /*@egen*/
 }
 void Exprtest() : {/*@bgen(jjtree) Exprtest */
-  ASTExprtest jjtn000 = new ASTExprtest(JJTEXPRTEST);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Exprtest */
+                   ASTExprtest jjtn000 = new ASTExprtest(JJTEXPRTEST);
+                   boolean jjtc000 = true;
+                   jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t;} {/*@bgen(jjtree) Exprtest */
     try {
 /*@egen*/
-    <LPAR> Lhs() <RELA_OP> Rhs() <RPAR>/*@bgen(jjtree)*/
+    <LPAR> Lhs() t=<RELA_OP>
+    {jjtn000.operation= t.image;}
+     Rhs() <RPAR>/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -587,21 +547,6 @@ void Varlist(): {/*@bgen(jjtree) Varlist */
 void ArrayElement_notID()       : {} {
   "[" "]"
 }
-void ArrayElement(): {/*@bgen(jjtree) ArrayElement */
-  ASTArrayElement jjtn000 = new ASTArrayElement(JJTARRAYELEMENT);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) ArrayElement */
-  try {
-/*@egen*/
-  <ID> "[" "]"/*@bgen(jjtree)*/
-  } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
-  }
-/*@egen*/
-}
 void ScalarElement_notID()      : {}{
   {System.out.print("e");}
 }
@@ -620,34 +565,8 @@ void ScalarElement(): {/*@bgen(jjtree) ScalarElement */
   }
 /*@egen*/
 }
-void Stmtlst(): {/*@bgen(jjtree) Stmtlst */
-  ASTStmtlst jjtn000 = new ASTStmtlst(JJTSTMTLST);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Stmtlst */
- try {
-/*@egen*/
- ( Stmt() )*/*@bgen(jjtree)*/
- } catch (Throwable jjte000) {
-   if (jjtc000) {
-     jjtree.clearNodeScope(jjtn000);
-     jjtc000 = false;
-   } else {
-     jjtree.popNode();
-   }
-   if (jjte000 instanceof RuntimeException) {
-     throw (RuntimeException)jjte000;
-   }
-   if (jjte000 instanceof ParseException) {
-     throw (ParseException)jjte000;
-   }
-   throw (Error)jjte000;
- } finally {
-   if (jjtc000) {
-     jjtree.closeNodeScope(jjtn000, true);
-   }
- }
-/*@egen*/
+void Stmtlst()       : {} {
+ ( Stmt() )*
 }
 void While() : {/*@bgen(jjtree) While */
   ASTWhile jjtn000 = new ASTWhile(JJTWHILE);
@@ -718,13 +637,13 @@ void If() : {/*@bgen(jjtree) If */
 /*@egen*/
 }
 void Call() : {/*@bgen(jjtree) Call */
-  ASTCall jjtn000 = new ASTCall(JJTCALL);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Call */
+               ASTCall jjtn000 = new ASTCall(JJTCALL);
+               boolean jjtc000 = true;
+               jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t, v;} {/*@bgen(jjtree) Call */
   try {
 /*@egen*/
-  <ID> ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>/*@bgen(jjtree)*/
+  t=<ID> {jjtn000.name= t.image;} ( "." v=<ID> {jjtn000.method= v.image;})? <LPAR> (ArgumentList())? <RPAR>/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -746,43 +665,64 @@ void Call() : {/*@bgen(jjtree) Call */
   }
 /*@egen*/
 }
-void ArgumentList() : {/*@bgen(jjtree) ArgumentList */
-  ASTArgumentList jjtn000 = new ASTArgumentList(JJTARGUMENTLIST);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) ArgumentList */
-    try {
+void Call_notID(Token t) : {/*@bgen(jjtree) Call_notID */
+                            ASTCall_notID jjtn000 = new ASTCall_notID(JJTCALL_NOTID);
+                            boolean jjtc000 = true;
+                            jjtree.openNodeScope(jjtn000);
+/*@egen*/Token v;} {/*@bgen(jjtree) Call_notID */
+  try {
 /*@egen*/
-    Argument()(<VIRG> Argument())*/*@bgen(jjtree)*/
-    } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        throw (RuntimeException)jjte000;
-      }
-      if (jjte000 instanceof ParseException) {
-        throw (ParseException)jjte000;
-      }
-      throw (Error)jjte000;
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+  {jjtn000.name= t.image;}
+  ( "." v=<ID>{jjtn000.method= v.image;} )? <LPAR> (ArgumentList())? <RPAR>/*@bgen(jjtree)*/
+  } catch (Throwable jjte000) {
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
     }
+    if (jjte000 instanceof RuntimeException) {
+      throw (RuntimeException)jjte000;
+    }
+    if (jjte000 instanceof ParseException) {
+      throw (ParseException)jjte000;
+    }
+    throw (Error)jjte000;
+  } finally {
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
+  }
 /*@egen*/
 }
+void ArgumentList()       : {} {
+    Argument()(<VIRG> Argument())*
+}
 void Argument() : {/*@bgen(jjtree) Argument */
-  ASTArgument jjtn000 = new ASTArgument(JJTARGUMENT);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Argument */
+                   ASTArgument jjtn000 = new ASTArgument(JJTARGUMENT);
+                   boolean jjtc000 = true;
+                   jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t;} {/*@bgen(jjtree) Argument */
     try {
 /*@egen*/
-    ( <ID> | <STRING> | <INTEGER> )/*@bgen(jjtree)*/
+    ( t=<ID>/*@bgen(jjtree)*/
+             {
+               jjtree.closeNodeScope(jjtn000, true);
+               jjtc000 = false;
+             }
+/*@egen*/ {jjtn000.name= t.image;}
+    | t=<STRING>/*@bgen(jjtree)*/
+                {
+                  jjtree.closeNodeScope(jjtn000, true);
+                  jjtc000 = false;
+                }
+/*@egen*/{jjtn000.value_string= t.image;}
+     | t=<INTEGER>/*@bgen(jjtree)*/
+                   {
+                     jjtree.closeNodeScope(jjtn000, true);
+                     jjtc000 = false;
+                   }
+/*@egen*/ {jjtn000.value= Integer.valueOf(t.image);})/*@bgen(jjtree)*/
     } finally {
       if (jjtc000) {
         jjtree.closeNodeScope(jjtn000, true);
@@ -791,13 +731,20 @@ void Argument() : {/*@bgen(jjtree) Argument */
 /*@egen*/
 }
 void ArrayAccess() : {/*@bgen(jjtree) ArrayAccess */
-  ASTArrayAccess jjtn000 = new ASTArrayAccess(JJTARRAYACCESS);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) ArrayAccess */
+                      ASTArrayAccess jjtn000 = new ASTArrayAccess(JJTARRAYACCESS);
+                      boolean jjtc000 = true;
+                      jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t,v;} {/*@bgen(jjtree) ArrayAccess */
     try {
+/*@egen*/ //TODO ver utilizacoes
+    t = <ID> {jjtn000.name= t.image;}
+     "[" v=Index() "]"/*@bgen(jjtree)*/
+     {
+       jjtree.closeNodeScope(jjtn000, true);
+       jjtc000 = false;
+     }
 /*@egen*/
-    <ID> "[" Index() "]"/*@bgen(jjtree)*/
+     {jjtn000.position= v.image;}/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -820,13 +767,15 @@ void ArrayAccess() : {/*@bgen(jjtree) ArrayAccess */
 /*@egen*/
 }
 void ScalarAccess() : {/*@bgen(jjtree) ScalarAccess */
-  ASTScalarAccess jjtn000 = new ASTScalarAccess(JJTSCALARACCESS);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) ScalarAccess */
+                       ASTScalarAccess jjtn000 = new ASTScalarAccess(JJTSCALARACCESS);
+                       boolean jjtc000 = true;
+                       jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t;} {/*@bgen(jjtree) ScalarAccess */
     try {
-/*@egen*/
-    <ID> ( "." <SIZE> )?/*@bgen(jjtree)*/
+/*@egen*/ //TODO ver utilizacoes
+    t=<ID>
+    {jjtn000.name= t.image;}
+    ( "." <SIZE> )?/*@bgen(jjtree)*/
     } finally {
       if (jjtc000) {
         jjtree.closeNodeScope(jjtn000, true);
@@ -834,18 +783,10 @@ void ScalarAccess() : {/*@bgen(jjtree) ScalarAccess */
     }
 /*@egen*/
   }
-void Index() : {/*@bgen(jjtree) Index */
-  ASTIndex jjtn000 = new ASTIndex(JJTINDEX);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Index */
-    try {
-/*@egen*/
-    <ID> | <INTEGER>/*@bgen(jjtree)*/
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
-    }
-/*@egen*/
-  }
+Token Index()       : {Token t;} {
+    (t=<ID> | t=<INTEGER>)
+    {return t;}
+}
+// void ArrayElement(): {} {
+//   <ID> "[" "]"
+// }

@@ -87,9 +87,9 @@ void Declaration(): {Token t, v, sign=null;} {
     (ArrayElement_notID() {jjtThis.isArray = true;}| ScalarElement_notID())
     (<ASSIGN>
       (
-        ("[" ArraySize() "]" )
+        ("[" ArraySize() "]" ) // TODO
         | ((sign = <ADDSUB_OP> )?
-         v = <INTEGER> {jjtThis.value = (((sign != null) && (sign.image == "-"))?-1:1) * Integer.valueOf(v.image);})
+         v = <INTEGER> {jjtThis.value = (((sign != null) && (sign.image.equals("-")))?-1:1) * Integer.valueOf(v.image);})
       )
     )?
     <PVIRG>
@@ -98,12 +98,15 @@ void Declaration(): {Token t, v, sign=null;} {
     skip_to(PVIRG);
   }
 }
-void Function(): {} {
+void Function(): {Token t, v;} {
   try {
     (
-      <FUNCTION> <ID>
+      <FUNCTION>
+      t=<ID> {jjtThis.name= t.image;}
        ((
-          ( ArrayElement_notID() | ScalarElement_notID() ) <ASSIGN> <ID>
+          ( ArrayElement_notID() {jjtThis.isArray = true;} | ScalarElement_notID() )
+           <ASSIGN>
+           v=<ID> {jjtThis.name_func = v.image;}
          <LPAR> (Varlist() )? <RPAR>
        )
        | (
@@ -116,14 +119,14 @@ void Function(): {} {
     skip_to(RCHAVETA);
   }
 }
-void Stmt() : {} {
+void Stmt() #void: {Token t;} {
   try {
     (While()
     | If()
     |
-    (<ID>
-      (LOOKAHEAD(2) Assign_notID()
-      | (Call_notID()<PVIRG>)
+    (t = <ID>
+      (LOOKAHEAD(2) Assign_notID(t)
+      | (Call_notID(t)<PVIRG>)
     )))
   } catch(ParseException e) {
     System.out.println(e.getMessage());
@@ -133,41 +136,45 @@ void Stmt() : {} {
 void Assign() : {} {
     Lhs() <ASSIGN> Rhs() <PVIRG>
 }
-void Assign_notID() : {} {
-    Lhs_notID() <ASSIGN> Rhs() <PVIRG>
+void Assign_notID(Token t) : {} {
+    Lhs_notID(t) <ASSIGN> Rhs() <PVIRG>
 }
-void Lhs() : {} {
-    <ID> ((ArrayAccess_notID()
-    | ScalarAccess_notID()))
+void Lhs() : {Token t;} {
+    t= <ID>  ((ArrayAccess_notID(t)
+    | ScalarAccess_notID(t)))
 }
-void Lhs_notID() : {} {
-    ArrayAccess_notID()
-    | ScalarAccess_notID()
+void Lhs_notID(Token t) : {} {
+    ArrayAccess_notID(t)
+    | ScalarAccess_notID(t)
 }
 void Rhs() : {} {
-    (Term() ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?)
-    | "[" ArraySize() "]"
+    (Term()
+    ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?)
+    | ("[" ArraySize() "]")
 }
 void ArraySize() : {} {
     ScalarAccess()
     | <INTEGER>
 }
-void Term() : {} {
+void Term() : {Token t;} {
     (<ADDSUB_OP>)?
-    (<INTEGER> | (<ID>(LOOKAHEAD(2) Call_notID()|ArrayAccess_notID()|ScalarAccess_notID()))
+    (<INTEGER> | (t=<ID>(LOOKAHEAD(2) Call_notID(t)|ArrayAccess_notID(t)|ScalarAccess_notID(t)))
     )
 }
-void Call_notID() : {} {
-  ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>
-}
-void ArrayAccess_notID() : {}  {
-     "[" Index() "]"
+
+void ArrayAccess_notID(Token t) : {Token v;}  {
+  {jjtThis.name= t.image;}
+     "[" v=Index() "]"
+    {jjtThis.position= v.image;}
   }
-void ScalarAccess_notID() : {} {
+void ScalarAccess_notID(Token t) : {} {
+  {jjtThis.name= t.image;}
   ( "." <SIZE> )?
 }
-void Exprtest() : {} {
-    <LPAR> Lhs() <RELA_OP> Rhs() <RPAR>
+void Exprtest() : {Token t;} {
+    <LPAR> Lhs() t=<RELA_OP>
+    {jjtThis.operation= t.image;}
+     Rhs() <RPAR>
 }
 void Varlist(): {} {
   <ID>( ArrayElement_notID() | ScalarElement_notID() )
@@ -176,16 +183,13 @@ void Varlist(): {} {
 void ArrayElement_notID() #void : {} {
   "[" "]"
 }
-void ArrayElement(): {} {
-  <ID> "[" "]"
-}
 void ScalarElement_notID()#void : {}{
   {System.out.print("e");}
 }
 void ScalarElement(): {} {
   <ID>
 }
-void Stmtlst(): {} {
+void Stmtlst() #void : {} {
  ( Stmt() )*
 }
 void While() : {} {
@@ -204,21 +208,35 @@ void If() : {} {
     skip_to(RCHAVETA);
   }
 }
-void Call() : {} {
-  <ID> ( "." <ID> )? <LPAR> (ArgumentList())? <RPAR>
+void Call() : {Token t, v;} {
+  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR> (ArgumentList())? <RPAR>
 }
-void ArgumentList() : {} {
+void Call_notID(Token t) : {Token v;} {
+  {jjtThis.name= t.image;}
+  ( "." v=<ID>{jjtThis.method= v.image;} )? <LPAR> (ArgumentList())? <RPAR>
+}
+void ArgumentList() #void : {} {
     Argument()(<VIRG> Argument())*
 }
-void Argument() : {} {
-    ( <ID> | <STRING> | <INTEGER> )
+void Argument() : {Token t;} {
+    ( t=<ID> {jjtThis.name= t.image;}
+    | t=<STRING>{jjtThis.value_string= t.image;}
+     | t=<INTEGER> {jjtThis.value= Integer.valueOf(t.image);})
 }
-void ArrayAccess() : {} {
-    <ID> "[" Index() "]"
+void ArrayAccess() : {Token t,v;} { //TODO ver utilizacoes
+    t = <ID> {jjtThis.name= t.image;}
+     "[" v=Index() "]"
+     {jjtThis.position= v.image;}
 }
-void ScalarAccess() : {} {
-    <ID> ( "." <SIZE> )?
+void ScalarAccess() : {Token t;} { //TODO ver utilizacoes
+    t=<ID>
+    {jjtThis.name= t.image;}
+    ( "." <SIZE> )?
   }
-void Index() : {} {
-    <ID> | <INTEGER>
-  }
+Token Index() #void : {Token t;} {
+    (t=<ID> | t=<INTEGER>)
+    {return t;}
+}
+// void ArrayElement(): {} {
+//   <ID> "[" "]"
+// }
