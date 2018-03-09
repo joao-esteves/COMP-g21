@@ -1,5 +1,6 @@
 options {
  LOOKAHEAD=1;
+ MULTI = true;
 }
 
 PARSER_BEGIN(Yal2jvm)
@@ -67,8 +68,8 @@ SimpleNode Module(): {Token t;} {
    <MODULE>
    t = <ID>
    {
-     jjtThis.module_name = t.image;
-    } #ModuleName
+     jjtThis.name = t.image;
+    }
     <LCHAVETA>
    (Declaration())*
    (Function())*
@@ -79,14 +80,16 @@ SimpleNode Module(): {Token t;} {
   }
   {return jjtThis;}
 }
-void Declaration(): {} {
+void Declaration(): {Token t, v, sign=null;} {
   try {
-    <ID> //#Attribute
-    (ArrayElement_notID() | ScalarElement_notID())
+    t = <ID>
+    {jjtThis.name= t.image;}
+    (ArrayElement_notID() {jjtThis.isArray = true;}| ScalarElement_notID())
     (<ASSIGN>
       (
         ("[" ArraySize() "]" )
-        | (<ADDSUB_OP> )? <INTEGER>
+        | ((sign = <ADDSUB_OP> )?
+         v = <INTEGER> {jjtThis.value = (((sign != null) && (sign.image == "-"))?-1:1) * Integer.valueOf(v.image);})
       )
     )?
     <PVIRG>
@@ -170,13 +173,13 @@ void Varlist(): {} {
   <ID>( ArrayElement_notID() | ScalarElement_notID() )
   ( <VIRG> <ID>( ArrayElement_notID() | ScalarElement_notID()) )*
 }
-void ArrayElement_notID(): {} {
+void ArrayElement_notID() #void : {} {
   "[" "]"
 }
 void ArrayElement(): {} {
   <ID> "[" "]"
 }
-void ScalarElement_notID(): {}{
+void ScalarElement_notID()#void : {}{
   {System.out.print("e");}
 }
 void ScalarElement(): {} {
@@ -185,8 +188,7 @@ void ScalarElement(): {} {
 void Stmtlst(): {} {
  ( Stmt() )*
 }
-void While() : {}
-{
+void While() : {} {
   try {
     <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
   } catch(ParseException e) {

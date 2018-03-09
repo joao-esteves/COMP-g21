@@ -2,40 +2,37 @@
 public interface Yal2jvmTreeConstants
 {
   public int JJTMODULE = 0;
-  public int JJTMODULENAME = 1;
-  public int JJTDECLARATION = 2;
-  public int JJTFUNCTION = 3;
-  public int JJTSTMT = 4;
-  public int JJTASSIGN = 5;
-  public int JJTASSIGN_NOTID = 6;
-  public int JJTLHS = 7;
-  public int JJTLHS_NOTID = 8;
-  public int JJTRHS = 9;
-  public int JJTARRAYSIZE = 10;
-  public int JJTTERM = 11;
-  public int JJTCALL_NOTID = 12;
-  public int JJTARRAYACCESS_NOTID = 13;
-  public int JJTSCALARACCESS_NOTID = 14;
-  public int JJTEXPRTEST = 15;
-  public int JJTVARLIST = 16;
-  public int JJTARRAYELEMENT_NOTID = 17;
-  public int JJTARRAYELEMENT = 18;
-  public int JJTSCALARELEMENT_NOTID = 19;
-  public int JJTSCALARELEMENT = 20;
-  public int JJTSTMTLST = 21;
-  public int JJTWHILE = 22;
-  public int JJTIF = 23;
-  public int JJTCALL = 24;
-  public int JJTARGUMENTLIST = 25;
-  public int JJTARGUMENT = 26;
-  public int JJTARRAYACCESS = 27;
-  public int JJTSCALARACCESS = 28;
-  public int JJTINDEX = 29;
+  public int JJTDECLARATION = 1;
+  public int JJTFUNCTION = 2;
+  public int JJTSTMT = 3;
+  public int JJTASSIGN = 4;
+  public int JJTASSIGN_NOTID = 5;
+  public int JJTLHS = 6;
+  public int JJTLHS_NOTID = 7;
+  public int JJTRHS = 8;
+  public int JJTARRAYSIZE = 9;
+  public int JJTTERM = 10;
+  public int JJTCALL_NOTID = 11;
+  public int JJTARRAYACCESS_NOTID = 12;
+  public int JJTSCALARACCESS_NOTID = 13;
+  public int JJTEXPRTEST = 14;
+  public int JJTVARLIST = 15;
+  public int JJTVOID = 16;
+  public int JJTARRAYELEMENT = 17;
+  public int JJTSCALARELEMENT = 18;
+  public int JJTSTMTLST = 19;
+  public int JJTWHILE = 20;
+  public int JJTIF = 21;
+  public int JJTCALL = 22;
+  public int JJTARGUMENTLIST = 23;
+  public int JJTARGUMENT = 24;
+  public int JJTARRAYACCESS = 25;
+  public int JJTSCALARACCESS = 26;
+  public int JJTINDEX = 27;
 
 
   public String[] jjtNodeName = {
     "Module",
-    "ModuleName",
     "Declaration",
     "Function",
     "Stmt",
@@ -51,9 +48,8 @@ public interface Yal2jvmTreeConstants
     "ScalarAccess_notID",
     "Exprtest",
     "Varlist",
-    "ArrayElement_notID",
+    "void",
     "ArrayElement",
-    "ScalarElement_notID",
     "ScalarElement",
     "Stmtlst",
     "While",
@@ -66,4 +62,4 @@ public interface Yal2jvmTreeConstants
     "Index",
   };
 }
-/* JavaCC - OriginalChecksum=ea170c62a6e95ef4ab90d540a4a06174 (do not edit this line) */
+/* JavaCC - OriginalChecksum=f1d461ddbdeeb7c8cc64ca6176b5ab59 (do not edit this line) */

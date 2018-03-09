@@ -9,7 +9,8 @@ class SimpleNode implements Node {
   protected Object value;
   protected Yal2jvm parser;
 
-  protected String module_name;
+  protected String name = null;
+  protected Boolean isArray = false;
 
   public SimpleNode(int i) {
     id = i;
@@ -57,7 +58,12 @@ class SimpleNode implements Node {
      toString(String), otherwise overriding toString() is probably all
      you need to do. */
 
-  public String toString() { return Yal2jvmTreeConstants.jjtNodeName[id]; }
+  public String toString() {
+    String res = new String();
+    res = Yal2jvmTreeConstants.jjtNodeName[this.id];
+    if(this.name != null) res += "("+ this.name+")";
+    return res;
+  }
   public String toString(String prefix) { return prefix + toString(); }
 
   /* Override this method if you want to customize how the node dumps

@@ -18,25 +18,14 @@
 
   static final public SimpleNode Module() throws ParseException {
                       /*@bgen(jjtree) Module */
-                      SimpleNode jjtn000 = new SimpleNode(JJTMODULE);
+                      ASTModule jjtn000 = new ASTModule(JJTMODULE);
                       boolean jjtc000 = true;
                       jjtree.openNodeScope(jjtn000);Token t;
     try {
       try {
         jj_consume_token(MODULE);
         t = jj_consume_token(ID);
-     SimpleNode jjtn001 = new SimpleNode(JJTMODULENAME);
-     boolean jjtc001 = true;
-     jjtree.openNodeScope(jjtn001);
-        try {
-     jjtree.closeNodeScope(jjtn001, true);
-     jjtc001 = false;
-     jjtn001.module_name = t.image;
-        } finally {
-     if (jjtc001) {
-       jjtree.closeNodeScope(jjtn001, true);
-     }
-        }
+     jjtn000.name = t.image;
         jj_consume_token(LCHAVETA);
         label_1:
         while (true) {
@@ -94,15 +83,17 @@
 
   static final public void Declaration() throws ParseException {
                      /*@bgen(jjtree) Declaration */
-  SimpleNode jjtn000 = new SimpleNode(JJTDECLARATION);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
+                     ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
+                     boolean jjtc000 = true;
+                     jjtree.openNodeScope(jjtn000);Token t, v, sign=null;
     try {
       try {
-        jj_consume_token(ID);
+        t = jj_consume_token(ID);
+     jjtn000.name= t.image;
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case 31:
           ArrayElement_notID();
+                           jjtn000.isArray = true;
           break;
         default:
           jj_la1[2] = jj_gen;
@@ -121,13 +112,14 @@
           case INTEGER:
             switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
             case ADDSUB_OP:
-              jj_consume_token(ADDSUB_OP);
+              sign = jj_consume_token(ADDSUB_OP);
               break;
             default:
               jj_la1[3] = jj_gen;
               ;
             }
-            jj_consume_token(INTEGER);
+            v = jj_consume_token(INTEGER);
+                        jjtn000.value = (((sign != null) && (sign.image == "-"))?-1:1) * Integer.valueOf(v.image);
             break;
           default:
             jj_la1[4] = jj_gen;
@@ -167,7 +159,7 @@
 
   static final public void Function() throws ParseException {
                   /*@bgen(jjtree) Function */
-  SimpleNode jjtn000 = new SimpleNode(JJTFUNCTION);
+  ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -245,7 +237,7 @@
 
   static final public void Stmt() throws ParseException {
                /*@bgen(jjtree) Stmt */
-  SimpleNode jjtn000 = new SimpleNode(JJTSTMT);
+  ASTStmt jjtn000 = new ASTStmt(JJTSTMT);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -307,7 +299,7 @@
 
   static final public void Assign() throws ParseException {
                  /*@bgen(jjtree) Assign */
-  SimpleNode jjtn000 = new SimpleNode(JJTASSIGN);
+  ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -338,7 +330,7 @@
 
   static final public void Assign_notID() throws ParseException {
                        /*@bgen(jjtree) Assign_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTASSIGN_NOTID);
+  ASTAssign_notID jjtn000 = new ASTAssign_notID(JJTASSIGN_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -369,7 +361,7 @@
 
   static final public void Lhs() throws ParseException {
               /*@bgen(jjtree) Lhs */
-  SimpleNode jjtn000 = new SimpleNode(JJTLHS);
+  ASTLhs jjtn000 = new ASTLhs(JJTLHS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -405,7 +397,7 @@
 
   static final public void Lhs_notID() throws ParseException {
                     /*@bgen(jjtree) Lhs_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTLHS_NOTID);
+  ASTLhs_notID jjtn000 = new ASTLhs_notID(JJTLHS_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -440,7 +432,7 @@
 
   static final public void Rhs() throws ParseException {
               /*@bgen(jjtree) Rhs */
-  SimpleNode jjtn000 = new SimpleNode(JJTRHS);
+  ASTRhs jjtn000 = new ASTRhs(JJTRHS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -508,7 +500,7 @@
 
   static final public void ArraySize() throws ParseException {
                     /*@bgen(jjtree) ArraySize */
-  SimpleNode jjtn000 = new SimpleNode(JJTARRAYSIZE);
+  ASTArraySize jjtn000 = new ASTArraySize(JJTARRAYSIZE);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -547,7 +539,7 @@
 
   static final public void Term() throws ParseException {
                /*@bgen(jjtree) Term */
-  SimpleNode jjtn000 = new SimpleNode(JJTTERM);
+  ASTTerm jjtn000 = new ASTTerm(JJTTERM);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -606,7 +598,7 @@
 
   static final public void Call_notID() throws ParseException {
                      /*@bgen(jjtree) Call_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTCALL_NOTID);
+  ASTCall_notID jjtn000 = new ASTCall_notID(JJTCALL_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -654,7 +646,7 @@
 
   static final public void ArrayAccess_notID() throws ParseException {
                             /*@bgen(jjtree) ArrayAccess_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTARRAYACCESS_NOTID);
+  ASTArrayAccess_notID jjtn000 = new ASTArrayAccess_notID(JJTARRAYACCESS_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -684,7 +676,7 @@
 
   static final public void ScalarAccess_notID() throws ParseException {
                              /*@bgen(jjtree) ScalarAccess_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTSCALARACCESS_NOTID);
+  ASTScalarAccess_notID jjtn000 = new ASTScalarAccess_notID(JJTSCALARACCESS_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -706,7 +698,7 @@
 
   static final public void Exprtest() throws ParseException {
                    /*@bgen(jjtree) Exprtest */
-  SimpleNode jjtn000 = new SimpleNode(JJTEXPRTEST);
+  ASTExprtest jjtn000 = new ASTExprtest(JJTEXPRTEST);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -738,7 +730,7 @@
 
   static final public void Varlist() throws ParseException {
                  /*@bgen(jjtree) Varlist */
-  SimpleNode jjtn000 = new SimpleNode(JJTVARLIST);
+  ASTVarlist jjtn000 = new ASTVarlist(JJTVARLIST);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -794,23 +786,13 @@
   }
 
   static final public void ArrayElement_notID() throws ParseException {
-                            /*@bgen(jjtree) ArrayElement_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTARRAYELEMENT_NOTID);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-    try {
-      jj_consume_token(31);
-      jj_consume_token(32);
-    } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
-    }
+    jj_consume_token(31);
+    jj_consume_token(32);
   }
 
   static final public void ArrayElement() throws ParseException {
                       /*@bgen(jjtree) ArrayElement */
-  SimpleNode jjtn000 = new SimpleNode(JJTARRAYELEMENT);
+  ASTArrayElement jjtn000 = new ASTArrayElement(JJTARRAYELEMENT);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -825,24 +807,12 @@
   }
 
   static final public void ScalarElement_notID() throws ParseException {
-                             /*@bgen(jjtree) ScalarElement_notID */
-  SimpleNode jjtn000 = new SimpleNode(JJTSCALARELEMENT_NOTID);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-    try {
-    jjtree.closeNodeScope(jjtn000, true);
-    jjtc000 = false;
    System.out.print("e");
-    } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
-    }
   }
 
   static final public void ScalarElement() throws ParseException {
                        /*@bgen(jjtree) ScalarElement */
-  SimpleNode jjtn000 = new SimpleNode(JJTSCALARELEMENT);
+  ASTScalarElement jjtn000 = new ASTScalarElement(JJTSCALARELEMENT);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -856,7 +826,7 @@
 
   static final public void Stmtlst() throws ParseException {
                  /*@bgen(jjtree) Stmtlst */
-  SimpleNode jjtn000 = new SimpleNode(JJTSTMTLST);
+  ASTStmtlst jjtn000 = new ASTStmtlst(JJTSTMTLST);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -897,7 +867,7 @@
 
   static final public void While() throws ParseException {
                 /*@bgen(jjtree) While */
-  SimpleNode jjtn000 = new SimpleNode(JJTWHILE);
+  ASTWhile jjtn000 = new ASTWhile(JJTWHILE);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -934,7 +904,7 @@
 
   static final public void If() throws ParseException {
              /*@bgen(jjtree) If */
-  SimpleNode jjtn000 = new SimpleNode(JJTIF);
+  ASTIf jjtn000 = new ASTIf(JJTIF);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -982,7 +952,7 @@
 
   static final public void Call() throws ParseException {
                /*@bgen(jjtree) Call */
-  SimpleNode jjtn000 = new SimpleNode(JJTCALL);
+  ASTCall jjtn000 = new ASTCall(JJTCALL);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -1031,7 +1001,7 @@
 
   static final public void ArgumentList() throws ParseException {
                        /*@bgen(jjtree) ArgumentList */
-  SimpleNode jjtn000 = new SimpleNode(JJTARGUMENTLIST);
+  ASTArgumentList jjtn000 = new ASTArgumentList(JJTARGUMENTLIST);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -1072,7 +1042,7 @@
 
   static final public void Argument() throws ParseException {
                    /*@bgen(jjtree) Argument */
-  SimpleNode jjtn000 = new SimpleNode(JJTARGUMENT);
+  ASTArgument jjtn000 = new ASTArgument(JJTARGUMENT);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -1100,7 +1070,7 @@
 
   static final public void ArrayAccess() throws ParseException {
                       /*@bgen(jjtree) ArrayAccess */
-  SimpleNode jjtn000 = new SimpleNode(JJTARRAYACCESS);
+  ASTArrayAccess jjtn000 = new ASTArrayAccess(JJTARRAYACCESS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -1131,7 +1101,7 @@
 
   static final public void ScalarAccess() throws ParseException {
                        /*@bgen(jjtree) ScalarAccess */
-  SimpleNode jjtn000 = new SimpleNode(JJTSCALARACCESS);
+  ASTScalarAccess jjtn000 = new ASTScalarAccess(JJTSCALARACCESS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -1154,7 +1124,7 @@
 
   static final public void Index() throws ParseException {
                 /*@bgen(jjtree) Index */
-  SimpleNode jjtn000 = new SimpleNode(JJTINDEX);
+  ASTIndex jjtn000 = new ASTIndex(JJTINDEX);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
@@ -1191,13 +1161,6 @@
     finally { jj_save(1, xla); }
   }
 
-  static private boolean jj_3R_6() {
-    if (jj_3R_8()) return true;
-    if (jj_scan_token(ASSIGN)) return true;
-    if (jj_3R_9()) return true;
-    return false;
-  }
-
   static private boolean jj_3R_11() {
     if (jj_3R_16()) return true;
     return false;
@@ -1228,6 +1191,12 @@
     return false;
   }
 
+  static private boolean jj_3R_22() {
+    if (jj_scan_token(33)) return true;
+    if (jj_scan_token(SIZE)) return true;
+    return false;
+  }
+
   static private boolean jj_3R_20() {
     Token xsp;
     xsp = jj_scanpos;
@@ -1238,12 +1207,6 @@
     if (jj_scan_token(26)) return true;
     }
     }
-    return false;
-  }
-
-  static private boolean jj_3R_22() {
-    if (jj_scan_token(33)) return true;
-    if (jj_scan_token(SIZE)) return true;
     return false;
   }
 
@@ -1331,6 +1294,13 @@
 
   static private boolean jj_3R_12() {
     if (jj_3R_17()) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_6() {
+    if (jj_3R_8()) return true;
+    if (jj_scan_token(ASSIGN)) return true;
+    if (jj_3R_9()) return true;
     return false;
   }
 
@@ -1548,18 +1518,21 @@
       for (int i = 0; i < jj_endpos; i++) {
         jj_expentry[i] = jj_lasttokens[i];
       }
-      jj_entries_loop: for (java.util.Iterator<?> it = jj_expentries.iterator(); it.hasNext();) {
+      boolean exists = false;
+      for (java.util.Iterator<?> it = jj_expentries.iterator(); it.hasNext();) {
+        exists = true;
         int[] oldentry = (int[])(it.next());
         if (oldentry.length == jj_expentry.length) {
           for (int i = 0; i < jj_expentry.length; i++) {
             if (oldentry[i] != jj_expentry[i]) {
-              continue jj_entries_loop;
+              exists = false;
+              break;
             }
           }
-          jj_expentries.add(jj_expentry);
-          break jj_entries_loop;
+          if (exists) break;
         }
       }
+      if (!exists) jj_expentries.add(jj_expentry);
       if (pos != 0) jj_lasttokens[(jj_endpos = pos) - 1] = kind;
     }
   }
