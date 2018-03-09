@@ -147,14 +147,17 @@ void Lhs_notID(Token t) : {} {
     ArrayAccess_notID(t)
     | ScalarAccess_notID(t)
 }
-void Rhs() : {} {
+void Rhs() : {Token t;} {
     (Term()
-    ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?)
+    (	(t=<ARITH_OP> {jjtThis.operation= t.image;}
+    	| t=<BITWISE_OP> {jjtThis.operation= t.image;}
+    	|t=<ADDSUB_OP>{jjtThis.operation= t.image;})
+    Term())?)
     | ("[" ArraySize() "]")
 }
-void ArraySize() : {} {
+void ArraySize() : {Token t;} {
     ScalarAccess()
-    | <INTEGER>
+    | t=<INTEGER> {jjtThis.value = Integer.valueOf(t.image);}
 }
 void Term() : {Token t;} {
     (<ADDSUB_OP>)?
@@ -202,7 +205,8 @@ void While() : {} {
 }
 void If() : {} {
   try {
-    <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA> [<ELSE><LCHAVETA> Stmtlst() <RCHAVETA>]
+    <IF> Exprtest() <LCHAVETA> Stmtlst() #If_statement <RCHAVETA> 
+    [<ELSE><LCHAVETA> Stmtlst() #Else_statement <RCHAVETA>]
   } catch(ParseException e) {
     System.out.println(e.getMessage());
     skip_to(RCHAVETA);

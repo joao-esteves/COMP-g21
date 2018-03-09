@@ -412,9 +412,9 @@
 
   static final public void Rhs() throws ParseException {
               /*@bgen(jjtree) Rhs */
-  ASTRhs jjtn000 = new ASTRhs(JJTRHS);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
+              ASTRhs jjtn000 = new ASTRhs(JJTRHS);
+              boolean jjtc000 = true;
+              jjtree.openNodeScope(jjtn000);Token t;
     try {
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case ADDSUB_OP:
@@ -427,13 +427,16 @@
         case BITWISE_OP:
           switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
           case ARITH_OP:
-            jj_consume_token(ARITH_OP);
+            t = jj_consume_token(ARITH_OP);
+                       jjtn000.operation= t.image;
             break;
           case BITWISE_OP:
-            jj_consume_token(BITWISE_OP);
+            t = jj_consume_token(BITWISE_OP);
+                          jjtn000.operation= t.image;
             break;
           case ADDSUB_OP:
-            jj_consume_token(ADDSUB_OP);
+            t = jj_consume_token(ADDSUB_OP);
+                       jjtn000.operation= t.image;
             break;
           default:
             jj_la1[14] = jj_gen;
@@ -480,16 +483,19 @@
 
   static final public void ArraySize() throws ParseException {
                     /*@bgen(jjtree) ArraySize */
-  ASTArraySize jjtn000 = new ASTArraySize(JJTARRAYSIZE);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
+                    ASTArraySize jjtn000 = new ASTArraySize(JJTARRAYSIZE);
+                    boolean jjtc000 = true;
+                    jjtree.openNodeScope(jjtn000);Token t;
     try {
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case ID:
         ScalarAccess();
         break;
       case INTEGER:
-        jj_consume_token(INTEGER);
+        t = jj_consume_token(INTEGER);
+                    jjtree.closeNodeScope(jjtn000, true);
+                    jjtc000 = false;
+                   jjtn000.value = Integer.valueOf(t.image);
         break;
       default:
         jj_la1[17] = jj_gen;
@@ -810,13 +816,59 @@
         jj_consume_token(IF);
         Exprtest();
         jj_consume_token(LCHAVETA);
-        Stmtlst();
+                                 ASTIf_statement jjtn001 = new ASTIf_statement(JJTIF_STATEMENT);
+                                 boolean jjtc001 = true;
+                                 jjtree.openNodeScope(jjtn001);
+        try {
+          Stmtlst();
+        } catch (Throwable jjte001) {
+                                 if (jjtc001) {
+                                   jjtree.clearNodeScope(jjtn001);
+                                   jjtc001 = false;
+                                 } else {
+                                   jjtree.popNode();
+                                 }
+                                 if (jjte001 instanceof RuntimeException) {
+                                   {if (true) throw (RuntimeException)jjte001;}
+                                 }
+                                 if (jjte001 instanceof ParseException) {
+                                   {if (true) throw (ParseException)jjte001;}
+                                 }
+                                 {if (true) throw (Error)jjte001;}
+        } finally {
+                                 if (jjtc001) {
+                                   jjtree.closeNodeScope(jjtn001, true);
+                                 }
+        }
         jj_consume_token(RCHAVETA);
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case ELSE:
           jj_consume_token(ELSE);
           jj_consume_token(LCHAVETA);
-          Stmtlst();
+                        ASTElse_statement jjtn002 = new ASTElse_statement(JJTELSE_STATEMENT);
+                        boolean jjtc002 = true;
+                        jjtree.openNodeScope(jjtn002);
+          try {
+            Stmtlst();
+          } catch (Throwable jjte002) {
+                        if (jjtc002) {
+                          jjtree.clearNodeScope(jjtn002);
+                          jjtc002 = false;
+                        } else {
+                          jjtree.popNode();
+                        }
+                        if (jjte002 instanceof RuntimeException) {
+                          {if (true) throw (RuntimeException)jjte002;}
+                        }
+                        if (jjte002 instanceof ParseException) {
+                          {if (true) throw (ParseException)jjte002;}
+                        }
+                        {if (true) throw (Error)jjte002;}
+          } finally {
+                        if (jjtc002) {
+                          jjtree.closeNodeScope(jjtn002, true);
+                        }
+          }
           jj_consume_token(RCHAVETA);
           break;
         default:
@@ -1096,23 +1148,8 @@
     finally { jj_save(1, xla); }
   }
 
-  static private boolean jj_3_2() {
-    if (jj_3R_7()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_26() {
-    if (jj_scan_token(INTEGER)) return true;
-    return false;
-  }
-
   static private boolean jj_3R_25() {
     if (jj_scan_token(STRING)) return true;
-    return false;
-  }
-
-  static private boolean jj_3_1() {
-    if (jj_3R_6()) return true;
     return false;
   }
 
@@ -1134,8 +1171,18 @@
     return false;
   }
 
+  static private boolean jj_3_1() {
+    if (jj_3R_6()) return true;
+    return false;
+  }
+
   static private boolean jj_3R_23() {
     if (jj_scan_token(ID)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_16() {
+    if (jj_3R_20()) return true;
     return false;
   }
 
@@ -1145,13 +1192,14 @@
     return false;
   }
 
-  static private boolean jj_3R_16() {
-    if (jj_3R_20()) return true;
+  static private boolean jj_3R_11() {
+    if (jj_3R_16()) return true;
     return false;
   }
 
-  static private boolean jj_3R_11() {
-    if (jj_3R_16()) return true;
+  static private boolean jj_3R_10() {
+    if (jj_scan_token(33)) return true;
+    if (jj_scan_token(ID)) return true;
     return false;
   }
 
@@ -1159,12 +1207,6 @@
     Token xsp;
     xsp = jj_scanpos;
     if (jj_3R_22()) jj_scanpos = xsp;
-    return false;
-  }
-
-  static private boolean jj_3R_10() {
-    if (jj_scan_token(33)) return true;
-    if (jj_scan_token(ID)) return true;
     return false;
   }
 
@@ -1222,6 +1264,16 @@
     return false;
   }
 
+  static private boolean jj_3R_21() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_scan_token(27)) {
+    jj_scanpos = xsp;
+    if (jj_scan_token(26)) return true;
+    }
+    return false;
+  }
+
   static private boolean jj_3R_8() {
     Token xsp;
     xsp = jj_scanpos;
@@ -1237,20 +1289,20 @@
     return false;
   }
 
-  static private boolean jj_3R_21() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_scan_token(27)) {
-    jj_scanpos = xsp;
-    if (jj_scan_token(26)) return true;
-    }
-    return false;
-  }
-
   static private boolean jj_3R_6() {
     if (jj_3R_8()) return true;
     if (jj_scan_token(ASSIGN)) return true;
     if (jj_3R_9()) return true;
+    return false;
+  }
+
+  static private boolean jj_3_2() {
+    if (jj_3R_7()) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_26() {
+    if (jj_scan_token(INTEGER)) return true;
     return false;
   }
 
@@ -1468,21 +1520,18 @@
       for (int i = 0; i < jj_endpos; i++) {
         jj_expentry[i] = jj_lasttokens[i];
       }
-      boolean exists = false;
-      for (java.util.Iterator<?> it = jj_expentries.iterator(); it.hasNext();) {
-        exists = true;
+      jj_entries_loop: for (java.util.Iterator<?> it = jj_expentries.iterator(); it.hasNext();) {
         int[] oldentry = (int[])(it.next());
         if (oldentry.length == jj_expentry.length) {
           for (int i = 0; i < jj_expentry.length; i++) {
             if (oldentry[i] != jj_expentry[i]) {
-              exists = false;
-              break;
+              continue jj_entries_loop;
             }
           }
-          if (exists) break;
+          jj_expentries.add(jj_expentry);
+          break jj_entries_loop;
         }
       }
-      if (!exists) jj_expentries.add(jj_expentry);
       if (pos != 0) jj_lasttokens[(jj_endpos = pos) - 1] = kind;
     }
   }

@@ -3,12 +3,19 @@
 public
 class ASTArgument extends SimpleNode {
   protected String value_string;
+  
   public ASTArgument(int id) {
     super(id);
   }
 
   public ASTArgument(Yal2jvm p, int id) {
     super(p, id);
+  }
+  
+  public String toString() {
+	  String res = super.toString();
+	  if (this.value_string != null) res += " -> String(" + this.value_string + ")";
+	  return res;
   }
 
 }

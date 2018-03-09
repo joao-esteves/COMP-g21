@@ -3,6 +3,7 @@
 public
 class ASTExprtest extends SimpleNode {
   protected String operation;
+  
   public ASTExprtest(int id) {
     super(id);
   }
@@ -11,5 +12,11 @@ class ASTExprtest extends SimpleNode {
     super(p, id);
   }
 
+  public String toString() {
+	  String res = super.toString();
+	  if (this.operation != null) res += "(" + this.operation + ")";
+	  return res;
+  }
+  
 }
 /* JavaCC - OriginalChecksum=7ac61c8ec84cccb70560ca64f096d994 (do not edit this line) */

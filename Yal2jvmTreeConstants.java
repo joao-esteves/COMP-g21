@@ -19,11 +19,13 @@ public interface Yal2jvmTreeConstants
   public int JJTSCALARELEMENT = 15;
   public int JJTWHILE = 16;
   public int JJTIF = 17;
-  public int JJTCALL = 18;
-  public int JJTCALL_NOTID = 19;
-  public int JJTARGUMENT = 20;
-  public int JJTARRAYACCESS = 21;
-  public int JJTSCALARACCESS = 22;
+  public int JJTIF_STATEMENT = 18;
+  public int JJTELSE_STATEMENT = 19;
+  public int JJTCALL = 20;
+  public int JJTCALL_NOTID = 21;
+  public int JJTARGUMENT = 22;
+  public int JJTARRAYACCESS = 23;
+  public int JJTSCALARACCESS = 24;
 
 
   public String[] jjtNodeName = {
@@ -45,6 +47,8 @@ public interface Yal2jvmTreeConstants
     "ScalarElement",
     "While",
     "If",
+    "If_statement",
+    "Else_statement",
     "Call",
     "Call_notID",
     "Argument",
@@ -52,4 +56,4 @@ public interface Yal2jvmTreeConstants
     "ScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=47977fc1fe47e1543250600955ec1c64 (do not edit this line) */
+/* JavaCC - OriginalChecksum=2c5558ab6198a77f9b9f950a94185627 (do not edit this line) */
