@@ -29,5 +29,10 @@
 /ASTElse.java
 /ASTIf_statement.java
 /ASTElse_statement.java
+<<<<<<< HEAD
 /ASTScalar.java
 /ASTVariable.java
+=======
+/ASTerror_skipto.java
+/ASTerror_skip_to.java
+>>>>>>> branch 'master' of https://BeatrizBaldaia@bitbucket.org/FEUP_COMP1718/g21.git
