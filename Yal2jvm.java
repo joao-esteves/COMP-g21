@@ -346,13 +346,37 @@
               jjtree.openNodeScope(jjtn000);Token t;
     try {
       t = jj_consume_token(ID);
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case 31:
-        ArrayAccess_notID(t);
-        break;
-      default:
-        jj_la1[12] = jj_gen;
-        ScalarAccess_notID(t);
+              jjtn000.name= t.image;
+      ASTScalar jjtn001 = new ASTScalar(JJTSCALAR);
+      boolean jjtc001 = true;
+      jjtree.openNodeScope(jjtn001);
+      try {
+        switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+        case 31:
+          ArrayAccess_notID(t);
+          break;
+        default:
+          jj_la1[12] = jj_gen;
+          ScalarAccess_notID(t);
+        }
+      } catch (Throwable jjte001) {
+      if (jjtc001) {
+        jjtree.clearNodeScope(jjtn001);
+        jjtc001 = false;
+      } else {
+        jjtree.popNode();
+      }
+      if (jjte001 instanceof RuntimeException) {
+        {if (true) throw (RuntimeException)jjte001;}
+      }
+      if (jjte001 instanceof ParseException) {
+        {if (true) throw (ParseException)jjte001;}
+      }
+      {if (true) throw (Error)jjte001;}
+      } finally {
+      if (jjtc001) {
+        jjtree.closeNodeScope(jjtn001,  0);
+      }
       }
     } catch (Throwable jjte000) {
       if (jjtc000) {
@@ -381,14 +405,40 @@
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case 31:
-        ArrayAccess_notID(t);
-        break;
-      default:
-        jj_la1[13] = jj_gen;
-        ScalarAccess_notID(t);
+       ASTVariable jjtn001 = new ASTVariable(JJTVARIABLE);
+       boolean jjtc001 = true;
+       jjtree.openNodeScope(jjtn001);
+      try {
+        switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+        case 31:
+          ArrayAccess_notID(t);
+          break;
+        default:
+          jj_la1[13] = jj_gen;
+          ScalarAccess_notID(t);
+        }
+      } catch (Throwable jjte001) {
+       if (jjtc001) {
+         jjtree.clearNodeScope(jjtn001);
+         jjtc001 = false;
+       } else {
+         jjtree.popNode();
+       }
+       if (jjte001 instanceof RuntimeException) {
+         {if (true) throw (RuntimeException)jjte001;}
+       }
+       if (jjte001 instanceof ParseException) {
+         {if (true) throw (ParseException)jjte001;}
+       }
+       {if (true) throw (Error)jjte001;}
+      } finally {
+       if (jjtc001) {
+         jjtree.closeNodeScope(jjtn001,  0);
+       }
       }
+                                            jjtree.closeNodeScope(jjtn000, true);
+                                            jjtc000 = false;
+                                           jjtn000.name= t.image;
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -617,12 +667,10 @@
   }
 
   static final public void ScalarAccess_notID(Token t) throws ParseException {
-                                    /*@bgen(jjtree) ScalarAccess_notID */
-  ASTScalarAccess_notID jjtn000 = new ASTScalarAccess_notID(JJTSCALARACCESS_NOTID);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
+    ASTScalarAccess_notID jjtn001 = new ASTScalarAccess_notID(JJTSCALARACCESS_NOTID);
+    boolean jjtc001 = true;
+    jjtree.openNodeScope(jjtn001);
     try {
-   jjtn000.name= t.image;
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case 33:
         jj_consume_token(33);
@@ -633,8 +681,8 @@
         ;
       }
     } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
+    if (jjtc001) {
+      jjtree.closeNodeScope(jjtn001, jjtree.nodeArity() > 0);
     }
     }
   }
@@ -645,30 +693,35 @@
                    boolean jjtc000 = true;
                    jjtree.openNodeScope(jjtn000);Token t;
     try {
-      jj_consume_token(LPAR);
-      Lhs();
-      t = jj_consume_token(RELA_OP);
+      try {
+        jj_consume_token(LPAR);
+        Lhs();
+        t = jj_consume_token(RELA_OP);
      jjtn000.operation= t.image;
-      Rhs();
-      jj_consume_token(RPAR);
+        Rhs();
+        jj_consume_token(RPAR);
+      } catch (ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RPAR);
+      }
     } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        {if (true) throw (RuntimeException)jjte000;}
-      }
-      if (jjte000 instanceof ParseException) {
-        {if (true) throw (ParseException)jjte000;}
-      }
-      {if (true) throw (Error)jjte000;}
+          if (jjtc000) {
+            jjtree.clearNodeScope(jjtn000);
+            jjtc000 = false;
+          } else {
+            jjtree.popNode();
+          }
+          if (jjte000 instanceof RuntimeException) {
+            {if (true) throw (RuntimeException)jjte000;}
+          }
+          if (jjte000 instanceof ParseException) {
+            {if (true) throw (ParseException)jjte000;}
+          }
+          {if (true) throw (Error)jjte000;}
     } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+          if (jjtc000) {
+            jjtree.closeNodeScope(jjtn000, true);
+          }
     }
   }
 
@@ -1148,47 +1201,8 @@
     finally { jj_save(1, xla); }
   }
 
-  static private boolean jj_3R_25() {
-    if (jj_scan_token(STRING)) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_24() {
-    if (jj_scan_token(ID)) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_20() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_3R_24()) {
-    jj_scanpos = xsp;
-    if (jj_3R_25()) {
-    jj_scanpos = xsp;
-    if (jj_3R_26()) return true;
-    }
-    }
-    return false;
-  }
-
-  static private boolean jj_3_1() {
-    if (jj_3R_6()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_23() {
-    if (jj_scan_token(ID)) return true;
-    return false;
-  }
-
   static private boolean jj_3R_16() {
     if (jj_3R_20()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_22() {
-    if (jj_scan_token(33)) return true;
-    if (jj_scan_token(SIZE)) return true;
     return false;
   }
 
@@ -1203,10 +1217,19 @@
     return false;
   }
 
-  static private boolean jj_3R_18() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_3R_22()) jj_scanpos = xsp;
+  static private boolean jj_3R_23() {
+    if (jj_scan_token(ID)) return true;
+    return false;
+  }
+
+  static private boolean jj_3_1() {
+    if (jj_3R_6()) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_22() {
+    if (jj_scan_token(33)) return true;
+    if (jj_scan_token(SIZE)) return true;
     return false;
   }
 
@@ -1218,6 +1241,13 @@
     xsp = jj_scanpos;
     if (jj_3R_11()) jj_scanpos = xsp;
     if (jj_scan_token(RPAR)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_18() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_3R_22()) jj_scanpos = xsp;
     return false;
   }
 
@@ -1244,6 +1274,16 @@
     return false;
   }
 
+  static private boolean jj_3R_21() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_scan_token(27)) {
+    jj_scanpos = xsp;
+    if (jj_scan_token(26)) return true;
+    }
+    return false;
+  }
+
   static private boolean jj_3R_9() {
     Token xsp;
     xsp = jj_scanpos;
@@ -1264,13 +1304,8 @@
     return false;
   }
 
-  static private boolean jj_3R_21() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_scan_token(27)) {
-    jj_scanpos = xsp;
-    if (jj_scan_token(26)) return true;
-    }
+  static private boolean jj_3R_12() {
+    if (jj_3R_17()) return true;
     return false;
   }
 
@@ -1284,8 +1319,18 @@
     return false;
   }
 
-  static private boolean jj_3R_12() {
-    if (jj_3R_17()) return true;
+  static private boolean jj_3R_26() {
+    if (jj_scan_token(INTEGER)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_25() {
+    if (jj_scan_token(STRING)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_24() {
+    if (jj_scan_token(ID)) return true;
     return false;
   }
 
@@ -1301,8 +1346,16 @@
     return false;
   }
 
-  static private boolean jj_3R_26() {
-    if (jj_scan_token(INTEGER)) return true;
+  static private boolean jj_3R_20() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_3R_24()) {
+    jj_scanpos = xsp;
+    if (jj_3R_25()) {
+    jj_scanpos = xsp;
+    if (jj_3R_26()) return true;
+    }
+    }
     return false;
   }
 

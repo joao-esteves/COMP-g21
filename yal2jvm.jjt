@@ -140,12 +140,13 @@ void Assign_notID(Token t) : {} {
     Lhs_notID(t) <ASSIGN> Rhs() <PVIRG>
 }
 void Lhs() : {Token t;} {
-    t= <ID>  ((ArrayAccess_notID(t)
-    | ScalarAccess_notID(t)))
+    t= <ID>  {jjtThis.name= t.image;}
+    (ArrayAccess_notID(t)
+    | ScalarAccess_notID(t)) #Scalar(0)
 }
 void Lhs_notID(Token t) : {} {
-    ArrayAccess_notID(t)
-    | ScalarAccess_notID(t)
+    ((ArrayAccess_notID(t)
+    | ScalarAccess_notID(t)) #Variable(0))
 }
 void Rhs() : {Token t;} {
     (Term()
@@ -165,14 +166,18 @@ void Term() : {Token t;} {
     )
 }
 
+void Variable() : {Token t;} {
+	t {jjtThis.name= t.image;}
+}
+
 void ArrayAccess_notID(Token t) : {Token v;}  {
   {jjtThis.name= t.image;}
      "[" v=Index() "]"
     {jjtThis.position= v.image;}
   }
-void ScalarAccess_notID(Token t) : {} {
-  {jjtThis.name= t.image;}
-  ( "." <SIZE> )?
+void ScalarAccess_notID(Token t) #void: {} {
+  
+  (( "." <SIZE> )?) #ScalarAccess_notID(>0)  {jjtThis.name= t.image;}
 }
 void Exprtest() : {Token t;} {
 	try {

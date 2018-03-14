@@ -285,8 +285,36 @@ void Lhs() : {/*@bgen(jjtree) Lhs */
 /*@egen*/Token t;} {/*@bgen(jjtree) Lhs */
     try {
 /*@egen*/
-    t= <ID>  ((ArrayAccess_notID(t)
-    | ScalarAccess_notID(t)))/*@bgen(jjtree)*/
+    t= <ID>  {jjtn000.name= t.image;}/*@bgen(jjtree) #Scalar( 0) */
+    {
+      ASTScalar jjtn001 = new ASTScalar(JJTSCALAR);
+      boolean jjtc001 = true;
+      jjtree.openNodeScope(jjtn001);
+    }
+    try {
+/*@egen*/
+    (ArrayAccess_notID(t)
+    | ScalarAccess_notID(t))/*@bgen(jjtree)*/
+    } catch (Throwable jjte001) {
+      if (jjtc001) {
+        jjtree.clearNodeScope(jjtn001);
+        jjtc001 = false;
+      } else {
+        jjtree.popNode();
+      }
+      if (jjte001 instanceof RuntimeException) {
+        throw (RuntimeException)jjte001;
+      }
+      if (jjte001 instanceof ParseException) {
+        throw (ParseException)jjte001;
+      }
+      throw (Error)jjte001;
+    } finally {
+      if (jjtc001) {
+        jjtree.closeNodeScope(jjtn001,  0);
+      }
+    }
+/*@egen*/           /*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -315,8 +343,40 @@ void Lhs_notID(Token t) : {/*@bgen(jjtree) Lhs_notID */
 /*@egen*/} {/*@bgen(jjtree) Lhs_notID */
     try {
 /*@egen*/
-    ArrayAccess_notID(t)
-    | ScalarAccess_notID(t)/*@bgen(jjtree)*/
+    (/*@bgen(jjtree) #Variable( 0) */
+     {
+       ASTVariable jjtn001 = new ASTVariable(JJTVARIABLE);
+       boolean jjtc001 = true;
+       jjtree.openNodeScope(jjtn001);
+     }
+     try {
+/*@egen*/(ArrayAccess_notID(t)
+    | ScalarAccess_notID(t))/*@bgen(jjtree)*/
+     } catch (Throwable jjte001) {
+       if (jjtc001) {
+         jjtree.clearNodeScope(jjtn001);
+         jjtc001 = false;
+       } else {
+         jjtree.popNode();
+       }
+       if (jjte001 instanceof RuntimeException) {
+         throw (RuntimeException)jjte001;
+       }
+       if (jjte001 instanceof ParseException) {
+         throw (ParseException)jjte001;
+       }
+       throw (Error)jjte001;
+     } finally {
+       if (jjtc001) {
+         jjtree.closeNodeScope(jjtn001,  0);
+       }
+     }
+/*@egen*/             /*@bgen(jjtree)*/
+                                          {
+                                            jjtree.closeNodeScope(jjtn000, true);
+                                            jjtc000 = false;
+                                          }
+/*@egen*/ {jjtn000.name= t.image;})/*@bgen(jjtree)*/
     } catch (Throwable jjte000) {
       if (jjtc000) {
         jjtree.clearNodeScope(jjtn000);
@@ -475,51 +535,57 @@ void ArrayAccess_notID(Token t) : {/*@bgen(jjtree) ArrayAccess_notID */
   }
 /*@egen*/
   }
-void ScalarAccess_notID(Token t) : {/*@bgen(jjtree) ScalarAccess_notID */
-  ASTScalarAccess_notID jjtn000 = new ASTScalarAccess_notID(JJTSCALARACCESS_NOTID);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) ScalarAccess_notID */
+void ScalarAccess_notID(Token t)      : {} {/*@bgen(jjtree) #ScalarAccess_notID(> 0) */
+  {
+    ASTScalarAccess_notID jjtn001 = new ASTScalarAccess_notID(JJTSCALARACCESS_NOTID);
+    boolean jjtc001 = true;
+    jjtree.openNodeScope(jjtn001);
+  }
   try {
 /*@egen*/
-  {jjtn000.name= t.image;}
-  ( "." <SIZE> )?/*@bgen(jjtree)*/
+  
+  (( "." <SIZE> )?)/*@bgen(jjtree)*/
   } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
+    if (jjtc001) {
+      jjtree.closeNodeScope(jjtn001, jjtree.nodeArity() > 0);
     }
   }
-/*@egen*/
+/*@egen*/                        
 }
 void Exprtest() : {/*@bgen(jjtree) Exprtest */
                    ASTExprtest jjtn000 = new ASTExprtest(JJTEXPRTEST);
                    boolean jjtc000 = true;
                    jjtree.openNodeScope(jjtn000);
 /*@egen*/Token t;} {/*@bgen(jjtree) Exprtest */
-    try {
+        try {
 /*@egen*/
+	try {
     <LPAR> Lhs() t=<RELA_OP>
     {jjtn000.operation= t.image;}
-     Rhs() <RPAR>/*@bgen(jjtree)*/
-    } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        throw (RuntimeException)jjte000;
-      }
-      if (jjte000 instanceof ParseException) {
-        throw (ParseException)jjte000;
-      }
-      throw (Error)jjte000;
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
-    }
+     Rhs() <RPAR>
+     } catch(ParseException e) {
+    System.out.println(e.getMessage());
+    skip_to(RPAR);
+  }/*@bgen(jjtree)*/
+        } catch (Throwable jjte000) {
+          if (jjtc000) {
+            jjtree.clearNodeScope(jjtn000);
+            jjtc000 = false;
+          } else {
+            jjtree.popNode();
+          }
+          if (jjte000 instanceof RuntimeException) {
+            throw (RuntimeException)jjte000;
+          }
+          if (jjte000 instanceof ParseException) {
+            throw (ParseException)jjte000;
+          }
+          throw (Error)jjte000;
+        } finally {
+          if (jjtc000) {
+            jjtree.closeNodeScope(jjtn000, true);
+          }
+        }
 /*@egen*/
 }
 void Varlist(): {/*@bgen(jjtree) Varlist */

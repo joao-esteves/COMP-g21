@@ -8,24 +8,26 @@ public interface Yal2jvmTreeConstants
   public int JJTASSIGN = 4;
   public int JJTASSIGN_NOTID = 5;
   public int JJTLHS = 6;
-  public int JJTLHS_NOTID = 7;
-  public int JJTRHS = 8;
-  public int JJTARRAYSIZE = 9;
-  public int JJTTERM = 10;
-  public int JJTARRAYACCESS_NOTID = 11;
-  public int JJTSCALARACCESS_NOTID = 12;
-  public int JJTEXPRTEST = 13;
-  public int JJTVARLIST = 14;
-  public int JJTSCALARELEMENT = 15;
-  public int JJTWHILE = 16;
-  public int JJTIF = 17;
-  public int JJTIF_STATEMENT = 18;
-  public int JJTELSE_STATEMENT = 19;
-  public int JJTCALL = 20;
-  public int JJTCALL_NOTID = 21;
-  public int JJTARGUMENT = 22;
-  public int JJTARRAYACCESS = 23;
-  public int JJTSCALARACCESS = 24;
+  public int JJTSCALAR = 7;
+  public int JJTLHS_NOTID = 8;
+  public int JJTVARIABLE = 9;
+  public int JJTRHS = 10;
+  public int JJTARRAYSIZE = 11;
+  public int JJTTERM = 12;
+  public int JJTARRAYACCESS_NOTID = 13;
+  public int JJTSCALARACCESS_NOTID = 14;
+  public int JJTEXPRTEST = 15;
+  public int JJTVARLIST = 16;
+  public int JJTSCALARELEMENT = 17;
+  public int JJTWHILE = 18;
+  public int JJTIF = 19;
+  public int JJTIF_STATEMENT = 20;
+  public int JJTELSE_STATEMENT = 21;
+  public int JJTCALL = 22;
+  public int JJTCALL_NOTID = 23;
+  public int JJTARGUMENT = 24;
+  public int JJTARRAYACCESS = 25;
+  public int JJTSCALARACCESS = 26;
 
 
   public String[] jjtNodeName = {
@@ -36,7 +38,9 @@ public interface Yal2jvmTreeConstants
     "Assign",
     "Assign_notID",
     "Lhs",
+    "Scalar",
     "Lhs_notID",
+    "Variable",
     "Rhs",
     "ArraySize",
     "Term",
@@ -56,4 +60,4 @@ public interface Yal2jvmTreeConstants
     "ScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=2c5558ab6198a77f9b9f950a94185627 (do not edit this line) */
+/* JavaCC - OriginalChecksum=e4a0b6748ce8369a51ed17a7d5239d10 (do not edit this line) */
