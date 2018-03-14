@@ -4,16 +4,15 @@ options {
 }
 
 PARSER_BEGIN(Yal2jvm)
-  import java.util.HashMap;
-  import java.io.FileInputStream;
-  import java.io.FileNotFoundException;
-  public class Yal2jvm
-  {
-   public static void main(String args[]) throws ParseException, FileNotFoundException {
-     FileInputStream input_file = new FileInputStream(args[0]);
-     Yal2jvm parser = new Yal2jvm(input_file);
-     SimpleNode root = parser.Module();
-     root.dump("");
+	import java.util.HashMap;
+	import java.io.FileInputStream;
+	import java.io.FileNotFoundException;
+	public class Yal2jvm {
+		public static void main(String args[]) throws ParseException, FileNotFoundException {
+		FileInputStream input_file = new FileInputStream(args[0]);
+		Yal2jvm parser = new Yal2jvm(input_file);
+		SimpleNode root  = parser.Module();
+   //root.dump("");
    }
    public static void skip_to(int kind){
      Token t;
@@ -21,7 +20,8 @@ PARSER_BEGIN(Yal2jvm)
        t=getNextToken();
      } while(t.kind!=kind);
    }
-  }
+	
+}
 PARSER_END(Yal2jvm)
 
 <DEFAULT> SKIP : {
@@ -75,14 +75,13 @@ SimpleNode Module(): {Token t;} {
    (Function())*
    <RCHAVETA>
   } catch(ParseException e) {
-   System.out.println(e.getMessage());
+   System.out.println(e.toString());
    skip_to(RCHAVETA);
   }
   {return jjtThis;}
 }
 void Declaration(): {Token t, v, sign=null;} {
-  try {
-    t = <ID>
+  try {      t = <ID>
     {jjtThis.name= t.image;}
     (ArrayElement_notID() {jjtThis.isArray = true;}| ScalarElement_notID())
     (<ASSIGN>
@@ -94,28 +93,31 @@ void Declaration(): {Token t, v, sign=null;} {
     )?
     <PVIRG>
   } catch(ParseException e) {
-    System.out.println(e.getMessage());
+    System.out.println(e.toString());
     skip_to(PVIRG);
   }
 }
 void Function(): {Token t, v;} {
   try {
     (
-      <FUNCTION>
+      <FUNCTION>(
       t=<ID> {jjtThis.name= t.image;}
-       ((
+      |  error_skip_to(ID)
+    ) ((
           ( ArrayElement_notID() {jjtThis.isArray = true;} | ScalarElement_notID() )
            <ASSIGN>
            v=<ID> {jjtThis.name_func = v.image;}
-         <LPAR> (Varlist() )? <RPAR>
+         <LPAR> try { (Varlist() )? <RPAR> }catch (ParseException e){System.out.println(e.toString());
+    skip_to(RPAR);} 
        )
        | (
-          <LPAR> ( Varlist() )? <RPAR>
+          <LPAR> try { (Varlist() )? <RPAR> }catch (ParseException e){System.out.println(e.toString());
+    skip_to(RPAR);}
        ))
     )
     <LCHAVETA> Stmtlst() <RCHAVETA>
   } catch(ParseException e) {
-    System.out.println(e.getMessage());
+    System.out.println(e.toString());
     skip_to(RCHAVETA);
   }
 }
@@ -129,7 +131,7 @@ void Stmt() #void: {Token t;} {
       | (Call_notID(t)<PVIRG>)
     )))
   } catch(ParseException e) {
-    System.out.println(e.getMessage());
+    System.out.println(e.toString());
     skip_to(PVIRG);
   }
 }
@@ -180,7 +182,7 @@ void Exprtest() : {Token t;} {
     {jjtThis.operation= t.image;}
      Rhs() <RPAR>
      } catch(ParseException e) {
-    System.out.println(e.getMessage());
+    System.out.println(e.toString());
     skip_to(RPAR);
   }
 }
@@ -204,7 +206,7 @@ void While() : {} {
   try {
     <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
   } catch(ParseException e) {
-    System.out.println(e.getMessage());
+    System.out.println(e.toString());
     skip_to(RCHAVETA);
   }
 }
@@ -213,12 +215,15 @@ void If() : {} {
     <IF> Exprtest() <LCHAVETA> Stmtlst() #If_statement <RCHAVETA> 
     [<ELSE><LCHAVETA> Stmtlst() #Else_statement <RCHAVETA>]
   } catch(ParseException e) {
-    System.out.println(e.getMessage());
+    System.out.println();
     skip_to(RCHAVETA);
   }
 }
 void Call() : {Token t, v;} {
-  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR> (ArgumentList())? <RPAR>
+  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR> try { (ArgumentList())? <RPAR> } catch(ParseException e) {
+    System.out.println(e.toString());
+    skip_to(RPAR);
+  }
 }
 void Call_notID(Token t) : {Token v;} {
   {jjtThis.name= t.image;}
@@ -249,3 +254,12 @@ Token Index() #void : {Token t;} {
 // void ArrayElement(): {} {
 //   <ID> "[" "]"
 // }
+
+void error_skip_to(int kind) : { } { { 
+  ParseException e = generateParseException();  // generate the exception object.
+  System.out.println(e.toString());  // print the error message
+  Token t;
+  do {
+    t = getNextToken();
+  } while (t.kind != kind);
+} }

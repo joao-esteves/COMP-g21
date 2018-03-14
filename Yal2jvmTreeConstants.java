@@ -26,6 +26,7 @@ public interface Yal2jvmTreeConstants
   public int JJTARGUMENT = 22;
   public int JJTARRAYACCESS = 23;
   public int JJTSCALARACCESS = 24;
+  public int JJTERROR_SKIP_TO = 25;
 
 
   public String[] jjtNodeName = {
@@ -54,6 +55,7 @@ public interface Yal2jvmTreeConstants
     "Argument",
     "ArrayAccess",
     "ScalarAccess",
+    "error_skip_to",
   };
 }
-/* JavaCC - OriginalChecksum=2c5558ab6198a77f9b9f950a94185627 (do not edit this line) */
+/* JavaCC - OriginalChecksum=ee802a490a8d4ac2a46cd7ec8f99fa94 (do not edit this line) */
