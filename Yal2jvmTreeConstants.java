@@ -5,28 +5,26 @@ public interface Yal2jvmTreeConstants
   public int JJTDECLARATION = 1;
   public int JJTFUNCTION = 2;
   public int JJTVOID = 3;
-  public int JJTASSIGN = 4;
-  public int JJTASSIGN_NOTID = 5;
-  public int JJTLHS = 6;
-  public int JJTLHS_NOTID = 7;
-  public int JJTRHS = 8;
-  public int JJTARRAYSIZE = 9;
-  public int JJTTERM = 10;
-  public int JJTARRAYACCESS_NOTID = 11;
-  public int JJTSCALARACCESS_NOTID = 12;
-  public int JJTEXPRTEST = 13;
-  public int JJTVARLIST = 14;
-  public int JJTSCALARELEMENT = 15;
-  public int JJTWHILE = 16;
-  public int JJTIF = 17;
-  public int JJTIF_STATEMENT = 18;
-  public int JJTELSE_STATEMENT = 19;
-  public int JJTCALL = 20;
-  public int JJTCALL_NOTID = 21;
-  public int JJTARGUMENT = 22;
-  public int JJTARRAYACCESS = 23;
-  public int JJTSCALARACCESS = 24;
-  public int JJTERROR_SKIP_TO = 25;
+  public int JJTASSIGN_NOTID = 4;
+  public int JJTLHS = 5;
+  public int JJTLHS_NOTID = 6;
+  public int JJTRHS = 7;
+  public int JJTARRAYSIZE = 8;
+  public int JJTTERM = 9;
+  public int JJTARRAYACCESS_NOTID = 10;
+  public int JJTSCALARACCESS_NOTID = 11;
+  public int JJTEXPRTEST = 12;
+  public int JJTVARLIST = 13;
+  public int JJTSCALARELEMENT = 14;
+  public int JJTWHILE = 15;
+  public int JJTIF = 16;
+  public int JJTIF_STATEMENT = 17;
+  public int JJTELSE_STATEMENT = 18;
+  public int JJTCALL_NOTID = 19;
+  public int JJTARGUMENT = 20;
+  public int JJTARRAYACCESS = 21;
+  public int JJTSCALARACCESS = 22;
+  public int JJTERROR_SKIP_TO = 23;
 
 
   public String[] jjtNodeName = {
@@ -34,7 +32,6 @@ public interface Yal2jvmTreeConstants
     "Declaration",
     "Function",
     "void",
-    "Assign",
     "Assign_notID",
     "Lhs",
     "Lhs_notID",
@@ -50,7 +47,6 @@ public interface Yal2jvmTreeConstants
     "If",
     "If_statement",
     "Else_statement",
-    "Call",
     "Call_notID",
     "Argument",
     "ArrayAccess",
@@ -58,4 +54,4 @@ public interface Yal2jvmTreeConstants
     "error_skip_to",
   };
 }
-/* JavaCC - OriginalChecksum=ee802a490a8d4ac2a46cd7ec8f99fa94 (do not edit this line) */
+/* JavaCC - OriginalChecksum=bd6922998d892d5bb148eea787e08dd1 (do not edit this line) */

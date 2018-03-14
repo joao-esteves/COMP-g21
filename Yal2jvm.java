@@ -7,14 +7,14 @@
                 FileInputStream input_file = new FileInputStream(args[0]);
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
-   //root.dump("");
-   }
-   public static void skip_to(int kind){
-     Token t;
-     do {
-       t=getNextToken();
-     } while(t.kind!=kind);
-   }
+                root.dump("");
+        }
+        public static void skip_to(int kind){
+                Token t;
+                do {
+                        t=getNextToken();
+                } while(t.kind!=kind);
+        }
 
   static final public SimpleNode Module() throws ParseException {
                       /*@bgen(jjtree) Module */
@@ -229,7 +229,11 @@
         }
         jj_consume_token(LCHAVETA);
         Stmtlst();
-        jj_consume_token(RCHAVETA);
+        try {
+          jj_consume_token(RCHAVETA);
+        } catch (ParseException e) {
+                                                                    System.out.println(e.toString());
+        }
       } catch (ParseException e) {
     System.out.println(e.toString());
     skip_to(RCHAVETA);
@@ -257,102 +261,77 @@
 
   static final public void Stmt() throws ParseException {
                     Token t;
-    try {
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case WHILE:
-        While();
-        break;
-      case IF:
-        If();
-        break;
-      case ID:
-        t = jj_consume_token(ID);
-        if (jj_2_1(2)) {
-          Assign_notID(t);
-        } else {
-          switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-          case LPAR:
-          case 33:
-            Call_notID(t);
-            jj_consume_token(PVIRG);
-            break;
-          default:
-            jj_la1[11] = jj_gen;
-            jj_consume_token(-1);
-            throw new ParseException();
-          }
-        }
-        break;
-      default:
-        jj_la1[12] = jj_gen;
-        jj_consume_token(-1);
-        throw new ParseException();
-      }
-    } catch (ParseException e) {
-    System.out.println(e.toString());
-    skip_to(PVIRG);
-    }
-  }
-
-  static final public void Assign() throws ParseException {
-                 /*@bgen(jjtree) Assign */
-  ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-    try {
-      Lhs();
-      jj_consume_token(ASSIGN);
-      Rhs();
-      jj_consume_token(PVIRG);
-    } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
+    switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+    case WHILE:
+      While();
+      break;
+    case IF:
+      If();
+      break;
+    case ID:
+      t = jj_consume_token(ID);
+                System.out.println("STMT");
+      if (jj_2_1(2)) {
+        Assign_notID(t);
+                                      System.out.println("aaa");
       } else {
-        jjtree.popNode();
+        switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+        case LPAR:
+        case 33:
+          Call_notID(t);
+                        System.out.println("call");
+          jj_consume_token(PVIRG);
+          break;
+        default:
+          jj_la1[11] = jj_gen;
+          jj_consume_token(-1);
+          throw new ParseException();
+        }
       }
-      if (jjte000 instanceof RuntimeException) {
-        {if (true) throw (RuntimeException)jjte000;}
-      }
-      if (jjte000 instanceof ParseException) {
-        {if (true) throw (ParseException)jjte000;}
-      }
-      {if (true) throw (Error)jjte000;}
-    } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+      break;
+    default:
+      jj_la1[12] = jj_gen;
+      jj_consume_token(-1);
+      throw new ParseException();
     }
   }
 
+//void Assign() : {} {
+//    Lhs() <ASSIGN> Rhs() <PVIRG>
+//}
   static final public void Assign_notID(Token t) throws ParseException {
                               /*@bgen(jjtree) Assign_notID */
   ASTAssign_notID jjtn000 = new ASTAssign_notID(JJTASSIGN_NOTID);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
-      Lhs_notID(t);
-      jj_consume_token(ASSIGN);
-      Rhs();
-      jj_consume_token(PVIRG);
+    System.out.println("LHS");
+      try {
+        Lhs_notID(t);
+        jj_consume_token(ASSIGN);
+        Rhs();
+        jj_consume_token(PVIRG);
+      } catch (ParseException e) {
+                                                                         System.out.println(e.toString());skip_to(PVIRG);
+      }
     } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        {if (true) throw (RuntimeException)jjte000;}
-      }
-      if (jjte000 instanceof ParseException) {
-        {if (true) throw (ParseException)jjte000;}
-      }
-      {if (true) throw (Error)jjte000;}
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
+    }
+    if (jjte000 instanceof RuntimeException) {
+      {if (true) throw (RuntimeException)jjte000;}
+    }
+    if (jjte000 instanceof ParseException) {
+      {if (true) throw (ParseException)jjte000;}
+    }
+    {if (true) throw (Error)jjte000;}
     } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
     }
   }
 
@@ -398,6 +377,7 @@
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
+    System.out.println("LHS");
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case 31:
         ArrayAccess_notID(t);
@@ -407,23 +387,23 @@
         ScalarAccess_notID(t);
       }
     } catch (Throwable jjte000) {
-      if (jjtc000) {
-        jjtree.clearNodeScope(jjtn000);
-        jjtc000 = false;
-      } else {
-        jjtree.popNode();
-      }
-      if (jjte000 instanceof RuntimeException) {
-        {if (true) throw (RuntimeException)jjte000;}
-      }
-      if (jjte000 instanceof ParseException) {
-        {if (true) throw (ParseException)jjte000;}
-      }
-      {if (true) throw (Error)jjte000;}
+    if (jjtc000) {
+      jjtree.clearNodeScope(jjtn000);
+      jjtc000 = false;
+    } else {
+      jjtree.popNode();
+    }
+    if (jjte000 instanceof RuntimeException) {
+      {if (true) throw (RuntimeException)jjte000;}
+    }
+    if (jjte000 instanceof ParseException) {
+      {if (true) throw (ParseException)jjte000;}
+    }
+    {if (true) throw (Error)jjte000;}
     } finally {
-      if (jjtc000) {
-        jjtree.closeNodeScope(jjtn000, true);
-      }
+    if (jjtc000) {
+      jjtree.closeNodeScope(jjtn000, true);
+    }
     }
   }
 
@@ -649,6 +629,9 @@
         jj_la1[22] = jj_gen;
         ;
       }
+    jjtree.closeNodeScope(jjtn000, true);
+    jjtc000 = false;
+    System.out.println("SCALAR");
     } finally {
     if (jjtc000) {
       jjtree.closeNodeScope(jjtn000, true);
@@ -775,19 +758,24 @@
   }
 
   static final public void Stmtlst() throws ParseException {
-    label_4:
-    while (true) {
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case WHILE:
-      case IF:
-      case ID:
-        ;
-        break;
-      default:
-        jj_la1[26] = jj_gen;
-        break label_4;
+    try {
+      label_4:
+      while (true) {
+        switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+        case WHILE:
+        case IF:
+        case ID:
+          ;
+          break;
+        default:
+          jj_la1[26] = jj_gen;
+          break label_4;
+        }
+        Stmt();
       }
-      Stmt();
+    } catch (ParseException e) {
+    System.out.println(e.toString());
+    skip_to(PVIRG);
     }
   }
 
@@ -866,39 +854,47 @@
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case ELSE:
           jj_consume_token(ELSE);
-          jj_consume_token(LCHAVETA);
-                        ASTElse_statement jjtn002 = new ASTElse_statement(JJTELSE_STATEMENT);
-                        boolean jjtc002 = true;
-                        jjtree.openNodeScope(jjtn002);
+          try {
+            jj_consume_token(LCHAVETA);
+          } catch (ParseException e) {
+                                                        System.out.println(e.toString());
+          }
+               ASTElse_statement jjtn002 = new ASTElse_statement(JJTELSE_STATEMENT);
+               boolean jjtc002 = true;
+               jjtree.openNodeScope(jjtn002);
           try {
             Stmtlst();
           } catch (Throwable jjte002) {
-                        if (jjtc002) {
-                          jjtree.clearNodeScope(jjtn002);
-                          jjtc002 = false;
-                        } else {
-                          jjtree.popNode();
-                        }
-                        if (jjte002 instanceof RuntimeException) {
-                          {if (true) throw (RuntimeException)jjte002;}
-                        }
-                        if (jjte002 instanceof ParseException) {
-                          {if (true) throw (ParseException)jjte002;}
-                        }
-                        {if (true) throw (Error)jjte002;}
+               if (jjtc002) {
+                 jjtree.clearNodeScope(jjtn002);
+                 jjtc002 = false;
+               } else {
+                 jjtree.popNode();
+               }
+               if (jjte002 instanceof RuntimeException) {
+                 {if (true) throw (RuntimeException)jjte002;}
+               }
+               if (jjte002 instanceof ParseException) {
+                 {if (true) throw (ParseException)jjte002;}
+               }
+               {if (true) throw (Error)jjte002;}
           } finally {
-                        if (jjtc002) {
-                          jjtree.closeNodeScope(jjtn002, true);
-                        }
+               if (jjtc002) {
+                 jjtree.closeNodeScope(jjtn002, true);
+               }
           }
-          jj_consume_token(RCHAVETA);
+          try {
+            jj_consume_token(RCHAVETA);
+          } catch (ParseException e) {
+                                                         System.out.println(e.toString());
+          }
           break;
         default:
           jj_la1[27] = jj_gen;
           ;
         }
       } catch (ParseException e) {
-    System.out.println();
+    System.out.println(e.toString());
     skip_to(RCHAVETA);
       }
     } catch (Throwable jjte000) {
@@ -922,19 +918,26 @@
     }
   }
 
-  static final public void Call() throws ParseException {
-               /*@bgen(jjtree) Call */
-               ASTCall jjtn000 = new ASTCall(JJTCALL);
-               boolean jjtc000 = true;
-               jjtree.openNodeScope(jjtn000);Token t, v;
+//void Call() : {Token t, v;} {
+//  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR>
+//  try { (ArgumentList())? <RPAR> }
+//  catch(ParseException e) {
+//    System.out.println(e.toString());
+//    skip_to(RPAR);
+//  }
+//}
+  static final public void Call_notID(Token t) throws ParseException {
+                            /*@bgen(jjtree) Call_notID */
+                            ASTCall_notID jjtn000 = new ASTCall_notID(JJTCALL_NOTID);
+                            boolean jjtc000 = true;
+                            jjtree.openNodeScope(jjtn000);Token v;
     try {
-      t = jj_consume_token(ID);
-          jjtn000.name= t.image;
+   jjtn000.name= t.image;
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case 33:
         jj_consume_token(33);
         v = jj_consume_token(ID);
-                                                jjtn000.method= v.image;
+               jjtn000.method= v.image;
         break;
       default:
         jj_la1[28] = jj_gen;
@@ -978,56 +981,6 @@
     }
   }
 
-  static final public void Call_notID(Token t) throws ParseException {
-                            /*@bgen(jjtree) Call_notID */
-                            ASTCall_notID jjtn000 = new ASTCall_notID(JJTCALL_NOTID);
-                            boolean jjtc000 = true;
-                            jjtree.openNodeScope(jjtn000);Token v;
-    try {
-   jjtn000.name= t.image;
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case 33:
-        jj_consume_token(33);
-        v = jj_consume_token(ID);
-               jjtn000.method= v.image;
-        break;
-      default:
-        jj_la1[30] = jj_gen;
-        ;
-      }
-      jj_consume_token(LPAR);
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case INTEGER:
-      case ID:
-      case STRING:
-        ArgumentList();
-        break;
-      default:
-        jj_la1[31] = jj_gen;
-        ;
-      }
-      jj_consume_token(RPAR);
-    } catch (Throwable jjte000) {
-    if (jjtc000) {
-      jjtree.clearNodeScope(jjtn000);
-      jjtc000 = false;
-    } else {
-      jjtree.popNode();
-    }
-    if (jjte000 instanceof RuntimeException) {
-      {if (true) throw (RuntimeException)jjte000;}
-    }
-    if (jjte000 instanceof ParseException) {
-      {if (true) throw (ParseException)jjte000;}
-    }
-    {if (true) throw (Error)jjte000;}
-    } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
-    }
-  }
-
   static final public void ArgumentList() throws ParseException {
     Argument();
     label_5:
@@ -1037,7 +990,7 @@
         ;
         break;
       default:
-        jj_la1[32] = jj_gen;
+        jj_la1[30] = jj_gen;
         break label_5;
       }
       jj_consume_token(VIRG);
@@ -1071,7 +1024,7 @@
                     jjtn000.value= Integer.valueOf(t.image);
         break;
       default:
-        jj_la1[33] = jj_gen;
+        jj_la1[31] = jj_gen;
         jj_consume_token(-1);
         throw new ParseException();
       }
@@ -1133,7 +1086,7 @@
         jj_consume_token(SIZE);
         break;
       default:
-        jj_la1[34] = jj_gen;
+        jj_la1[32] = jj_gen;
         ;
       }
     } finally {
@@ -1153,7 +1106,7 @@
       t = jj_consume_token(INTEGER);
       break;
     default:
-      jj_la1[35] = jj_gen;
+      jj_la1[33] = jj_gen;
       jj_consume_token(-1);
       throw new ParseException();
     }
@@ -1199,30 +1152,29 @@
     finally { jj_save(1, xla); }
   }
 
-  static private boolean jj_3_1() {
-    if (jj_3R_6()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_7() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_3R_10()) jj_scanpos = xsp;
-    if (jj_scan_token(LPAR)) return true;
-    xsp = jj_scanpos;
-    if (jj_3R_11()) jj_scanpos = xsp;
-    if (jj_scan_token(RPAR)) return true;
-    return false;
-  }
-
   static private boolean jj_3R_23() {
     if (jj_scan_token(ID)) return true;
+    return false;
+  }
+
+  static private boolean jj_3_1() {
+    if (jj_3R_6()) return true;
     return false;
   }
 
   static private boolean jj_3R_22() {
     if (jj_scan_token(33)) return true;
     if (jj_scan_token(SIZE)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_21() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_scan_token(27)) {
+    jj_scanpos = xsp;
+    if (jj_scan_token(26)) return true;
+    }
     return false;
   }
 
@@ -1251,18 +1203,46 @@
     return false;
   }
 
+  static private boolean jj_3R_26() {
+    if (jj_scan_token(INTEGER)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_25() {
+    if (jj_scan_token(STRING)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_24() {
+    if (jj_scan_token(ID)) return true;
+    return false;
+  }
+
   static private boolean jj_3R_15() {
     if (jj_scan_token(31)) return true;
     return false;
   }
 
-  static private boolean jj_3R_21() {
+  static private boolean jj_3R_20() {
     Token xsp;
     xsp = jj_scanpos;
-    if (jj_scan_token(27)) {
+    if (jj_3R_24()) {
     jj_scanpos = xsp;
-    if (jj_scan_token(26)) return true;
+    if (jj_3R_25()) {
+    jj_scanpos = xsp;
+    if (jj_3R_26()) return true;
     }
+    }
+    return false;
+  }
+
+  static private boolean jj_3R_16() {
+    if (jj_3R_20()) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_11() {
+    if (jj_3R_16()) return true;
     return false;
   }
 
@@ -1286,6 +1266,28 @@
     return false;
   }
 
+  static private boolean jj_3R_12() {
+    if (jj_3R_17()) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_10() {
+    if (jj_scan_token(33)) return true;
+    if (jj_scan_token(ID)) return true;
+    return false;
+  }
+
+  static private boolean jj_3R_7() {
+    Token xsp;
+    xsp = jj_scanpos;
+    if (jj_3R_10()) jj_scanpos = xsp;
+    if (jj_scan_token(LPAR)) return true;
+    xsp = jj_scanpos;
+    if (jj_3R_11()) jj_scanpos = xsp;
+    if (jj_scan_token(RPAR)) return true;
+    return false;
+  }
+
   static private boolean jj_3R_8() {
     Token xsp;
     xsp = jj_scanpos;
@@ -1296,23 +1298,8 @@
     return false;
   }
 
-  static private boolean jj_3R_12() {
-    if (jj_3R_17()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_26() {
-    if (jj_scan_token(INTEGER)) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_25() {
-    if (jj_scan_token(STRING)) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_24() {
-    if (jj_scan_token(ID)) return true;
+  static private boolean jj_3_2() {
+    if (jj_3R_7()) return true;
     return false;
   }
 
@@ -1320,40 +1307,6 @@
     if (jj_3R_8()) return true;
     if (jj_scan_token(ASSIGN)) return true;
     if (jj_3R_9()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_20() {
-    Token xsp;
-    xsp = jj_scanpos;
-    if (jj_3R_24()) {
-    jj_scanpos = xsp;
-    if (jj_3R_25()) {
-    jj_scanpos = xsp;
-    if (jj_3R_26()) return true;
-    }
-    }
-    return false;
-  }
-
-  static private boolean jj_3_2() {
-    if (jj_3R_7()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_16() {
-    if (jj_3R_20()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_11() {
-    if (jj_3R_16()) return true;
-    return false;
-  }
-
-  static private boolean jj_3R_10() {
-    if (jj_scan_token(33)) return true;
-    if (jj_scan_token(ID)) return true;
     return false;
   }
 
@@ -1369,7 +1322,7 @@
   static private Token jj_scanpos, jj_lastpos;
   static private int jj_la;
   static private int jj_gen;
-  static final private int[] jj_la1 = new int[36];
+  static final private int[] jj_la1 = new int[34];
   static private int[] jj_la1_0;
   static private int[] jj_la1_1;
   static {
@@ -1377,10 +1330,10 @@
       jj_la1_init_1();
    }
    private static void jj_la1_init_0() {
-      jj_la1_0 = new int[] {0x8000000,0x800000,0x80000000,0x100,0x84000100,0x8000,0x8000000,0x80000000,0x8000000,0x8000000,0x80028000,0x20000,0x8003000,0x80000000,0x80000000,0x700,0x700,0x8c000100,0xc000000,0x100,0x80000000,0xc000000,0x0,0x80000000,0x80000,0x80000000,0x8003000,0x4000,0x0,0x4c000000,0x0,0x4c000000,0x80000,0x4c000000,0x0,0xc000000,};
+      jj_la1_0 = new int[] {0x8000000,0x800000,0x80000000,0x100,0x84000100,0x8000,0x8000000,0x80000000,0x8000000,0x8000000,0x80028000,0x20000,0x8003000,0x80000000,0x80000000,0x700,0x700,0x8c000100,0xc000000,0x100,0x80000000,0xc000000,0x0,0x80000000,0x80000,0x80000000,0x8003000,0x4000,0x0,0x4c000000,0x80000,0x4c000000,0x0,0xc000000,};
    }
    private static void jj_la1_init_1() {
-      jj_la1_1 = new int[] {0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x2,0x0,0x0,0x0,0x2,0x0,};
+      jj_la1_1 = new int[] {0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x2,0x0,};
    }
   static final private JJCalls[] jj_2_rtns = new JJCalls[2];
   static private boolean jj_rescan = false;
@@ -1404,7 +1357,7 @@
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 36; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 34; i++) jj_la1[i] = -1;
     for (int i = 0; i < jj_2_rtns.length; i++) jj_2_rtns[i] = new JJCalls();
   }
 
@@ -1420,7 +1373,7 @@
     jj_ntk = -1;
     jjtree.reset();
     jj_gen = 0;
-    for (int i = 0; i < 36; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 34; i++) jj_la1[i] = -1;
     for (int i = 0; i < jj_2_rtns.length; i++) jj_2_rtns[i] = new JJCalls();
   }
 
@@ -1438,7 +1391,7 @@
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 36; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 34; i++) jj_la1[i] = -1;
     for (int i = 0; i < jj_2_rtns.length; i++) jj_2_rtns[i] = new JJCalls();
   }
 
@@ -1450,7 +1403,7 @@
     jj_ntk = -1;
     jjtree.reset();
     jj_gen = 0;
-    for (int i = 0; i < 36; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 34; i++) jj_la1[i] = -1;
     for (int i = 0; i < jj_2_rtns.length; i++) jj_2_rtns[i] = new JJCalls();
   }
 
@@ -1467,7 +1420,7 @@
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 36; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 34; i++) jj_la1[i] = -1;
     for (int i = 0; i < jj_2_rtns.length; i++) jj_2_rtns[i] = new JJCalls();
   }
 
@@ -1478,7 +1431,7 @@
     jj_ntk = -1;
     jjtree.reset();
     jj_gen = 0;
-    for (int i = 0; i < 36; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 34; i++) jj_la1[i] = -1;
     for (int i = 0; i < jj_2_rtns.length; i++) jj_2_rtns[i] = new JJCalls();
   }
 
@@ -1595,7 +1548,7 @@
       la1tokens[jj_kind] = true;
       jj_kind = -1;
     }
-    for (int i = 0; i < 36; i++) {
+    for (int i = 0; i < 34; i++) {
       if (jj_la1[i] == jj_gen) {
         for (int j = 0; j < 32; j++) {
           if ((jj_la1_0[i] & (1<<j)) != 0) {

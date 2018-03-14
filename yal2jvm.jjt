@@ -1,6 +1,6 @@
 options {
- LOOKAHEAD=1;
- MULTI = true;
+	LOOKAHEAD=1;
+	MULTI = true;
 }
 
 PARSER_BEGIN(Yal2jvm)
@@ -12,55 +12,54 @@ PARSER_BEGIN(Yal2jvm)
 		FileInputStream input_file = new FileInputStream(args[0]);
 		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
-   //root.dump("");
-   }
-   public static void skip_to(int kind){
-     Token t;
-     do {
-       t=getNextToken();
-     } while(t.kind!=kind);
-   }
-	
+		root.dump("");
+	}
+	public static void skip_to(int kind){
+		Token t;
+		do {
+			t=getNextToken();
+		} while(t.kind!=kind);
+	}
 }
 PARSER_END(Yal2jvm)
 
 <DEFAULT> SKIP : {
-  " "
-  | "\t"
-  | "\n"
-  | "\r"
-  | <"//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")>
-  | <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
+	" "
+	| "\t"
+	| "\n"
+	| "\r"
+	| <"//" (~["\n","\r"])* ("\n" | "\r" | "\r\n")>
+	| <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
 }
 /* reserved words */
 <DEFAULT> TOKEN : {
-  <RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
-  | <ADDSUB_OP: "+" | "-">
-  | <ARITH_OP: "*" | "/" | "<<" | ">>" | ">>>">
-  | <BITWISE_OP: "&" | "|" | "^">
-  | <NOT_OP: "!">
-  | <WHILE: "while">
-  | <IF: "if">
-  | <ELSE: "else">
-  | <ASSIGN: "=">
-  | <ASPA: "\"">
-  | <LPAR: "(">
-  | <RPAR: ")">
-  | <VIRG: ",">
-  | <PVIRG: ";">
-  | <LCHAVETA: "{">
-  | <RCHAVETA: "}">
-  | <FUNCTION: "function">
-  | <MODULE: "module">
-  | <SIZE: "size">
+	<RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
+	| <ADDSUB_OP: "+" | "-">
+	| <ARITH_OP: "*" | "/" | "<<" | ">>" | ">>>">
+	| <BITWISE_OP: "&" | "|" | "^">
+	| <NOT_OP: "!">
+	| <WHILE: "while">
+	| <IF: "if">
+	| <ELSE: "else">
+	| <ASSIGN: "=">
+	| <ASPA: "\"">
+	| <LPAR: "(">
+	| <RPAR: ")">
+	| <VIRG: ",">
+	| <PVIRG: ";">
+	| <LCHAVETA: "{">
+	| <RCHAVETA: "}">
+	| <FUNCTION: "function">
+	| <MODULE: "module">
+	| <SIZE: "size">
 }
 
 <DEFAULT> TOKEN : {
-  <INTEGER: (<DIGIT>)+>
-  | <ID: <LETTER> (<LETTER> | <DIGIT>)*>
-  | <#LETTER: ["$","A"-"Z","_","a"-"z"]>
-  | <#DIGIT: ["0"-"9"]>
-  | <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
+	<INTEGER: (<DIGIT>)+>
+	| <ID: <LETTER> (<LETTER> | <DIGIT>)*>
+	| <#LETTER: ["$","A"-"Z","_","a"-"z"]>
+	| <#DIGIT: ["0"-"9"]>
+	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
 SimpleNode Module(): {Token t;} {
@@ -115,39 +114,40 @@ void Function(): {Token t, v;} {
     skip_to(RPAR);}
        ))
     )
-    <LCHAVETA> Stmtlst() <RCHAVETA>
+    <LCHAVETA> Stmtlst() try { <RCHAVETA> }catch (ParseException e){System.out.println(e.toString()); }
   } catch(ParseException e) {
     System.out.println(e.toString());
     skip_to(RCHAVETA);
   }
 }
 void Stmt() #void: {Token t;} {
-  try {
+  //try {
     (While()
     | If()
     |
-    (t = <ID>
-      (LOOKAHEAD(2) Assign_notID(t)
-      | (Call_notID(t)<PVIRG>)
-    )))
-  } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(PVIRG);
-  }
+    (t = <ID> { System.out.println("STMT"); }
+     ( LOOKAHEAD(2) Assign_notID(t) { System.out.println("aaa"); }
+      | (Call_notID(t){ System.out.println("call"); }<PVIRG>)
+    )
+    )
+  	)
 }
-void Assign() : {} {
-    Lhs() <ASSIGN> Rhs() <PVIRG>
-}
+//void Assign() : {} {
+//    Lhs() <ASSIGN> Rhs() <PVIRG>
+//}
 void Assign_notID(Token t) : {} {
-    Lhs_notID(t) <ASSIGN> Rhs() <PVIRG>
+  { System.out.println("LHS"); }
+    try { Lhs_notID(t) <ASSIGN> Rhs() <PVIRG> } catch(ParseException e) {System.out.println(e.toString());skip_to(PVIRG); }
 }
 void Lhs() : {Token t;} {
     t= <ID>  ((ArrayAccess_notID(t)
     | ScalarAccess_notID(t)))
 }
 void Lhs_notID(Token t) : {} {
-    ArrayAccess_notID(t)
+  { System.out.println("LHS"); }
+   (      ArrayAccess_notID(t)
     | ScalarAccess_notID(t)
+    )
 }
 void Rhs() : {Token t;} {
     (Term()
@@ -166,7 +166,6 @@ void Term() : {Token t;} {
     (<INTEGER> | (t=<ID>(LOOKAHEAD(2) Call_notID(t)|ArrayAccess_notID(t)|ScalarAccess_notID(t)))
     )
 }
-
 void ArrayAccess_notID(Token t) : {Token v;}  {
   {jjtThis.name= t.image;}
      "[" v=Index() "]"
@@ -175,6 +174,7 @@ void ArrayAccess_notID(Token t) : {Token v;}  {
 void ScalarAccess_notID(Token t) : {} {
   {jjtThis.name= t.image;}
   ( "." <SIZE> )?
+  { System.out.println("SCALAR"); }
 }
 void Exprtest() : {Token t;} {
 	try {
@@ -200,7 +200,12 @@ void ScalarElement(): {} {
   <ID>
 }
 void Stmtlst() #void : {} {
+    try {
  ( Stmt() )*
+   } catch(ParseException e) {
+    System.out.println(e.toString());
+    skip_to(PVIRG);
+  }
 }
 void While() : {} {
   try {
@@ -213,21 +218,32 @@ void While() : {} {
 void If() : {} {
   try {
     <IF> Exprtest() <LCHAVETA> Stmtlst() #If_statement <RCHAVETA> 
-    [<ELSE><LCHAVETA> Stmtlst() #Else_statement <RCHAVETA>]
+    (
+            <ELSE>
+            try { <LCHAVETA> } catch(ParseException e) {System.out.println(e.toString());}
+             Stmtlst() #Else_statement
+             try { <RCHAVETA> } catch(ParseException e) {System.out.println(e.toString());}
+    )?
   } catch(ParseException e) {
-    System.out.println();
+    System.out.println(e.toString());
     skip_to(RCHAVETA);
   }
 }
-void Call() : {Token t, v;} {
-  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR> try { (ArgumentList())? <RPAR> } catch(ParseException e) {
+//void Call() : {Token t, v;} {
+//  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR>
+//  try { (ArgumentList())? <RPAR> }
+//  catch(ParseException e) {
+//    System.out.println(e.toString());
+//    skip_to(RPAR);
+//  }
+//}
+void Call_notID(Token t) : {Token v;} {
+  {jjtThis.name= t.image;}
+  ( "." v=<ID>{jjtThis.method= v.image;} )? <LPAR> try { (ArgumentList())? <RPAR> }
+  catch(ParseException e) {
     System.out.println(e.toString());
     skip_to(RPAR);
   }
-}
-void Call_notID(Token t) : {Token v;} {
-  {jjtThis.name= t.image;}
-  ( "." v=<ID>{jjtThis.method= v.image;} )? <LPAR> (ArgumentList())? <RPAR>
 }
 void ArgumentList() #void : {} {
     Argument()(<VIRG> Argument())*
