@@ -62,6 +62,7 @@ PARSER_END(Yal2jvm)
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
+// Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
 SimpleNode Module(): {Token t;} {
   try {
     <MODULE> t=<ID> { jjtThis.name=t.image; } <LCHAVETA>
@@ -78,15 +79,25 @@ SimpleNode Module(): {Token t;} {
   {return jjtThis;}
 }
 
-void Declaration(): {SimpleNode sn;
+// Error: Skip to PVIRG.
+void Declaration():
+{
+  SimpleNode sn;
 	Token t,v;
-	int sign = 1;} {
-  sn = Elem() { jjtThis.name = sn.name; jjtThis.isArray = sn.isArray;}
-  (<ASSIGN>
-  	("[" t=ArraySize() "]" { jjtThis.value = t.image;}
-    | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
-    { jjtThis.value = sign*Integer.valueOf(t.image);} )?
-  <PVIRG>
+  int sign = 1;
+}
+{
+  try {
+    sn = Elem() { jjtThis.name = sn.name; jjtThis.isArray = sn.isArray;}
+    (<ASSIGN>
+  	  ("[" t=ArraySize() "]" { jjtThis.value = t.image;}
+      | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
+      { jjtThis.value = sign*Integer.valueOf(t.image);} )?
+    <PVIRG>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(PVIRG);
+  }
 }
 
 void Function(): {} {
