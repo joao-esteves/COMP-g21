@@ -62,15 +62,19 @@ PARSER_END(Yal2jvm)
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
-SimpleNode Module(): {} {
-  <MODULE> <ID> <LCHAVETA> (Declaration())* (Function())* <RCHAVETA>
+SimpleNode Module(): {Token t;} {
+  <MODULE> t=<ID> { jjtThis.name=t.image; } <LCHAVETA> (Declaration())* (Function())* <RCHAVETA>
   {return jjtThis;}
 }
 
-void Declaration(): {} {
-  Elem()
-  (<ASSIGN> ("[" ArraySize() "]"
-              | (<ADDSUB_OP>)? <INTEGER>))?
+void Declaration(): {SimpleNode sn;
+	Token t,v;
+	int sign = 1;} {
+  sn = Elem() { jjtThis.name = sn.name; jjtThis.isArray = sn.isArray;}
+  (<ASSIGN>
+  	("[" t=ArraySize() "]" { jjtThis.value = t.image;}
+    | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
+    { jjtThis.value = sign*Integer.valueOf(t.image);} )?
   <PVIRG>
 }
 
@@ -108,9 +112,11 @@ void Rhs(): {} {
   | "[" ArraySize() "]"
 }
 
-void ArraySize(): {} {
-  <ID> ScalarAccess()
-  | <INTEGER>
+Token ArraySize() #void : {Token t;} {
+  (
+    t=<ID> ScalarAccess()
+  | t=<INTEGER> )
+  { return t;}
 }
 
 void Term(): {} {
@@ -146,16 +152,20 @@ void ArrayAccess(): {} {
   "[" Index() "]"
 }
 
-void ScalarAccess(): {} {
-  ("." <SIZE>)?
+void ScalarAccess() #void: {} {
+  ("." <SIZE> )? #Size(>0)
 }
 
 void Index(): {} {
   <ID> | <INTEGER>
 }
 
-void Elem(): {} {
-  <ID> ("[" "]")? 
+SimpleNode Elem() #void: {Token t;
+	SimpleNode sn = new SimpleNode(0); } {
+	
+  t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
+  { return sn;
+  }
 }
 
 void AssignRhs(): {} {
