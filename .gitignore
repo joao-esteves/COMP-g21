@@ -42,3 +42,8 @@
 /ASTArgumentList.java
 /ASTIndex.java
 /ASTSize.java
+/ASTParameter.java
+/ASTBody.java
+/ASTCondition.java
+/ASTLeftSide.java
+/ASTRigthSide.java

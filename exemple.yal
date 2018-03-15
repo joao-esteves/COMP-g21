@@ -2,7 +2,7 @@ module program1 {
   data=[100]; // vector of 100 integers
   mx=-1; // attribute mx
   mn; // attribute mn
-  function det(d[]) {
+  function det(d[],a) {
     i=0;
     M=d.size-1; //d.size equivalent to d.length (Java)
     while(i<M) { // version not optimized!

@@ -96,15 +96,17 @@ void Function(): {} {
   <LCHAVETA> Stmtlst() <RCHAVETA>
 }
 
-void Varlist(): {} {
-  Elem() (<VIRG> Elem())*
+void Varlist() #Parameter: {SimpleNode sn;
+	int i = 0;} {
+ sn=Elem() { jjtThis.jjtAddChild(sn,i); i++;}
+  (<VIRG> sn=Elem(){ jjtThis.jjtAddChild(sn,i); i++;})* 
 }
 
-void Stmtlst(): {} {
+void Stmtlst() #Body: {} {
   (Stmt())*
 }
 
-void Stmt(): {} {
+void Stmt() #void : {} {
   While()
   | If()
   | (<ID> (AssignRhs()
@@ -114,13 +116,17 @@ void Stmt(): {} {
     <PVIRG>)
 }
 
-void Lhs(): {} {
-  ArrayAccess() | ScalarAccess()
+void Lhs(Token t) #LeftSide:{Token v;} {
+	(    v=ArrayAccess() { jjtThis.isArray = true; jjtThis.value = v;}
+    | ScalarAccess()
+	)
+	{ jjtThis.name = t.image;}
 }
 
-void Rhs(): {} {
-  Term() ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?
-  | "[" ArraySize() "]"
+void Rhs() #RigthSide: {Token t;} {
+  (    ( Term() ((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>) { jjtThis.op=t.image;} Term())?)
+    | ("[" t=ArraySize() "]" { jjtThis.isArray=true; jjtThis.op=t.image;})
+  )
 }
 
 Token ArraySize() #void : {Token t;} {
@@ -134,8 +140,8 @@ void Term(): {} {
   (<ADDSUB_OP>)? (<INTEGER> | <ID> (ArrayAccess() | CallOrScalarAccess())?)
 }
 
-void Exprtest(): {} {
-  <LPAR> <ID> Lhs() <RELA_OP> Rhs() <RPAR>
+void Exprtest() #Condition : {Token t,v;} {
+  <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;} Rhs() <RPAR>
 }
 
 void While(): {} {
@@ -159,20 +165,22 @@ void Argument(): {} {
   <ID> | <STRING> | <INTEGER>
 }
 
-void ArrayAccess(): {} {
-  "[" Index() "]"
+Token ArrayAccess() #void: {Token t;} {
+  "[" t=Index() "]"
+  { return t;}
 }
 
 void ScalarAccess() #void: {} {
   ("." <SIZE> )? #Size(>0)
 }
 
-void Index(): {} {
-  <ID> | <INTEGER>
+Token Index() #void: {Token t;} {
+  (    t=<ID> | t=<INTEGER>
+  ) { return t;}
 }
 
 SimpleNode Elem() #void: {Token t;
-	SimpleNode sn = new SimpleNode(0); } {
+	SimpleNode sn = new SimpleNode(15); } {
 	
   t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
   { return sn;
