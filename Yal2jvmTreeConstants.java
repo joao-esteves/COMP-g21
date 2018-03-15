@@ -4,49 +4,43 @@ public interface Yal2jvmTreeConstants
   public int JJTMODULE = 0;
   public int JJTDECLARATION = 1;
   public int JJTFUNCTION = 2;
-  public int JJTVARLIST = 3;
-  public int JJTSTMTLST = 4;
+  public int JJTPARAMETER = 3;
+  public int JJTBODY = 4;
   public int JJTSTMT = 5;
-  public int JJTLHS = 6;
-  public int JJTRHS = 7;
+  public int JJTLEFTSIDE = 6;
+  public int JJTRIGTHSIDE = 7;
   public int JJTVOID = 8;
   public int JJTTERM = 9;
-  public int JJTEXPRTEST = 10;
+  public int JJTCONDITION = 10;
   public int JJTWHILE = 11;
   public int JJTIF = 12;
-  public int JJTCALL = 13;
-  public int JJTARGUMENTLIST = 14;
-  public int JJTARGUMENT = 15;
-  public int JJTARRAYACCESS = 16;
-  public int JJTSIZE = 17;
-  public int JJTINDEX = 18;
-  public int JJTASSIGNRHS = 19;
-  public int JJTARRAYASSIGNRHS = 20;
-  public int JJTSIZEASSIGNRHS = 21;
-  public int JJTIDARGUMENTS = 22;
-  public int JJTCALLORSCALARACCESS = 23;
+  public int JJTARGUMENTLIST = 13;
+  public int JJTARGUMENT = 14;
+  public int JJTSIZE = 15;
+  public int JJTASSIGNRHS = 16;
+  public int JJTARRAYASSIGNRHS = 17;
+  public int JJTSIZEASSIGNRHS = 18;
+  public int JJTIDARGUMENTS = 19;
+  public int JJTCALLORSCALARACCESS = 20;
 
 
   public String[] jjtNodeName = {
     "Module",
     "Declaration",
     "Function",
-    "Varlist",
-    "Stmtlst",
+    "Parameter",
+    "Body",
     "Stmt",
-    "Lhs",
-    "Rhs",
+    "LeftSide",
+    "RigthSide",
     "void",
     "Term",
-    "Exprtest",
+    "Condition",
     "While",
     "If",
-    "Call",
     "ArgumentList",
     "Argument",
-    "ArrayAccess",
     "Size",
-    "Index",
     "AssignRhs",
     "ArrayAssignRhs",
     "SizeAssignRhs",
@@ -54,4 +48,4 @@ public interface Yal2jvmTreeConstants
     "CallOrScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=2a5dd23a618fd27092df639e916bf8c3 (do not edit this line) */
+/* JavaCC - OriginalChecksum=6beb605fa56b9982fb35fc6cd041d2e0 (do not edit this line) */
