@@ -100,16 +100,19 @@ void Declaration():
   }
 }
 
-void Function(): {} {
-  <FUNCTION> <ID>
-  (( ("[" "]")? <ASSIGN> <ID> <LPAR> (Varlist())? <RPAR>)
+void Function(): {Token t,v;
+	SimpleNode sn= new SimpleNode(JJTFUNCTION);} {
+  <FUNCTION> t=<ID>
+  (( ("[" "]" { sn.isArray= true; })? {sn.name = t.image;
+  jjtThis.jjtAddChild(sn,jjtThis.jjtGetNumChildren());} <ASSIGN> t=<ID> <LPAR> (Varlist())? <RPAR>)
     | (<LPAR> (Varlist())? <RPAR>))
+    { jjtThis.name= t.image; }
   <LCHAVETA> Stmtlst() <RCHAVETA>
 }
 
 void Varlist() #Parameter: {SimpleNode sn;
 	int i = 0;} {
- sn=Elem() { jjtThis.jjtAddChild(sn,i); i++;}
+  sn=Elem() { jjtThis.jjtAddChild(sn,i); i++;}
   (<VIRG> sn=Elem(){ jjtThis.jjtAddChild(sn,i); i++;})* 
 }
 
@@ -117,13 +120,13 @@ void Stmtlst() #Body: {} {
   (Stmt())*
 }
 
-void Stmt() #void : {} {
+void Stmt() #void : {Token t;} {
   While()
   | If()
-  | (<ID> (AssignRhs()
-          | ArrayAssignRhs()
+  | (t=<ID> (AssignRhs(t) 
+          | ArrayAssignRhs(t)
           | ArgumentList()
-          | ("." (SizeAssignRhs() | IdArguments())))
+          | ("." (SizeAssignRhs(t) | IdArguments())))
     <PVIRG>)
 }
 
@@ -164,9 +167,10 @@ void If(): {} {
   (<ELSE> <LCHAVETA> Stmtlst() <RCHAVETA>)?
 }
 
-void Call(): {} {
-  ("." <ID>)? ArgumentList()
-}
+//void Call(Token v): {Token t;} {
+//  { jjtThis.name = v.image;}
+//  ("." t=<ID> { jjtThis.method=t.image;})? ArgumentList()
+//}
 
 void ArgumentList(): {} {
   <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
@@ -191,23 +195,24 @@ Token Index() #void: {Token t;} {
 }
 
 SimpleNode Elem() #void: {Token t;
-	SimpleNode sn = new SimpleNode(15); } {
+	SimpleNode sn = new SimpleNode(JJTARGUMENT); } {
 	
   t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
   { return sn;
   }
 }
 
-void AssignRhs(): {} {
+void AssignRhs(Token t): {SimpleNode sn = new SimpleNode(JJTLEFTSIDE);} { //TODO
+	{ sn.name = t.image; jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());}
   <ASSIGN> Rhs()
 }
 
-void ArrayAssignRhs(): {} {
-  "[" Index() "]" AssignRhs()
+void ArrayAssignRhs(Token t): {} {
+  "[" Index() "]" AssignRhs(t)
 }
 
-void SizeAssignRhs(): {} {
-  <SIZE> AssignRhs()
+void SizeAssignRhs(Token t): {} {
+  <SIZE> AssignRhs(t)
 }
 
 void IdArguments(): {} {
