@@ -22,36 +22,45 @@
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
-      jj_consume_token(MODULE);
-      jj_consume_token(ID);
-      jj_consume_token(LCHAVETA);
-      label_1:
-      while (true) {
-        switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case ID:{
-          ;
-          break;
-          }
-        default:
-          jj_la1[0] = jj_gen;
-          break label_1;
-        }
-        Declaration();
+      try {
+        jj_consume_token(MODULE);
+        jj_consume_token(ID);
+        jj_consume_token(LCHAVETA);
+      } catch (ParseException e) {
+System.out.println(e);
+    skip_to(LCHAVETA);
       }
-      label_2:
-      while (true) {
-        switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case FUNCTION:{
-          ;
-          break;
+      try {
+        label_1:
+        while (true) {
+          switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+          case ID:{
+            ;
+            break;
+            }
+          default:
+            jj_la1[0] = jj_gen;
+            break label_1;
           }
-        default:
-          jj_la1[1] = jj_gen;
-          break label_2;
+          Declaration();
         }
-        Function();
+        label_2:
+        while (true) {
+          switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+          case FUNCTION:{
+            ;
+            break;
+            }
+          default:
+            jj_la1[1] = jj_gen;
+            break label_2;
+          }
+          Function();
+        }
+        jj_consume_token(RCHAVETA);
+      } catch (ParseException e) {
+System.out.println(e);
       }
-      jj_consume_token(RCHAVETA);
 jjtree.closeNodeScope(jjtn000, true);
     jjtc000 = false;
 {if ("" != null) return jjtn000;}

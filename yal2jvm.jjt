@@ -63,7 +63,19 @@ PARSER_END(Yal2jvm)
 }
 
 SimpleNode Module(): {} {
-  <MODULE> <ID> <LCHAVETA> (Declaration())* (Function())* <RCHAVETA>
+  try {
+    <MODULE> <ID> <LCHAVETA>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(LCHAVETA);
+  }
+
+  try {
+    (Declaration())* (Function())* <RCHAVETA>
+  } catch (ParseException e) {
+    System.out.println(e);
+  }
+  
   {return jjtThis;}
 }
 

@@ -73,12 +73,24 @@ SimpleNode Module(): {/*@bgen(jjtree) Module */
 /*@egen*/} {/*@bgen(jjtree) Module */
   try {
 /*@egen*/
-  <MODULE> <ID> <LCHAVETA> (Declaration())* (Function())* <RCHAVETA>/*@bgen(jjtree)*/
+  try {
+    <MODULE> <ID> <LCHAVETA>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(LCHAVETA);
+  }
+
+  try {
+    (Declaration())* (Function())* <RCHAVETA>
+  } catch (ParseException e) {
+    System.out.println(e);
+  }/*@bgen(jjtree)*/
   {
     jjtree.closeNodeScope(jjtn000, true);
     jjtc000 = false;
   }
 /*@egen*/
+  
   {return jjtn000;}/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
