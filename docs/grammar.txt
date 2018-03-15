@@ -1,0 +1,48 @@
+Module -> <MODULE> <ID> <LCHAV> Decl* Func* <RCHAV>
+Decl -> Elem (<ASSIGN>  ("[" ArraySize "]"
+						| <ADDSUB>? <INT>))? <PVIRG>
+Func -> <FUNC> <ID> (( ("[" "]")? <ASSIGN> <ID> <LPAR> Varlist? <RPAR>)
+						| (<LPAR> Varlist? <RPAR>))
+		<LCHAV> Stmtlst <RCHAV>
+Varlist -> Elem (<VIRG> Elem)*
+Stmtlst -> Stmt*
+Stmt -> While
+		| If
+		| (<ID> (AssignRhs
+				| ArrayAssignRhs
+				| ArgumentList
+				| ("." (SizeAssignRhs | IdArguments))) <PVIRG>)
+Lhs -> ArrayAccess | ScalarAccess
+Rhs -> (Term ((<ARITH> | <BITWISE> | <ADDSUB>) Term)? )
+	| "[" ArraySize "]"
+ArraySize -> <ID> ScalarAccess | <INT>
+Term -> <ADDSUB>? (<INT> | <ID> (ArrayAccess | CallOrScalarAccess)?)
+Exprtest -> <LPAR> <ID> Lhs <RELA_OP> Rhs <RPAR>
+While -> <WHILE> Exprtest <LCHAV> Stmtlst <RHCAV>
+If -> <IF> Exprtest <LCHAV> Stmtlst <RCHAV> (<ELSE> <LCHAV> Stmtlst <RCHAV>)?
+Call -> ("." <ID>)? ArgumentList
+ArgumentList -> <LPAR> (Argument (<VIRG> Argument)*)? <RPAR>
+Argument -> <ID> | <STRING> | <INTEGER>
+ArrayAccess -> "[" Index "]"
+ScalarAccess -> ("." <SIZE>)?
+Index -> <ID> | <INTEGER>
+
+NEW:
+Elem -> <ID> ("[" "]")? [thisArray = true se ultima parte existir)
+AssignRhs -> <ASSIGN> Rhs
+ArrayAssignRhs -> "[" Index "]" AssignRhs
+SizeAssignRhs -> <SIZE> AssignRhs
+IdArguments -> <ID> ArgumentList
+CallOrScalarAccess -> "." (<SIZE> | <ID> ArgumentList)
+						| ArgumentList
+
+CHANGED:
+Func
+Lhs
+ArrayAccess (removed ID)
+ScalarAccess (removed ID)
+Term
+Lhs (no ID)
+Assign (no ID)
+Call (no ID)
+Stmt
