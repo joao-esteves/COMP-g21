@@ -179,7 +179,7 @@ void ArrayAccess_notID(Token t) : {Token v;}  {
 
 void ScalarAccess_notID(Token t) #void: {} {
   
-  (( "." <SIZE> )?) #ScalarAccess_notID(>0)  {jjtThis.name= t.image;}
+  (( "." <SIZE> )?) {jjtThis.name= t.image;} #ScalarAccess_notID(>0)  
 }
 void Exprtest() : {Token t;} {
 	try {
