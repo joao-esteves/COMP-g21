@@ -80,7 +80,8 @@ SimpleNode Module(): {Token t;} {
   {return jjtThis;}
 }
 void Declaration(): {Token t, v, sign=null;} {
-  try {      t = <ID>
+  try {
+      t = <ID>
     {jjtThis.name= t.image;}
     (ArrayElement_notID() {jjtThis.isArray = true;}| ScalarElement_notID())
     (<ASSIGN>
@@ -132,9 +133,6 @@ void Stmt() #void: {Token t;} {
     )
   	)
 }
-//void Assign() : {} {
-//    Lhs() <ASSIGN> Rhs() <PVIRG>
-//}
 void Assign_notID(Token t) : {} {
   { System.out.println("LHS"); }
     try { Lhs_notID(t) <ASSIGN> Rhs() <PVIRG> } catch(ParseException e) {System.out.println(e.toString());skip_to(PVIRG); }
@@ -145,7 +143,7 @@ void Lhs() : {Token t;} {
     | ScalarAccess_notID(t)) #Scalar(0)
 }
 void Lhs_notID(Token t) : {} {
-
+    Variable()
     ((ArrayAccess_notID(t)
     | ScalarAccess_notID(t)) #Variable(0))
 
@@ -170,7 +168,7 @@ void Term() : {Token t;} {
 
 
 void Variable() : {Token t;} {
-	t {jjtThis.name= t.image;}
+	t=<ID> {jjtThis.name= t.image;}
 }
 
 void ArrayAccess_notID(Token t) : {Token v;}  {
