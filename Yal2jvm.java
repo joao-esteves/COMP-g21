@@ -88,6 +88,7 @@ if (jjtc000) {
     throw new Error("Missing return statement in function");
   }
 
+// Error: Skip to PVIRG.
   static final public void Declaration() throws ParseException {/*@bgen(jjtree) Declaration */
   ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
   boolean jjtc000 = true;
@@ -162,63 +163,79 @@ if (jjtc000) {
     }
   }
 
+/**
+ * Error:
+ * Misspelled function -> skip to ID
+ * Bad identifiers or equal -> skip to LPAR
+ * Bad RPAR -> skip
+ */
   static final public void Function() throws ParseException {/*@bgen(jjtree) Function */
   ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
-      jj_consume_token(FUNCTION);
-      jj_consume_token(ID);
-      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-      case ASSIGN:
-      case 31:{
-        switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case 31:{
-          jj_consume_token(31);
-          jj_consume_token(32);
-          break;
-          }
-        default:
-          jj_la1[5] = jj_gen;
-          ;
-        }
-        jj_consume_token(ASSIGN);
+      try {
+        jj_consume_token(FUNCTION);
         jj_consume_token(ID);
-        jj_consume_token(LPAR);
         switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case ID:{
-          Varlist();
+        case ASSIGN:
+        case 31:{
+          switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+          case 31:{
+            jj_consume_token(31);
+            jj_consume_token(32);
+            break;
+            }
+          default:
+            jj_la1[5] = jj_gen;
+            ;
+          }
+          jj_consume_token(ASSIGN);
+          jj_consume_token(ID);
+          jj_consume_token(LPAR);
+          switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+          case ID:{
+            Varlist();
+            break;
+            }
+          default:
+            jj_la1[6] = jj_gen;
+            ;
+          }
+          jj_consume_token(RPAR);
+          break;
+          }
+        case LPAR:{
+          jj_consume_token(LPAR);
+          switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+          case ID:{
+            Varlist();
+            break;
+            }
+          default:
+            jj_la1[7] = jj_gen;
+            ;
+          }
+          jj_consume_token(RPAR);
           break;
           }
         default:
-          jj_la1[6] = jj_gen;
-          ;
+          jj_la1[8] = jj_gen;
+          jj_consume_token(-1);
+          throw new ParseException();
         }
-        jj_consume_token(RPAR);
-        break;
-        }
-      case LPAR:{
-        jj_consume_token(LPAR);
-        switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case ID:{
-          Varlist();
-          break;
-          }
-        default:
-          jj_la1[7] = jj_gen;
-          ;
-        }
-        jj_consume_token(RPAR);
-        break;
-        }
-      default:
-        jj_la1[8] = jj_gen;
-        jj_consume_token(-1);
-        throw new ParseException();
+        jj_consume_token(LCHAVETA);
+      } catch (ParseException e) {
+System.out.println(e);
+    skip_to(LCHAVETA);
       }
-      jj_consume_token(LCHAVETA);
-      Stmtlst();
-      jj_consume_token(RCHAVETA);
+      try {
+        Stmtlst();
+        jj_consume_token(RCHAVETA);
+      } catch (ParseException e) {
+System.out.println(e);
+    skip_to(RCHAVETA);
+      }
     } catch (Throwable jjte000) {
 if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -322,10 +339,11 @@ if (jjtc000) {
     }
   }
 
+// Error: If errors in statements that aren't IF or WHILE, skip to next PVIRG.
   static final public void Stmt() throws ParseException {/*@bgen(jjtree) Stmt */
-  ASTStmt jjtn000 = new ASTStmt(JJTSTMT);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
+              ASTStmt jjtn000 = new ASTStmt(JJTSTMT);
+              boolean jjtc000 = true;
+              jjtree.openNodeScope(jjtn000);Token t = new Token();
     try {
       switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
       case WHILE:{
@@ -337,44 +355,51 @@ if (jjtc000) {
         break;
         }
       case ID:{
-        jj_consume_token(ID);
-        switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case ASSIGN:{
-          AssignRhs();
-          break;
-          }
-        case 31:{
-          ArrayAssignRhs();
-          break;
-          }
-        case LPAR:{
-          ArgumentList();
-          break;
-          }
-        case 33:{
-          jj_consume_token(33);
+        try {
+          jj_consume_token(ID);
           switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-          case SIZE:{
-            SizeAssignRhs();
+          case ASSIGN:{
+            AssignRhs();
             break;
             }
-          case ID:{
-            IdArguments();
+          case 31:{
+            ArrayAssignRhs();
+            break;
+            }
+          case LPAR:{
+            ArgumentList();
+            break;
+            }
+          case 33:{
+            jj_consume_token(33);
+            switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+            case SIZE:{
+              SizeAssignRhs();
+              break;
+              }
+            case ID:{
+              IdArguments();
+              break;
+              }
+            default:
+              jj_la1[11] = jj_gen;
+              jj_consume_token(-1);
+              throw new ParseException();
+            }
             break;
             }
           default:
-            jj_la1[11] = jj_gen;
+            jj_la1[12] = jj_gen;
             jj_consume_token(-1);
             throw new ParseException();
           }
-          break;
-          }
-        default:
-          jj_la1[12] = jj_gen;
-          jj_consume_token(-1);
-          throw new ParseException();
+          t = jj_consume_token(PVIRG);
+        } catch (ParseException e) {
+System.out.println(e);
+    if (t.kind != PVIRG) {
+      skip_to(PVIRG);
+    }
         }
-        jj_consume_token(PVIRG);
         break;
         }
       default:

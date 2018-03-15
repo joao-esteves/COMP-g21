@@ -114,6 +114,7 @@ SimpleNode Module(): {/*@bgen(jjtree) Module */
 /*@egen*/
 }
 
+// Error: Skip to PVIRG.
 void Declaration():
 {/*@bgen(jjtree) Declaration */
   ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
@@ -160,6 +161,12 @@ void Declaration():
 /*@egen*/
 }
 
+/**
+ * Error:
+ * Misspelled function -> skip to ID
+ * Bad identifiers or equal -> skip to LPAR
+ * Bad RPAR -> skip
+ */
 void Function(): {/*@bgen(jjtree) Function */
   ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
@@ -167,10 +174,21 @@ void Function(): {/*@bgen(jjtree) Function */
 /*@egen*/} {/*@bgen(jjtree) Function */
   try {
 /*@egen*/
-  <FUNCTION> <ID>
-  (( ("[" "]")? <ASSIGN> <ID> <LPAR> (Varlist())? <RPAR>)
-    | (<LPAR> (Varlist())? <RPAR>))
-  <LCHAVETA> Stmtlst() <RCHAVETA>/*@bgen(jjtree)*/
+  try {
+    <FUNCTION> <ID>
+    (( ("[" "]")? <ASSIGN> <ID> <LPAR> (Varlist())? <RPAR>)
+      | (<LPAR> (Varlist())? <RPAR>))
+    <LCHAVETA>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(LCHAVETA);
+  }
+  try {
+    Stmtlst() <RCHAVETA>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(RCHAVETA);
+  }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -253,20 +271,28 @@ void Stmtlst(): {/*@bgen(jjtree) Stmtlst */
 /*@egen*/
 }
 
+// Error: If errors in statements that aren't IF or WHILE, skip to next PVIRG.
 void Stmt(): {/*@bgen(jjtree) Stmt */
-  ASTStmt jjtn000 = new ASTStmt(JJTSTMT);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) Stmt */
+              ASTStmt jjtn000 = new ASTStmt(JJTSTMT);
+              boolean jjtc000 = true;
+              jjtree.openNodeScope(jjtn000);
+/*@egen*/Token t = new Token();} {/*@bgen(jjtree) Stmt */
   try {
 /*@egen*/
   While()
   | If()
-  | (<ID> (AssignRhs()
+  | try {
+    (<ID> (AssignRhs()
           | ArrayAssignRhs()
           | ArgumentList()
           | ("." (SizeAssignRhs() | IdArguments())))
-    <PVIRG>)/*@bgen(jjtree)*/
+    t=<PVIRG>)
+  } catch (ParseException e) {
+    System.out.println(e);
+    if (t.kind != PVIRG) {
+      skip_to(PVIRG);
+    }
+  }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);

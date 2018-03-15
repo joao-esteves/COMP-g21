@@ -6,7 +6,7 @@ module program1 {
     i=0;
     M=d.size-1; //d.size equivalent to d.length (Java)
     while(i<M) { // version not optimized!
-      a=d[i]; i=i+1; b=d[i];
+      a=d[i]; i=1i+1; b=d[i];
       mx= library1.max(a,b);
       mn= library1.min(a,b);
     }
