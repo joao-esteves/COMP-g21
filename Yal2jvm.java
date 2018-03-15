@@ -16,6 +16,7 @@
                 } while(t.kind!=kind);
         }
 
+// Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
   static final public SimpleNode Module() throws ParseException {
                       /*@bgen(jjtree) Module */
                       ASTModule jjtn000 = new ASTModule(JJTMODULE);
@@ -85,51 +86,57 @@
     throw new Error("Missing return statement in function");
   }
 
+// Error: Skip to PVIRG.
   static final public void Declaration() throws ParseException {
-                     /*@bgen(jjtree) Declaration */
-                     ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
-                     boolean jjtc000 = true;
-                     jjtree.openNodeScope(jjtn000);SimpleNode sn;
+ /*@bgen(jjtree) Declaration */
+  ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);SimpleNode sn;
         Token t,v;
-        int sign = 1;
+  int sign = 1;
     try {
-      sn = Elem();
-                jjtn000.name = sn.name; jjtn000.isArray = sn.isArray;
-      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case ASSIGN:
-        jj_consume_token(ASSIGN);
+      try {
+        sn = Elem();
+                  jjtn000.name = sn.name; jjtn000.isArray = sn.isArray;
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-        case 31:
-          jj_consume_token(31);
-          t = ArraySize();
-          jj_consume_token(32);
-                                 jjtn000.value = t.image;
-          break;
-        case ADDSUB_OP:
-        case INTEGER:
+        case ASSIGN:
+          jj_consume_token(ASSIGN);
           switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+          case 31:
+            jj_consume_token(31);
+            t = ArraySize();
+            jj_consume_token(32);
+                                   jjtn000.value = t.image;
+            break;
           case ADDSUB_OP:
-            v = jj_consume_token(ADDSUB_OP);
-                       if(v.image.equals("-")) sign = -1;
+          case INTEGER:
+            switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+            case ADDSUB_OP:
+              v = jj_consume_token(ADDSUB_OP);
+                         if(v.image.equals("-")) sign = -1;
+              break;
+            default:
+              jj_la1[2] = jj_gen;
+              ;
+            }
+            t = jj_consume_token(INTEGER);
             break;
           default:
-            jj_la1[2] = jj_gen;
-            ;
+            jj_la1[3] = jj_gen;
+            jj_consume_token(-1);
+            throw new ParseException();
           }
-          t = jj_consume_token(INTEGER);
+        jjtn000.value = sign*Integer.valueOf(t.image);
           break;
         default:
-          jj_la1[3] = jj_gen;
-          jj_consume_token(-1);
-          throw new ParseException();
+          jj_la1[4] = jj_gen;
+          ;
         }
-      jjtn000.value = sign*Integer.valueOf(t.image);
-        break;
-      default:
-        jj_la1[4] = jj_gen;
-        ;
+        jj_consume_token(PVIRG);
+      } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(PVIRG);
       }
-      jj_consume_token(PVIRG);
     } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);

@@ -66,6 +66,7 @@ PARSER_END(Yal2jvm)
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
+// Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
 SimpleNode Module(): {/*@bgen(jjtree) Module */
                       ASTModule jjtn000 = new ASTModule(JJTMODULE);
                       boolean jjtc000 = true;
@@ -113,21 +114,31 @@ SimpleNode Module(): {/*@bgen(jjtree) Module */
 /*@egen*/
 }
 
-void Declaration(): {/*@bgen(jjtree) Declaration */
-                     ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
-                     boolean jjtc000 = true;
-                     jjtree.openNodeScope(jjtn000);
-/*@egen*/SimpleNode sn;
+// Error: Skip to PVIRG.
+void Declaration():
+{/*@bgen(jjtree) Declaration */
+  ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);
+/*@egen*/
+  SimpleNode sn;
 	Token t,v;
-	int sign = 1;} {/*@bgen(jjtree) Declaration */
+  int sign = 1;
+}
+{/*@bgen(jjtree) Declaration */
   try {
 /*@egen*/
-  sn = Elem() { jjtn000.name = sn.name; jjtn000.isArray = sn.isArray;}
-  (<ASSIGN>
-  	("[" t=ArraySize() "]" { jjtn000.value = t.image;}
-    | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
-    { jjtn000.value = sign*Integer.valueOf(t.image);} )?
-  <PVIRG>/*@bgen(jjtree)*/
+  try {
+    sn = Elem() { jjtn000.name = sn.name; jjtn000.isArray = sn.isArray;}
+    (<ASSIGN>
+  	  ("[" t=ArraySize() "]" { jjtn000.value = t.image;}
+      | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
+      { jjtn000.value = sign*Integer.valueOf(t.image);} )?
+    <PVIRG>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(PVIRG);
+  }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
