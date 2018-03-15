@@ -100,6 +100,12 @@ void Declaration():
   }
 }
 
+/**
+ * Error:
+ * Misspelled function -> skip to ID
+ * Bad identifiers or equal -> skip to LPAR
+ * Bad RPAR -> skip
+ */
 void Function(): {} {
   <FUNCTION> <ID>
   (( ("[" "]")? <ASSIGN> <ID> <LPAR> (Varlist())? <RPAR>)
