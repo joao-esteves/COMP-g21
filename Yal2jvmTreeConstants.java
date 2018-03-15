@@ -4,58 +4,56 @@ public interface Yal2jvmTreeConstants
   public int JJTMODULE = 0;
   public int JJTDECLARATION = 1;
   public int JJTFUNCTION = 2;
-  public int JJTVOID = 3;
-  public int JJTASSIGN_NOTID = 4;
-  public int JJTLHS = 5;
-  public int JJTSCALAR = 6;
-  public int JJTLHS_NOTID = 7;
-  public int JJTVARIABLE = 8;
-  public int JJTRHS = 9;
-  public int JJTARRAYSIZE = 10;
-  public int JJTTERM = 11;
-  public int JJTARRAYACCESS_NOTID = 12;
-  public int JJTSCALARACCESS_NOTID = 13;
-  public int JJTEXPRTEST = 14;
-  public int JJTVARLIST = 15;
-  public int JJTSCALARELEMENT = 16;
-  public int JJTWHILE = 17;
-  public int JJTIF = 18;
-  public int JJTIF_STATEMENT = 19;
-  public int JJTELSE_STATEMENT = 20;
-  public int JJTCALL_NOTID = 21;
-  public int JJTARGUMENT = 22;
-  public int JJTARRAYACCESS = 23;
-  public int JJTSCALARACCESS = 24;
-  public int JJTERROR_SKIP_TO = 25;
+  public int JJTVARLIST = 3;
+  public int JJTSTMTLST = 4;
+  public int JJTSTMT = 5;
+  public int JJTLHS = 6;
+  public int JJTRHS = 7;
+  public int JJTARRAYSIZE = 8;
+  public int JJTTERM = 9;
+  public int JJTEXPRTEST = 10;
+  public int JJTWHILE = 11;
+  public int JJTIF = 12;
+  public int JJTCALL = 13;
+  public int JJTARGUMENTLIST = 14;
+  public int JJTARGUMENT = 15;
+  public int JJTARRAYACCESS = 16;
+  public int JJTSCALARACCESS = 17;
+  public int JJTINDEX = 18;
+  public int JJTELEM = 19;
+  public int JJTASSIGNRHS = 20;
+  public int JJTARRAYASSIGNRHS = 21;
+  public int JJTSIZEASSIGNRHS = 22;
+  public int JJTIDARGUMENTS = 23;
+  public int JJTCALLORSCALARACCESS = 24;
 
 
   public String[] jjtNodeName = {
     "Module",
     "Declaration",
     "Function",
-    "void",
-    "Assign_notID",
+    "Varlist",
+    "Stmtlst",
+    "Stmt",
     "Lhs",
-    "Scalar",
-    "Lhs_notID",
-    "Variable",
     "Rhs",
     "ArraySize",
     "Term",
-    "ArrayAccess_notID",
-    "ScalarAccess_notID",
     "Exprtest",
-    "Varlist",
-    "ScalarElement",
     "While",
     "If",
-    "If_statement",
-    "Else_statement",
-    "Call_notID",
+    "Call",
+    "ArgumentList",
     "Argument",
     "ArrayAccess",
     "ScalarAccess",
-    "error_skip_to",
+    "Index",
+    "Elem",
+    "AssignRhs",
+    "ArrayAssignRhs",
+    "SizeAssignRhs",
+    "IdArguments",
+    "CallOrScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=8c9506a9943ad63e6442befb61f1ef63 (do not edit this line) */
+/* JavaCC - OriginalChecksum=a3cff3ddee970ea3df706e8609197b7b (do not edit this line) */

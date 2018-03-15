@@ -62,7 +62,124 @@ PARSER_END(Yal2jvm)
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
-SimpleNode Module(): {Token t;} {
+SimpleNode Module(): {} {
+  <MODULE> <ID> <LCHAVETA> (Declaration())* (Function())* <RCHAVETA>
+  {return jjtThis;}
+}
+
+void Declaration(): {} {
+  Elem()
+  (<ASSIGN> ("[" ArraySize() "]"
+              | (<ADDSUB_OP>)? <INTEGER>))?
+  <PVIRG>
+}
+
+void Function(): {} {
+  <FUNCTION> <ID>
+  (( ("[" "]")? <ASSIGN> <ID> <LPAR> (Varlist())? <RPAR>)
+    | (<LPAR> (Varlist())? <RPAR>))
+  <LCHAVETA> Stmtlst() <RCHAVETA>
+}
+
+void Varlist(): {} {
+  Elem() (<VIRG> Elem())*
+}
+
+void Stmtlst(): {} {
+  (Stmt())*
+}
+
+void Stmt(): {} {
+  While()
+  | If()
+  | (<ID> (AssignRhs()
+          | ArrayAssignRhs()
+          | ArgumentList()
+          | ("." (SizeAssignRhs() | IdArguments())))
+    <PVIRG>)
+}
+
+void Lhs(): {} {
+  ArrayAccess() | ScalarAccess()
+}
+
+void Rhs(): {} {
+  Term() ((<ARITH_OP> | <BITWISE_OP> | <ADDSUB_OP>) Term())?
+  | "[" ArraySize() "]"
+}
+
+void ArraySize(): {} {
+  <ID> ScalarAccess()
+  | <INTEGER>
+}
+
+void Term(): {} {
+  (<ADDSUB_OP>)? (<INTEGER> | <ID> (ArrayAccess() | CallOrScalarAccess())?)
+}
+
+void Exprtest(): {} {
+  <LPAR> <ID> Lhs() <RELA_OP> Rhs() <RPAR>
+}
+
+void While(): {} {
+  <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
+}
+
+void If(): {} {
+  <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
+  (<ELSE> <LCHAVETA> Stmtlst() <RCHAVETA>)?
+}
+
+void Call(): {} {
+  ("." <ID>)? ArgumentList()
+}
+
+void ArgumentList(): {} {
+  <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
+}
+
+void Argument(): {} {
+  <ID> | <STRING> | <INTEGER>
+}
+
+void ArrayAccess(): {} {
+  "[" Index() "]"
+}
+
+void ScalarAccess(): {} {
+  ("." <SIZE>)?
+}
+
+void Index(): {} {
+  <ID> | <INTEGER>
+}
+
+void Elem(): {} {
+  <ID> ("[" "]")? 
+}
+
+void AssignRhs(): {} {
+  <ASSIGN> Rhs()
+}
+
+void ArrayAssignRhs(): {} {
+  "[" Index() "]" AssignRhs()
+}
+
+void SizeAssignRhs(): {} {
+  <SIZE> AssignRhs()
+}
+
+void IdArguments(): {} {
+  <ID> ArgumentList()
+}
+
+void CallOrScalarAccess(): {} {
+  "." (<SIZE> | <ID> ArgumentList())
+  | ArgumentList()
+}
+
+/* SimpleNode Module(): {Token t;} {
   try {
    <MODULE>
    t = <ID>
@@ -284,3 +401,4 @@ void error_skip_to(int kind) : { } { {
     t = getNextToken();
   } while (t.kind != kind);
 } }
+ */
