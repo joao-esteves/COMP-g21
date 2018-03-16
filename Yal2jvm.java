@@ -84,9 +84,10 @@
           Function();
         }
         jj_consume_token(RCHAVETA);
+        jj_consume_token(0);
       } catch (ParseException e) {
           printErrorLocation(e);
-          System.out.println("Invalid module element");
+          System.out.println("\u005ctInvalid module element.");
           printExpectingTokens(e);
       }
     jjtree.closeNodeScope(jjtn000, true);
@@ -267,7 +268,6 @@
       } catch (ParseException e) {
           printErrorLocation(e);
           System.out.format("\u005ctError in body of function \u005c"%s\u005c".\u005cn", t.image);
-          System.out.println(e);
           printExpectingTokens(e);
           skip_to(RCHAVETA);
       }

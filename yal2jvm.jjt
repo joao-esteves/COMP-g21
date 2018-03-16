@@ -98,10 +98,10 @@ SimpleNode Module(): {Token t;} {
   }
 
   try {
-    (Declaration())* (Function())* <RCHAVETA>
+    (Declaration())* (Function())* <RCHAVETA><EOF>
   } catch (ParseException e) {
 	  printErrorLocation(e);
-	  System.out.println("Invalid module element");
+	  System.out.println("\tInvalid module element.");
 	  printExpectingTokens(e);
   }
   {return jjtThis;}
@@ -167,7 +167,6 @@ void Function():
   } catch (ParseException e) {
 	  printErrorLocation(e);
 	  System.out.format("\tError in body of function \"%s\".\n", t.image);
-	  System.out.println(e);
 	  printExpectingTokens(e);
 	  skip_to(RCHAVETA);
   }
