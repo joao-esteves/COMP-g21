@@ -17,6 +17,8 @@ module program1 {
     io.println("min: ",mn);
   }
   function testeIf() {
-    if(i>3){i=0;}
+    if(i>3){i.size=1+-library1.max(a,b);}
+    nomeFuncao(tetste);
+    no.methi(c);
   }
 }
