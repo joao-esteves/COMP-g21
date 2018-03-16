@@ -4,26 +4,28 @@ public interface Yal2jvmTreeConstants
   public int JJTMODULE = 0;
   public int JJTDECLARATION = 1;
   public int JJTFUNCTION = 2;
-  public int JJTPARAMETER = 3;
-  public int JJTBODY = 4;
-  public int JJTVOID = 5;
-  public int JJTLEFTSIDE = 6;
-  public int JJTRIGHTSIDE = 7;
-  public int JJTTERM = 8;
-  public int JJTSIZE = 9;
-  public int JJTCONDITION = 10;
-  public int JJTWHILE = 11;
-  public int JJTIF = 12;
-  public int JJTCALL = 13;
-  public int JJTARGUMENT = 14;
-  public int JJTASSIGN = 15;
-  public int JJTTESTE = 16;
+  public int JJTRETURN = 3;
+  public int JJTPARAMETER = 4;
+  public int JJTBODY = 5;
+  public int JJTVOID = 6;
+  public int JJTLEFTSIDE = 7;
+  public int JJTRIGHTSIDE = 8;
+  public int JJTTERM = 9;
+  public int JJTSIZE = 10;
+  public int JJTCONDITION = 11;
+  public int JJTWHILE = 12;
+  public int JJTIF = 13;
+  public int JJTCALL = 14;
+  public int JJTARGUMENT = 15;
+  public int JJTASSIGN = 16;
+  public int JJTTESTE = 17;
 
 
   public String[] jjtNodeName = {
     "Module",
     "Declaration",
     "Function",
+    "Return",
     "Parameter",
     "Body",
     "void",
@@ -40,4 +42,4 @@ public interface Yal2jvmTreeConstants
     "Teste",
   };
 }
-/* JavaCC - OriginalChecksum=6f5249bd23f33ce20a640f7d26c2d40f (do not edit this line) */
+/* JavaCC - OriginalChecksum=fdf3efc8ad2fcd7c2bd2838b0201e2eb (do not edit this line) */

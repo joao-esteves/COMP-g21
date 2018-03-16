@@ -169,7 +169,7 @@
   ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);Token t,v;
-        SimpleNode sn = new SimpleNode(JJTFUNCTION);
+        SimpleNode sn = new SimpleNode(JJTRETURN);
     try {
       try {
         jj_consume_token(FUNCTION);
@@ -188,7 +188,7 @@
             ;
           }
                                          sn.name = t.image;
-          jjtn000.jjtAddChild(sn,jjtn000.jjtGetNumChildren());
+     jjtree.pushNode(sn);
           jj_consume_token(ASSIGN);
           t = jj_consume_token(ID);
           jj_consume_token(LPAR);
@@ -225,12 +225,35 @@
     System.out.println(e);
     skip_to(LCHAVETA);
       }
+    ASTReturn jjtn001 = new ASTReturn(JJTRETURN);
+    boolean jjtc001 = true;
+    jjtree.openNodeScope(jjtn001);
       try {
-        Stmtlst();
-        jj_consume_token(RCHAVETA);
-      } catch (ParseException e) {
+        try {
+          Stmtlst();
+          jj_consume_token(RCHAVETA);
+        } catch (ParseException e) {
     System.out.println(e);
     skip_to(RCHAVETA);
+        }
+      } catch (Throwable jjte001) {
+    if (jjtc001) {
+      jjtree.clearNodeScope(jjtn001);
+      jjtc001 = false;
+    } else {
+      jjtree.popNode();
+    }
+    if (jjte001 instanceof RuntimeException) {
+      {if (true) throw (RuntimeException)jjte001;}
+    }
+    if (jjte001 instanceof ParseException) {
+      {if (true) throw (ParseException)jjte001;}
+    }
+    {if (true) throw (Error)jjte001;}
+      } finally {
+    if (jjtc001) {
+      jjtree.closeNodeScope(jjtn001,  false);
+    }
       }
     } catch (Throwable jjte000) {
     if (jjtc000) {
@@ -387,8 +410,7 @@
           jj_consume_token(-1);
           throw new ParseException();
         }
-        //TODO: Estes...
-            t = jj_consume_token(PVIRG);
+        t = jj_consume_token(PVIRG);
       } catch (ParseException e) {
     System.out.println(e);
     if (t.kind != PVIRG) { // if happened before PVIRG
@@ -444,7 +466,7 @@
 
   static final public ASTRigthSide Rhs() throws ParseException {
                             Token t;
-        ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE); //TODO constante
+        ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE);
         SimpleNode term;
     ASTRightside jjtn001 = new ASTRightside(JJTRIGHTSIDE);
     boolean jjtc001 = true;

@@ -174,29 +174,58 @@ void Function():
   jjtree.openNodeScope(jjtn000);
 /*@egen*/
   Token t,v;
-	SimpleNode sn = new SimpleNode(JJTFUNCTION);
+	SimpleNode sn = new SimpleNode(JJTRETURN);
 }
 {/*@bgen(jjtree) Function */
   try {
 /*@egen*/
   try {
     <FUNCTION> t=<ID>
-    (( ("[" "]" { sn.isArray= true; })? {sn.name = t.image;
-          jjtn000.jjtAddChild(sn,jjtn000.jjtGetNumChildren());}
+    (( ("[" "]" { sn.isArray= true; })? {sn.name = t.image;}
+    {jjtree.pushNode(sn);}
           <ASSIGN> t=<ID> <LPAR> (Varlist())? <RPAR>)
       | (<LPAR> (Varlist())? <RPAR>))
       { jjtn000.name= t.image; }
     <LCHAVETA>
+    
   } catch (ParseException e) {
     System.out.println(e);
     skip_to(LCHAVETA);
+  }/*@bgen(jjtree) #Return( false) */
+  {
+    ASTReturn jjtn001 = new ASTReturn(JJTRETURN);
+    boolean jjtc001 = true;
+    jjtree.openNodeScope(jjtn001);
   }
+  try {
+/*@egen*/
   try {
     Stmtlst() <RCHAVETA>
   } catch (ParseException e) {
     System.out.println(e);
     skip_to(RCHAVETA);
   }/*@bgen(jjtree)*/
+  } catch (Throwable jjte001) {
+    if (jjtc001) {
+      jjtree.clearNodeScope(jjtn001);
+      jjtc001 = false;
+    } else {
+      jjtree.popNode();
+    }
+    if (jjte001 instanceof RuntimeException) {
+      throw (RuntimeException)jjte001;
+    }
+    if (jjte001 instanceof ParseException) {
+      throw (ParseException)jjte001;
+    }
+    throw (Error)jjte001;
+  } finally {
+    if (jjtc001) {
+      jjtree.closeNodeScope(jjtn001,  false);
+    }
+  }
+/*@egen*/
+                 /*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -297,7 +326,7 @@ void Stmt()      :
     (v=<ID> { sn.name= v.image; } (AssignRhs(sn)
           | ArrayAssignRhs(sn)
           |  (ArgumentList(call)  { call.name=v.image; jjtree.pushNode(call); } )
-          | ("." (SizeAssignRhs(sn) | IdArguments(v)))) //TODO: Estes...
+          | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
     System.out.println(e);
@@ -347,7 +376,7 @@ void Lhs(Token t)          : {/*@bgen(jjtree) LeftSide */
 }
 
 ASTRigthSide Rhs()       : {Token t;
-	ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE); //TODO constante
+	ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE); 
 	SimpleNode term;} {/*@bgen(jjtree) #Rightside( false) */
   {
     ASTRightside jjtn001 = new ASTRightside(JJTRIGHTSIDE);
@@ -660,7 +689,7 @@ void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
                                          jjtree.openNodeScope(jjtn000);
 /*@egen*/SimpleNode rhs;} {/*@bgen(jjtree) Assign */
   try {
-/*@egen*/ //TODO
+/*@egen*/
 	
   <ASSIGN> rhs=Rhs()/*@bgen(jjtree)*/
    {
