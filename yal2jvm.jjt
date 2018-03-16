@@ -149,6 +149,7 @@ void Stmt() #void:
   Token v;
   SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
   //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
+  ASTCall call = new ASTCall(JJTCALL);
 }
 {
   While()
@@ -156,9 +157,7 @@ void Stmt() #void:
   | try {
     (v=<ID> { sn.name= v.image; } (AssignRhs(sn)
           | ArrayAssignRhs(sn)
-          |  ArgumentList()  { jjtThis.name=v.image;
-          			//jjtThis.jjtAddChild(args, jjtThis.jjtGetNumChildren());
-          			 } #Call
+          |  (ArgumentList(call)  { call.name=v.image; jjtree.pushNode(call); } )
           | ("." (SizeAssignRhs(sn) | IdArguments(v)))) //TODO: Estes...
     t=<PVIRG>)
   } catch (ParseException e) {
@@ -202,12 +201,21 @@ SimpleNode Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
  
   (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?
   (t=<INTEGER> { sn.value = t.image;}
-  | t=<ID> { sn.name = t.image; }
-  		(v=ArrayAccess() { sn.isArray = true; sn.value = v;}
-  		| CallOrScalarAccess())?)
+  | t=<ID> //{ sn.name = t.image; }
+  		( { sn.name = t.image; } v=ArrayAccess() { sn.isArray = true; sn.value = v;}
+  		| CallOrScalarAccess(t,sn))?)
     #Term(false)
   { return sn;
   }
+}
+void CallOrScalarAccess(Token t, SimpleNode sn) #void: {Token v;
+		SimpleNode size = new SimpleNode(JJTSIZE);
+		ASTCall call = new ASTCall(JJTCALL);} {
+	"." (<SIZE> {size.name = t.image;
+				sn.jjtAddChild(size, sn.jjtGetNumChildren());}#Size(false)
+			| v=<ID> {call.name = t.image; call.method=v.image;
+				sn.jjtAddChild(call, sn.jjtGetNumChildren());} ArgumentList(call))
+	| {call.name = t.image; sn.jjtAddChild(call, sn.jjtGetNumChildren());}ArgumentList(call) 
 }
 
 void Exprtest() #Condition :
@@ -235,21 +243,23 @@ void If(): {} {
   (<ELSE> <LCHAVETA> Stmtlst() <RCHAVETA>)?
 }
 
-void ArgumentList() #void: {} {
+void ArgumentList(SimpleNode call) #void: {SimpleNode elem;} {
+	
   try {
-    <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
+    <LPAR> (elem=Argument()  { call.jjtAddChild(elem, call.jjtGetNumChildren());}
+    (<VIRG> elem=Argument(){ call.jjtAddChild(elem, call.jjtGetNumChildren());})*)? <RPAR>
+    #Call(false)
   } catch (ParseException e) {
     System.out.println(e);
     skip_to(RPAR);
   }
 }
 
-void Argument(): {Token t;} {
+SimpleNode Argument() #void: {Token t; SimpleNode sn = new SimpleNode(JJTARGUMENT);} {
   (
     t=<ID> | t=<STRING> | t=<INTEGER>
-  )
-  { jjtThis.name = t.image;
-  }
+  )#Argument(false)
+  { sn.name = t.image; return sn;}
 }
 
 Token ArrayAccess() #void: {Token t;} {
@@ -296,11 +306,9 @@ void SizeAssignRhs(SimpleNode sn) #void: {} {
   <SIZE> AssignRhs(sn)
 }
 
-void IdArguments(Token v) #void : {Token t;} {
-  t=<ID> { jjtThis.name=v.image; jjtThis.method=t.image; } #Call ArgumentList()
+void IdArguments(Token v) #void : {Token t;
+	ASTCall call = new ASTCall(JJTCALL);} {
+  t=<ID> { call.name=v.image; call.method=t.image; jjtree.pushNode(call);} ArgumentList(call)
 }
 
-void CallOrScalarAccess(): {} {
-  "." (<SIZE> | <ID> ArgumentList())
-  | ArgumentList()
-}
+void Teste():{}{<ID>}
