@@ -17,6 +17,6 @@ module program1 {
     io.println("min: ",mn);
   }
   function testeIf() {
-    if(i>3){i=0;}else{i=0;}
+    if(i>3){i=0;}
   }
 }

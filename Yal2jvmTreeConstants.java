@@ -7,9 +7,9 @@ public interface Yal2jvmTreeConstants
   public int JJTPARAMETER = 3;
   public int JJTBODY = 4;
   public int JJTVOID = 5;
-  public int JJTCALLTESTE = 6;
+  public int JJTCALL = 6;
   public int JJTLEFTSIDE = 7;
-  public int JJTRHS = 8;
+  public int JJTRIGHTSIDE = 8;
   public int JJTTERM = 9;
   public int JJTCONDITION = 10;
   public int JJTWHILE = 11;
@@ -20,8 +20,7 @@ public interface Yal2jvmTreeConstants
   public int JJTASSIGN = 16;
   public int JJTSIZEASSIGNRHS = 17;
   public int JJTIDARGUMENTS = 18;
-  public int JJTCALLTESTEMETHOD = 19;
-  public int JJTCALLORSCALARACCESS = 20;
+  public int JJTCALLORSCALARACCESS = 19;
 
 
   public String[] jjtNodeName = {
@@ -31,9 +30,9 @@ public interface Yal2jvmTreeConstants
     "Parameter",
     "Body",
     "void",
-    "CALLTESTE",
+    "Call",
     "LeftSide",
-    "Rhs",
+    "Rightside",
     "Term",
     "Condition",
     "While",
@@ -44,8 +43,7 @@ public interface Yal2jvmTreeConstants
     "Assign",
     "SizeAssignRhs",
     "IdArguments",
-    "CAllTesteMethod",
     "CallOrScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=09339d7cdceb0f5cf1a17d2ad4f3163d (do not edit this line) */
+/* JavaCC - OriginalChecksum=5749fdf09f32246480156c5bac6dc7be (do not edit this line) */

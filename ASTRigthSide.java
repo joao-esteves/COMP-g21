@@ -10,6 +10,10 @@ class ASTRigthSide extends SimpleNode {
   public ASTRigthSide(Yal2jvm p, int id) {
     super(p, id);
   }
-
+  public String toString() {
+	  String res = super.toString();
+	  if (this.op != null) res += "("+this.op + ")";
+	  return res;
+  }
 }
 /* JavaCC - OriginalChecksum=e6786dd8e39ba94164a04b43ca3b3eda (do not edit this line) */

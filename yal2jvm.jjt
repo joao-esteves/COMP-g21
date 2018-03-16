@@ -155,7 +155,7 @@ void Stmt() #void:
   | try {
     (v=<ID> { sn.name= v.image; } (AssignRhs(sn)
           | ArrayAssignRhs(sn)
-          | ArgumentList() { jjtThis.name=v.image;} #CALLTESTE
+          | ArgumentList() { jjtThis.name=v.image;} #Call
           | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
@@ -174,14 +174,14 @@ void Lhs(Token t) #LeftSide: {Token v;} {
 	{ jjtThis.name = t.image;}
 }
 
-SimpleNode Rhs() : {Token t;
-	ASTRigthSide sn = new ASTRigthSide(8);
+ASTRigthSide Rhs() #void : {Token t;
+	ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE); //TODO constante
 	SimpleNode term;} {
   (
-    ( term=Term() {/* sn.jjtAddChild(term, sn.jjtGetNumChildren()); */}((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
-    { sn.op=t.image;} term=Term(){ /*sn.jjtAddChild(term, sn.jjtGetNumChildren()); */})?)
+    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren()); }((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
+    { sn.op=t.image;} term=Term(){ sn.jjtAddChild(term, sn.jjtGetNumChildren()); })?)
     | ("[" t=ArraySize() "]" { sn.isArray=true; sn.op=t.image;})
-  )
+  ) #Rightside(false)
   { return sn;
   }
 }
@@ -193,14 +193,26 @@ Token ArraySize() #void : {Token t;} {
   { return t;}
 }
 
-SimpleNode Term() : { } {
-  (<ADDSUB_OP>)? (<INTEGER> | <ID> (ArrayAccess() | CallOrScalarAccess())?)
-  { return jjtThis;
+SimpleNode Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
+	int sign = 1;
+	Token sign_t, t, v;} {
+ 
+  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?
+  (t=<INTEGER> { sn.value = t.image;}
+  | t=<ID> { sn.name = t.image; }
+  		(v=ArrayAccess() { sn.isArray = true; sn.value = v;}
+  		| CallOrScalarAccess())?)
+    #Term(false)
+    //v=ArrayAccess() { jjtThis.isArray = true; jjtThis.value = v;}
+  { return sn;
   }
 }
 
-void Exprtest() #Condition : {Token t,v;} {
-  <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;} Rhs() <RPAR>
+void Exprtest() #Condition : {Token t,v;
+	ASTRigthSide rhs = new ASTRigthSide(JJTRIGHTSIDE); } {
+  <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
+  rhs=Rhs() <RPAR>
+  { jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
 }
 
 void While(): {} {
@@ -252,7 +264,8 @@ void AssignRhs(SimpleNode sn) #Assign : {SimpleNode rhs;} { //TODO
 	
   <ASSIGN> rhs=Rhs() //Returnar nó;
    { jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());
-   jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); } 
+   jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren());
+    } 
 }
 
 void ArrayAssignRhs(SimpleNode sn) #void : {Token v;} {
@@ -267,7 +280,7 @@ void SizeAssignRhs(SimpleNode sn): {} {
 }
 
 void IdArguments(Token v): {Token t;} {
-  t=<ID> { jjtThis.name=v.image; jjtThis.method=t.image; } #CAllTesteMethod ArgumentList()
+  t=<ID> { jjtThis.name=v.image; jjtThis.method=t.image; } #Call ArgumentList()
 }
 
 void CallOrScalarAccess(): {} {

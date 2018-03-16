@@ -10,6 +10,11 @@ class ASTCall extends SimpleNode {
   public ASTCall(Yal2jvm p, int id) {
     super(p, id);
   }
+  public String toString() {
+	  String res = super.toString();
+	  if (this.method != null) res += "->(" + this.method + ")";
+	  return res;
+  }
 
 }
 /* JavaCC - OriginalChecksum=8d7ad857b82115f348c4dcf89a1fd2a2 (do not edit this line) */
