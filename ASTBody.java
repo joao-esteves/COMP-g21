@@ -11,4 +11,5 @@ class ASTBody extends SimpleNode {
   }
 
 }
+
 /* JavaCC - OriginalChecksum=284ac5996bb90a8c0d1b24d3593d6db4 (do not edit this line) */
