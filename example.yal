@@ -13,7 +13,7 @@ mn= library1.min(a,b);
 }
 function main() {
 det(data);
-io.println(“max: “,mx);
-io.println(“min: “,mn);
+io.println("max: ",mx);
+io.println("min: ",mn);
 }
 }
