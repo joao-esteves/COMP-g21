@@ -13,4 +13,7 @@ class ASTCondition extends SimpleNode {
 
   public String toString() { 
 	  String res = super.toString();
-	  if (this.op != null) res += "(" + this.op + ")";
+    if (this.op != null) res += "(" + this.op + ")";
+    return res;
+  }
+}
