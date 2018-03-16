@@ -17,12 +17,11 @@ public interface Yal2jvmTreeConstants
   public int JJTARGUMENTLIST = 13;
   public int JJTARGUMENT = 14;
   public int JJTSIZE = 15;
-  public int JJTASSIGNRHS = 16;
-  public int JJTARRAYASSIGNRHS = 17;
-  public int JJTSIZEASSIGNRHS = 18;
-  public int JJTIDARGUMENTS = 19;
-  public int JJTCALLTESTEMETHOD = 20;
-  public int JJTCALLORSCALARACCESS = 21;
+  public int JJTASSIGN = 16;
+  public int JJTSIZEASSIGNRHS = 17;
+  public int JJTIDARGUMENTS = 18;
+  public int JJTCALLTESTEMETHOD = 19;
+  public int JJTCALLORSCALARACCESS = 20;
 
 
   public String[] jjtNodeName = {
@@ -42,12 +41,11 @@ public interface Yal2jvmTreeConstants
     "ArgumentList",
     "Argument",
     "Size",
-    "AssignRhs",
-    "ArrayAssignRhs",
+    "Assign",
     "SizeAssignRhs",
     "IdArguments",
     "CAllTesteMethod",
     "CallOrScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=d1091f6d1ce9c37ff235169a8b025839 (do not edit this line) */
+/* JavaCC - OriginalChecksum=cbfbf081e675f862bfa5366066da47da (do not edit this line) */
