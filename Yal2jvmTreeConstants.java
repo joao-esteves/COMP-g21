@@ -9,7 +9,7 @@ public interface Yal2jvmTreeConstants
   public int JJTVOID = 5;
   public int JJTCALLTESTE = 6;
   public int JJTLEFTSIDE = 7;
-  public int JJTRIGTHSIDE = 8;
+  public int JJTRHS = 8;
   public int JJTTERM = 9;
   public int JJTCONDITION = 10;
   public int JJTWHILE = 11;
@@ -33,7 +33,7 @@ public interface Yal2jvmTreeConstants
     "void",
     "CALLTESTE",
     "LeftSide",
-    "RigthSide",
+    "Rhs",
     "Term",
     "Condition",
     "While",
@@ -48,4 +48,4 @@ public interface Yal2jvmTreeConstants
     "CallOrScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=cbfbf081e675f862bfa5366066da47da (do not edit this line) */
+/* JavaCC - OriginalChecksum=09339d7cdceb0f5cf1a17d2ad4f3163d (do not edit this line) */

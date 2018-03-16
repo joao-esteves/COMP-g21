@@ -174,11 +174,16 @@ void Lhs(Token t) #LeftSide: {Token v;} {
 	{ jjtThis.name = t.image;}
 }
 
-void Rhs() #RigthSide: {Token t;} {
+SimpleNode Rhs() : {Token t;
+	ASTRigthSide sn = new ASTRigthSide(8);
+	SimpleNode term;} {
   (
-    ( Term() ((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>) { jjtThis.op=t.image;} Term())?)
-    | ("[" t=ArraySize() "]" { jjtThis.isArray=true; jjtThis.op=t.image;})
+    ( term=Term() {/* sn.jjtAddChild(term, sn.jjtGetNumChildren()); */}((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
+    { sn.op=t.image;} term=Term(){ /*sn.jjtAddChild(term, sn.jjtGetNumChildren()); */})?)
+    | ("[" t=ArraySize() "]" { sn.isArray=true; sn.op=t.image;})
   )
+  { return sn;
+  }
 }
 
 Token ArraySize() #void : {Token t;} {
@@ -188,8 +193,10 @@ Token ArraySize() #void : {Token t;} {
   { return t;}
 }
 
-void Term(): {} {
+SimpleNode Term() : { } {
   (<ADDSUB_OP>)? (<INTEGER> | <ID> (ArrayAccess() | CallOrScalarAccess())?)
+  { return jjtThis;
+  }
 }
 
 void Exprtest() #Condition : {Token t,v;} {
@@ -241,9 +248,11 @@ SimpleNode Elem() #void: {Token t;
   }
 }
 
-void AssignRhs(SimpleNode sn) #Assign : {} { //TODO
-	{ jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());}
-  <ASSIGN> Rhs()
+void AssignRhs(SimpleNode sn) #Assign : {SimpleNode rhs;} { //TODO
+	
+  <ASSIGN> rhs=Rhs() //Returnar nó;
+   { jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());
+   jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); } 
 }
 
 void ArrayAssignRhs(SimpleNode sn) #void : {Token v;} {
