@@ -236,7 +236,12 @@ void If(): {} {
 }
 
 void ArgumentList() #void: {} {
-  <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
+  try {
+    <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(RPAR);
+  }
 }
 
 void Argument(): {Token t;} {

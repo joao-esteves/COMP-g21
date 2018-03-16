@@ -566,7 +566,12 @@ void If(): {/*@bgen(jjtree) If */
 }
 
 void ArgumentList()      : {} {
-  <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
+  try {
+    <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(RPAR);
+  }
 }
 
 void Argument(): {/*@bgen(jjtree) Argument */

@@ -774,33 +774,38 @@ if (jjtc000) {
   }
 
   static final public void ArgumentList() throws ParseException {
-    jj_consume_token(LPAR);
-    switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-    case INTEGER:
-    case ID:
-    case STRING:{
-      Argument();
-      label_5:
-      while (true) {
-        switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
-        case VIRG:{
-          ;
-          break;
-          }
-        default:
-          jj_la1[24] = jj_gen;
-          break label_5;
-        }
-        jj_consume_token(VIRG);
+    try {
+      jj_consume_token(LPAR);
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case INTEGER:
+      case ID:
+      case STRING:{
         Argument();
+        label_5:
+        while (true) {
+          switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+          case VIRG:{
+            ;
+            break;
+            }
+          default:
+            jj_la1[24] = jj_gen;
+            break label_5;
+          }
+          jj_consume_token(VIRG);
+          Argument();
+        }
+        break;
+        }
+      default:
+        jj_la1[25] = jj_gen;
+        ;
       }
-      break;
-      }
-    default:
-      jj_la1[25] = jj_gen;
-      ;
+      jj_consume_token(RPAR);
+    } catch (ParseException e) {
+System.out.println(e);
+    skip_to(RPAR);
     }
-    jj_consume_token(RPAR);
   }
 
   static final public void Argument() throws ParseException {/*@bgen(jjtree) Argument */
