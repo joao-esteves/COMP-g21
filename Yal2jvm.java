@@ -342,6 +342,7 @@
   static final public void Stmt() throws ParseException {
   Token t = new Token();
   Token v;
+  SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case WHILE:
       While();
@@ -352,12 +353,13 @@
     case ID:
       try {
         v = jj_consume_token(ID);
+              sn.name= v.image;
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case ASSIGN:
-          AssignRhs(v);
+          AssignRhs(sn);
           break;
         case 31:
-          ArrayAssignRhs(v);
+          ArrayAssignRhs(sn);
           break;
         case LPAR:
           ArgumentList();
@@ -378,7 +380,7 @@
           jj_consume_token(33);
           switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
           case SIZE:
-            SizeAssignRhs(v);
+            SizeAssignRhs(sn);
             break;
           case ID:
             IdArguments(v);
@@ -410,10 +412,10 @@
   }
 
   static final public void Lhs(Token t) throws ParseException {
-                             /*@bgen(jjtree) LeftSide */
-                             ASTLeftSide jjtn000 = new ASTLeftSide(JJTLEFTSIDE);
-                             boolean jjtc000 = true;
-                             jjtree.openNodeScope(jjtn000);Token v;
+                              /*@bgen(jjtree) LeftSide */
+                              ASTLeftSide jjtn000 = new ASTLeftSide(JJTLEFTSIDE);
+                              boolean jjtc000 = true;
+                              jjtree.openNodeScope(jjtn000);Token v;
     try {
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case 31:
@@ -868,13 +870,13 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public void AssignRhs(Token t) throws ParseException {
-                          /*@bgen(jjtree) AssignRhs */
-                          ASTAssignRhs jjtn000 = new ASTAssignRhs(JJTASSIGNRHS);
-                          boolean jjtc000 = true;
-                          jjtree.openNodeScope(jjtn000);SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
+  static final public void AssignRhs(SimpleNode sn) throws ParseException {
+                                         /*@bgen(jjtree) Assign */
+  ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);
     try {
-          sn.name = t.image; jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
+          jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
       jj_consume_token(ASSIGN);
       Rhs();
     } catch (Throwable jjte000) {
@@ -898,45 +900,24 @@
     }
   }
 
-  static final public void ArrayAssignRhs(Token t) throws ParseException {
-                               /*@bgen(jjtree) ArrayAssignRhs */
-  ASTArrayAssignRhs jjtn000 = new ASTArrayAssignRhs(JJTARRAYASSIGNRHS);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-    try {
-      jj_consume_token(31);
-      Index();
-      jj_consume_token(32);
-      AssignRhs(t);
-    } catch (Throwable jjte000) {
-    if (jjtc000) {
-      jjtree.clearNodeScope(jjtn000);
-      jjtc000 = false;
-    } else {
-      jjtree.popNode();
-    }
-    if (jjte000 instanceof RuntimeException) {
-      {if (true) throw (RuntimeException)jjte000;}
-    }
-    if (jjte000 instanceof ParseException) {
-      {if (true) throw (ParseException)jjte000;}
-    }
-    {if (true) throw (Error)jjte000;}
-    } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
-    }
+  static final public void ArrayAssignRhs(SimpleNode sn) throws ParseException {
+                                            Token v;
+    jj_consume_token(31);
+    v = Index();
+    jj_consume_token(32);
+  sn.isArray = true;
+  sn.value = v;
+    AssignRhs(sn);
   }
 
-  static final public void SizeAssignRhs(Token t) throws ParseException {
-                              /*@bgen(jjtree) SizeAssignRhs */
+  static final public void SizeAssignRhs(SimpleNode sn) throws ParseException {
+                                    /*@bgen(jjtree) SizeAssignRhs */
   ASTSizeAssignRhs jjtn000 = new ASTSizeAssignRhs(JJTSIZEASSIGNRHS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
       jj_consume_token(SIZE);
-      AssignRhs(t);
+      AssignRhs(sn);
     } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);

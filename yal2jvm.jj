@@ -286,13 +286,14 @@ void Stmt()      :
 {
   Token t = new Token();
   Token v;
+  SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
 }
 {
   While()
   | If()
   | try {
-    (v=<ID> (AssignRhs(v)
-          | ArrayAssignRhs(v)
+    (v=<ID> { sn.name= v.image; } (AssignRhs(sn)
+          | ArrayAssignRhs(sn)
           | ArgumentList()/*@bgen(jjtree) CALLTESTE */
                            {
                              ASTCALLTESTE jjtn001 = new ASTCALLTESTE(JJTCALLTESTE);
@@ -312,7 +313,7 @@ void Stmt()      :
                              }
                            }
 /*@egen*/           
-          | ("." (SizeAssignRhs(v) | IdArguments(v))))
+          | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
     System.out.println(e);
@@ -322,10 +323,10 @@ void Stmt()      :
   }
 }
 
-void Lhs(Token t)          :{/*@bgen(jjtree) LeftSide */
-                             ASTLeftSide jjtn000 = new ASTLeftSide(JJTLEFTSIDE);
-                             boolean jjtc000 = true;
-                             jjtree.openNodeScope(jjtn000);
+void Lhs(Token t)          : {/*@bgen(jjtree) LeftSide */
+                              ASTLeftSide jjtn000 = new ASTLeftSide(JJTLEFTSIDE);
+                              boolean jjtc000 = true;
+                              jjtree.openNodeScope(jjtn000);
 /*@egen*/Token v;} {/*@bgen(jjtree) LeftSide */
         try {
 /*@egen*/
@@ -614,14 +615,14 @@ SimpleNode Elem()      : {Token t;
   }
 }
 
-void AssignRhs(Token t): {/*@bgen(jjtree) AssignRhs */
-                          ASTAssignRhs jjtn000 = new ASTAssignRhs(JJTASSIGNRHS);
-                          boolean jjtc000 = true;
-                          jjtree.openNodeScope(jjtn000);
-/*@egen*/SimpleNode sn = new SimpleNode(JJTLEFTSIDE);} {/*@bgen(jjtree) AssignRhs */
+void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
+  ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);
+/*@egen*/} {/*@bgen(jjtree) Assign */
         try {
 /*@egen*/ //TODO
-	{ sn.name = t.image; jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());}
+	{ jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());}
   <ASSIGN> Rhs()/*@bgen(jjtree)*/
         } catch (Throwable jjte000) {
           if (jjtc000) {
@@ -645,44 +646,21 @@ void AssignRhs(Token t): {/*@bgen(jjtree) AssignRhs */
 /*@egen*/
 }
 
-void ArrayAssignRhs(Token t): {/*@bgen(jjtree) ArrayAssignRhs */
-  ASTArrayAssignRhs jjtn000 = new ASTArrayAssignRhs(JJTARRAYASSIGNRHS);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-/*@egen*/} {/*@bgen(jjtree) ArrayAssignRhs */
-  try {
-/*@egen*/
-  "[" Index() "]" AssignRhs(t)/*@bgen(jjtree)*/
-  } catch (Throwable jjte000) {
-    if (jjtc000) {
-      jjtree.clearNodeScope(jjtn000);
-      jjtc000 = false;
-    } else {
-      jjtree.popNode();
-    }
-    if (jjte000 instanceof RuntimeException) {
-      throw (RuntimeException)jjte000;
-    }
-    if (jjte000 instanceof ParseException) {
-      throw (ParseException)jjte000;
-    }
-    throw (Error)jjte000;
-  } finally {
-    if (jjtc000) {
-      jjtree.closeNodeScope(jjtn000, true);
-    }
-  }
-/*@egen*/
+void ArrayAssignRhs(SimpleNode sn)       : {Token v;} {
+  "[" v=Index() "]" { 
+  sn.isArray = true;
+  sn.value = v; }
+  AssignRhs(sn)
 }
 
-void SizeAssignRhs(Token t): {/*@bgen(jjtree) SizeAssignRhs */
+void SizeAssignRhs(SimpleNode sn): {/*@bgen(jjtree) SizeAssignRhs */
   ASTSizeAssignRhs jjtn000 = new ASTSizeAssignRhs(JJTSIZEASSIGNRHS);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/} {/*@bgen(jjtree) SizeAssignRhs */
   try {
 /*@egen*/
-  <SIZE> AssignRhs(t)/*@bgen(jjtree)*/
+  <SIZE> AssignRhs(sn)/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -783,227 +761,3 @@ void CallOrScalarAccess(): {/*@bgen(jjtree) CallOrScalarAccess */
   }
 /*@egen*/
 }
-
-/* SimpleNode Module(): {Token t;} {
-  try {
-   <MODULE>
-   t = <ID>
-   {
-     jjtThis.name = t.image;
-    }
-    <LCHAVETA>
-   (Declaration())*
-   (Function())*
-   <RCHAVETA>
-  } catch(ParseException e) {
-   System.out.println(e.toString());
-   skip_to(RCHAVETA);
-  }
-  {return jjtThis;}
-}
-void Declaration(): {Token t, v, sign=null;} {
-  try {
-      t = <ID>
-    {jjtThis.name= t.image;}
-    (ArrayElement_notID() {jjtThis.isArray = true;}| ScalarElement_notID())
-    (<ASSIGN>
-      (
-        ("[" ArraySize() "]" ) // TODO
-        | ((sign = <ADDSUB_OP> )?
-         v = <INTEGER> {jjtThis.value = (((sign != null) && (sign.image.equals("-")))?-1:1) * Integer.valueOf(v.image);})
-      )
-    )?
-    <PVIRG>
-  } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(PVIRG);
-  }
-}
-void Function(): {Token t, v;} {
-  try {
-    (
-      <FUNCTION>(
-      t=<ID> {jjtThis.name= t.image;}
-      |  error_skip_to(ID)
-    ) ((
-          ( ArrayElement_notID() {jjtThis.isArray = true;} | ScalarElement_notID() )
-           <ASSIGN>
-           v=<ID> {jjtThis.name_func = v.image;}
-         <LPAR> try { (Varlist() )? <RPAR> }catch (ParseException e){System.out.println(e.toString());
-    skip_to(RPAR);} 
-       )
-       | (
-          <LPAR> try { (Varlist() )? <RPAR> }catch (ParseException e){System.out.println(e.toString());
-    skip_to(RPAR);}
-       ))
-    )
-    <LCHAVETA> Stmtlst() try { <RCHAVETA> }catch (ParseException e){System.out.println(e.toString()); }
-  } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(RCHAVETA);
-  }
-}
-void Stmt() #void: {Token t;} {
-  //try {
-    (While()
-    | If()
-    |
-    (t = <ID> { System.out.println("STMT"); }
-     ( LOOKAHEAD(2) Assign_notID(t) { System.out.println("aaa"); }
-      | (Call_notID(t){ System.out.println("call"); }<PVIRG>)
-    )
-    )
-  	)
-}
-void Assign_notID(Token t) : {} {
-  { System.out.println("LHS"); }
-    try { Lhs_notID(t) <ASSIGN> Rhs() <PVIRG> } catch(ParseException e) {System.out.println(e.toString());skip_to(PVIRG); }
-}
-void Lhs() : {Token t;} {
-    t= <ID>  {jjtThis.name= t.image;}
-    (ArrayAccess_notID(t)
-    | ScalarAccess_notID(t)) #Scalar(0)
-}
-void Lhs_notID(Token t) : {} {
-    Variable()
-    ((ArrayAccess_notID(t)
-    | ScalarAccess_notID(t)) #Variable(0))
-
-}
-void Rhs() : {Token t;} {
-    (Term()
-    (	(t=<ARITH_OP> {jjtThis.operation= t.image;}
-    	| t=<BITWISE_OP> {jjtThis.operation= t.image;}
-    	|t=<ADDSUB_OP>{jjtThis.operation= t.image;})
-    Term())?)
-    | ("[" ArraySize() "]")
-}
-void ArraySize() : {Token t;} {
-    ScalarAccess()
-    | t=<INTEGER> {jjtThis.value = Integer.valueOf(t.image);}
-}
-void Term() : {Token t;} {
-    (<ADDSUB_OP>)?
-    (<INTEGER> | (t=<ID>(LOOKAHEAD(2) Call_notID(t)|ArrayAccess_notID(t)|ScalarAccess_notID(t)))
-    )
-}
-
-
-void Variable() : {Token t;} {
-	t=<ID> {jjtThis.name= t.image;}
-}
-
-void ArrayAccess_notID(Token t) : {Token v;}  {
-  {jjtThis.name= t.image;}
-     "[" v=Index() "]"
-    {jjtThis.position= v.image;}
-  }
-
-void ScalarAccess_notID(Token t) #void: {} {
-  
-  (( "." <SIZE> )?) {jjtThis.name= t.image;} #ScalarAccess_notID(>0)  
-}
-void Exprtest() : {Token t;} {
-	try {
-    <LPAR> Lhs() t=<RELA_OP>
-    {jjtThis.operation= t.image;}
-     Rhs() <RPAR>
-     } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(RPAR);
-  }
-}
-void Varlist(): {} {
-  <ID>( ArrayElement_notID() | ScalarElement_notID() )
-  ( <VIRG> <ID>( ArrayElement_notID() | ScalarElement_notID()) )*
-}
-void ArrayElement_notID() #void : {} {
-  "[" "]"
-}
-void ScalarElement_notID()#void : {}{
-  {System.out.print("e");}
-}
-void ScalarElement(): {} {
-  <ID>
-}
-void Stmtlst() #void : {} {
-    try {
- ( Stmt() )*
-   } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(PVIRG);
-  }
-}
-void While() : {} {
-  try {
-    <WHILE> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
-  } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(RCHAVETA);
-  }
-}
-void If() : {} {
-  try {
-    <IF> Exprtest() <LCHAVETA> Stmtlst() #If_statement <RCHAVETA> 
-    (
-            <ELSE>
-            try { <LCHAVETA> } catch(ParseException e) {System.out.println(e.toString());}
-             Stmtlst() #Else_statement
-             try { <RCHAVETA> } catch(ParseException e) {System.out.println(e.toString());}
-    )?
-  } catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(RCHAVETA);
-  }
-}
-//void Call() : {Token t, v;} {
-//  t=<ID> {jjtThis.name= t.image;} ( "." v=<ID> {jjtThis.method= v.image;})? <LPAR>
-//  try { (ArgumentList())? <RPAR> }
-//  catch(ParseException e) {
-//    System.out.println(e.toString());
-//    skip_to(RPAR);
-//  }
-//}
-void Call_notID(Token t) : {Token v;} {
-  {jjtThis.name= t.image;}
-  ( "." v=<ID>{jjtThis.method= v.image;} )? <LPAR> try { (ArgumentList())? <RPAR> }
-  catch(ParseException e) {
-    System.out.println(e.toString());
-    skip_to(RPAR);
-  }
-}
-void ArgumentList() #void : {} {
-    Argument()(<VIRG> Argument())*
-}
-void Argument() : {Token t;} {
-    ( t=<ID> {jjtThis.name= t.image;}
-    | t=<STRING>{jjtThis.value_string= t.image;}
-     | t=<INTEGER> {jjtThis.value= Integer.valueOf(t.image);})
-}
-void ArrayAccess() : {Token t,v;} { //TODO ver utilizacoes
-    t = <ID> {jjtThis.name= t.image;}
-     "[" v=Index() "]"
-     {jjtThis.position= v.image;}
-}
-void ScalarAccess() : {Token t;} { //TODO ver utilizacoes
-    t=<ID>
-    {jjtThis.name= t.image;}
-    ( "." <SIZE> )?
-  }
-Token Index() #void : {Token t;} {
-    (t=<ID> | t=<INTEGER>)
-    {return t;}
-}
-// void ArrayElement(): {} {
-//   <ID> "[" "]"
-// }
-
-void error_skip_to(int kind) : { } { { 
-  ParseException e = generateParseException();  // generate the exception object.
-  System.out.println(e.toString());  // print the error message
-  Token t;
-  do {
-    t = getNextToken();
-  } while (t.kind != kind);
-} }
- */
