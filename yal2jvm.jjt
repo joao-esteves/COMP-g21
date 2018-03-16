@@ -90,7 +90,7 @@ void Declaration():
   try {
     sn = Elem() { jjtThis.name = sn.name; jjtThis.isArray = sn.isArray;}
     (<ASSIGN>
-  	  ("[" t=ArraySize() "]" { jjtThis.value = t.image;}
+  	  ("[" t=ArraySize() "]" { jjtThis.value = t.image; jjtThis.isArray = true;}
       | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
       { jjtThis.value = sign*Integer.valueOf(t.image);} )?
     <PVIRG>
@@ -148,6 +148,7 @@ void Stmt() #void:
   Token t = new Token();
   Token v;
   SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
+  //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
 }
 {
   While()
@@ -155,8 +156,10 @@ void Stmt() #void:
   | try {
     (v=<ID> { sn.name= v.image; } (AssignRhs(sn)
           | ArrayAssignRhs(sn)
-          | ArgumentList() { jjtThis.name=v.image;} #Call
-          | ("." (SizeAssignRhs(sn) | IdArguments(v))))
+          |  ArgumentList()  { jjtThis.name=v.image;
+          			//jjtThis.jjtAddChild(args, jjtThis.jjtGetNumChildren());
+          			 } #Call
+          | ("." (SizeAssignRhs(sn) | IdArguments(v)))) //TODO: Estes...
     t=<PVIRG>)
   } catch (ParseException e) {
     System.out.println(e);
@@ -203,7 +206,6 @@ SimpleNode Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
   		(v=ArrayAccess() { sn.isArray = true; sn.value = v;}
   		| CallOrScalarAccess())?)
     #Term(false)
-    //v=ArrayAccess() { jjtThis.isArray = true; jjtThis.value = v;}
   { return sn;
   }
 }
@@ -224,17 +226,15 @@ void If(): {} {
   (<ELSE> <LCHAVETA> Stmtlst() <RCHAVETA>)?
 }
 
-//void Call(Token v): {Token t;} {
-//  { jjtThis.name = v.image;}
-//  ("." t=<ID> { jjtThis.method=t.image;})? ArgumentList()
-//}
-
-void ArgumentList(): {} {
+void ArgumentList() #void: {} {
   <LPAR> (Argument() (<VIRG> Argument())*)? <RPAR>
 }
 
-void Argument(): {} {
-  <ID> | <STRING> | <INTEGER>
+void Argument(): {Token t;} {
+  (    t=<ID> | t=<STRING> | t=<INTEGER>
+  )
+  { jjtThis.name = t.image;
+  }
 }
 
 Token ArrayAccess() #void: {Token t;} {
@@ -275,11 +275,13 @@ void ArrayAssignRhs(SimpleNode sn) #void : {Token v;} {
   AssignRhs(sn)
 }
 
-void SizeAssignRhs(SimpleNode sn): {} {
+void SizeAssignRhs(SimpleNode sn) #void: {} {
+  { sn.isArray = true;
+  }
   <SIZE> AssignRhs(sn)
 }
 
-void IdArguments(Token v): {Token t;} {
+void IdArguments(Token v) #void : {Token t;} {
   t=<ID> { jjtThis.name=v.image; jjtThis.method=t.image; } #Call ArgumentList()
 }
 

@@ -14,13 +14,10 @@ public interface Yal2jvmTreeConstants
   public int JJTCONDITION = 10;
   public int JJTWHILE = 11;
   public int JJTIF = 12;
-  public int JJTARGUMENTLIST = 13;
-  public int JJTARGUMENT = 14;
-  public int JJTSIZE = 15;
-  public int JJTASSIGN = 16;
-  public int JJTSIZEASSIGNRHS = 17;
-  public int JJTIDARGUMENTS = 18;
-  public int JJTCALLORSCALARACCESS = 19;
+  public int JJTARGUMENT = 13;
+  public int JJTSIZE = 14;
+  public int JJTASSIGN = 15;
+  public int JJTCALLORSCALARACCESS = 16;
 
 
   public String[] jjtNodeName = {
@@ -37,13 +34,10 @@ public interface Yal2jvmTreeConstants
     "Condition",
     "While",
     "If",
-    "ArgumentList",
     "Argument",
     "Size",
     "Assign",
-    "SizeAssignRhs",
-    "IdArguments",
     "CallOrScalarAccess",
   };
 }
-/* JavaCC - OriginalChecksum=5749fdf09f32246480156c5bac6dc7be (do not edit this line) */
+/* JavaCC - OriginalChecksum=ad5c2bdd2a5cc1ee7801f999d1027afb (do not edit this line) */

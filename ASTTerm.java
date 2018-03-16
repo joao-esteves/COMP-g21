@@ -10,6 +10,10 @@ class ASTTerm extends SimpleNode {
   public ASTTerm(Yal2jvm p, int id) {
     super(p, id);
   }
-
+  public String toString() {
+	  String res = super.toString();
+	  if (this.isPositive == false) res += " -> negative";
+	  return res;
+  }
 }
 /* JavaCC - OriginalChecksum=95bbbb360cfb293f41d60a3f68600d2d (do not edit this line) */
