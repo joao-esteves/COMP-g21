@@ -210,11 +210,20 @@ SimpleNode Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
   }
 }
 
-void Exprtest() #Condition : {Token t,v;
-	ASTRigthSide rhs = new ASTRigthSide(JJTRIGHTSIDE); } {
-  <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
-  rhs=Rhs() <RPAR>
-  { jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
+void Exprtest() #Condition :
+{
+  Token t,v;
+	ASTRigthSide rhs = new ASTRigthSide(JJTRIGHTSIDE);
+}
+{
+  try {
+    <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
+    rhs=Rhs() <RPAR>
+    { jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(RPAR);
+  }
 }
 
 void While(): {} {
@@ -231,7 +240,8 @@ void ArgumentList() #void: {} {
 }
 
 void Argument(): {Token t;} {
-  (    t=<ID> | t=<STRING> | t=<INTEGER>
+  (
+    t=<ID> | t=<STRING> | t=<INTEGER>
   )
   { jjtThis.name = t.image;
   }

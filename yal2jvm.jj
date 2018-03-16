@@ -462,22 +462,26 @@ SimpleNode Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
   }
 }
 
-void Exprtest()            : {/*@bgen(jjtree) Condition */
-                              ASTCondition jjtn000 = new ASTCondition(JJTCONDITION);
-                              boolean jjtc000 = true;
-                              jjtree.openNodeScope(jjtn000);
-/*@egen*/Token t,v;
-	ASTRigthSide rhs = new ASTRigthSide(JJTRIGHTSIDE); } {/*@bgen(jjtree) Condition */
+void Exprtest()            :
+{/*@bgen(jjtree) Condition */
+  ASTCondition jjtn000 = new ASTCondition(JJTCONDITION);
+  boolean jjtc000 = true;
+  jjtree.openNodeScope(jjtn000);
+/*@egen*/
+  Token t,v;
+	ASTRigthSide rhs = new ASTRigthSide(JJTRIGHTSIDE);
+}
+{/*@bgen(jjtree) Condition */
   try {
 /*@egen*/
-  <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtn000.op = t.image;}
-  rhs=Rhs() <RPAR>/*@bgen(jjtree)*/
-  {
-    jjtree.closeNodeScope(jjtn000, true);
-    jjtc000 = false;
-  }
-/*@egen*/
-  { jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }/*@bgen(jjtree)*/
+  try {
+    <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtn000.op = t.image;}
+    rhs=Rhs() <RPAR>
+    { jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
+  } catch (ParseException e) {
+    System.out.println(e);
+    skip_to(RPAR);
+  }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -572,7 +576,8 @@ void Argument(): {/*@bgen(jjtree) Argument */
 /*@egen*/Token t;} {/*@bgen(jjtree) Argument */
   try {
 /*@egen*/
-  (    t=<ID> | t=<STRING> | t=<INTEGER>
+  (
+    t=<ID> | t=<STRING> | t=<INTEGER>
   )/*@bgen(jjtree)*/
   {
     jjtree.closeNodeScope(jjtn000, true);
@@ -638,7 +643,7 @@ void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00f3;
+/*@egen*/ //Returnar n\u00c3\u00b3;
    { jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
    jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
     }/*@bgen(jjtree)*/
