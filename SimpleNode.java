@@ -83,6 +83,11 @@ class SimpleNode implements Node {
       }
     }
   }
+
+public void checkSymbolsTable() {
+	System.err.print("No SimpleNode!");
+	
+}
 }
 
 /* JavaCC - OriginalChecksum=3d9d1f5866290ba968ffb0c4f85d9f8d (do not edit this line) */
