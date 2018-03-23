@@ -17,7 +17,7 @@ PARSER_BEGIN(Yal2jvm)
 		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
 		root.dump("");
-		root.checkSymbolsTable();
+		root.checkSymbolsTable(null);
 	}
 	public static void skip_to(int kind){
 		Token t;
@@ -754,7 +754,7 @@ void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
    jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
     }/*@bgen(jjtree)*/

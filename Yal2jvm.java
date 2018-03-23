@@ -8,6 +8,7 @@
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
                 root.dump("");
+                root.checkSymbolsTable(null);
         }
         public static void skip_to(int kind){
                 Token t;
