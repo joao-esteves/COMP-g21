@@ -21,6 +21,31 @@ PARSER_BEGIN(Yal2jvm)
 			t=getNextToken();
 		} while(t.kind!=kind);
 	}
+	public static void printErrorLocation(ParseException e) {
+		System.out.format("Error at line %d, column %d:\n", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
+	}
+	public static void printExpectingTokens(ParseException e) {
+		String s = "\tEncountered "+tokenImage[e.currentToken.next.kind] + " ";
+		StringBuffer expected = new StringBuffer();
+		int maxSize = 0;
+		for (int i = 0; i < e.expectedTokenSequences.length; i++) {
+		      if (maxSize < e.expectedTokenSequences[i].length) {
+		        maxSize = e.expectedTokenSequences[i].length;
+		      }
+		      for (int j = 0; j < e.expectedTokenSequences[i].length; j++) {
+		        expected.append(e.tokenImage[e.expectedTokenSequences[i][j]]);
+		      }
+		      if(i != e.expectedTokenSequences.length - 1) {
+		    	  expected.append(", ");
+		      }
+		    }
+		if (e.expectedTokenSequences.length == 1) {
+		      s += "and was expecting " + expected;
+		    } else {
+		      s += "and was expecting one of: " + expected;
+		    }
+		System.out.println(s);
+	}
 }
 PARSER_END(Yal2jvm)
 
@@ -68,14 +93,17 @@ SimpleNode Module(): {Token t;} {
   try {
     <MODULE> t=<ID> { jjtThis.name=t.image; } <LCHAVETA>
   } catch (ParseException e) {
+	  System.out.println("2");
     System.out.println(e);
     skip_to(LCHAVETA);
   }
 
   try {
-    (Declaration())* (Function())* <RCHAVETA>
+    (Declaration())* (Function())* <RCHAVETA><EOF>
   } catch (ParseException e) {
-    System.out.println(e);
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid module element.");
+	  printExpectingTokens(e);
   }
   {return jjtThis;}
 }
@@ -96,6 +124,7 @@ void Declaration():
       { jjtThis.value = sign*Integer.valueOf(t.image);} )?
     <PVIRG>
   } catch (ParseException e) {
+	  System.out.println("4");
     System.out.println(e);
     skip_to(PVIRG);
   }
@@ -109,12 +138,18 @@ void Declaration():
  */
 void Function():
 {
-  Token t,v;
+  Token t = null,v;
 	SimpleNode sn = new SimpleNode(JJTRETURN);
 }
 {
   try {
     <FUNCTION> t=<ID>
+  } catch(ParseException e) {
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid function header.");
+	  getNextToken();
+  }
+  try {
     (( ("[" "]" { sn.isArray= true; })? {sn.name = t.image;}
     {jjtree.pushNode(sn);}
           <ASSIGN> t=<ID> <LPAR> (Varlist())? <RPAR>)
@@ -123,15 +158,26 @@ void Function():
     <LCHAVETA>
     
   } catch (ParseException e) {
-    System.out.println(e);
+    printErrorLocation(e);
+    System.out.println("\tInvalid function header.");
+    printExpectingTokens(e);
     skip_to(LCHAVETA);
   }
   try {
-    Stmtlst() <RCHAVETA>
+    Stmtlst()
   } catch (ParseException e) {
-    System.out.println(e);
-    skip_to(RCHAVETA);
+	  printErrorLocation(e);
+	  System.out.format("\tError in body of function \"%s\".\n", t.image);
+	  printExpectingTokens(e);
+	  skip_to(RCHAVETA);
   }
+  try {
+	  <RCHAVETA>  
+  }catch(ParseException e) {
+	  printErrorLocation(e);
+	  printExpectingTokens(e);
+  }
+  
    #Return(false)
 }
 
@@ -164,7 +210,9 @@ void Stmt() #void:
           | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
-    System.out.println(e);
+    printErrorLocation(e);
+    System.out.println("\tStatment: Bad format.");
+    printExpectingTokens(e);
     if (t.kind != PVIRG) { // if happened before PVIRG
       skip_to(PVIRG);
     }
@@ -232,7 +280,10 @@ void Exprtest() #Condition :
     rhs=Rhs() <RPAR>
     { jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
   } catch (ParseException e) {
-    System.out.println(e);
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid condition.");
+	  printExpectingTokens(e);
+		
     skip_to(RPAR);
   }
 }
@@ -242,18 +293,38 @@ void While(): {} {
 }
 
 void If(): {} {
-  <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
-  (<ELSE> <LCHAVETA> Stmtlst() <RCHAVETA>)?
+  try {
+	  <IF> Exprtest() <LCHAVETA> 
+  } catch(ParseException e) {
+	  printErrorLocation(e);
+	  System.out.println("\tIf: Bad format");
+  }
+  Stmtlst() <RCHAVETA>
+  (try {
+	  <ELSE> <LCHAVETA>
+  } catch(ParseException e) {
+	  printErrorLocation(e);
+	  System.out.println("\tElse: Bad format");
+  }
+  Stmtlst() <RCHAVETA>)?
 }
 
 void ArgumentList(SimpleNode call) #void: {SimpleNode elem;} {
-	
+	try {
+		<LPAR>
+	}catch(ParseException e) {
+		printErrorLocation(e);
+		System.out.format("\t\"%s\" is not a function call.\n", e.currentToken.image);
+		return;
+	}
   try {
-    <LPAR> (elem=Argument()  { call.jjtAddChild(elem, call.jjtGetNumChildren());}
+     (elem=Argument()  { call.jjtAddChild(elem, call.jjtGetNumChildren());}
     (<VIRG> elem=Argument(){ call.jjtAddChild(elem, call.jjtGetNumChildren());})*)? <RPAR>
     #Call(false)
   } catch (ParseException e) {
-    System.out.println(e);
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid arguments.");
+    
     skip_to(RPAR);
   }
 }

@@ -25,6 +25,31 @@ PARSER_BEGIN(Yal2jvm)
 			t=getNextToken();
 		} while(t.kind!=kind);
 	}
+	public static void printErrorLocation(ParseException e) {
+		System.out.format("Error at line %d, column %d:\n", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
+	}
+	public static void printExpectingTokens(ParseException e) {
+		String s = "\tEncountered "+tokenImage[e.currentToken.next.kind] + " ";
+		StringBuffer expected = new StringBuffer();
+		int maxSize = 0;
+		for (int i = 0; i < e.expectedTokenSequences.length; i++) {
+		      if (maxSize < e.expectedTokenSequences[i].length) {
+		        maxSize = e.expectedTokenSequences[i].length;
+		      }
+		      for (int j = 0; j < e.expectedTokenSequences[i].length; j++) {
+		        expected.append(e.tokenImage[e.expectedTokenSequences[i][j]]);
+		      }
+		      if(i != e.expectedTokenSequences.length - 1) {
+		    	  expected.append(", ");
+		      }
+		    }
+		if (e.expectedTokenSequences.length == 1) {
+		      s += "and was expecting " + expected;
+		    } else {
+		      s += "and was expecting one of: " + expected;
+		    }
+		System.out.println(s);
+	}
 }
 PARSER_END(Yal2jvm)
 
@@ -78,14 +103,17 @@ SimpleNode Module(): {/*@bgen(jjtree) Module */
   try {
     <MODULE> t=<ID> { jjtn000.name=t.image; } <LCHAVETA>
   } catch (ParseException e) {
+	  System.out.println("2");
     System.out.println(e);
     skip_to(LCHAVETA);
   }
 
   try {
-    (Declaration())* (Function())* <RCHAVETA>
+    (Declaration())* (Function())* <RCHAVETA><EOF>
   } catch (ParseException e) {
-    System.out.println(e);
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid module element.");
+	  printExpectingTokens(e);
   }/*@bgen(jjtree)*/
   {
     jjtree.closeNodeScope(jjtn000, true);
@@ -137,6 +165,7 @@ void Declaration():
       { jjtn000.value = sign*Integer.valueOf(t.image);} )?
     <PVIRG>
   } catch (ParseException e) {
+	  System.out.println("4");
     System.out.println(e);
     skip_to(PVIRG);
   }/*@bgen(jjtree)*/
@@ -174,7 +203,7 @@ void Function():
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/
-  Token t,v;
+  Token t = null,v;
 	SimpleNode sn = new SimpleNode(JJTRETURN);
 }
 {/*@bgen(jjtree) Function */
@@ -182,6 +211,12 @@ void Function():
 /*@egen*/
   try {
     <FUNCTION> t=<ID>
+  } catch(ParseException e) {
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid function header.");
+	  getNextToken();
+  }
+  try {
     (( ("[" "]" { sn.isArray= true; })? {sn.name = t.image;}
     {jjtree.pushNode(sn);}
           <ASSIGN> t=<ID> <LPAR> (Varlist())? <RPAR>)
@@ -190,8 +225,18 @@ void Function():
     <LCHAVETA>
     
   } catch (ParseException e) {
-    System.out.println(e);
+    printErrorLocation(e);
+    System.out.println("\tInvalid function header.");
+    printExpectingTokens(e);
     skip_to(LCHAVETA);
+  }
+  try {
+    Stmtlst()
+  } catch (ParseException e) {
+	  printErrorLocation(e);
+	  System.out.format("\tError in body of function \"%s\".\n", t.image);
+	  printExpectingTokens(e);
+	  skip_to(RCHAVETA);
   }/*@bgen(jjtree) #Return( false) */
   {
     ASTReturn jjtn001 = new ASTReturn(JJTRETURN);
@@ -201,31 +246,18 @@ void Function():
   try {
 /*@egen*/
   try {
-    Stmtlst() <RCHAVETA>
-  } catch (ParseException e) {
-    System.out.println(e);
-    skip_to(RCHAVETA);
+	  <RCHAVETA>  
+  }catch(ParseException e) {
+	  printErrorLocation(e);
+	  printExpectingTokens(e);
   }/*@bgen(jjtree)*/
-  } catch (Throwable jjte001) {
-    if (jjtc001) {
-      jjtree.clearNodeScope(jjtn001);
-      jjtc001 = false;
-    } else {
-      jjtree.popNode();
-    }
-    if (jjte001 instanceof RuntimeException) {
-      throw (RuntimeException)jjte001;
-    }
-    if (jjte001 instanceof ParseException) {
-      throw (ParseException)jjte001;
-    }
-    throw (Error)jjte001;
   } finally {
     if (jjtc001) {
       jjtree.closeNodeScope(jjtn001,  false);
     }
   }
 /*@egen*/
+  
                  /*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
@@ -330,7 +362,9 @@ void Stmt()      :
           | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
-    System.out.println(e);
+    printErrorLocation(e);
+    System.out.println("\tStatment: Bad format.");
+    printExpectingTokens(e);
     if (t.kind != PVIRG) { // if happened before PVIRG
       skip_to(PVIRG);
     }
@@ -517,7 +551,10 @@ void Exprtest()            :
     rhs=Rhs() <RPAR>
     { jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
   } catch (ParseException e) {
-    System.out.println(e);
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid condition.");
+	  printExpectingTokens(e);
+		
     skip_to(RPAR);
   }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
@@ -579,8 +616,20 @@ void If(): {/*@bgen(jjtree) If */
 /*@egen*/} {/*@bgen(jjtree) If */
   try {
 /*@egen*/
-  <IF> Exprtest() <LCHAVETA> Stmtlst() <RCHAVETA>
-  (<ELSE> <LCHAVETA> Stmtlst() <RCHAVETA>)?/*@bgen(jjtree)*/
+  try {
+	  <IF> Exprtest() <LCHAVETA> 
+  } catch(ParseException e) {
+	  printErrorLocation(e);
+	  System.out.println("\tIf: Bad format");
+  }
+  Stmtlst() <RCHAVETA>
+  (try {
+	  <ELSE> <LCHAVETA>
+  } catch(ParseException e) {
+	  printErrorLocation(e);
+	  System.out.println("\tElse: Bad format");
+  }
+  Stmtlst() <RCHAVETA>)?/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
     if (jjtc000) {
       jjtree.clearNodeScope(jjtn000);
@@ -604,9 +653,15 @@ void If(): {/*@bgen(jjtree) If */
 }
 
 void ArgumentList(SimpleNode call)      : {SimpleNode elem;} {
-	
+	try {
+		<LPAR>
+	}catch(ParseException e) {
+		printErrorLocation(e);
+		System.out.format("\t\"%s\" is not a function call.\n", e.currentToken.image);
+		return;
+	}
   try {
-    <LPAR> (elem=Argument()  { call.jjtAddChild(elem, call.jjtGetNumChildren());}
+     (elem=Argument()  { call.jjtAddChild(elem, call.jjtGetNumChildren());}
     (<VIRG> elem=Argument(){ call.jjtAddChild(elem, call.jjtGetNumChildren());})*)?/*@bgen(jjtree) #Call( false) */
                                                                                     {
                                                                                       ASTCall jjtn001 = new ASTCall(JJTCALL);
@@ -623,7 +678,9 @@ void ArgumentList(SimpleNode call)      : {SimpleNode elem;} {
 /*@egen*/
                 
   } catch (ParseException e) {
-    System.out.println(e);
+	  printErrorLocation(e);
+	  System.out.println("\tInvalid arguments.");
+    
     skip_to(RPAR);
   }
 }
@@ -697,7 +754,7 @@ void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00f3;
+/*@egen*/ //Returnar n\u00c3\u00b3;
    { jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
    jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
     }/*@bgen(jjtree)*/

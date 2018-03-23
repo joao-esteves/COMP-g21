@@ -8,13 +8,37 @@
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
                 root.dump("");
-                root.checkSymbolsTable();
         }
         public static void skip_to(int kind){
                 Token t;
                 do {
                         t=getNextToken();
                 } while(t.kind!=kind);
+        }
+        public static void printErrorLocation(ParseException e) {
+                System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
+        }
+        public static void printExpectingTokens(ParseException e) {
+                String s = "\u005ctEncountered "+tokenImage[e.currentToken.next.kind] + " ";
+                StringBuffer expected = new StringBuffer();
+                int maxSize = 0;
+                for (int i = 0; i < e.expectedTokenSequences.length; i++) {
+                      if (maxSize < e.expectedTokenSequences[i].length) {
+                        maxSize = e.expectedTokenSequences[i].length;
+                      }
+                      for (int j = 0; j < e.expectedTokenSequences[i].length; j++) {
+                        expected.append(e.tokenImage[e.expectedTokenSequences[i][j]]);
+                      }
+                      if(i != e.expectedTokenSequences.length - 1) {
+                          expected.append(", ");
+                      }
+                    }
+                if (e.expectedTokenSequences.length == 1) {
+                      s += "and was expecting " + expected;
+                    } else {
+                      s += "and was expecting one of: " + expected;
+                    }
+                System.out.println(s);
         }
 
 // Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
@@ -30,6 +54,7 @@
                       jjtn000.name=t.image;
         jj_consume_token(LCHAVETA);
       } catch (ParseException e) {
+          System.out.println("2");
     System.out.println(e);
     skip_to(LCHAVETA);
       }
@@ -59,8 +84,11 @@
           Function();
         }
         jj_consume_token(RCHAVETA);
+        jj_consume_token(0);
       } catch (ParseException e) {
-    System.out.println(e);
+          printErrorLocation(e);
+          System.out.println("\u005ctInvalid module element.");
+          printExpectingTokens(e);
       }
     jjtree.closeNodeScope(jjtn000, true);
     jjtc000 = false;
@@ -135,6 +163,7 @@
         }
         jj_consume_token(PVIRG);
       } catch (ParseException e) {
+          System.out.println("4");
     System.out.println(e);
     skip_to(PVIRG);
       }
@@ -169,12 +198,18 @@
  /*@bgen(jjtree) Function */
   ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);Token t,v;
+  jjtree.openNodeScope(jjtn000);Token t = null,v;
         SimpleNode sn = new SimpleNode(JJTRETURN);
     try {
       try {
         jj_consume_token(FUNCTION);
         t = jj_consume_token(ID);
+      } catch (ParseException e) {
+          printErrorLocation(e);
+          System.out.println("\u005ctInvalid function header.");
+          getNextToken();
+      }
+      try {
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case ASSIGN:
         case 31:
@@ -223,34 +258,29 @@
         jjtn000.name= t.image;
         jj_consume_token(LCHAVETA);
       } catch (ParseException e) {
-    System.out.println(e);
+    printErrorLocation(e);
+    System.out.println("\u005ctInvalid function header.");
+    printExpectingTokens(e);
     skip_to(LCHAVETA);
+      }
+      try {
+        Stmtlst();
+      } catch (ParseException e) {
+          printErrorLocation(e);
+          System.out.format("\u005ctError in body of function \u005c"%s\u005c".\u005cn", t.image);
+          printExpectingTokens(e);
+          skip_to(RCHAVETA);
       }
     ASTReturn jjtn001 = new ASTReturn(JJTRETURN);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
       try {
         try {
-          Stmtlst();
           jj_consume_token(RCHAVETA);
         } catch (ParseException e) {
-    System.out.println(e);
-    skip_to(RCHAVETA);
+          printErrorLocation(e);
+          printExpectingTokens(e);
         }
-      } catch (Throwable jjte001) {
-    if (jjtc001) {
-      jjtree.clearNodeScope(jjtn001);
-      jjtc001 = false;
-    } else {
-      jjtree.popNode();
-    }
-    if (jjte001 instanceof RuntimeException) {
-      {if (true) throw (RuntimeException)jjte001;}
-    }
-    if (jjte001 instanceof ParseException) {
-      {if (true) throw (ParseException)jjte001;}
-    }
-    {if (true) throw (Error)jjte001;}
       } finally {
     if (jjtc001) {
       jjtree.closeNodeScope(jjtn001,  false);
@@ -413,7 +443,9 @@
         }
         t = jj_consume_token(PVIRG);
       } catch (ParseException e) {
-    System.out.println(e);
+    printErrorLocation(e);
+    System.out.println("\u005ctStatment: Bad format.");
+    printExpectingTokens(e);
     if (t.kind != PVIRG) { // if happened before PVIRG
       skip_to(PVIRG);
     }
@@ -705,7 +737,10 @@
         jj_consume_token(RPAR);
       jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
       } catch (ParseException e) {
-    System.out.println(e);
+          printErrorLocation(e);
+          System.out.println("\u005ctInvalid condition.");
+          printExpectingTokens(e);
+
     skip_to(RPAR);
       }
     } catch (Throwable jjte000) {
@@ -767,15 +802,25 @@
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
     try {
-      jj_consume_token(IF);
-      Exprtest();
-      jj_consume_token(LCHAVETA);
+      try {
+        jj_consume_token(IF);
+        Exprtest();
+        jj_consume_token(LCHAVETA);
+      } catch (ParseException e) {
+          printErrorLocation(e);
+          System.out.println("\u005ctIf: Bad format");
+      }
       Stmtlst();
       jj_consume_token(RCHAVETA);
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case ELSE:
-        jj_consume_token(ELSE);
-        jj_consume_token(LCHAVETA);
+        try {
+          jj_consume_token(ELSE);
+          jj_consume_token(LCHAVETA);
+        } catch (ParseException e) {
+          printErrorLocation(e);
+          System.out.println("\u005ctElse: Bad format");
+        }
         Stmtlst();
         jj_consume_token(RCHAVETA);
         break;
@@ -808,12 +853,18 @@
                                            SimpleNode elem;
     try {
       jj_consume_token(LPAR);
+    } catch (ParseException e) {
+                printErrorLocation(e);
+                System.out.format("\u005ct\u005c"%s\u005c" is not a function call.\u005cn", e.currentToken.image);
+                {if (true) return;}
+    }
+    try {
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case INTEGER:
       case ID:
       case STRING:
         elem = Argument();
-                               call.jjtAddChild(elem, call.jjtGetNumChildren());
+                         call.jjtAddChild(elem, call.jjtGetNumChildren());
         label_5:
         while (true) {
           switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
@@ -844,7 +895,9 @@
                                                                                       }
       }
     } catch (ParseException e) {
-    System.out.println(e);
+          printErrorLocation(e);
+          System.out.println("\u005ctInvalid arguments.");
+
     skip_to(RPAR);
     }
   }
