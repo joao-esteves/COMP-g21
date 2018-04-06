@@ -25,7 +25,7 @@ class ASTFunction extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
-	  super.checkSymbolsTable(parent);
+		//super.checkSymbolsTable(parent);
 		System.err.println("  No ASTFunction!");
 		table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
