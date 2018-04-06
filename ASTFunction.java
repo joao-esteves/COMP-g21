@@ -5,27 +5,33 @@ import java.util.HashMap;
 public
 class ASTFunction extends SimpleNode {
 
-  protected String name_func = null;
+	protected String name_func = null;
+	HashMap<String, Variable> table;
 
-  public ASTFunction(int id) {
-    super(id);
-  }
 
-  public ASTFunction(Yal2jvm p, int id) {
-    super(p, id);
-  }
-  
-  public Variable getSymbolInfo() {
+	public ASTFunction(int id) {
+		super(id);
+	}
+
+	public ASTFunction(Yal2jvm p, int id) {
+		super(p, id);
+	}
+
+	public Variable getSymbolInfo() {
 		System.out.println("getSymbolInfo --> Function");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.type = Variable.JJTFUNCTION;
-		return null;
+		return res;
 	}
-  public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(HashMap<String, Variable> parent) {
 	  super.checkSymbolsTable(parent);
 		System.err.println("  No ASTFunction!");
-		
+		table = new HashMap<String, Variable>();
+		for( int i = 0; i < children.length; i++) {
+			table.put(children[i].name,children[i].getSymbolInfo());
+			children[i].checkSymbolsTable(table);
+		}
 	}
 }
 /* JavaCC - OriginalChecksum=3a695747ef323d5f1c849ef514ea108b (do not edit this line) */

@@ -88,7 +88,6 @@ class SimpleNode implements Node {
 
 public void checkSymbolsTable(HashMap<String, Variable> parent) {
 	System.err.println("No SimpleNode!");
-	
 }
 
 public Variable getSymbolInfo() {
