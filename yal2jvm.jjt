@@ -234,7 +234,7 @@ ASTRigthSide Rhs() #void : {Token t;
     ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren()); }((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
     { sn.op=t.image;} term=Term(){ sn.jjtAddChild(term, sn.jjtGetNumChildren()); })?)
     | ("[" t=ArraySize() "]" { sn.isArray=true; sn.op=t.image;})
-  ) #Rightside(false)
+  ) #RightSide(false)
   { return sn;
   }
 }

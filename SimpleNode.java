@@ -6,7 +6,7 @@ public
 class SimpleNode implements Node {
 
   protected Node parent;
-  protected SimpleNode[] children;
+  protected SimpleNode[] children = new SimpleNode[0];
   protected int id;
   protected Object value;
   protected Yal2jvm parser;
@@ -33,9 +33,7 @@ class SimpleNode implements Node {
   public Node jjtGetParent() { return parent; }
 
   public void jjtAddChild(Node n, int i) {
-    if (children == null) {
-      children = new SimpleNode[i + 1];
-    } else if (i >= children.length) {
+   if (i >= children.length) {
       SimpleNode c[] = new SimpleNode[i + 1];
       System.arraycopy(children, 0, c, 0, children.length);
       children = c;

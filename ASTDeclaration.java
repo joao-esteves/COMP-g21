@@ -21,8 +21,8 @@ class ASTDeclaration extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
-		super.checkSymbolsTable(parent);
-		System.err.println("  No ASTDeclaration!");
+//		super.checkSymbolsTable(parent);
+		System.out.println("  No ASTDeclaration!");
 		//TODO: What to check
 	}
 }

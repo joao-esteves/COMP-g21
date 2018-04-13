@@ -30,7 +30,7 @@ public interface Yal2jvmTreeConstants
     "Body",
     "void",
     "LeftSide",
-    "Rightside",
+    "RightSide",
     "Term",
     "Size",
     "Condition",
@@ -42,4 +42,4 @@ public interface Yal2jvmTreeConstants
     "Teste",
   };
 }
-/* JavaCC - OriginalChecksum=291a3cf5b1ba0e7b9f37ba3e6f9b94d3 (do not edit this line) */
+/* JavaCC - OriginalChecksum=0b5849be0a3d3e71d0222fe489e797de (do not edit this line) */

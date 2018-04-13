@@ -498,11 +498,11 @@
     }
   }
 
-  static final public ASTRigthSide Rhs() throws ParseException {
+  static final public ASTRightSide Rhs() throws ParseException {
                             Token t;
-        ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE);
+        ASTRightSide sn = new ASTRightSide(JJTRIGHTSIDE);
         SimpleNode term;
-    ASTRightside jjtn001 = new ASTRightside(JJTRIGHTSIDE);
+    ASTRightSide jjtn001 = new ASTRightSide(JJTRIGHTSIDE);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
     try {
@@ -726,7 +726,7 @@
   ASTCondition jjtn000 = new ASTCondition(JJTCONDITION);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);Token t,v;
-        ASTRigthSide rhs = new ASTRigthSide(JJTRIGHTSIDE);
+        ASTRightSide rhs = new ASTRightSide(JJTRIGHTSIDE);
     try {
       try {
         jj_consume_token(LPAR);
