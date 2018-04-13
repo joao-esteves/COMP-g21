@@ -9,9 +9,14 @@ public class Variable {
 	static final public int JJTFUNCTION = 2;
 	static final public int JJTPARAMETER = 3;
 	static final public int JJTTERM = 4;
+	static final public int JJTBODY = 5;
+	static final public int JJTASSIGN = 6;
+	public static final int JJTRIGHTSIDE = 7;
+	public static final int JJTLEFTSIDE = 8;
 	
 	public String name=null;
 	public Integer type=null;
 	public Boolean isArray=false;
+	public Integer value = null;
 
 }

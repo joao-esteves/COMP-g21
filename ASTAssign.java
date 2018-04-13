@@ -11,20 +11,20 @@ class ASTAssign extends SimpleNode {
 	public ASTAssign(Yal2jvm p, int id) {
 		super(p, id);
 	}
-	
+	HashMap<String, Variable> table;
 	public Variable getSymbolInfo() {
-		System.out.println("getSymbolInfo --> Function");
+		System.out.println("getSymbolInfo --> Assing");
 		Variable res = new Variable();
-		res.name = this.name;
-		res.type = Variable.JJTFUNCTION;
+//		res.name = this.name;
+		res.type = Variable.JJTASSIGN;
 		return res;
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
 	  super.checkSymbolsTable(parent);
-		System.err.println("  No ASTFunction!");
-		//table = new HashMap<String, Variable>();
+		System.err.println("  No ASTAssign!");
+		table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
-			//table.put(children[i].name,children[i].getSymbolInfo());
+			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);
 		}
 	}

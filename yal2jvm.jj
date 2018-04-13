@@ -412,9 +412,9 @@ void Lhs(Token t)          : {/*@bgen(jjtree) LeftSide */
 
 ASTRigthSide Rhs()       : {Token t;
 	ASTRigthSide sn = new ASTRigthSide(JJTRIGHTSIDE); 
-	SimpleNode term;} {/*@bgen(jjtree) #Rightside( false) */
+	SimpleNode term;} {/*@bgen(jjtree) #RightSide( false) */
   {
-    ASTRightside jjtn001 = new ASTRightside(JJTRIGHTSIDE);
+    ASTRightSide jjtn001 = new ASTRightSide(JJTRIGHTSIDE);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
   }

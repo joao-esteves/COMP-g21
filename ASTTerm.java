@@ -19,7 +19,7 @@ class ASTTerm extends SimpleNode {
   }
   
 	public Variable getSymbolInfo() {
-		System.out.println("getSymbolInfo --> Function");
+		System.out.println("getSymbolInfo --> Term");
 		Variable res = new Variable();
 		res.name = this.name;
 		//res.isPositive = isPositive;
@@ -27,8 +27,8 @@ class ASTTerm extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
-	  super.checkSymbolsTable(parent);
-		System.err.println("  No ASTTerm!");
+//	  super.checkSymbolsTable(parent);
+		System.out.println("  No ASTTerm!");
 		//table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
 			//table.put(children[i].name,children[i].getSymbolInfo());
