@@ -17,12 +17,19 @@ public class Variable {
 	public static final int JJTCALL = 9;
 	public static final int JJTARGUMENT = 10;
 	public static final int JJTIF = 11;
+	public static final int JJTWHILE = 12;
+	public static final int JJTSIZE = 13;
 	
 	public String name=null;
 	public Integer type=null;
 	public Boolean isArray=false;
 	public Object value = null;
-	public boolean isInitialized = false
-			;
+	public boolean isInitialized = false;
+	
+	public String toString() {
+		String res = new String();
+		res += "Nome: "+name + "Type: "+ type;
+		return res;
+	}
 
 }

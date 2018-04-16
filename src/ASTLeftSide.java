@@ -4,15 +4,15 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTLeftSide extends SimpleNode {
-  public ASTLeftSide(int id) {
-    super(id);
-  }
+ public ASTLeftSide(int id) {
+  super(id);
+ }
 
-  public ASTLeftSide(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTLeftSide(Yal2jvm p, int id) {
+  super(p, id);
+ }
 
-  public Variable getSymbolInfo(SymbolTable parent) {
+ public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> LeftSide");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -27,7 +27,7 @@ class ASTLeftSide extends SimpleNode {
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
-		System.out.println("  No ASTLeftSide!");
+		System.out.println(" No ASTLeftSide!");
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
 			System.err.println("The final field array.size cannot be assigned.");
 		}

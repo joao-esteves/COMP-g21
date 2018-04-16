@@ -4,17 +4,35 @@ package src;
 public
 class ASTCondition extends SimpleNode {
 	public String op;
-  public ASTCondition(int id) {
-    super(id);
-  }
+ public ASTCondition(int id) {
+  super(id);
+ }
 
-  public ASTCondition(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTCondition(Yal2jvm p, int id) {
+  super(p, id);
+ }
 
-  public String toString() { 
-	  String res = super.toString();
-    if (this.op != null) res += "(" + this.op + ")";
-    return res;
-  }
+ public String toString() { 
+	 String res = super.toString();
+  if (this.op != null) res += "(" + this.op + ")";
+  return res;
+ }
+ public Variable getSymbolInfo(SymbolTable parent) {
+		System.out.println("getSymbolInfo --> Condition");
+		Variable res = new Variable();
+		res.name = this.name;
+		res.isArray = this.isArray;
+		res.isInitialized = true;
+		res.value = this.value;
+		res.type = Variable.JJTWHILE;
+		return res;
+	}
+	public void checkSymbolsTable(SymbolTable parent) {
+		System.out.println(" No ASTCondition!");
+		for( int i = 0; i < children.length; i++) {
+			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			children[i].checkSymbolsTable(parent);
+		}
+	}
+
 }

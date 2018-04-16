@@ -3,13 +3,31 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTSize extends SimpleNode {
-  public ASTSize(int id) {
-    super(id);
-  }
+ public ASTSize(int id) {
+  super(id);
+ }
 
-  public ASTSize(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTSize(Yal2jvm p, int id) {
+  super(p, id);
+ }
+
+ public Variable getSymbolInfo(SymbolTable parent) {
+		System.out.println("getSymbolInfo --> Size");
+		Variable res = new Variable();
+		res.name = this.name;
+		res.isArray = this.isArray;
+		res.isInitialized = true;
+		res.value = this.value;
+		res.type = Variable.JJTSIZE;
+		return res;
+	}
+	public void checkSymbolsTable(SymbolTable parent) {
+		System.out.println(" No ASTSize!");
+		for( int i = 0; i < children.length; i++) {
+			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			children[i].checkSymbolsTable(parent);
+		}
+	}
 
 }
 /* JavaCC - OriginalChecksum=6966ef8b9aed48f75630597eacb46c3f (do not edit this line) */

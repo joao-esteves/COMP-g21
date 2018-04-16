@@ -30,7 +30,7 @@ public class ASTTerm extends SimpleNode {
 	}
 
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.out.println("  No ASTTerm!");
+		System.out.println(" No ASTTerm!");
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {

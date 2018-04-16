@@ -4,31 +4,33 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTCall extends SimpleNode {
-  protected String method;
-  public ASTCall(int id) {
-    super(id);
-  }
+ protected String method;
+ public ASTCall(int id) {
+  super(id);
+ }
 
-  public ASTCall(Yal2jvm p, int id) {
-    super(p, id);
-  }
-  public String toString() {
-	  String res = super.toString();
-	  if (this.method != null) res += "->(" + this.method + ")";
-	  return res;
-  }
+ public ASTCall(Yal2jvm p, int id) {
+  super(p, id);
+ }
+ public String toString() {
+	 String res = super.toString();
+	 if (this.method != null) res += "->(" + this.method + ")";
+	 return res;
+ }
 
-  public Variable getSymbolInfo(SymbolTable parent) {
+ public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Call");
 		Variable res = new Variable();
-//		res.name = this.name;
-//		res.isArray = this.isArray;
+		res.name = this.name;
+		res.isArray = this.isArray;
+		res.value = this.value;
 		res.type = Variable.JJTCALL;
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		super.checkSymbolsTable(parent);
-		System.out.println("  No ASTCall!");
+//		super.checkSymbolsTable(parent);
+		System.out.println(" No ASTCall!");
+//		parent.print();
 		for( int i = 0; i < children.length; i++) {
 //			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);

@@ -4,22 +4,22 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTRightSide extends SimpleNode {
-  String op;
+ String op;
 private SymbolTable table;
 public ASTRightSide(int id) {
-    super(id);
-  }
+  super(id);
+ }
 
-  public ASTRightSide(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTRightSide(Yal2jvm p, int id) {
+  super(p, id);
+ }
 
-  public String toString() {
-	  String res = super.toString();
-	  if (this.op != null) res += "("+this.op + ")";
-	  return res;
-  }
-  public Variable getSymbolInfo(SymbolTable parent) {
+ public String toString() {
+	 String res = super.toString();
+	 if (this.op != null) res += "("+this.op + ")";
+	 return res;
+ }
+ public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> RightSide");
 		Variable res = new Variable();
 //		res.name = this.name;
@@ -29,7 +29,7 @@ public ASTRightSide(int id) {
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
-		System.out.println("  No ASTRightSide!");
+		System.out.println(" No ASTRightSide!");
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
 				if(parent.get(this.value)==null) {

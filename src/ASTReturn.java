@@ -3,13 +3,13 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTReturn extends SimpleNode {
-  public ASTReturn(int id) {
-    super(id);
-  }
+ public ASTReturn(int id) {
+  super(id);
+ }
 
-  public ASTReturn(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTReturn(Yal2jvm p, int id) {
+  super(p, id);
+ }
 
 }
 /* JavaCC - OriginalChecksum=defe6137cd9231fe209182f220b12c46 (do not edit this line) */

@@ -4,12 +4,12 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTParameter extends SimpleNode {
-  public ASTParameter(int id) {
-    super(id);
-  }
-  public ASTParameter(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTParameter(int id) {
+  super(id);
+ }
+ public ASTParameter(Yal2jvm p, int id) {
+  super(p, id);
+ }
 
 	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Parameter");
@@ -19,12 +19,12 @@ class ASTParameter extends SimpleNode {
 		res.type = Variable.JJTPARAMETER;
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
-			children[i].checkSymbolsTable(parent);
+//			children[i].checkSymbolsTable(parent);
 		}
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.out.println("  in ASTParameter!");
+		System.out.println(" in ASTParameter!");
 
 	}
 

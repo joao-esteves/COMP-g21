@@ -5,85 +5,85 @@ package src;
 public
 class SimpleNode implements Node {
 
-  protected Node parent;
-  protected SimpleNode[] children = new SimpleNode[0];
-  protected int id;
-  protected Object value;
-  protected Yal2jvm parser;
+ protected Node parent;
+ protected SimpleNode[] children = new SimpleNode[0];
+ protected int id;
+ protected Object value;
+ protected Yal2jvm parser;
 
-  protected String name = null;
-  protected Boolean isArray = false;
-  
-  public SimpleNode(int i) {
-    id = i;
+ protected String name = null;
+ protected Boolean isArray = false;
+ 
+ public SimpleNode(int i) {
+  id = i;
+ }
+
+ public SimpleNode(Yal2jvm p, int i) {
+  this(i);
+  parser = p;
+ }
+
+ public void jjtOpen() {
+ }
+
+ public void jjtClose() {
+ }
+
+ public void jjtSetParent(Node n) { parent = n; }
+ public Node jjtGetParent() { return parent; }
+
+ public void jjtAddChild(Node n, int i) {
+	 n.jjtSetParent(this);
+  if (i >= children.length) {
+   SimpleNode c[] = new SimpleNode[i + 1];
+   System.arraycopy(children, 0, c, 0, children.length);
+   children = c;
   }
+  children[i] = (SimpleNode) n;
+ }
 
-  public SimpleNode(Yal2jvm p, int i) {
-    this(i);
-    parser = p;
-  }
+ public Node jjtGetChild(int i) {
+  return children[i];
+ }
 
-  public void jjtOpen() {
-  }
+ public int jjtGetNumChildren() {
+  return (children == null) ? 0 : children.length;
+ }
 
-  public void jjtClose() {
-  }
+ public void jjtSetValue(Object value) { this.value = value; }
+ public Object jjtGetValue() { return value; }
 
-  public void jjtSetParent(Node n) { parent = n; }
-  public Node jjtGetParent() { return parent; }
+ /* You can override these two methods in subclasses of SimpleNode to
+   customize the way the node appears when the tree is dumped. If
+   your output uses more than one line you should override
+   toString(String), otherwise overriding toString() is probably all
+   you need to do. */
 
-  public void jjtAddChild(Node n, int i) {
-	  n.jjtSetParent(this);
-   if (i >= children.length) {
-      SimpleNode c[] = new SimpleNode[i + 1];
-      System.arraycopy(children, 0, c, 0, children.length);
-      children = c;
-    }
-    children[i] = (SimpleNode) n;
-  }
-
-  public Node jjtGetChild(int i) {
-    return children[i];
-  }
-
-  public int jjtGetNumChildren() {
-    return (children == null) ? 0 : children.length;
-  }
-
-  public void jjtSetValue(Object value) { this.value = value; }
-  public Object jjtGetValue() { return value; }
-
-  /* You can override these two methods in subclasses of SimpleNode to
-     customize the way the node appears when the tree is dumped.  If
-     your output uses more than one line you should override
-     toString(String), otherwise overriding toString() is probably all
-     you need to do. */
-
-  public String toString() { 
-	  String res = new String();
-	  res = Yal2jvmTreeConstants.jjtNodeName[this.id];
-	  if (this.name != null) res += "(" + this.name + ")";
-	  if (this.isArray == true) res += "[]";
-	  if (this.value != null) res += "->" + this.value;
+ public String toString() { 
+	 String res = new String();
+	 res = Yal2jvmTreeConstants.jjtNodeName[this.id];
+	 if (this.name != null) res += "(" + this.name + ")";
+	 if (this.isArray == true) res += "[]";
+	 if (this.value != null) res += "->" + this.value;
 	 
-	  return res;
-  }
-  public String toString(String prefix) { return prefix + toString(); }
+	 return res;
+ }
+ public String toString(String prefix) { return prefix + toString(); }
 
-  /* Override this method if you want to customize how the node dumps
-     out its children. */
+ /* Override this method if you want to customize how the node dumps
+   out its children. */
 
-  public void dump(String prefix) {
-    System.out.println(toString(prefix));
-    if (children != null) {
-      for (int i = 0; i < children.length; ++i) {
-        SimpleNode n = (SimpleNode)children[i];
-        if (n != null) {
-          n.dump(prefix + " ");
-        }
-      }
+ public void dump(String prefix) {
+  System.out.println(toString(prefix));
+  if (children != null) {
+   for (int i = 0; i < children.length; ++i) {
+    SimpleNode n = (SimpleNode)children[i];
+    if (n != null) {
+     n.dump(prefix + " ");
     }
+   }
   }
+ }
 
 public void checkSymbolsTable(SymbolTable parent) {
 	System.err.println("In SimpleNode! -->"+this.getClass());

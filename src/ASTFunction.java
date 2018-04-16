@@ -26,7 +26,7 @@ class ASTFunction extends SimpleNode {
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		//super.checkSymbolsTable(parent);
-		System.out.println("  No ASTFunction!");
+		System.out.println(" No ASTFunction!");
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));

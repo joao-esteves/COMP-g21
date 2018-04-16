@@ -4,23 +4,23 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTArgument extends SimpleNode {
-  protected String value_string;
-  
-  public ASTArgument(int id) {
-    super(id);
-  }
+ protected String value_string;
+ 
+ public ASTArgument(int id) {
+  super(id);
+ }
 
-  public ASTArgument(Yal2jvm p, int id) {
-    super(p, id);
-  }
-  
-  public String toString() {
-	  String res = super.toString();
-	  if (this.value_string != null) res += " -> String(" + this.value_string + ")";
-	  return res;
-  }
+ public ASTArgument(Yal2jvm p, int id) {
+  super(p, id);
+ }
+ 
+ public String toString() {
+	 String res = super.toString();
+	 if (this.value_string != null) res += " -> String(" + this.value_string + ")";
+	 return res;
+ }
 
-  public Variable getSymbolInfo(SymbolTable parent) {
+ public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Argument");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -31,16 +31,11 @@ class ASTArgument extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//		super.checkSymbolsTable(parent);
-		System.out.println("  No ASTArgument!");
+		System.out.println(" No ASTArgument!");
+		if(this.name.charAt(0)=='"') return;
 		if(!parent.get(this.name).isInitialized) {
-			System.err.println("Not Initializes!");
+			System.err.println(this.name + " not Initialized!");
 		}
-//		for( int i = 0; i < children.length; i++) {
-////			table.put(children[i].name,children[i].getSymbolInfo());
-//			children[i].checkSymbolsTable(parent);
-//		}
-		
 	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */

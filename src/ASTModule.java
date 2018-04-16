@@ -7,16 +7,16 @@ class ASTModule extends SimpleNode {
 	
 	SymbolTable table;
 	
-  public ASTModule(int id) {
-    super(id);
-  }
+ public ASTModule(int id) {
+  super(id);
+ }
 
-  public ASTModule(Yal2jvm p, int id) {
-    super(p, id);
-    
-  }
+ public ASTModule(Yal2jvm p, int id) {
+  super(p, id);
+  
+ }
 
-  public void checkSymbolsTable(SymbolTable parent) {
+ public void checkSymbolsTable(SymbolTable parent) {
 		table = new SymbolTable(null);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));

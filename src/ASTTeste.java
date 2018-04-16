@@ -3,13 +3,13 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTTeste extends SimpleNode {
-  public ASTTeste(int id) {
-    super(id);
-  }
+ public ASTTeste(int id) {
+  super(id);
+ }
 
-  public ASTTeste(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTTeste(Yal2jvm p, int id) {
+  super(p, id);
+ }
 
 }
 /* JavaCC - OriginalChecksum=8b83f9430045527f772a82913ea3fc5f (do not edit this line) */

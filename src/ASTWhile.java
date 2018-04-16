@@ -3,13 +3,31 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTWhile extends SimpleNode {
-  public ASTWhile(int id) {
-    super(id);
-  }
+ public ASTWhile(int id) {
+  super(id);
+ }
 
-  public ASTWhile(Yal2jvm p, int id) {
-    super(p, id);
-  }
+ public ASTWhile(Yal2jvm p, int id) {
+  super(p, id);
+ }
+
+ public Variable getSymbolInfo(SymbolTable parent) {
+		System.out.println("getSymbolInfo --> While");
+		Variable res = new Variable();
+		res.name = this.name;
+		res.isArray = this.isArray;
+		res.isInitialized = true;
+		res.value = this.value;
+		res.type = Variable.JJTWHILE;
+		return res;
+	}
+	public void checkSymbolsTable(SymbolTable parent) {
+		System.out.println(" No ASTWhile!");
+		for( int i = 0; i < children.length; i++) {
+			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			children[i].checkSymbolsTable(parent);
+		}
+	}
 
 }
 /* JavaCC - OriginalChecksum=53b04059f98f7a81258ee3733e920504 (do not edit this line) */

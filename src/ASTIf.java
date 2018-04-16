@@ -3,14 +3,14 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTIf extends SimpleNode {
-  public ASTIf(int id) {
-    super(id);
-  }
+ public ASTIf(int id) {
+  super(id);
+ }
 
-  public ASTIf(Yal2jvm p, int id) {
-    super(p, id);
-  }
-  public Variable getSymbolInfo(SymbolTable parent) {
+ public ASTIf(Yal2jvm p, int id) {
+  super(p, id);
+ }
+ public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> If");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -20,7 +20,7 @@ class ASTIf extends SimpleNode {
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
-		System.out.println("  No ASTIf!");
+		System.out.println(" No ASTIf!");
 		for( int i = 0; i < children.length; i++) {
 			//table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);

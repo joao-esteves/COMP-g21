@@ -4,24 +4,25 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTBody extends SimpleNode {
-  public ASTBody(int id) {
-    super(id);
-  }
+ public ASTBody(int id) {
+ super(id);
+ }
 
-  public ASTBody(Yal2jvm p, int id) {
-    super(p, id);
-  }
-  SymbolTable table;
-  public Variable getSymbolInfo(SymbolTable parent) {
+ public ASTBody(Yal2jvm p, int id) {
+ super(p, id);
+ }
+ SymbolTable table;
+ public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Body");
 		Variable res = new Variable();
-		//res.name = this.name;
+		res.name = this.name;
+		res.value = this.value;
+		res.isArray = this.isArray;
 		res.type = Variable.JJTBODY;
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		//super.checkSymbolsTable(parent);
-		System.out.println("  No ASTBody!");
+		System.out.println(" No ASTBody!");
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
