@@ -29,7 +29,7 @@ public ASTRightSide(int id) {
 		return res;
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
-		super.checkSymbolsTable(parent);
+//		super.checkSymbolsTable(parent);
 		System.out.println("  No ASTRightSide!");
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
