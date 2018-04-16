@@ -13,10 +13,14 @@ public class Variable {
 	static final public int JJTASSIGN = 6;
 	public static final int JJTRIGHTSIDE = 7;
 	public static final int JJTLEFTSIDE = 8;
+	public static final int JJTCALL = 9;
+	public static final int JJTARGUMENT = 10;
 	
 	public String name=null;
 	public Integer type=null;
 	public Boolean isArray=false;
 	public Integer value = null;
+	public boolean isInitialized = false
+			;
 
 }
