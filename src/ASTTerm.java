@@ -20,7 +20,7 @@ public class ASTTerm extends SimpleNode {
 		return res;
 	}
 
-	public Variable getSymbolInfo() {
+	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Term");
 		Variable res = new Variable();
 		res.name = this.name;

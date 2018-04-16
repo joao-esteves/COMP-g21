@@ -12,7 +12,7 @@ class ASTDeclaration extends SimpleNode {
 	public ASTDeclaration(Yal2jvm p, int id) {
 		super(p, id);
 	}
-	public Variable getSymbolInfo() {
+	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Declaration");
 		Variable res = new Variable();
 		res.name = this.name;

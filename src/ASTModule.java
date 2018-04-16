@@ -19,7 +19,7 @@ class ASTModule extends SimpleNode {
   public void checkSymbolsTable(SymbolTable parent) {
 		table = new SymbolTable(null);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo());
+			table.put(children[i].name,children[i].getSymbolInfo(parent));
 		}
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(table);

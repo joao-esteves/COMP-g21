@@ -89,7 +89,7 @@ public void checkSymbolsTable(SymbolTable parent) {
 	System.err.println("In SimpleNode! -->"+this.getClass());
 }
 
-public Variable getSymbolInfo() {
+public Variable getSymbolInfo(SymbolTable parent) {
 	System.err.println("getSymbolInfo --> SimpleNode"+this.getClass());
 	return null;
 }

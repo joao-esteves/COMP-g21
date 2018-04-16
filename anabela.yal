@@ -1,11 +1,5 @@
 module ana {
 
 	function main() {
-		if(a==1) {
-			c=3;
-		} else {
-			b=2;
-		}
-		c = b;
-	}
+}
 }

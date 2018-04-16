@@ -12,7 +12,7 @@ class ASTBody extends SimpleNode {
     super(p, id);
   }
   SymbolTable table;
-  public Variable getSymbolInfo() {
+  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Body");
 		Variable res = new Variable();
 		//res.name = this.name;
@@ -24,7 +24,7 @@ class ASTBody extends SimpleNode {
 		System.out.println("  No ASTBody!");
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo());
+			table.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(table);
 		}
 	}

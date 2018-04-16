@@ -89,7 +89,7 @@ PARSER_END(Yal2jvm)
 }
 
 // Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
-SimpleNode Module(): {Token t;} {
+ASTModule Module(): {Token t;} {
   try {
     <MODULE> t=<ID> { jjtThis.name=t.image; } <LCHAVETA>
   } catch (ParseException e) {
@@ -111,7 +111,7 @@ SimpleNode Module(): {Token t;} {
 // Error: Skip to PVIRG.
 void Declaration():
 {
-  SimpleNode sn;
+  ASTArgument sn;
 	Token t,v;
   int sign = 1;
 }
@@ -139,7 +139,7 @@ void Declaration():
 void Function():
 {
   Token t = null,v;
-	SimpleNode sn = new SimpleNode(JJTRETURN);
+	ASTReturn sn = new ASTReturn(JJTRETURN);
 }
 {
   try {
@@ -181,7 +181,7 @@ void Function():
    #Return(false)
 }
 
-void Varlist() #Parameter: {SimpleNode sn;
+void Varlist() #Parameter: {ASTArgument sn;
 	int i = 0;} {
   sn=Elem() { jjtThis.jjtAddChild(sn,i); i++;}
   (<VIRG> sn=Elem(){ jjtThis.jjtAddChild(sn,i); i++;})* 
@@ -197,7 +197,6 @@ void Stmt() #void:
   Token t = new Token();
   Token v;
   ASTLeftSide sn = new ASTLeftSide(JJTLEFTSIDE);
-  //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
   ASTCall call = new ASTCall(JJTCALL);
 }
 {
@@ -261,8 +260,8 @@ ASTTerm Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
   { return sn;
   }
 }
-void CallOrScalarAccess(Token t, SimpleNode sn) #void: {Token v;
-		SimpleNode size = new SimpleNode(JJTSIZE);
+void CallOrScalarAccess(Token t, ASTTerm sn) #void: {Token v;
+		ASTSize size = new ASTSize(JJTSIZE);
 		ASTCall call = new ASTCall(JJTCALL);} {
 	"." (<SIZE> {size.name = t.image;
 				sn.jjtAddChild(size, sn.jjtGetNumChildren());}#Size(false)
@@ -311,7 +310,7 @@ void If(): {} {
   Stmtlst() <RCHAVETA>)?
 }
 
-void ArgumentList(SimpleNode call) #void: {SimpleNode elem;} {
+void ArgumentList(ASTCall call) #void: {ASTArgument elem;} {
 	try {
 		<LPAR>
 	}catch(ParseException e) {
@@ -331,7 +330,7 @@ void ArgumentList(SimpleNode call) #void: {SimpleNode elem;} {
   }
 }
 
-SimpleNode Argument() #void: {Token t; SimpleNode sn = new SimpleNode(JJTARGUMENT);} {
+ASTArgument Argument() #void: {Token t; ASTArgument sn = new ASTArgument(JJTARGUMENT);} {
   (
     t=<ID> | t=<STRING> | t=<INTEGER>
   )#Argument(false)
@@ -353,15 +352,15 @@ Token Index() #void: {Token t;} {
   ) { return t;}
 }
 
-SimpleNode Elem() #void: {Token t;
-	SimpleNode sn = new SimpleNode(JJTARGUMENT); } {
+ASTArgument Elem() #void: {Token t;
+	ASTArgument sn = new ASTArgument(JJTARGUMENT); } {
 	
   t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
   { return sn;
   }
 }
 
-void AssignRhs(SimpleNode sn) #Assign : {SimpleNode rhs;} {
+void AssignRhs(ASTLeftSide sn) #Assign : {ASTRightSide rhs;} {
 	
   <ASSIGN> rhs=Rhs() //Returnar nó;
    { jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());
@@ -369,14 +368,14 @@ void AssignRhs(SimpleNode sn) #Assign : {SimpleNode rhs;} {
     } 
 }
 
-void ArrayAssignRhs(SimpleNode sn) #void : {Token v;} {
+void ArrayAssignRhs(ASTLeftSide sn) #void : {Token v;} {
   "[" v=Index() "]" { 
   sn.isArray = true;
   sn.value = v; }
   AssignRhs(sn)
 }
 
-void SizeAssignRhs(SimpleNode sn) #void: {} {
+void SizeAssignRhs(ASTLeftSide sn) #void: {} {
   { sn.isArray = true;
   }
   <SIZE> AssignRhs(sn)

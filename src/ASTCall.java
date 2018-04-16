@@ -18,7 +18,7 @@ class ASTCall extends SimpleNode {
 	  return res;
   }
 
-  public Variable getSymbolInfo() {
+  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Call");
 		Variable res = new Variable();
 //		res.name = this.name;

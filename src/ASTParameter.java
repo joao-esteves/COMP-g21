@@ -7,27 +7,26 @@ class ASTParameter extends SimpleNode {
   public ASTParameter(int id) {
     super(id);
   }
-  SymbolTable table;
   public ASTParameter(Yal2jvm p, int id) {
     super(p, id);
   }
 
-	public Variable getSymbolInfo() {
+	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Parameter");
 		Variable res = new Variable();
 //		res.name = this.name;
 //		res.isArray = this.isArray;
 		res.type = Variable.JJTPARAMETER;
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo());
-			children[i].checkSymbolsTable(table);
+			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			children[i].checkSymbolsTable(parent);
 		}
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-	//super.checkSymbolsTable(parent);
-		System.out.println("  In ASTParameter!");
-		//TODO: Nothisng to check check 
+		System.out.println("  in ASTParameter!");
+
 	}
+
 }
 /* JavaCC - OriginalChecksum=69d6a5bc7a37df774e3f37f99ebf9da7 (do not edit this line) */

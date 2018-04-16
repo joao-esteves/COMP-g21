@@ -43,11 +43,11 @@
         }
 
 // Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
-  static final public SimpleNode Module() throws ParseException {
-                      /*@bgen(jjtree) Module */
-                      ASTModule jjtn000 = new ASTModule(JJTMODULE);
-                      boolean jjtc000 = true;
-                      jjtree.openNodeScope(jjtn000);Token t;
+  static final public ASTModule Module() throws ParseException {
+                     /*@bgen(jjtree) Module */
+                     ASTModule jjtn000 = new ASTModule(JJTMODULE);
+                     boolean jjtc000 = true;
+                     jjtree.openNodeScope(jjtn000);Token t;
     try {
       try {
         jj_consume_token(MODULE);
@@ -121,7 +121,7 @@
  /*@bgen(jjtree) Declaration */
   ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
   boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);SimpleNode sn;
+  jjtree.openNodeScope(jjtn000);ASTArgument sn;
         Token t,v;
   int sign = 1;
     try {
@@ -200,7 +200,7 @@
   ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);Token t = null,v;
-        SimpleNode sn = new SimpleNode(JJTRETURN);
+        ASTReturn sn = new ASTReturn(JJTRETURN);
     try {
       try {
         jj_consume_token(FUNCTION);
@@ -312,7 +312,7 @@
                             /*@bgen(jjtree) Parameter */
                             ASTParameter jjtn000 = new ASTParameter(JJTPARAMETER);
                             boolean jjtc000 = true;
-                            jjtree.openNodeScope(jjtn000);SimpleNode sn;
+                            jjtree.openNodeScope(jjtn000);ASTArgument sn;
         int i = 0;
     try {
       sn = Elem();
@@ -398,7 +398,6 @@
   Token t = new Token();
   Token v;
   ASTLeftSide sn = new ASTLeftSide(JJTLEFTSIDE);
-  //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
   ASTCall call = new ASTCall(JJTCALL);
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case WHILE:
@@ -675,9 +674,9 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public void CallOrScalarAccess(Token t, SimpleNode sn) throws ParseException {
-                                                        Token v;
-                SimpleNode size = new SimpleNode(JJTSIZE);
+  static final public void CallOrScalarAccess(Token t, ASTTerm sn) throws ParseException {
+                                                     Token v;
+                ASTSize size = new ASTSize(JJTSIZE);
                 ASTCall call = new ASTCall(JJTCALL);
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case 33:
@@ -851,8 +850,8 @@
     }
   }
 
-  static final public void ArgumentList(SimpleNode call) throws ParseException {
-                                           SimpleNode elem;
+  static final public void ArgumentList(ASTCall call) throws ParseException {
+                                        ASTArgument elem;
     try {
       jj_consume_token(LPAR);
     } catch (ParseException e) {
@@ -904,8 +903,8 @@
     }
   }
 
-  static final public SimpleNode Argument() throws ParseException {
-                              Token t; SimpleNode sn = new SimpleNode(JJTARGUMENT);
+  static final public ASTArgument Argument() throws ParseException {
+                               Token t; ASTArgument sn = new ASTArgument(JJTARGUMENT);
     ASTArgument jjtn001 = new ASTArgument(JJTARGUMENT);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
@@ -982,9 +981,9 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public SimpleNode Elem() throws ParseException {
-                          Token t;
-        SimpleNode sn = new SimpleNode(JJTARGUMENT);
+  static final public ASTArgument Elem() throws ParseException {
+                           Token t;
+        ASTArgument sn = new ASTArgument(JJTARGUMENT);
     t = jj_consume_token(ID);
            sn.name = t.image;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
@@ -1001,11 +1000,11 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public void AssignRhs(SimpleNode sn) throws ParseException {
-                                         /*@bgen(jjtree) Assign */
-                                         ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
-                                         boolean jjtc000 = true;
-                                         jjtree.openNodeScope(jjtn000);SimpleNode rhs;
+  static final public void AssignRhs(ASTLeftSide sn) throws ParseException {
+                                          /*@bgen(jjtree) Assign */
+                                          ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
+                                          boolean jjtc000 = true;
+                                          jjtree.openNodeScope(jjtn000);ASTRightSide rhs;
     try {
       jj_consume_token(ASSIGN);
       rhs = Rhs();
@@ -1034,8 +1033,8 @@
     }
   }
 
-  static final public void ArrayAssignRhs(SimpleNode sn) throws ParseException {
-                                            Token v;
+  static final public void ArrayAssignRhs(ASTLeftSide sn) throws ParseException {
+                                             Token v;
     jj_consume_token(31);
     v = Index();
     jj_consume_token(32);
@@ -1044,7 +1043,7 @@
     AssignRhs(sn);
   }
 
-  static final public void SizeAssignRhs(SimpleNode sn) throws ParseException {
+  static final public void SizeAssignRhs(ASTLeftSide sn) throws ParseException {
     sn.isArray = true;
     jj_consume_token(SIZE);
     AssignRhs(sn);

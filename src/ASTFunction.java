@@ -17,7 +17,7 @@ class ASTFunction extends SimpleNode {
 		super(p, id);
 	}
 
-	public Variable getSymbolInfo() {
+	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Function");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -29,7 +29,7 @@ class ASTFunction extends SimpleNode {
 		System.out.println("  No ASTFunction!");
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo());
+			table.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(table);
 		}
 	}

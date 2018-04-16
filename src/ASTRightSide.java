@@ -19,7 +19,7 @@ public ASTRightSide(int id) {
 	  if (this.op != null) res += "("+this.op + ")";
 	  return res;
   }
-  public Variable getSymbolInfo() {
+  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> RightSide");
 		Variable res = new Variable();
 //		res.name = this.name;
@@ -41,7 +41,7 @@ public ASTRightSide(int id) {
 		} else {
 			table = new SymbolTable(parent);
 			for( int i = 0; i < children.length; i++) {
-				table.put(children[i].name,children[i].getSymbolInfo());
+				table.put(children[i].name,children[i].getSymbolInfo(parent));
 				children[i].checkSymbolsTable(parent);
 			}
 		}

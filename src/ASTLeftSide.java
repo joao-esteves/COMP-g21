@@ -12,16 +12,12 @@ class ASTLeftSide extends SimpleNode {
     super(p, id);
   }
 
-  public Variable getSymbolInfo() {
+  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> LeftSide");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
 		res.type = Variable.JJTLEFTSIDE;
-//		System.out.println("Nome: "+this.name);
-//		System.out.println("Value: "+this.value);
-//		System.out.println("ID: "+this.id);
-		//System.err.println(this.parent.getClass());
 		if(this.parent.getClass() == ASTAssign.class) {
 			res.isInitialized = true;
 //			System.err.println(this.parent.getClass());

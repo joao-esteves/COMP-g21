@@ -93,10 +93,10 @@ PARSER_END(Yal2jvm)
 }
 
 // Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
-SimpleNode Module(): {/*@bgen(jjtree) Module */
-                      ASTModule jjtn000 = new ASTModule(JJTMODULE);
-                      boolean jjtc000 = true;
-                      jjtree.openNodeScope(jjtn000);
+ASTModule Module(): {/*@bgen(jjtree) Module */
+                     ASTModule jjtn000 = new ASTModule(JJTMODULE);
+                     boolean jjtc000 = true;
+                     jjtree.openNodeScope(jjtn000);
 /*@egen*/Token t;} {/*@bgen(jjtree) Module */
   try {
 /*@egen*/
@@ -150,7 +150,7 @@ void Declaration():
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/
-  SimpleNode sn;
+  ASTArgument sn;
 	Token t,v;
   int sign = 1;
 }
@@ -204,7 +204,7 @@ void Function():
   jjtree.openNodeScope(jjtn000);
 /*@egen*/
   Token t = null,v;
-	SimpleNode sn = new SimpleNode(JJTRETURN);
+	ASTReturn sn = new ASTReturn(JJTRETURN);
 }
 {/*@bgen(jjtree) Function */
   try {
@@ -285,7 +285,7 @@ void Varlist()           : {/*@bgen(jjtree) Parameter */
                             ASTParameter jjtn000 = new ASTParameter(JJTPARAMETER);
                             boolean jjtc000 = true;
                             jjtree.openNodeScope(jjtn000);
-/*@egen*/SimpleNode sn;
+/*@egen*/ASTArgument sn;
 	int i = 0;} {/*@bgen(jjtree) Parameter */
   try {
 /*@egen*/
@@ -349,7 +349,6 @@ void Stmt()      :
   Token t = new Token();
   Token v;
   ASTLeftSide sn = new ASTLeftSide(JJTLEFTSIDE);
-  //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
   ASTCall call = new ASTCall(JJTCALL);
 }
 {
@@ -508,8 +507,8 @@ ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
   { return sn;
   }
 }
-void CallOrScalarAccess(Token t, SimpleNode sn)      : {Token v;
-		SimpleNode size = new SimpleNode(JJTSIZE);
+void CallOrScalarAccess(Token t, ASTTerm sn)      : {Token v;
+		ASTSize size = new ASTSize(JJTSIZE);
 		ASTCall call = new ASTCall(JJTCALL);} {
 	"." (<SIZE>/*@bgen(jjtree) #Size( false) */
                     {
@@ -654,7 +653,7 @@ void If(): {/*@bgen(jjtree) If */
 /*@egen*/
 }
 
-void ArgumentList(SimpleNode call)      : {SimpleNode elem;} {
+void ArgumentList(ASTCall call)      : {ASTArgument elem;} {
 	try {
 		<LPAR>
 	}catch(ParseException e) {
@@ -687,7 +686,7 @@ void ArgumentList(SimpleNode call)      : {SimpleNode elem;} {
   }
 }
 
-SimpleNode Argument()      : {Token t; SimpleNode sn = new SimpleNode(JJTARGUMENT);} {/*@bgen(jjtree) #Argument( false) */
+ASTArgument Argument()      : {Token t; ASTArgument sn = new ASTArgument(JJTARGUMENT);} {/*@bgen(jjtree) #Argument( false) */
   {
     ASTArgument jjtn001 = new ASTArgument(JJTARGUMENT);
     boolean jjtc001 = true;
@@ -735,19 +734,19 @@ Token Index()      : {Token t;} {
   ) { return t;}
 }
 
-SimpleNode Elem()      : {Token t;
-	SimpleNode sn = new SimpleNode(JJTARGUMENT); } {
+ASTArgument Elem()      : {Token t;
+	ASTArgument sn = new ASTArgument(JJTARGUMENT); } {
 	
   t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
   { return sn;
   }
 }
 
-void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
-                                         ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
-                                         boolean jjtc000 = true;
-                                         jjtree.openNodeScope(jjtn000);
-/*@egen*/SimpleNode rhs;} {/*@bgen(jjtree) Assign */
+void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
+                                          ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
+                                          boolean jjtc000 = true;
+                                          jjtree.openNodeScope(jjtn000);
+/*@egen*/ASTRightSide rhs;} {/*@bgen(jjtree) Assign */
   try {
 /*@egen*/
 	
@@ -782,14 +781,14 @@ void AssignRhs(SimpleNode sn)         : {/*@bgen(jjtree) Assign */
 /*@egen*/ 
 }
 
-void ArrayAssignRhs(SimpleNode sn)       : {Token v;} {
+void ArrayAssignRhs(ASTLeftSide sn)       : {Token v;} {
   "[" v=Index() "]" { 
   sn.isArray = true;
   sn.value = v; }
   AssignRhs(sn)
 }
 
-void SizeAssignRhs(SimpleNode sn)      : {} {
+void SizeAssignRhs(ASTLeftSide sn)      : {} {
   { sn.isArray = true;
   }
   <SIZE> AssignRhs(sn)

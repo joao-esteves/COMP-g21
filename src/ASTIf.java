@@ -10,6 +10,21 @@ class ASTIf extends SimpleNode {
   public ASTIf(Yal2jvm p, int id) {
     super(p, id);
   }
-
+  public Variable getSymbolInfo(SymbolTable parent) {
+		System.out.println("getSymbolInfo --> If");
+		Variable res = new Variable();
+		res.name = this.name;
+		res.isArray = this.isArray;
+		res.type = Variable.JJTIF;
+		return res;
+	}
+	public void checkSymbolsTable(SymbolTable parent) {
+//		super.checkSymbolsTable(parent);
+		System.out.println("  No ASTIf!");
+		for( int i = 0; i < children.length; i++) {
+			//table.put(children[i].name,children[i].getSymbolInfo());
+			children[i].checkSymbolsTable(parent);
+		}
+	}
 }
 /* JavaCC - OriginalChecksum=c6ca761c4a56e980460a8e2aff021442 (do not edit this line) */

@@ -20,11 +20,13 @@ class ASTArgument extends SimpleNode {
 	  return res;
   }
 
-  public Variable getSymbolInfo() {
+  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Argument");
 		Variable res = new Variable();
-//		res.name = this.name;
-//		res.isArray = this.isArray;
+		res.name = this.name;
+		res.isArray = this.isArray;
+		res.isInitialized = true;
+		res.value = this.value;
 		res.type = Variable.JJTARGUMENT;
 		return res;
 	}
