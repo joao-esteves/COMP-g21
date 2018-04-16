@@ -5,4 +5,4 @@ jcc:
 	-rm src/TokenMgrError.java
 	javacc src/yal2jvm.jj
 	mv *.java src
-	javac src/*.java -d bin 
+	javac src/*.java -d bin -cp junit5-r5.1.1
