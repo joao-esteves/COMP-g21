@@ -11,7 +11,7 @@ class ASTAssign extends SimpleNode {
 	public ASTAssign(Yal2jvm p, int id) {
 		super(p, id);
 	}
-	SymbolTable table;
+//	SymbolTable table;
 	public Variable getSymbolInfo() {
 		System.out.println("getSymbolInfo --> Assing");
 		Variable res = new Variable();
@@ -22,9 +22,10 @@ class ASTAssign extends SimpleNode {
 	public void checkSymbolsTable(SymbolTable parent) {
 //	  super.checkSymbolsTable(parent);
 		System.out.println("  No ASTAssign!");
-		table = new SymbolTable(parent);
+//		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo());
+			parent.put(children[i].name,children[i].getSymbolInfo());
+//			System.out.println("CHILD: "+children[i].name);
 			children[i].checkSymbolsTable(parent);
 		}
 	}

@@ -18,11 +18,23 @@ class ASTLeftSide extends SimpleNode {
 		res.name = this.name;
 		res.isArray = this.isArray;
 		res.type = Variable.JJTLEFTSIDE;
+//		System.out.println("Nome: "+this.name);
+//		System.out.println("Value: "+this.value);
+//		System.out.println("ID: "+this.id);
+		//System.err.println(this.parent.getClass());
+		if(this.parent.getClass() == ASTAssign.class) {
+			res.isInitialized = true;
+//			System.err.println(this.parent.getClass());
+				
+		}
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
 		System.out.println("  No ASTLeftSide!");
+		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
+			System.err.println("The final field array.size cannot be assigned.");
+		}
 		for( int i = 0; i < children.length; i++) {
 			//table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);

@@ -29,5 +29,8 @@ public class SymbolTable {
 		return parent.get(value);
 	}
 	
-	
+	public void print() {
+		mine.forEach((k,v) -> System.out.println("A chave "+k+" tem o valor "+v));
+		if(parent != null) { parent.print();}
+	}
 }

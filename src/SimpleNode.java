@@ -33,6 +33,7 @@ class SimpleNode implements Node {
   public Node jjtGetParent() { return parent; }
 
   public void jjtAddChild(Node n, int i) {
+	  n.jjtSetParent(this);
    if (i >= children.length) {
       SimpleNode c[] = new SimpleNode[i + 1];
       System.arraycopy(children, 0, c, 0, children.length);
