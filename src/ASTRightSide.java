@@ -6,7 +6,7 @@ import java.util.HashMap;
 public
 class ASTRightSide extends SimpleNode {
   String op;
-private HashMap<String, Variable> table;
+private SymbolTable table;
 public ASTRightSide(int id) {
     super(id);
   }
@@ -28,7 +28,7 @@ public ASTRightSide(int id) {
 		res.type = Variable.JJTRIGHTSIDE;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
 		System.out.println("  No ASTRightSide!");
 		if(this.isArray && (this.value != null)) {
@@ -40,7 +40,7 @@ public ASTRightSide(int id) {
 				System.out.println("No RigthSide o ArraySize é: "+ this.value.getClass());
 			}
 		} else {
-			table = new HashMap<String, Variable>();
+			table = new SymbolTable(parent);
 			for( int i = 0; i < children.length; i++) {
 				table.put(children[i].name,children[i].getSymbolInfo());
 				children[i].checkSymbolsTable(parent);

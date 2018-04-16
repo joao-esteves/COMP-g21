@@ -20,7 +20,7 @@ public class Variable {
 	public String name=null;
 	public Integer type=null;
 	public Boolean isArray=false;
-	public Integer value = null;
+	public Object value = null;
 	public boolean isInitialized = false
 			;
 

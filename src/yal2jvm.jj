@@ -349,7 +349,7 @@ void Stmt()      :
 {
   Token t = new Token();
   Token v;
-  SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
+  ASTLeftSide sn = new ASTLeftSide(JJTLEFTSIDE);
   //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
   ASTCall call = new ASTCall(JJTCALL);
 }
@@ -413,7 +413,7 @@ void Lhs(Token t)          : {/*@bgen(jjtree) LeftSide */
 
 ASTRightSide Rhs()       : {Token t;
 	ASTRightSide sn = new ASTRightSide(JJTRIGHTSIDE); 
-	SimpleNode term;} {/*@bgen(jjtree) #RightSide( false) */
+	ASTTerm term;} {/*@bgen(jjtree) #RightSide( false) */
   {
     ASTRightSide jjtn001 = new ASTRightSide(JJTRIGHTSIDE);
     boolean jjtc001 = true;
@@ -462,7 +462,7 @@ Token ArraySize()       : {Token t;} {
   { return t;}
 }
 
-SimpleNode Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
+ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
 	int sign = 1;
 	Token sign_t, t, v;} {
  
@@ -480,8 +480,10 @@ SimpleNode Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
                  jjtc001 = false;
                }
 /*@egen*/ { sn.value = t.image;}
-  | t=<ID> //{ sn.name = t.image; }
-  		( { sn.name = t.image; } v=ArrayAccess() { sn.isArray = true; sn.value = v;}
+  | t=<ID> { sn.name = t.image; }
+  		(
+//  		  { sn.name = t.image; }
+  		  v=ArrayAccess() { sn.isArray = true; sn.value = v;}
   		| CallOrScalarAccess(t,sn))?)/*@bgen(jjtree)*/
   } catch (Throwable jjte001) {
     if (jjtc001) {

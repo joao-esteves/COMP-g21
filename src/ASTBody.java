@@ -12,7 +12,7 @@ class ASTBody extends SimpleNode {
   public ASTBody(Yal2jvm p, int id) {
     super(p, id);
   }
-  HashMap<String, Variable> table;
+  SymbolTable table;
   public Variable getSymbolInfo() {
 		System.out.println("getSymbolInfo --> Body");
 		Variable res = new Variable();
@@ -20,10 +20,10 @@ class ASTBody extends SimpleNode {
 		res.type = Variable.JJTBODY;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 		//super.checkSymbolsTable(parent);
 		System.out.println("  No ASTBody!");
-		table = new HashMap<String, Variable>();
+		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(table);

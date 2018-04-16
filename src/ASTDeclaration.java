@@ -19,9 +19,13 @@ class ASTDeclaration extends SimpleNode {
 		res.name = this.name;
 		res.type = Variable.JJTDECLARATION;
 		res.isArray = this.isArray;
+		res.value = this.value;
+		if(this.value != null) {
+			res.isInitialized = true;
+		}
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
 		System.out.println("  No ASTDeclaration!");
 		//TODO: What to check

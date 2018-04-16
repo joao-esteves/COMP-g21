@@ -14,7 +14,6 @@ class ASTLeftSide extends SimpleNode {
   }
 
   public Variable getSymbolInfo() {
-	  System.out.println("AUIII");
 		System.out.println("getSymbolInfo --> LeftSide");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -22,12 +21,9 @@ class ASTLeftSide extends SimpleNode {
 		res.type = Variable.JJTLEFTSIDE;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
-		super.checkSymbolsTable(parent);
-
-		  System.out.println("AUIII");
-		System.err.println("  No ASTLeftSide!");
-		//table = new HashMap<String, Variable>();
+	public void checkSymbolsTable(SymbolTable parent) {
+//		super.checkSymbolsTable(parent);
+		System.out.println("  No ASTLeftSide!");
 		for( int i = 0; i < children.length; i++) {
 			//table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);

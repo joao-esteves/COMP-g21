@@ -7,7 +7,7 @@ import java.util.HashMap;
 public
 class ASTModule extends SimpleNode {
 	
-	HashMap<String, Variable> table;
+	SymbolTable table;
 	
   public ASTModule(int id) {
     super(id);
@@ -18,8 +18,8 @@ class ASTModule extends SimpleNode {
     
   }
 
-  public void checkSymbolsTable(HashMap<String, Variable> parent) {
-		table = new HashMap<String, Variable>();
+  public void checkSymbolsTable(SymbolTable parent) {
+		table = new SymbolTable(null);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo());
 		}
