@@ -1,0 +1,6 @@
+module ana {
+
+	function main() {
+		a=b;
+	}
+}

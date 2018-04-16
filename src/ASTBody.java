@@ -22,7 +22,7 @@ class ASTBody extends SimpleNode {
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
 		//super.checkSymbolsTable(parent);
-		System.err.println("  No ASTBody!");
+		System.out.println("  No ASTBody!");
 		table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo());

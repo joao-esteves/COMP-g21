@@ -86,11 +86,11 @@ class SimpleNode implements Node {
   }
 
 public void checkSymbolsTable(HashMap<String, Variable> parent) {
-	System.err.println("In SimpleNode!");
+	System.err.println("In SimpleNode! -->"+this.getClass());
 }
 
 public Variable getSymbolInfo() {
-	System.err.println("getSymbolInfo --> SimpleNode");
+	System.err.println("getSymbolInfo --> SimpleNode"+this.getClass());
 	return null;
 }
 }

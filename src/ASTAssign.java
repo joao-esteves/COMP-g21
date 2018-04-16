@@ -22,7 +22,7 @@ class ASTAssign extends SimpleNode {
 	}
 	public void checkSymbolsTable(HashMap<String, Variable> parent) {
 	  super.checkSymbolsTable(parent);
-		System.err.println("  No ASTAssign!");
+		System.out.println("  No ASTAssign!");
 		table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo());

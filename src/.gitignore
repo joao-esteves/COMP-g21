@@ -3,3 +3,7 @@
 /Yal2jvm.java
 /Yal2jvmConstants.java
 /Yal2jvmTreeConstants.java
+/SimpleCharStream.java
+/TokenMgrError.java
+/Token.java
+/ParseException.java
