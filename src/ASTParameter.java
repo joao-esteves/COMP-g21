@@ -8,7 +8,7 @@ class ASTParameter extends SimpleNode {
   public ASTParameter(int id) {
     super(id);
   }
-  HashMap<String, Variable> table;
+  SymbolTable table;
   public ASTParameter(Yal2jvm p, int id) {
     super(p, id);
   }
@@ -19,14 +19,13 @@ class ASTParameter extends SimpleNode {
 //		res.name = this.name;
 //		res.isArray = this.isArray;
 		res.type = Variable.JJTPARAMETER;
-		table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(table);
 		}
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 	//super.checkSymbolsTable(parent);
 		System.out.println("  In ASTParameter!");
 		//TODO: Nothisng to check check 

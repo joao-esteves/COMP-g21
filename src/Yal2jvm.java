@@ -398,7 +398,7 @@
   static final public void Stmt() throws ParseException {
   Token t = new Token();
   Token v;
-  SimpleNode sn = new SimpleNode(JJTLEFTSIDE);
+  ASTLeftSide sn = new ASTLeftSide(JJTLEFTSIDE);
   //SimpleNode args = new SimpleNode(JJTARGUMENTLIST);
   ASTCall call = new ASTCall(JJTCALL);
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
@@ -502,7 +502,7 @@
   static final public ASTRightSide Rhs() throws ParseException {
                             Token t;
         ASTRightSide sn = new ASTRightSide(JJTRIGHTSIDE);
-        SimpleNode term;
+        ASTTerm term;
     ASTRightSide jjtn001 = new ASTRightSide(JJTRIGHTSIDE);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
@@ -596,8 +596,8 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public SimpleNode Term() throws ParseException {
-                          ASTTerm sn = new ASTTerm(JJTTERM);
+  static final public ASTTerm Term() throws ParseException {
+                       ASTTerm sn = new ASTTerm(JJTTERM);
         int sign = 1;
         Token sign_t, t, v;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
@@ -622,15 +622,16 @@
         break;
       case ID:
         t = jj_consume_token(ID);
+             sn.name = t.image;
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case LPAR:
         case 31:
         case 33:
           switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
           case 31:
-                    sn.name = t.image;
-            v = ArrayAccess();
-                                                           sn.isArray = true; sn.value = v;
+            //  		  { sn.name = t.image; }
+                              v = ArrayAccess();
+                                    sn.isArray = true; sn.value = v;
             break;
           case LPAR:
           case 33:

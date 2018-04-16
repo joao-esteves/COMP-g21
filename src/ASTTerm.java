@@ -27,10 +27,16 @@ class ASTTerm extends SimpleNode {
 		res.type = Variable.JJTTERM;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
-//	  super.checkSymbolsTable(parent);
+	public void checkSymbolsTable(SymbolTable parent) {
 		System.out.println("  No ASTTerm!");
-		//table = new HashMap<String, Variable>();
+		if(children.length == 0) {
+			if(parent.get(this.name)==null) {
+				System.err.println("Undefined Variable! --> "+this.name);
+			} else if(!parent.get(this.name).isInitialized) {
+				System.err.println("Unitialized Variable! --> "+this.name);
+				
+			}
+		}
 		for( int i = 0; i < children.length; i++) {
 			//table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);

@@ -7,7 +7,7 @@ public
 class ASTFunction extends SimpleNode {
 
 	protected String name_func = null;
-	HashMap<String, Variable> table;
+	SymbolTable table;
 
 
 	public ASTFunction(int id) {
@@ -25,10 +25,10 @@ class ASTFunction extends SimpleNode {
 		res.type = Variable.JJTFUNCTION;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 		//super.checkSymbolsTable(parent);
 		System.out.println("  No ASTFunction!");
-		table = new HashMap<String, Variable>();
+		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(table);

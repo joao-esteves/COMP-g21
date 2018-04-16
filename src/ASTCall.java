@@ -27,10 +27,9 @@ class ASTCall extends SimpleNode {
 		res.type = Variable.JJTCALL;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 		super.checkSymbolsTable(parent);
 		System.out.println("  No ASTCall!");
-//		table = new HashMap<String, Variable>();
 		for( int i = 0; i < children.length; i++) {
 //			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);

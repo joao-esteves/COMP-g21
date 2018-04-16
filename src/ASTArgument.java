@@ -29,13 +29,12 @@ class ASTArgument extends SimpleNode {
 		res.type = Variable.JJTARGUMENT;
 		return res;
 	}
-	public void checkSymbolsTable(HashMap<String, Variable> parent) {
+	public void checkSymbolsTable(SymbolTable parent) {
 //		super.checkSymbolsTable(parent);
 		System.out.println("  No ASTArgument!");
 		if(!parent.get(this.name).isInitialized) {
 			System.err.println("Not Initializes!");
 		}
-//		table = new HashMap<String, Variable>();
 //		for( int i = 0; i < children.length; i++) {
 ////			table.put(children[i].name,children[i].getSymbolInfo());
 //			children[i].checkSymbolsTable(parent);
