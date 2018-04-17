@@ -1010,6 +1010,10 @@
       rhs = Rhs();
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
+   if(rhs.isArray && !sn.isArray) {
+     sn.isArray = rhs.isArray;
+     sn.value = "not index";
+   }
      jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
    jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
     } catch (Throwable jjte000) {

@@ -22,6 +22,10 @@ class ASTFunction extends SimpleNode {
 		Variable res = new Variable();
 		res.name = this.name;
 		res.type = Variable.JJTFUNCTION;
+		if(this.children[0].getClass() == ASTParameter.class) {
+			res.parameters = (ASTParameter) this.children[0];
+		}
+
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {

@@ -33,8 +33,12 @@ class ASTArgument extends SimpleNode {
 	public void checkSymbolsTable(SymbolTable parent) {
 		System.out.println(" No ASTArgument!");
 		if(this.name.charAt(0)=='"') return;
+		if(parent.get(this.name)== null) {
+			System.err.println(this.name + " is not declared");
+			return;
+		}
 		if(!parent.get(this.name).isInitialized) {
-			System.err.println(this.name + " not Initialized!");
+			System.err.println(this.name + " may not be initialized!");
 		}
 	}
 }

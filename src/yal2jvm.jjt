@@ -363,7 +363,12 @@ ASTArgument Elem() #void: {Token t;
 void AssignRhs(ASTLeftSide sn) #Assign : {ASTRightSide rhs;} {
 	
   <ASSIGN> rhs=Rhs() //Returnar nó;
-   { jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());
+   { 
+   if(rhs.isArray && !sn.isArray) {
+     sn.isArray = rhs.isArray;
+     sn.value = "not index";
+   }
+     jjtThis.jjtAddChild(sn, jjtThis.jjtGetNumChildren());
    jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren());
     } 
 }

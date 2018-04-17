@@ -1,4 +1,5 @@
 package src;
+
 /**
  * 
  */
@@ -22,14 +23,36 @@ public class Variable {
 	
 	public String name=null;
 	public Integer type=null;
-	public Boolean isArray=false;
+	public Boolean isArray=null;
 	public Object value = null;
 	public boolean isInitialized = false;
 	
+	public ASTParameter parameters;
+	
 	public String toString() {
 		String res = new String();
-		res += "Nome: "+name + "Type: "+ type;
+		res += "Type: "+ type + " É array "+this.isArray;
 		return res;
+	}
+
+	public void checkArguments(int i, Variable arg) {
+		if(this.type != JJTFUNCTION) { System.err.println("ERROR: not JJTFunction --> "+this.type); return;}
+		if(parameters == null) { System.err.println("ERROR: no parameters in function"); return;}
+		if(parameters.children == null) { System.err.println("ERROR: parameter without children"); return;}
+		if(parameters.children[i] == null) { System.err.println("ERROR: argument is null"); return;}
+		if(parameters.children[i].isArray != arg.isArray) { System.err.println("Error: array wrong"+ parameters.children[i].isArray +arg.isArray+arg.name); return;}
+	}
+
+	public boolean checkArgumentsList(int length) {
+		if(parameters == null && length ==0) {
+			return true;
+		}
+		if(parameters == null) return false;
+		if(length != parameters.children.length) {
+			System.err.println("Not enougth variables!!!!!!!!!!!");
+			return false;
+		}
+		return true;
 	}
 
 }

@@ -19,7 +19,9 @@ public class SymbolTable {
 	}
 
 	public void put(String key, Variable value) {
-		mine.put(key, value);
+		if((value.type == Variable.JJTFUNCTION) || (value.type == Variable.JJTLEFTSIDE) ) {
+			mine.put(key, value);
+		}
 	}
 
 	public Variable get(Object value) {

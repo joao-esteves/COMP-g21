@@ -28,12 +28,23 @@ class ASTCall extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//		super.checkSymbolsTable(parent);
 		System.out.println(" No ASTCall!");
+		Variable func = parent.get(this.name);
+//		System.out.println("NOVA TABELA::\n");
 //		parent.print();
+		if(this.method == null) {
+			if(!func.checkArgumentsList(children.length)) {
+				return;
+			}
+		}
+		
+		
 		for( int i = 0; i < children.length; i++) {
-//			table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);
+//			System.out.println("\t\t"+children[i].name + children[i].isArray);
+			Variable arg = parent.get(children[i].name);
+			if(this.method == null)
+				func.checkArguments(i,arg);
 		}
 		
 	}

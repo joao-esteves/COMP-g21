@@ -20,12 +20,10 @@ class ASTAssign extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//	 super.checkSymbolsTable(parent);
+//		TODO: check variable type
 		System.out.println(" No ASTAssign!");
-//		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
-//			System.out.println("CHILD: "+children[i].name);
 			children[i].checkSymbolsTable(parent);
 		}
 	}

@@ -756,7 +756,12 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtc000 = false;
    }
 /*@egen*/ //Returnar n\u00f3;
-   { jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
+   { 
+   if(rhs.isArray && !sn.isArray) {
+     sn.isArray = rhs.isArray;
+     sn.value = "not index";
+   }
+     jjtn000.jjtAddChild(sn, jjtn000.jjtGetNumChildren());
    jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
     }/*@bgen(jjtree)*/
   } catch (Throwable jjte000) {
