@@ -93,6 +93,12 @@ public Variable getSymbolInfo(SymbolTable parent) {
 	System.err.println("getSymbolInfo --> SimpleNode"+this.getClass());
 	return null;
 }
+
+public void createJasminFile() {
+	//TODO: criar ficheiro jasmin
+	System.err.println("NO SIMPLE NODE, existe um erro!!!");
+	
+}
 }
 
 /* JavaCC - OriginalChecksum=3d9d1f5866290ba968ffb0c4f85d9f8d (do not edit this line) */
