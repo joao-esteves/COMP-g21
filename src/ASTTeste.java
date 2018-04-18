@@ -11,5 +11,13 @@ class ASTTeste extends SimpleNode {
   super(p, id);
  }
 
+
+
+@Override
+public void createJasminFile(StringBuilder file) {
+	// TODO Auto-generated method stub
+	
+}
+
 }
 /* JavaCC - OriginalChecksum=8b83f9430045527f772a82913ea3fc5f (do not edit this line) */

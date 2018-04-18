@@ -27,6 +27,12 @@ class ASTParameter extends SimpleNode {
 		System.out.println(" in ASTParameter!");
 
 	}
+	
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }
 /* JavaCC - OriginalChecksum=69d6a5bc7a37df774e3f37f99ebf9da7 (do not edit this line) */

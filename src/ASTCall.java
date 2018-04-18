@@ -48,5 +48,13 @@ class ASTCall extends SimpleNode {
 		}
 		
 	}
+
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /* JavaCC - OriginalChecksum=8d7ad857b82115f348c4dcf89a1fd2a2 (do not edit this line) */

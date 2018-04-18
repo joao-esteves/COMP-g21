@@ -9,7 +9,8 @@
                 SimpleNode root  = parser.Module();
                 root.dump("");
                 root.checkSymbolsTable(null);
-                root.createJasminFile();
+                StringBuilder file = new StringBuilder();
+                root.createJasminFile(file);
         }
         public static void skip_to(int kind){
                 Token t;

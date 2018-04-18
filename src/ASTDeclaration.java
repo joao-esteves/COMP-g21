@@ -29,5 +29,12 @@ class ASTDeclaration extends SimpleNode {
 		System.out.println(" No ASTDeclaration!");
 		//TODO: What to check
 	}
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /* JavaCC - OriginalChecksum=232ef208345fb989d3f15f5a7ea2fc52 (do not edit this line) */

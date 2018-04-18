@@ -37,5 +37,55 @@ class ASTFunction extends SimpleNode {
 			children[i].checkSymbolsTable(table);
 		}
 	}
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+//		System.out.println("AQUI\n" + file + "END AQUI\n");
+		SimpleNode returnNode = null;
+		SimpleNode parameterNode = null;
+		SimpleNode bodyNode = null;
+		for( int i = 0; i < children.length; i++) {
+			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+				//				TODO: Por em ingles
+				if(returnNode != null) System.err.println("Função tem dois returnos");
+				returnNode = children[i];
+			}
+			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
+				//				TODO: Por em ingles
+				if(parameterNode != null) System.err.println("Função tem dois conjuntos de parametros");
+				parameterNode = children[i];
+			}
+			if(children[i].id == Yal2jvmTreeConstants.JJTBODY) {
+				//				TODO: Por em ingles
+				if(bodyNode != null) System.err.println("Função tem dois corpos");
+				bodyNode = children[i];
+			}
+		}
+		file.append(".method public static " + this.name +"(");
+		
+		if(this.name.equals("main")) {
+			file.append("[Ljava/lang/String;");
+		}
+		if(parameterNode != null) {
+			parameterNode.createJasminFile(file);
+		}
+		file.append(")");
+		if(returnNode==null) {
+			file.append("V");
+		} else {
+			//TODO: no nó??
+			if(returnNode.isArray) {
+				file.append("[");
+			} file.append("I");
+		}
+		file.append("\n");
+//		TODO: optimizacao 
+		file.append(".limit stack 10\n");
+		file.append(".limit locals 10\n");
+		bodyNode.createJasminFile(file);
+		file.append(".end method\n");
+
+//		System.out.println("AQUI\n" + file + "END AQUI\n");
+	}
 }
 /* JavaCC - OriginalChecksum=3a695747ef323d5f1c849ef514ea108b (do not edit this line) */

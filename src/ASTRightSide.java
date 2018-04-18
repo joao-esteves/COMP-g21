@@ -49,5 +49,13 @@ public ASTRightSide(int id) {
 	}
 
 
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
 }
 /* JavaCC - OriginalChecksum=a73e8b9c6cc860027b9ab058ddc6849c (do not edit this line) */

@@ -41,5 +41,12 @@ class ASTArgument extends SimpleNode {
 			System.err.println(this.name + " may not be initialized!");
 		}
 	}
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */

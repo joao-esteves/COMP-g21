@@ -35,4 +35,12 @@ class ASTCondition extends SimpleNode {
 		}
 	}
 
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

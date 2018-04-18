@@ -29,5 +29,13 @@ class ASTSize extends SimpleNode {
 		}
 	}
 
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }
 /* JavaCC - OriginalChecksum=6966ef8b9aed48f75630597eacb46c3f (do not edit this line) */

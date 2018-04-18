@@ -36,5 +36,13 @@ class ASTLeftSide extends SimpleNode {
 			children[i].checkSymbolsTable(parent);
 		}
 	}
+
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

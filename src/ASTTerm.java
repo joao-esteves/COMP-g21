@@ -47,6 +47,14 @@ public class ASTTerm extends SimpleNode {
 			children[i].checkSymbolsTable(parent);
 		}
 	}
+
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /*
  * JavaCC - OriginalChecksum=95bbbb360cfb293f41d60a3f68600d2d (do not edit this

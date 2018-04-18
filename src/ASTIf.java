@@ -26,5 +26,11 @@ class ASTIf extends SimpleNode {
 			children[i].checkSymbolsTable(parent);
 		}
 	}
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /* JavaCC - OriginalChecksum=c6ca761c4a56e980460a8e2aff021442 (do not edit this line) */

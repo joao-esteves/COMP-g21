@@ -29,5 +29,13 @@ class ASTWhile extends SimpleNode {
 		}
 	}
 
+
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }
 /* JavaCC - OriginalChecksum=53b04059f98f7a81258ee3733e920504 (do not edit this line) */

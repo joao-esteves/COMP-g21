@@ -27,5 +27,13 @@ class ASTAssign extends SimpleNode {
 			children[i].checkSymbolsTable(parent);
 		}
 	}
+
+	
+
+	@Override
+	public void createJasminFile(StringBuilder file) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 /* JavaCC - OriginalChecksum=c2ffb17c74b8715328a8320d57b57770 (do not edit this line) */

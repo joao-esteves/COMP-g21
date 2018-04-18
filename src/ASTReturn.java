@@ -11,5 +11,12 @@ class ASTReturn extends SimpleNode {
   super(p, id);
  }
 
+
+@Override
+public void createJasminFile(StringBuilder file) {
+	// TODO Auto-generated method stub
+	
+}
+
 }
 /* JavaCC - OriginalChecksum=defe6137cd9231fe209182f220b12c46 (do not edit this line) */
