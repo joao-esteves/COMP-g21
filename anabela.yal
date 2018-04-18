@@ -1,6 +1,7 @@
 module anananan {
 
 	function main() {
-		io.print ("Sexy");
+		a=3;
+		io.print (a);
 	}
 }

@@ -34,10 +34,14 @@ class ASTArgument extends SimpleNode {
 		System.out.println(" No ASTArgument!");
 		if(this.name.charAt(0)=='"') return;
 		if(parent.get(this.name)== null) {
-			System.err.println(this.name + " is not declared");
-			return;
+			try {
+				Integer.parseInt(this.name);
+			} catch(NumberFormatException e) {
+				System.err.println(this.name + " is not declared");
+				return;
+			}
 		}
-		if(!parent.get(this.name).isInitialized) {
+		else if(!parent.get(this.name).isInitialized) {
 			System.err.println(this.name + " may not be initialized!");
 		}
 	}
@@ -45,9 +49,18 @@ class ASTArgument extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		if(this.name.charAt(0)=='"')
+		if(this.name.charAt(0)=='"') {
 			file.append("ldc "+ this.name+"\n");
-//		TODO: outras opcoes;
+		return;
+		}
+		int k;
+		try {
+			k=Integer.parseInt(this.name);
+		} catch(NumberFormatException e) {
+//			TODO: outras opcoes;
+			return;
+		}
+		file.append("iconst_"+k+"\n");
 	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */
