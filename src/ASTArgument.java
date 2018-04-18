@@ -4,23 +4,23 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTArgument extends SimpleNode {
- protected String value_string;
- 
- public ASTArgument(int id) {
-  super(id);
- }
+	protected String value_string;
 
- public ASTArgument(Yal2jvm p, int id) {
-  super(p, id);
- }
- 
- public String toString() {
-	 String res = super.toString();
-	 if (this.value_string != null) res += " -> String(" + this.value_string + ")";
-	 return res;
- }
+	public ASTArgument(int id) {
+		super(id);
+	}
 
- public Variable getSymbolInfo(SymbolTable parent) {
+	public ASTArgument(Yal2jvm p, int id) {
+		super(p, id);
+	}
+
+	public String toString() {
+		String res = super.toString();
+		if (this.value_string != null) res += " -> String(" + this.value_string + ")";
+		return res;
+	}
+
+	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Argument");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -45,8 +45,9 @@ class ASTArgument extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		if(this.name.charAt(0)=='"')
+			file.append("ldc "+ this.name+"\n");
+//		TODO: outras opcoes;
 	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */

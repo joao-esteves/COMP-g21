@@ -32,8 +32,10 @@ class ASTBody extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		for( int i = 0; i < children.length; i++) {
+			children[i].createJasminFile(file);
+		}
+		file.append("return\n");
 	}
 }
 

@@ -5,7 +5,7 @@ package src;
 public abstract
 class SimpleNode implements Node {
 
- protected Node parent;
+ protected SimpleNode parent;
  protected SimpleNode[] children = new SimpleNode[0];
  protected int id;
  protected Object value;
@@ -28,8 +28,8 @@ class SimpleNode implements Node {
 
  public void jjtClose() {
  }
-
- public void jjtSetParent(Node n) { parent = n; }
+ public void jjtSetParent(Node n) { jjtSetParent((SimpleNode)n); }
+ public void jjtSetParent(SimpleNode n) { parent = n; }
  public Node jjtGetParent() { return parent; }
 
  public void jjtAddChild(Node n, int i) {

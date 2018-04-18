@@ -1,6 +1,6 @@
-module first_program {
+module anananan {
 
 	function main() {
-		io.print ("Hello World");
+		io.print ("Sexy");
 	}
 }

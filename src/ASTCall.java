@@ -4,21 +4,21 @@ package src;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTCall extends SimpleNode {
- protected String method;
- public ASTCall(int id) {
-  super(id);
- }
+	protected String method;
+	public ASTCall(int id) {
+		super(id);
+	}
+	Variable func;
+	public ASTCall(Yal2jvm p, int id) {
+		super(p, id);
+	}
+	public String toString() {
+		String res = super.toString();
+		if (this.method != null) res += "->(" + this.method + ")";
+		return res;
+	}
 
- public ASTCall(Yal2jvm p, int id) {
-  super(p, id);
- }
- public String toString() {
-	 String res = super.toString();
-	 if (this.method != null) res += "->(" + this.method + ")";
-	 return res;
- }
-
- public Variable getSymbolInfo(SymbolTable parent) {
+	public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Call");
 		Variable res = new Variable();
 		res.name = this.name;
@@ -29,32 +29,49 @@ class ASTCall extends SimpleNode {
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		System.out.println(" No ASTCall!");
-		Variable func = parent.get(this.name);
-//		System.out.println("NOVA TABELA::\n");
-//		parent.print();
+		this.func = parent.get(this.name);
 		if(this.method == null) {
 			if(!func.checkArgumentsList(children.length)) {
 				return;
 			}
 		}
-		
-		
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent);
-//			System.out.println("\t\t"+children[i].name + children[i].isArray);
+			//			System.out.println("\t\t"+children[i].name + children[i].isArray);
 			Variable arg = parent.get(children[i].name);
 			if(this.method == null)
 				func.checkArguments(i,arg);
 		}
-		
+
 	}
 
 
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		for( int i = 0; i < children.length; i++) {
+			children[i].createJasminFile(file);
+		}
+		file.append("invokestatic ");
+		if(this.method!=null) {
+			file.append(this.name+"/"+this.method);
+		} else {
+			file.append(this.func.parameters.parent.parent.name + "/" + this.name);
+		}
+		file.append("(");
+		for( int i = 0; i < children.length; i++) {
+			if(children[i].isArray)
+				file.append("[");
+			if(children[i].name.charAt(0)=='"') {
+				file.append("Ljava/lang/String;");
+			} else {
+			file.append("I");
+		}}
+		file.append(")");
+//		TODO: alterar returno da função
+		file.append("V");
+		file.append("\n");
 	}
+
 }
 /* JavaCC - OriginalChecksum=8d7ad857b82115f348c4dcf89a1fd2a2 (do not edit this line) */
