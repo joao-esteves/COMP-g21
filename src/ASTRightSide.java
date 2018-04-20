@@ -5,7 +5,7 @@ package src;
 public
 class ASTRightSide extends SimpleNode {
  String op;
-private SymbolTable table;
+//private SymbolTable table;
 public ASTRightSide(int id) {
   super(id);
  }
@@ -39,9 +39,9 @@ public ASTRightSide(int id) {
 				System.out.println("No RigthSide o ArraySize é: "+ this.value.getClass());
 			}
 		} else {
-			table = new SymbolTable(parent);
+//			table = new SymbolTable(parent);
 			for( int i = 0; i < children.length; i++) {
-				table.put(children[i].name,children[i].getSymbolInfo(parent));
+//				table.put(children[i].name,children[i].getSymbolInfo(parent));
 				children[i].checkSymbolsTable(parent);
 			}
 		}

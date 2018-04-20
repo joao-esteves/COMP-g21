@@ -11,7 +11,7 @@ class ASTBody extends SimpleNode {
  public ASTBody(Yal2jvm p, int id) {
  super(p, id);
  }
- SymbolTable table;
+// SymbolTable table;
  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> Body");
 		Variable res = new Variable();
@@ -23,10 +23,10 @@ class ASTBody extends SimpleNode {
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		System.out.println(" No ASTBody!");
-		table = new SymbolTable(parent);
+//		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo(parent));
-			children[i].checkSymbolsTable(table);
+			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			children[i].checkSymbolsTable(parent);
 		}
 	}
 
