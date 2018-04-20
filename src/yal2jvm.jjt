@@ -93,7 +93,7 @@ PARSER_END(Yal2jvm)
 // Error: Skip to LCHAVETA if misspelled "module" or bad identifier.
 ASTModule Module(): {Token t;} {
   try {
-    <MODULE> t=<ID> { jjtThis.name=t.image; jjThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); } <LCHAVETA>
+    <MODULE> t=<ID> { jjtThis.name=t.image; jjtThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); } <LCHAVETA>
   } catch (ParseException e) {
 	  System.out.println("2");
 	  System.out.println(e);
@@ -225,7 +225,7 @@ void Lhs(Token t) #LeftSide: {Token v;} {
     v=ArrayAccess() { jjtThis.isArray = true; jjtThis.value = v;}
     | ScalarAccess()
 	)
-	{ jjtThis.name = t.image; jjThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);}
+	{ jjtThis.name = t.image; jjtThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);}
 }
 
 ASTRightSide Rhs() #void : {Token t;

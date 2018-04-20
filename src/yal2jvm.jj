@@ -94,7 +94,7 @@ PARSER_END(Yal2jvm)
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
 }
 
-// Error: Skip to LCHAVETA if mispelled "module" or bad identifier.
+// Error: Skip to LCHAVETA if misspelled "module" or bad identifier.
 ASTModule Module(): {/*@bgen(jjtree) Module */
                      ASTModule jjtn000 = new ASTModule(JJTMODULE);
                      boolean jjtc000 = true;
@@ -103,11 +103,11 @@ ASTModule Module(): {/*@bgen(jjtree) Module */
   try {
 /*@egen*/
   try {
-    <MODULE> t=<ID> { jjtn000.name=t.image; } <LCHAVETA>
+    <MODULE> t=<ID> { jjtn000.name=t.image; jjtn000.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); } <LCHAVETA>
   } catch (ParseException e) {
 	  System.out.println("2");
-    System.out.println(e);
-    skip_to(LCHAVETA);
+	  System.out.println(e);
+	  skip_to(LCHAVETA);
   }
 
   try {
@@ -357,9 +357,9 @@ void Stmt()      :
   While()
   | If()
   | try {
-    (v=<ID> { sn.name= v.image; } (AssignRhs(sn)
+    (v=<ID> { sn.name= v.image;sn.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); } (AssignRhs(sn)
           | ArrayAssignRhs(sn)
-          |  (ArgumentList(call)  { call.name=v.image; jjtree.pushNode(call); } )
+          |  (ArgumentList(call)  { call.name=v.image; call.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); jjtree.pushNode(call); } )
           | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
@@ -388,7 +388,7 @@ void Lhs(Token t)          : {/*@bgen(jjtree) LeftSide */
           jjtc000 = false;
         }
 /*@egen*/
-	{ jjtn000.name = t.image;}/*@bgen(jjtree)*/
+	{ jjtn000.name = t.image; jjtn000.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);}/*@bgen(jjtree)*/
         } catch (Throwable jjte000) {
           if (jjtc000) {
             jjtree.clearNodeScope(jjtn000);
