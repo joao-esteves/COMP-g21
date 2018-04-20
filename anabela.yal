@@ -1,8 +1,12 @@
 module anananan {
 
+function a=f(b, c) {
+     a = b*c;
+   }
+
 	function main() {
-		b=0;
-		a=3+b;
+	a=0;
+		f(a,a);
 		io.print (a);
 	}
 }

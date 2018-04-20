@@ -35,6 +35,7 @@ class ASTBody extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
+		//TODO: in function?
 		file.append("return\n");
 	}
 }

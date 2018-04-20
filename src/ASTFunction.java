@@ -36,6 +36,8 @@ class ASTFunction extends SimpleNode {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(table);
 		}
+		table.print();
+		
 	}
 
 	@Override

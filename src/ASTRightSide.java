@@ -66,6 +66,14 @@ public ASTRightSide(int id) {
 			file.append("imul\n");
 			break;
 		}
+		case "-": {
+			file.append("isub\n");
+			break;
+		}
+		case "/": {
+			file.append("idiv\n");
+			break;
+		}
 		default: {
 			System.err.println("NOT this OP");
 		}
