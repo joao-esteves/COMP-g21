@@ -32,7 +32,7 @@ SymbolTable s;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		s=parent;
-		System.out.println(" No ASTArgument!");
+		System.err.println(" No ASTArgument! "+this.name);
 		if(this.name.charAt(0)=='"') return;
 		if(parent.get(this.name)== null) {
 			try {

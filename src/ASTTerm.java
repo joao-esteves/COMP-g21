@@ -57,7 +57,7 @@ SymbolTable s;
 		if(this.value!=null) { //TODO: > 5
 			file.append("iconst_"+this.value+ "\n");
 		}
-		if(this.name != null) {
+		if(this.name != null && this.children.length == 0) {
 			Variable var = s.get(this.name);
 			file.append("iload_"+var.register+ "\n");
 		}

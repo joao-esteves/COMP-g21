@@ -21,7 +21,10 @@ public class SymbolTable {
 	}
 
 	public void put(String key, Variable value) {
-		if((value.type == Variable.JJTFUNCTION) ||(value.type == Variable.JJTARGUMENT) || (value.type == Variable.JJTLEFTSIDE) ) {
+		System.out.println(value);;
+		if((value.type == Variable.JJTFUNCTION) 
+				||(value.type == Variable.JJTARGUMENT)
+				|| (value.type == Variable.JJTLEFTSIDE) ) {
 			mine.put(key, value);
 		}
 	}

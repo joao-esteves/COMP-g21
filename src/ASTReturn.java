@@ -11,12 +11,27 @@ class ASTReturn extends SimpleNode {
   super(p, id);
  }
 
-
+SymbolTable s;
 @Override
 public void createJasminFile(StringBuilder file) {
-	// TODO Auto-generated method stub
+	Variable var = s.get(this.name);
+	file.append("iload_"+var.register+"\n");
 	
 }
 
+public Variable getSymbolInfo(SymbolTable parent) {
+	System.out.println("getSymbolInfo --> Return");
+	Variable res = new Variable();
+	res.name = this.name;
+	res.type = Variable.JJTRETURN;
+	res.value =this.value;
+	res.isArray = this.isArray;
+	return res;
+}
+public void checkSymbolsTable(SymbolTable parent) {
+	//super.checkSymbolsTable(parent);
+	System.out.println(" No ASTReturn!");
+	s=parent;
+}
 }
 /* JavaCC - OriginalChecksum=defe6137cd9231fe209182f220b12c46 (do not edit this line) */

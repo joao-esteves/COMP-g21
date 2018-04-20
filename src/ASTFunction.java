@@ -22,8 +22,11 @@ class ASTFunction extends SimpleNode {
 		Variable res = new Variable();
 		res.name = this.name;
 		res.type = Variable.JJTFUNCTION;
-		if(this.children[0].getClass() == ASTParameter.class) {
-			res.parameters = (ASTParameter) this.children[0];
+		for( int i = 0; i < children.length; i++) {
+			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
+				res.parameters = (ASTParameter) this.children[i];
+				break;
+			}
 		}
 
 		return res;
@@ -31,13 +34,13 @@ class ASTFunction extends SimpleNode {
 	//TODO: erro mas funcoes com returnos
 	public void checkSymbolsTable(SymbolTable parent) {
 		//super.checkSymbolsTable(parent);
-		System.out.println(" No ASTFunction!");
+//		System.out.println(" No ASTFunction!");
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(table);
 		}
-		table.print();
+//		table.print();
 		int numberOfParameters = 0;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
@@ -92,6 +95,12 @@ class ASTFunction extends SimpleNode {
 		file.append(".limit stack 10\n");
 		file.append(".limit locals 10\n");
 		bodyNode.createJasminFile(file);
+		//TODO: Array
+		if(returnNode!=null) {
+			returnNode.createJasminFile(file);
+			file.append("i");
+		}
+		file.append("return\n");
 		file.append(".end method\n");
 
 //		System.out.println("AQUI\n" + file + "END AQUI\n");

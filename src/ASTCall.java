@@ -28,7 +28,7 @@ class ASTCall extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.out.println(" No ASTCall!");
+		System.err.println(" No ASTCall!");
 		this.func = parent.get(this.name);
 		if(this.method == null) {
 			if(!func.checkArgumentsList(children.length)) {
@@ -50,6 +50,7 @@ class ASTCall extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		for( int i = 0; i < children.length; i++) {//TODO: see order;
+	
 			children[i].createJasminFile(file);
 		}
 		file.append("invokestatic ");
@@ -69,8 +70,11 @@ class ASTCall extends SimpleNode {
 		}}
 		file.append(")");
 //		TODO: alterar returno da função
+		if(func != null) { //TODO: ver certo
+			file.append("I");
+		} else {
 		file.append("V");
-		file.append("\n");
+		}file.append("\n");
 	}
 
 }

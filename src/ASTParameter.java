@@ -28,15 +28,17 @@ class ASTParameter extends SimpleNode {
 //			TODO: see order
 			parent.get(children[i].name).register = i;
 		}
-		System.out.println("\t PARARARRARA");
-		parent.print();
-		System.out.println("\t PARARARRARA");
+//		System.out.println("\t PARARARRARA");
+//		parent.print();
+//		System.out.println("\t PARARARRARA");
 	}
 	
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		for(int i = 0; i < children.length; i++) {
+//			TODO: array
+			file.append("I");
+		}
 	}
 
 }
