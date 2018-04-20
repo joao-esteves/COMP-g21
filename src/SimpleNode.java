@@ -13,6 +13,7 @@ class SimpleNode implements Node {
 
  protected String name = null;
  protected Boolean isArray = false;
+ protected TokenPosition tokenPosition = null;
  
  public SimpleNode(int i) {
   id = i;
