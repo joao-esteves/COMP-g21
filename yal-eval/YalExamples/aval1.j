@@ -19,10 +19,10 @@ return
 .method public static f(II)I
 .limit locals 3
 .limit stack 2
-iload_0
-iload_1
+iload_0 ; b
+iload_1 ; c
 imul
-istore_2
+istore_2 ; 
 
 iload_2
 ireturn

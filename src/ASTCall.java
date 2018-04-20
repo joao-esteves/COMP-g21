@@ -49,7 +49,7 @@ class ASTCall extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		for( int i = 0; i < children.length; i++) {
+		for( int i = 0; i < children.length; i++) {//TODO: see order;
 			children[i].createJasminFile(file);
 		}
 		file.append("invokestatic ");

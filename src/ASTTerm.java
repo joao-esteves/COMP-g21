@@ -12,7 +12,7 @@ public class ASTTerm extends SimpleNode {
 	public ASTTerm(Yal2jvm p, int id) {
 		super(p, id);
 	}
-
+SymbolTable s;
 	public String toString() {
 		String res = super.toString();
 		if (this.isPositive == false)
@@ -30,6 +30,7 @@ public class ASTTerm extends SimpleNode {
 	}
 
 	public void checkSymbolsTable(SymbolTable parent) {
+		s=parent;
 		System.out.println(" No ASTTerm!");
 		if (children.length == 0) {
 			if (this.value == null) {
@@ -52,8 +53,17 @@ public class ASTTerm extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		//TODO: negativos
+		if(this.value!=null) { //TODO: > 5
+			file.append("iconst_"+this.value+ "\n");
+		}
+		if(this.name != null) {
+			Variable var = s.get(this.name);
+			file.append("iload_"+var.register+ "\n");
+		}
+		for(int i = 0; i < children.length; i++) {
+			children[i].createJasminFile(file);
+		}
 	}
 }
 /*

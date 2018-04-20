@@ -32,8 +32,25 @@ class ASTAssign extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		ASTLeftSide leftNode = null;
+		SimpleNode rigthNode = null;
+		for( int i = 0; i < children.length; i++) {
+			if(children[i].id == Yal2jvmTreeConstants.JJTLEFTSIDE) {
+				//				TODO: Por em ingles
+				if(leftNode != null) System.err.println("Função tem dois lefts");
+				leftNode = (ASTLeftSide)children[i];
+			}
+			if(children[i].id == Yal2jvmTreeConstants.JJTRIGHTSIDE) {
+				//				TODO: Por em ingles
+				if(rigthNode != null) System.err.println("Função tem dois rigth");
+				rigthNode = children[i];
+			}
+		}
+		file.append("\n");
+		rigthNode.createJasminFile(file);
+		//file.append(")");
+		leftNode.assignJasminFile(file);
+		file.append("\n");
 	}
 }
 /* JavaCC - OriginalChecksum=c2ffb17c74b8715328a8320d57b57770 (do not edit this line) */

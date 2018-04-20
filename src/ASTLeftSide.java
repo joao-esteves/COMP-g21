@@ -11,7 +11,7 @@ class ASTLeftSide extends SimpleNode {
  public ASTLeftSide(Yal2jvm p, int id) {
   super(p, id);
  }
-
+SymbolTable s;
  public Variable getSymbolInfo(SymbolTable parent) {
 		System.out.println("getSymbolInfo --> LeftSide");
 		Variable res = new Variable();
@@ -26,6 +26,7 @@ class ASTLeftSide extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
+		s=parent;
 //		super.checkSymbolsTable(parent);
 		System.out.println(" No ASTLeftSide!");
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
@@ -41,8 +42,12 @@ class ASTLeftSide extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		Variable var = s.get(this.name);
+		file.append("iload_"+var.register+"\n");
+	}
+	public void assignJasminFile(StringBuilder file) {
+		Variable var = s.get(this.name);
+		file.append("istore_"+var.register+"\n");
 	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

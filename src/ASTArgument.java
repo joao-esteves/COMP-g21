@@ -13,7 +13,7 @@ class ASTArgument extends SimpleNode {
 	public ASTArgument(Yal2jvm p, int id) {
 		super(p, id);
 	}
-
+SymbolTable s;
 	public String toString() {
 		String res = super.toString();
 		if (this.value_string != null) res += " -> String(" + this.value_string + ")";
@@ -31,6 +31,7 @@ class ASTArgument extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
+		s=parent;
 		System.out.println(" No ASTArgument!");
 		if(this.name.charAt(0)=='"') return;
 		if(parent.get(this.name)== null) {
@@ -57,7 +58,8 @@ class ASTArgument extends SimpleNode {
 		try {
 			k=Integer.parseInt(this.name);
 		} catch(NumberFormatException e) {
-//			TODO: outras opcoes;
+			Variable var=s.get(this.name);
+			file.append("iload_"+var.register+"\n");
 			return;
 		}
 		file.append("iconst_"+k+"\n");

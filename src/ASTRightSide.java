@@ -52,8 +52,24 @@ public ASTRightSide(int id) {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		//TODO: arrays
+		for(int i = (children.length-1); i>=0; i--) {
+			children[i].createJasminFile(file);
+		}
+		if(this.op!=null)
+		switch(this.op) {
+		case "+": {
+			file.append("iadd\n");
+			break;
+		}
+		case "*": {
+			file.append("imul\n");
+			break;
+		}
+		default: {
+			System.err.println("NOT this OP");
+		}
+		}
 	}
 
 

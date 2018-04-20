@@ -26,6 +26,8 @@ public class Variable {
 	public Boolean isArray=null;
 	public Object value = null;
 	public boolean isInitialized = false;
+	public Integer register = null;
+	
 	
 	public ASTParameter parameters;
 	

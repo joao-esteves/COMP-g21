@@ -1,7 +1,8 @@
 module anananan {
 
 	function main() {
-		a=3;
+		b=0;
+		a=3+b;
 		io.print (a);
 	}
 }
