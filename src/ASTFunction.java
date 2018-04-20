@@ -38,7 +38,13 @@ class ASTFunction extends SimpleNode {
 			children[i].checkSymbolsTable(table);
 		}
 		table.print();
-		
+		int numberOfParameters = 0;
+		for( int i = 0; i < children.length; i++) {
+			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
+				numberOfParameters = children[i].children.length;
+			}
+		}
+		table.defineRegisters(numberOfParameters);
 	}
 
 	@Override

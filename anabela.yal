@@ -1,11 +1,11 @@
-module anananan {
+module anabela {
 
-function a=f(b, c) {
-     a = b*c;
-   }
+	function f(b, c) {
+		a = b*c;
+	}
 
 	function main() {
-	a=0;
+		a=0;
 		f(a,a);
 		io.print (a);
 	}

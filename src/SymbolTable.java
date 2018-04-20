@@ -4,6 +4,8 @@
 package src;
 
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map.Entry;
 
 /**
  * @author anabela
@@ -19,7 +21,7 @@ public class SymbolTable {
 	}
 
 	public void put(String key, Variable value) {
-		if((value.type == Variable.JJTFUNCTION) || (value.type == Variable.JJTLEFTSIDE) ) {
+		if((value.type == Variable.JJTFUNCTION) ||(value.type == Variable.JJTARGUMENT) || (value.type == Variable.JJTLEFTSIDE) ) {
 			mine.put(key, value);
 		}
 	}
@@ -34,5 +36,18 @@ public class SymbolTable {
 	public void print() {
 		mine.forEach((k,v) -> System.out.println("A chave "+k+" tem o valor "+v));
 		if(parent != null) { parent.print();}
+	}
+
+	public void defineRegisters(int numberOfParameters) {
+		Iterator<Entry<String, Variable>> it = mine.entrySet().iterator();
+		while (it.hasNext()) {
+			HashMap.Entry<String, Variable> pair = it.next();
+			if(pair.getValue().register != null)
+				continue;
+			pair.getValue().register = numberOfParameters;
+			numberOfParameters++;
+//			it.remove(); // avoids a ConcurrentModificationException
+		}
+
 	}
 }

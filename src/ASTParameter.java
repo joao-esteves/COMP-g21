@@ -17,15 +17,20 @@ class ASTParameter extends SimpleNode {
 //		res.name = this.name;
 //		res.isArray = this.isArray;
 		res.type = Variable.JJTPARAMETER;
-		for( int i = 0; i < children.length; i++) {
-			parent.put(children[i].name,children[i].getSymbolInfo(parent));
-//			children[i].checkSymbolsTable(parent);
-		}
+		
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		System.out.println(" in ASTParameter!");
-
+		for( int i = 0; i < children.length; i++) {
+			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+//			children[i].checkSymbolsTable(parent);
+//			TODO: see order
+			parent.get(children[i].name).register = i;
+		}
+		System.out.println("\t PARARARRARA");
+		parent.print();
+		System.out.println("\t PARARARRARA");
 	}
 	
 	@Override
