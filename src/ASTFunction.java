@@ -28,6 +28,7 @@ class ASTFunction extends SimpleNode {
 
 		return res;
 	}
+	//TODO: erro mas funcoes com returnos
 	public void checkSymbolsTable(SymbolTable parent) {
 		//super.checkSymbolsTable(parent);
 		System.out.println(" No ASTFunction!");
