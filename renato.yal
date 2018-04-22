@@ -1,0 +1,7 @@
+module renato {
+
+	function main() {
+		a=[100];
+		a.size = 10;
+	}
+}

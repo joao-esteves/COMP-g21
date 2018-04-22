@@ -75,7 +75,7 @@ public ASTRightSide(int id) {
 			break;
 		}
 		default: {
-			System.err.println("NOT this OP");
+			System.err.println("Unexpected OP: " + this.op);
 		}
 		}
 	}

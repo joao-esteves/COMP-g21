@@ -13,7 +13,7 @@ class ASTAssign extends SimpleNode {
 	}
 //	SymbolTable table;
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Assing");
+		System.out.println("getSymbolInfo --> Assign");
 		Variable res = new Variable();
 //		res.name = this.name;
 		res.type = Variable.JJTASSIGN;

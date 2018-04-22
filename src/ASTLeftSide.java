@@ -30,7 +30,8 @@ SymbolTable s;
 //		super.checkSymbolsTable(parent);
 		System.out.println(" No ASTLeftSide!");
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
-			System.err.println("The final field array.size cannot be assigned.");
+			System.err.println("Error at line " + this.tokenPosition.getLine() + ". The final field array.size cannot be assigned.");
+			System.err.println();
 		}
 		for( int i = 0; i < children.length; i++) {
 			//table.put(children[i].name,children[i].getSymbolInfo());
