@@ -2,6 +2,11 @@
         package src;
         import java.io.FileInputStream;
         import java.io.FileNotFoundException;
+        import java.nio.file.Files;
+        import java.nio.file.Path;
+        import java.nio.file.Paths;
+        import java.io.IOException;
+        import java.io.File;
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
   protected static JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
                 FileInputStream input_file = new FileInputStream(args[0]);
@@ -11,6 +16,14 @@
                 root.checkSymbolsTable(null);
                 StringBuilder file = new StringBuilder();
                 root.createJasminFile(file);
+                byte data[] = file.toString().getBytes();
+                Path p = Paths.get(args[0]+".j");
+                try {
+                        Files.write(p, data);
+                } catch (IOException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                }
         }
         public static void skip_to(int kind){
                 Token t;
