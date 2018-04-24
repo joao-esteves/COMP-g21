@@ -3,6 +3,6 @@
 COUNTER=0
 while [ $COUNTER -lt $1 ]; do
 	printf "\n\n\n\n\n\n"
-	java src/Yal2jvm Teste$COUNTER
+	java src/Yal2jvm teste$COUNTER
 	let COUNTER=COUNTER+1 
 done
