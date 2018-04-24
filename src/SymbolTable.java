@@ -48,7 +48,7 @@ public class SymbolTable {
 				continue;
 			pair.getValue().register = numberOfParameters;
 			numberOfParameters++;
-//			it.remove(); // avoids a ConcurrentModificationException
+//TODO: see Why?	it.remove(); // avoids a ConcurrentModificationException
 		}
 
 	}

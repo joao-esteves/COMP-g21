@@ -33,7 +33,6 @@ SymbolTable s;
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
 					System.err.println("Undefined Variable! --> " + this.name);
-//					parent.print();
 				} else if (!parent.get(this.name).isInitialized) {
 					System.err.println("Unitialized Variable! --> " + this.name);
 
@@ -41,7 +40,6 @@ SymbolTable s;
 			}
 		}
 		for (int i = 0; i < children.length; i++) {
-			// table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);
 		}
 	}

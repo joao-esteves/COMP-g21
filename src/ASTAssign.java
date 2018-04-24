@@ -11,17 +11,13 @@ class ASTAssign extends SimpleNode {
 	public ASTAssign(Yal2jvm p, int id) {
 		super(p, id);
 	}
-//	SymbolTable table;
 	public Variable getSymbolInfo(SymbolTable parent) {
-//		System.out.println("getSymbolInfo --> Assign");
 		Variable res = new Variable();
-//		res.name = this.name;
 		res.type = Variable.JJTASSIGN;
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 //		TODO: check variable type
-//		System.out.println(" No ASTAssign!");
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(parent);
@@ -48,7 +44,6 @@ class ASTAssign extends SimpleNode {
 		}
 		file.append("\n");
 		rigthNode.createJasminFile(file);
-		//file.append(")");
 		leftNode.assignJasminFile(file);
 		file.append("\n");
 	}

@@ -18,7 +18,6 @@ class ASTParameter extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.out.println(" in ASTParameter!");
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 //			TODO: see order
