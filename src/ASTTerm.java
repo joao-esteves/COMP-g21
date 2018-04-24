@@ -21,17 +21,14 @@ SymbolTable s;
 	}
 
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Term");
 		Variable res = new Variable();
 		res.name = this.name;
-		// res.isPositive = isPositive;
 		res.type = Variable.JJTTERM;
 		return res;
 	}
 
 	public void checkSymbolsTable(SymbolTable parent) {
 		s=parent;
-		System.out.println(" No ASTTerm!");
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {

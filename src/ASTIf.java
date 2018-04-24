@@ -11,7 +11,6 @@ class ASTIf extends SimpleNode {
   super(p, id);
  }
  public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> If");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -19,10 +18,8 @@ class ASTIf extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//		super.checkSymbolsTable(parent);
-		System.out.println(" No ASTIf!");
+
 		for( int i = 0; i < children.length; i++) {
-			//table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);
 		}
 	}

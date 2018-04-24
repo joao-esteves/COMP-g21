@@ -12,10 +12,7 @@ class ASTParameter extends SimpleNode {
  }
 
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Parameter");
 		Variable res = new Variable();
-//		res.name = this.name;
-//		res.isArray = this.isArray;
 		res.type = Variable.JJTPARAMETER;
 		
 		return res;
@@ -24,13 +21,9 @@ class ASTParameter extends SimpleNode {
 		System.out.println(" in ASTParameter!");
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
-//			children[i].checkSymbolsTable(parent);
 //			TODO: see order
 			parent.get(children[i].name).register = i;
 		}
-//		System.out.println("\t PARARARRARA");
-//		parent.print();
-//		System.out.println("\t PARARARRARA");
 	}
 	
 	@Override

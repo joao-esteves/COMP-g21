@@ -21,7 +21,7 @@ SymbolTable s;
 	}
 
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Argument");
+//		System.out.println("getSymbolInfo --> Argument");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -32,7 +32,7 @@ SymbolTable s;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		s=parent;
-		System.err.println(" No ASTArgument! "+this.name);
+//		System.err.println(" No ASTArgument! "+this.name);
 		if(this.name.charAt(0)=='"') return;
 		if(parent.get(this.name)== null) {
 			try {

@@ -12,7 +12,6 @@ class ASTWhile extends SimpleNode {
  }
 
  public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> While");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -22,7 +21,6 @@ class ASTWhile extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.out.println(" No ASTWhile!");
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(parent);

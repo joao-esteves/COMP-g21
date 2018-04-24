@@ -20,7 +20,6 @@ public void createJasminFile(StringBuilder file) {
 }
 
 public Variable getSymbolInfo(SymbolTable parent) {
-	System.out.println("getSymbolInfo --> Return");
 	Variable res = new Variable();
 	res.name = this.name;
 	res.type = Variable.JJTRETURN;
@@ -29,8 +28,6 @@ public Variable getSymbolInfo(SymbolTable parent) {
 	return res;
 }
 public void checkSymbolsTable(SymbolTable parent) {
-	//super.checkSymbolsTable(parent);
-	System.out.println(" No ASTReturn!");
 	s=parent;
 }
 }

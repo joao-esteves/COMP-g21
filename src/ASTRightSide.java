@@ -20,16 +20,12 @@ public ASTRightSide(int id) {
 	 return res;
  }
  public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> RightSide");
 		Variable res = new Variable();
-//		res.name = this.name;
 		res.isArray = this.isArray;
 		res.type = Variable.JJTRIGHTSIDE;
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//		super.checkSymbolsTable(parent);
-		System.out.println(" No ASTRightSide!");
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
 				if(parent.get(this.value)==null) {

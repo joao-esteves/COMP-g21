@@ -19,7 +19,6 @@ class ASTCall extends SimpleNode {
 	}
 
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Call");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -28,7 +27,6 @@ class ASTCall extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.err.println(" No ASTCall!");
 		this.func = parent.get(this.name);
 		if(this.method == null) {
 			if(!func.checkArgumentsList(children.length)) {
@@ -37,7 +35,6 @@ class ASTCall extends SimpleNode {
 		}
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent);
-			//			System.out.println("\t\t"+children[i].name + children[i].isArray);
 			Variable arg = parent.get(children[i].name);
 			if(this.method == null)
 				func.checkArguments(i,arg);

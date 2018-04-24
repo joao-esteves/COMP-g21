@@ -35,10 +35,6 @@ class ASTModule extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
-//		TODO: print
-		System.out.println("\nFICHEIRO:\n");
-		System.out.println(file);
-		System.out.println("\nEND_FILE\n");
 	}
 }
 /* JavaCC - OriginalChecksum=4cc93cc3c25f80aa05954e4c5497ec09 (do not edit this line) */

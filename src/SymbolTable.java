@@ -21,7 +21,6 @@ public class SymbolTable {
 	}
 
 	public void put(String key, Variable value) {
-		System.out.println(value);;
 		if((value.type == Variable.JJTFUNCTION) 
 				||(value.type == Variable.JJTARGUMENT)
 				|| (value.type == Variable.JJTLEFTSIDE) ) {

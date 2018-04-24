@@ -13,7 +13,6 @@ class ASTDeclaration extends SimpleNode {
 		super(p, id);
 	}
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Declaration");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.type = Variable.JJTDECLARATION;
@@ -25,8 +24,6 @@ class ASTDeclaration extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//		super.checkSymbolsTable(parent);
-		System.out.println(" No ASTDeclaration!");
 		//TODO: What to check
 	}
 

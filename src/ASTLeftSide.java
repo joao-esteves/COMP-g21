@@ -13,28 +13,22 @@ class ASTLeftSide extends SimpleNode {
  }
 SymbolTable s;
  public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> LeftSide");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
 		res.type = Variable.JJTLEFTSIDE;
 		if(this.parent.getClass() == ASTAssign.class) {
 			res.isInitialized = true;
-//			System.err.println(this.parent.getClass());
-				
 		}
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 		s=parent;
-//		super.checkSymbolsTable(parent);
-		System.out.println(" No ASTLeftSide!");
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
 			System.err.println("Error at line " + this.tokenPosition.getLine() + ". The final field array.size cannot be assigned.");
 			System.err.println();
 		}
 		for( int i = 0; i < children.length; i++) {
-			//table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);
 		}
 	}
