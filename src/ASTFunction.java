@@ -18,7 +18,6 @@ class ASTFunction extends SimpleNode {
 	}
 
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Function");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.type = Variable.JJTFUNCTION;
@@ -33,14 +32,11 @@ class ASTFunction extends SimpleNode {
 	}
 	//TODO: erro mas funcoes com returnos
 	public void checkSymbolsTable(SymbolTable parent) {
-		//super.checkSymbolsTable(parent);
-//		System.out.println(" No ASTFunction!");
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(table);
 		}
-//		table.print();
 		int numberOfParameters = 0;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
@@ -52,24 +48,26 @@ class ASTFunction extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-//		System.out.println("AQUI\n" + file + "END AQUI\n");
 		SimpleNode returnNode = null;
 		SimpleNode parameterNode = null;
 		SimpleNode bodyNode = null;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
-				//				TODO: Por em ingles
-				if(returnNode != null) System.err.println("Função tem dois returnos");
+				if(returnNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				returnNode = children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
-				//				TODO: Por em ingles
-				if(parameterNode != null) System.err.println("Função tem dois conjuntos de parametros");
+				if(parameterNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				parameterNode = children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTBODY) {
-				//				TODO: Por em ingles
-				if(bodyNode != null) System.err.println("Função tem dois corpos");
+				if(bodyNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				bodyNode = children[i];
 			}
 		}
@@ -102,8 +100,6 @@ class ASTFunction extends SimpleNode {
 		}
 		file.append("return\n");
 		file.append(".end method\n");
-
-//		System.out.println("AQUI\n" + file + "END AQUI\n");
 	}
 }
 /* JavaCC - OriginalChecksum=3a695747ef323d5f1c849ef514ea108b (do not edit this line) */

@@ -21,11 +21,15 @@ public class SymbolTable {
 	}
 
 	public void put(String key, Variable value) {
-		System.out.println(value);;
-		if((value.type == Variable.JJTFUNCTION) 
-				||(value.type == Variable.JJTARGUMENT)
-				|| (value.type == Variable.JJTLEFTSIDE) ) {
-			mine.put(key, value);
+		if(mine.get(key) == null) {
+			if((value.type == Variable.JJTFUNCTION) 
+					||(value.type == Variable.JJTARGUMENT)
+					|| (value.type == Variable.JJTLEFTSIDE)
+					|| (value.type == Variable.JJTDECLARATION)) {
+				mine.put(key, value);
+			}
+		} else {
+//			TODO: do something
 		}
 	}
 
@@ -37,8 +41,10 @@ public class SymbolTable {
 	}
 	
 	public void print() {
+		System.out.println();
 		mine.forEach((k,v) -> System.out.println("A chave "+k+" tem o valor "+v));
 		if(parent != null) { parent.print();}
+		System.out.println();
 	}
 
 	public void defineRegisters(int numberOfParameters) {
@@ -49,7 +55,7 @@ public class SymbolTable {
 				continue;
 			pair.getValue().register = numberOfParameters;
 			numberOfParameters++;
-//			it.remove(); // avoids a ConcurrentModificationException
+//TODO: see Why?	it.remove(); // avoids a ConcurrentModificationException
 		}
 
 	}

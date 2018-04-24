@@ -21,30 +21,25 @@ SymbolTable s;
 	}
 
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Term");
 		Variable res = new Variable();
 		res.name = this.name;
-		// res.isPositive = isPositive;
 		res.type = Variable.JJTTERM;
 		return res;
 	}
 
 	public void checkSymbolsTable(SymbolTable parent) {
 		s=parent;
-		System.out.println(" No ASTTerm!");
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
-					System.err.println("Undefined Variable! --> " + this.name);
-//					parent.print();
+					Utils.errorMessage("Undefined Variable! --> " + this.name);
 				} else if (!parent.get(this.name).isInitialized) {
-					System.err.println("Unitialized Variable! --> " + this.name);
-
+					s.print();
+					Utils.errorMessage("Unitialized Variable! --> " + this.name);
 				}
 			}
 		}
 		for (int i = 0; i < children.length; i++) {
-			// table.put(children[i].name,children[i].getSymbolInfo());
 			children[i].checkSymbolsTable(parent);
 		}
 	}

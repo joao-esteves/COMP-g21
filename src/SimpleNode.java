@@ -5,102 +5,90 @@ package src;
 public abstract
 class SimpleNode implements Node {
 
- protected SimpleNode parent;
- protected SimpleNode[] children = new SimpleNode[0];
- protected int id;
- protected Object value;
- protected Yal2jvm parser;
+	protected SimpleNode parent;
+	protected SimpleNode[] children = new SimpleNode[0];
+	protected int id;
+	protected Object value;
+	protected Yal2jvm parser;
 
- protected String name = null;
- protected Boolean isArray = false;
- protected TokenPosition tokenPosition = null;
- 
- public SimpleNode(int i) {
-  id = i;
- }
+	protected String name = null;
+	protected Boolean isArray = false;
+	protected TokenPosition tokenPosition = null;
 
- public SimpleNode(Yal2jvm p, int i) {
-  this(i);
-  parser = p;
- }
+	public SimpleNode(int i) {
+		id = i;
+	}
 
- public void jjtOpen() {
- }
+	public SimpleNode(Yal2jvm p, int i) {
+		this(i);
+		parser = p;
+	}
 
- public void jjtClose() {
- }
- public void jjtSetParent(Node n) { jjtSetParent((SimpleNode)n); }
- public void jjtSetParent(SimpleNode n) { parent = n; }
- public Node jjtGetParent() { return parent; }
+	public void jjtOpen() {
+	}
 
- public void jjtAddChild(Node n, int i) {
-	 n.jjtSetParent(this);
-  if (i >= children.length) {
-   SimpleNode c[] = new SimpleNode[i + 1];
-   System.arraycopy(children, 0, c, 0, children.length);
-   children = c;
-  }
-  children[i] = (SimpleNode) n;
- }
+	public void jjtClose() {
+	}
+	public void jjtSetParent(Node n) { jjtSetParent((SimpleNode)n); }
+	public void jjtSetParent(SimpleNode n) { parent = n; }
+	public Node jjtGetParent() { return parent; }
 
- public Node jjtGetChild(int i) {
-  return children[i];
- }
+	public void jjtAddChild(Node n, int i) {
+		n.jjtSetParent(this);
+		if (i >= children.length) {
+			SimpleNode c[] = new SimpleNode[i + 1];
+			System.arraycopy(children, 0, c, 0, children.length);
+			children = c;
+		}
+		children[i] = (SimpleNode) n;
+	}
 
- public int jjtGetNumChildren() {
-  return (children == null) ? 0 : children.length;
- }
+	public Node jjtGetChild(int i) {
+		return children[i];
+	}
 
- public void jjtSetValue(Object value) { this.value = value; }
- public Object jjtGetValue() { return value; }
+	public int jjtGetNumChildren() {
+		return (children == null) ? 0 : children.length;
+	}
 
- /* You can override these two methods in subclasses of SimpleNode to
+	public void jjtSetValue(Object value) { this.value = value; }
+	public Object jjtGetValue() { return value; }
+
+	/* You can override these two methods in subclasses of SimpleNode to
    customize the way the node appears when the tree is dumped. If
    your output uses more than one line you should override
    toString(String), otherwise overriding toString() is probably all
    you need to do. */
 
- public String toString() { 
-	 String res = new String();
-	 res = Yal2jvmTreeConstants.jjtNodeName[this.id];
-	 if (this.name != null) res += "(" + this.name + ")";
-	 if (this.isArray == true) res += "[]";
-	 if (this.value != null) res += "->" + this.value;
-	 
-	 return res;
- }
- public String toString(String prefix) { return prefix + toString(); }
+	public String toString() { 
+		String res = new String();
+		res = Yal2jvmTreeConstants.jjtNodeName[this.id];
+		if (this.name != null) res += "(" + this.name + ")";
+		if (this.isArray == true) res += "[]";
+		if (this.value != null) res += "->" + this.value;
 
- /* Override this method if you want to customize how the node dumps
+		return res;
+	}
+	public String toString(String prefix) { return prefix + toString(); }
+
+	/* Override this method if you want to customize how the node dumps
    out its children. */
 
- public void dump(String prefix) {
-  System.out.println(toString(prefix));
-  if (children != null) {
-   for (int i = 0; i < children.length; ++i) {
-    SimpleNode n = (SimpleNode)children[i];
-    if (n != null) {
-     n.dump(prefix + " ");
-    }
-   }
-  }
- }
+	public void dump(String prefix) {
+		System.out.println(toString(prefix));
+		if (children != null) {
+			for (int i = 0; i < children.length; ++i) {
+				SimpleNode n = (SimpleNode)children[i];
+				if (n != null) {
+					n.dump(prefix + " ");
+				}
+			}
+		}
+	}
 
-public void checkSymbolsTable(SymbolTable parent) {
-	System.err.println("In SimpleNode! -->"+this.getClass());
-}
-
-public Variable getSymbolInfo(SymbolTable parent) {
-	System.err.println("getSymbolInfo --> SimpleNode"+this.getClass());
-	return null;
-}
-
-abstract public void createJasminFile(StringBuilder file);
-//{
-//	//TODO: criar ficheiro jasmin
-//		System.err.println("NO SIMPLE NODE, existe um erro!!!");
-//		
-//}
+	abstract public void checkSymbolsTable(SymbolTable parent);
+	abstract public Variable getSymbolInfo(SymbolTable parent);
+	abstract public void createJasminFile(StringBuilder file);
 }
 
 /* JavaCC - OriginalChecksum=3d9d1f5866290ba968ffb0c4f85d9f8d (do not edit this line) */

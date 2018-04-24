@@ -5,7 +5,6 @@ package src;
 public
 class ASTRightSide extends SimpleNode {
  String op;
-//private SymbolTable table;
 public ASTRightSide(int id) {
   super(id);
  }
@@ -20,28 +19,20 @@ public ASTRightSide(int id) {
 	 return res;
  }
  public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> RightSide");
 		Variable res = new Variable();
-//		res.name = this.name;
 		res.isArray = this.isArray;
 		res.type = Variable.JJTRIGHTSIDE;
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-//		super.checkSymbolsTable(parent);
-		System.out.println(" No ASTRightSide!");
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
 				if(parent.get(this.value)==null) {
-					System.err.println("Variable not Inisialized!");
+					Utils.errorMessage("Variable not Inisialized!");
 				}
-			} else {
-				System.out.println("No RigthSide o ArraySize é: "+ this.value.getClass());
 			}
 		} else {
-//			table = new SymbolTable(parent);
 			for( int i = 0; i < children.length; i++) {
-//				table.put(children[i].name,children[i].getSymbolInfo(parent));
 				children[i].checkSymbolsTable(parent);
 			}
 		}
@@ -75,7 +66,7 @@ public ASTRightSide(int id) {
 			break;
 		}
 		default: {
-			System.err.println("Unexpected OP: " + this.op);
+			Utils.errorMessage("Unexpected OP: " + this.op);
 		}
 		}
 	}

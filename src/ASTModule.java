@@ -21,6 +21,7 @@ class ASTModule extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
 		}
+//		table.print();
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(table);
 		}
@@ -28,17 +29,18 @@ class ASTModule extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
 		file.append(".class public " + this.name + "\n");
 		file.append(".super java/lang/Object\n");
 		file.append("\n");
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
-//		TODO: print
-		System.out.println("\nFICHEIRO:\n");
-		System.out.println(file);
-		System.out.println("\nEND_FILE\n");
+	}
+
+	@Override
+	public Variable getSymbolInfo(SymbolTable parent) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 }
 /* JavaCC - OriginalChecksum=4cc93cc3c25f80aa05954e4c5497ec09 (do not edit this line) */

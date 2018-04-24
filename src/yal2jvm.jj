@@ -8,18 +8,31 @@ PARSER_BEGIN(Yal2jvm)
 	package src;
 	import java.io.FileInputStream;
 	import java.io.FileNotFoundException;
+	import java.nio.file.Files;
+	import java.nio.file.Path;
+	import java.nio.file.Paths;
+	import java.io.IOException;
+	import java.io.File;
 	public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants/*@egen*/ {/*@bgen(jjtree)*/
   protected static JJTYal2jvmState jjtree = new JJTYal2jvmState();
 
 /*@egen*/
 		public static void main(String args[]) throws ParseException, FileNotFoundException {
-		FileInputStream input_file = new FileInputStream(args[0]);
+		FileInputStream input_file = new FileInputStream(args[0]+".yal");
 		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
 		root.dump("");
 		root.checkSymbolsTable(null);
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file);
+		byte data[] = file.toString().getBytes();
+		Path p = Paths.get(args[0]+".j");
+		try {
+			Files.write(p, data);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 	public static void skip_to(int kind){
 		Token t;

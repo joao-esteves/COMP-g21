@@ -11,17 +11,13 @@ class ASTAssign extends SimpleNode {
 	public ASTAssign(Yal2jvm p, int id) {
 		super(p, id);
 	}
-//	SymbolTable table;
 	public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Assign");
 		Variable res = new Variable();
-//		res.name = this.name;
 		res.type = Variable.JJTASSIGN;
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
 //		TODO: check variable type
-		System.out.println(" No ASTAssign!");
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(parent);
@@ -36,19 +32,20 @@ class ASTAssign extends SimpleNode {
 		SimpleNode rigthNode = null;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTLEFTSIDE) {
-				//				TODO: Por em ingles
-				if(leftNode != null) System.err.println("Função tem dois lefts");
+				if(leftNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				leftNode = (ASTLeftSide)children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTRIGHTSIDE) {
-				//				TODO: Por em ingles
-				if(rigthNode != null) System.err.println("Função tem dois rigth");
+				if(rigthNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				rigthNode = children[i];
 			}
 		}
 		file.append("\n");
 		rigthNode.createJasminFile(file);
-		//file.append(")");
 		leftNode.assignJasminFile(file);
 		file.append("\n");
 	}

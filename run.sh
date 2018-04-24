@@ -1,8 +1,9 @@
 #!/bin/bash
 
-cd src
-jjtree yal2jvm.jjt
-javacc yal2jvm.jj
-cd ..
-javac -d bin/ -cp src src/*.java
-java -cp bin Yal2jvm exemple.yal
+COUNTER=0
+while [ $COUNTER -lt $1 ]; do
+	printf "\n\n\n\n\n\n"
+	printf "_________________________________"
+	java src/Yal2jvm teste$COUNTER
+	let COUNTER=COUNTER+1 
+done

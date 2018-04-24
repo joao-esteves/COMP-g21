@@ -18,7 +18,6 @@ class ASTCondition extends SimpleNode {
   return res;
  }
  public Variable getSymbolInfo(SymbolTable parent) {
-		System.out.println("getSymbolInfo --> Condition");
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -28,7 +27,6 @@ class ASTCondition extends SimpleNode {
 		return res;
 	}
 	public void checkSymbolsTable(SymbolTable parent) {
-		System.out.println(" No ASTCondition!");
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(parent);
