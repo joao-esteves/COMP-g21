@@ -9,7 +9,7 @@
         import java.io.File;
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
   protected static JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
-                FileInputStream input_file = new FileInputStream(args[0]);
+                FileInputStream input_file = new FileInputStream(args[0]+".yal");
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
                 root.dump("");

@@ -32,13 +32,15 @@ class ASTAssign extends SimpleNode {
 		SimpleNode rigthNode = null;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTLEFTSIDE) {
-				//				TODO: Por em ingles
-				if(leftNode != null) System.err.println("Função tem dois lefts");
+				if(leftNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				leftNode = (ASTLeftSide)children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTRIGHTSIDE) {
-				//				TODO: Por em ingles
-				if(rigthNode != null) System.err.println("Função tem dois rigth");
+				if(rigthNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				rigthNode = children[i];
 			}
 		}

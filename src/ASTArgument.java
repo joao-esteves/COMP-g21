@@ -36,12 +36,12 @@ SymbolTable s;
 			try {
 				Integer.parseInt(this.name);
 			} catch(NumberFormatException e) {
-				System.err.println(this.name + " is not declared");
+				Utils.errorMessage(this.name + " is not declared");
 				return;
 			}
 		}
 		else if(!parent.get(this.name).isInitialized) {
-			System.err.println(this.name + " may not be initialized!");
+			Utils.errorMessage(this.name + " may not be initialized!");
 		}
 	}
 

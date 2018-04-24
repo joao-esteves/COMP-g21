@@ -14,7 +14,7 @@ PARSER_BEGIN(Yal2jvm)
 	import java.io.File;
 	public class Yal2jvm {
 		public static void main(String args[]) throws ParseException, FileNotFoundException {
-		FileInputStream input_file = new FileInputStream(args[0]);
+		FileInputStream input_file = new FileInputStream(args[0]+".yal");
 		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
 		root.dump("");

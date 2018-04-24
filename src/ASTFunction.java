@@ -53,18 +53,21 @@ class ASTFunction extends SimpleNode {
 		SimpleNode bodyNode = null;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
-				//				TODO: Por em ingles
-				if(returnNode != null) System.err.println("Função tem dois returnos");
+				if(returnNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				returnNode = children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
-				//				TODO: Por em ingles
-				if(parameterNode != null) System.err.println("Função tem dois conjuntos de parametros");
+				if(parameterNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				parameterNode = children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTBODY) {
-				//				TODO: Por em ingles
-				if(bodyNode != null) System.err.println("Função tem dois corpos");
+				if(bodyNode != null) {
+					Utils.errorMessage("Error in the creation of the function!");
+				}
 				bodyNode = children[i];
 			}
 		}

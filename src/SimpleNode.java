@@ -86,15 +86,8 @@ class SimpleNode implements Node {
 		}
 	}
 
-	public void checkSymbolsTable(SymbolTable parent) {
-		System.err.println("In SimpleNode! -->"+this.getClass());
-	}
-
-	public Variable getSymbolInfo(SymbolTable parent) {
-		System.err.println("getSymbolInfo --> SimpleNode"+this.getClass());
-		return null;
-	}
-
+	abstract public void checkSymbolsTable(SymbolTable parent);
+	abstract public Variable getSymbolInfo(SymbolTable parent);
 	abstract public void createJasminFile(StringBuilder file);
 }
 

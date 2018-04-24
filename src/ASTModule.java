@@ -36,5 +36,11 @@ class ASTModule extends SimpleNode {
 			children[i].createJasminFile(file);
 		}
 	}
+
+	@Override
+	public Variable getSymbolInfo(SymbolTable parent) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
 /* JavaCC - OriginalChecksum=4cc93cc3c25f80aa05954e4c5497ec09 (do not edit this line) */

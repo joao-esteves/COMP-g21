@@ -32,10 +32,9 @@ SymbolTable s;
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
-					System.err.println("Undefined Variable! --> " + this.name);
+					Utils.errorMessage("Undefined Variable! --> " + this.name);
 				} else if (!parent.get(this.name).isInitialized) {
-					System.err.println("Unitialized Variable! --> " + this.name);
-
+					Utils.errorMessage("Unitialized Variable! --> " + this.name);
 				}
 			}
 		}

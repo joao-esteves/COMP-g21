@@ -66,7 +66,7 @@ public ASTRightSide(int id) {
 			break;
 		}
 		default: {
-			System.err.println("Unexpected OP: " + this.op);
+			Utils.errorMessage("Unexpected OP: " + this.op);
 		}
 		}
 	}

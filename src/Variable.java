@@ -5,7 +5,7 @@ package src;
  */
 
 public class Variable {
-	
+
 	static final public int JJTMODULE = 0;
 	static final public int JJTDECLARATION = 1;
 	static final public int JJTFUNCTION = 2;
@@ -21,17 +21,17 @@ public class Variable {
 	public static final int JJTWHILE = 12;
 	public static final int JJTSIZE = 13;
 	public static final int JJTRETURN = 14;
-	
+
 	public String name=null;
 	public Integer type=null;
 	public Boolean isArray=null;
 	public Object value = null;
 	public boolean isInitialized = false;
 	public Integer register = null;
-	
-	
+
+
 	public ASTParameter parameters;
-	
+
 	public String toString() {
 		String res = new String();
 		res += "Type: "+ type + " É array "+this.isArray;
@@ -39,11 +39,26 @@ public class Variable {
 	}
 
 	public void checkArguments(int i, Variable arg) {
-		if(this.type != JJTFUNCTION) { System.err.println("ERROR: not JJTFunction --> "+this.type); return;}
-		if(parameters == null) { System.err.println("ERROR: no parameters in function"); return;}
-		if(parameters.children == null) { System.err.println("ERROR: parameter without children"); return;}
-		if(parameters.children[i] == null) { System.err.println("ERROR: argument is null"); return;}
-		if(parameters.children[i].isArray != arg.isArray) { System.err.println("Error: array wrong"+ parameters.children[i].isArray +arg.isArray+arg.name); return;}
+		if(this.type != JJTFUNCTION) {
+			Utils.errorMessage("ERROR: not JJTFunction --> "+this.type);
+			return;
+		}
+		if(parameters == null) { 
+			Utils.errorMessage("ERROR: no parameters in function");
+			return;
+		}
+		if(parameters.children == null) { 
+			Utils.errorMessage("ERROR: parameter without children");
+			return;
+		}
+		if(parameters.children[i] == null) {
+			Utils.errorMessage("ERROR: argument is null");
+			return;
+		}
+		if(parameters.children[i].isArray != arg.isArray) {
+			Utils.errorMessage("Error: array wrong"+ parameters.children[i].isArray +arg.isArray+arg.name);
+			return;
+		}
 	}
 
 	public boolean checkArgumentsList(int length) {
@@ -52,7 +67,7 @@ public class Variable {
 		}
 		if(parameters == null) return false;
 		if(length != parameters.children.length) {
-			System.err.println("Not enougth variables!!!!!!!!!!!");
+			Utils.errorMessage("Not enougth variables!!!!!!!!!!!");
 			return false;
 		}
 		return true;
