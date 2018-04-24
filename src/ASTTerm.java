@@ -34,6 +34,7 @@ SymbolTable s;
 				if (parent.get(this.name) == null) {
 					Utils.errorMessage("Undefined Variable! --> " + this.name);
 				} else if (!parent.get(this.name).isInitialized) {
+					s.print();
 					Utils.errorMessage("Unitialized Variable! --> " + this.name);
 				}
 			}

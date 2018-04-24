@@ -26,7 +26,7 @@ public class Variable {
 	public Integer type=null;
 	public Boolean isArray=null;
 	public Object value = null;
-	public boolean isInitialized = false;
+	public Boolean isInitialized = false;
 	public Integer register = null;
 
 
@@ -34,7 +34,17 @@ public class Variable {
 
 	public String toString() {
 		String res = new String();
-		res += "Type: "+ type + " É array "+this.isArray;
+		res += "Type: "+ type;
+		if(this.isArray == null) {
+			res += " nullARRAY ";
+		} else {
+			if(this.isArray) {
+				res += " ARRAY ";
+			}
+		}
+		if(this.isInitialized) {
+			res += " Esta inicializado";
+		}
 		return res;
 	}
 
