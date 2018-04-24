@@ -2,6 +2,8 @@ module renato {
 
 	function main() {
 		a=[100];
-		a.size = 10;
+		//a.size = 10;
+		b=[10];
+		cmp = a < b;
 	}
 }
