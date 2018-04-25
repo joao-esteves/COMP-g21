@@ -25,7 +25,7 @@ SymbolTable s;
 	public void checkSymbolsTable(SymbolTable parent) {
 		s=parent;
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
-			Utils.errorMessage("Error at line " + this.tokenPosition.getLine() + ". The final field array.size cannot be assigned.\n");
+			Utils.errorMessage("Error at line " + this.tokenPosition.getLine() + ". The final field array.size cannot be assigned.\n", this.tokenPosition);
 		}
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent);
