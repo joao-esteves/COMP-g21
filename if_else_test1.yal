@@ -1,0 +1,10 @@
+module example {
+	function c=f3(a) {
+		if(a==1) {
+			c=3;
+		} else {
+			b=2;
+		}
+		c = b;
+	}
+}
