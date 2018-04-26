@@ -42,11 +42,11 @@ SymbolTable s;
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		file.append("iload_"+var.register+"\n");
+		file.append("iload_"+var.register+"\r\n");
 	}
 	public void assignJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		file.append("istore_"+var.register+"\n");
+		file.append("istore_"+var.register+"\r\n");
 	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

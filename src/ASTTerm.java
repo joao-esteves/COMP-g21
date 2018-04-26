@@ -54,11 +54,11 @@ SymbolTable s;
 	public void createJasminFile(StringBuilder file) {
 		//TODO: negativos
 		if(this.value!=null) { //TODO: > 5
-			file.append("iconst_"+this.value+ "\n");
+			file.append("iconst_"+this.value+ "\r\n");
 		}
 		if(this.name != null && this.children.length == 0) {
 			Variable var = s.get(this.name);
-			file.append("iload_"+var.register+ "\n");
+			file.append("iload_"+var.register+ "\r\n");
 		}
 		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);

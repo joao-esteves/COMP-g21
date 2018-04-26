@@ -14,7 +14,7 @@ public class Utils {
 	 * @param message
 	 */
 	public static void errorMessage(String message, TokenPosition errorPos) {
-		System.err.println("Error at line " + errorPos.getLine() + ", col " + errorPos.getColumn() + ": " + message);
+		System.out.println("Error at line " + errorPos.getLine() + ", col " + errorPos.getColumn() + ": " + message);
 	}
 	
 	/**
@@ -22,6 +22,6 @@ public class Utils {
 	 * @param message
 	 */
 	public static void errorMessage(String message) {
-		System.err.println(message);
+		System.out.println(message);
 	}
 }
