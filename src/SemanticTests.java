@@ -80,5 +80,11 @@ class SemanticTests {
 		root.createJasminFile(file);
 		System.out.println(file.toString());
 	}
+	
+	@Test
+	void testSumOfArays() {
+		SimpleNode root = readFile("sumArrays.yal");
+		root.checkSymbolsTable(null);
+	}
 
 }
