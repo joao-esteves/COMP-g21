@@ -29,20 +29,21 @@ SymbolTable s;
 		res.type = Variable.JJTARGUMENT;
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		s=parent;
-		if(this.name.charAt(0)=='"') return;
+		if(this.name.charAt(0)=='"') return null;
 		if(parent.get(this.name)== null) {
 			try {
 				Integer.parseInt(this.name);
 			} catch(NumberFormatException e) {
 				Utils.errorMessage(this.name + " is not declared");
-				return;
+				return null;
 			}
 		}
 		else if(!parent.get(this.name).isInitialized) {
 			Utils.errorMessage(this.name + " may not be initialized!");
 		}
+		return null;
 	}
 
 

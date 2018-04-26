@@ -17,11 +17,40 @@ class ASTIf extends SimpleNode {
 		res.type = Variable.JJTIF;
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
-
+	public String[] checkSymbolsTable(SymbolTable parent) {
+		ASTCondition condition = null;
+		ASTBody ifStmt = null;
+		ASTBody elseStmt = null;
+//		if(children.length > 1) {
+//			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
+//				condition = (ASTCondition) children[0];
+//				condition.checkSymbolsTable(parent);
+//			} else {
+////				TODO: erro
+//			}
+//		}
+////		SymbolTable ifSymbol = parent.clone();
+//		if(children.length > 2) {
+//			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
+//				ifStmt = (ASTBody) children[1];
+////				ifStmt.checkSymbolsTable(ifSymbol);
+//			} else {
+////				TODO: erro
+//			}
+//		}
+//		if(children.length > 3) {
+////			SymbolTable elseSymbol = parent.clone();
+//			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
+//				elseStmt = (ASTBody) children[2];
+////				elseStmt.checkSymbolsTable(elseSymbol);
+//			} else {
+////				TODO: erro
+//			}
+//		}
 		for( int i = 0; i < children.length; i++) {
-			children[i].checkSymbolsTable(parent);
+			String[] changed = children[i].checkSymbolsTable(parent);
 		}
+		return null;
 	}
 
 	@Override

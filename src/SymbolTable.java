@@ -59,4 +59,12 @@ public class SymbolTable {
 		}
 
 	}
+
+	@Override
+	public SymbolTable clone() {
+		SymbolTable res = new SymbolTable(null);
+		res.mine = (HashMap<String, Variable>) this.mine.clone();
+		res.parent = parent.clone();
+		return res;
+	}
 }

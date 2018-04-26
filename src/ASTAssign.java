@@ -16,12 +16,13 @@ class ASTAssign extends SimpleNode {
 		res.type = Variable.JJTASSIGN;
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 //		TODO: check variable type
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(parent);
 		}
+		return null;
 	}
 
 	

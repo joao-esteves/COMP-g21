@@ -27,8 +27,9 @@ public Variable getSymbolInfo(SymbolTable parent) {
 	res.isArray = this.isArray;
 	return res;
 }
-public void checkSymbolsTable(SymbolTable parent) {
+public String[] checkSymbolsTable(SymbolTable parent) {
 	s=parent;
+	return null;
 }
 }
 /* JavaCC - OriginalChecksum=defe6137cd9231fe209182f220b12c46 (do not edit this line) */

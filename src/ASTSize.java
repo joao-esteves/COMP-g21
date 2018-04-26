@@ -20,11 +20,12 @@ class ASTSize extends SimpleNode {
 		res.type = Variable.JJTSIZE;
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 			children[i].checkSymbolsTable(parent);
 		}
+		return null;
 	}
 
 

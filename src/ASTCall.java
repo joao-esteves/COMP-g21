@@ -26,11 +26,11 @@ class ASTCall extends SimpleNode {
 		res.type = Variable.JJTCALL;
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		this.func = parent.get(this.name);
 		if(this.method == null) {
 			if(!func.checkArgumentsList(children.length)) {
-				return;
+				return null;
 			}
 		}
 		for( int i = 0; i < children.length; i++) {
@@ -39,6 +39,7 @@ class ASTCall extends SimpleNode {
 			if(this.method == null)
 				func.checkArguments(i,arg);
 		}
+		return null;
 
 	}
 

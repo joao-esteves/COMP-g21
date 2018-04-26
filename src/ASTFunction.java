@@ -31,7 +31,7 @@ class ASTFunction extends SimpleNode {
 		return res;
 	}
 	//TODO: erro mas funcoes com returnos
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
@@ -44,6 +44,7 @@ class ASTFunction extends SimpleNode {
 			}
 		}
 		table.defineRegisters(numberOfParameters);
+		return null;
 	}
 
 	@Override

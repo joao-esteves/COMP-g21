@@ -24,7 +24,7 @@ public ASTRightSide(int id) {
 		res.type = Variable.JJTRIGHTSIDE;
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
 				if(parent.get(this.value)==null) {
@@ -36,6 +36,7 @@ public ASTRightSide(int id) {
 				children[i].checkSymbolsTable(parent);
 			}
 		}
+		return null;
 		
 	}
 

@@ -86,7 +86,7 @@ class SimpleNode implements Node {
 		}
 	}
 
-	abstract public void checkSymbolsTable(SymbolTable parent);
+	abstract public String[] checkSymbolsTable(SymbolTable parent);
 	abstract public Variable getSymbolInfo(SymbolTable parent);
 	abstract public void createJasminFile(StringBuilder file);
 }

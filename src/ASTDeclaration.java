@@ -18,6 +18,7 @@ class ASTDeclaration extends SimpleNode {
 		res.type = Variable.JJTDECLARATION;
 		res.isArray = this.isArray;
 		res.value = this.value;
+		res.register = -1;
 		if(this.value != null) {
 			res.isInitialized = true;
 		}
@@ -27,7 +28,8 @@ class ASTDeclaration extends SimpleNode {
 //		System.out.println();
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
+		return null;
 		//TODO: What to check
 	}
 

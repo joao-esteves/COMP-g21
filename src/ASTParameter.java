@@ -17,12 +17,13 @@ class ASTParameter extends SimpleNode {
 		
 		return res;
 	}
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		for( int i = 0; i < children.length; i++) {
 			parent.put(children[i].name,children[i].getSymbolInfo(parent));
 //			TODO: see order
 			parent.get(children[i].name).register = i;
 		}
+		return null;
 	}
 	
 	@Override

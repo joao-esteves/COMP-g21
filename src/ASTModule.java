@@ -16,7 +16,7 @@ class ASTModule extends SimpleNode {
 
 	}
 
-	public void checkSymbolsTable(SymbolTable parent) {
+	public String[] checkSymbolsTable(SymbolTable parent) {
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
@@ -25,6 +25,7 @@ class ASTModule extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(table);
 		}
+		return null;
 	}
 
 	@Override

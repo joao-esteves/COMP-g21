@@ -20,7 +20,8 @@ public void createJasminFile(StringBuilder file) {
 }
 
 @Override
-public void checkSymbolsTable(SymbolTable parent) {
+public String[] checkSymbolsTable(SymbolTable parent) {
+	return null;
 	// TODO Auto-generated method stub
 	
 }
