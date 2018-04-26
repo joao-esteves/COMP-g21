@@ -50,7 +50,7 @@ SymbolTable s;
 	public void createJasminFile(StringBuilder file) {
 		if(this.name.charAt(0)=='"') {
 			file.append("ldc "+ this.name+"\n");
-		return;
+			return;
 		}
 		int k;
 		try {
