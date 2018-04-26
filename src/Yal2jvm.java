@@ -13,7 +13,17 @@
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
                 root.dump("");
+
+                System.out.println();
+                System.out.println("Starting semantic analysis.");
+                System.out.println();
+
                 root.checkSymbolsTable(null);
+
+                System.out.println();
+                System.out.println("Generating bytecode");
+                System.out.println();
+
                 StringBuilder file = new StringBuilder();
                 root.createJasminFile(file);
                 byte data[] = file.toString().getBytes();
