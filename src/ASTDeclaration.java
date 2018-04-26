@@ -21,9 +21,7 @@ class ASTDeclaration extends SimpleNode {
 		res.isArray = this.isArray;
 		res.value = this.value;
 		res.register = -1;
-		if(this.value != null) {
-			res.isInitialized = true;
-		}
+		res.isInitialized = true;
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {

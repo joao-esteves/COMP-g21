@@ -29,7 +29,7 @@ class ASTFunction extends SimpleNode {
 				break;
 			}
 		}
-
+		res.isArray = null;
 		return res;
 	}
 	//TODO: erro mas funcoes com returnos

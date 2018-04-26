@@ -34,6 +34,7 @@ public class SymbolTable {
 			Variable var = this.get(key);
 			if(var.isArray != value.isArray) {
 				Utils.errorMessage("Diferent types");
+				
 			}
 			if(value.isInitialized) {
 				var.isInitialized = true;
