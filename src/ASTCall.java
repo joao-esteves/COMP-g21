@@ -76,7 +76,7 @@ class ASTCall extends SimpleNode {
 			file.append("I");
 		} else {
 		file.append("V");
-		}file.append("\n");
+		}file.append("\r\n");
 	}
 
 }

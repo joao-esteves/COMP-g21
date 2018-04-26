@@ -51,10 +51,10 @@ class ASTAssign extends SimpleNode {
 				rigthNode = children[i];
 			}
 		}
-		file.append("\n");
+		file.append("\r\n");
 		rigthNode.createJasminFile(file);
 		leftNode.assignJasminFile(file);
-		file.append("\n");
+		file.append("\r\n");
 	}
 }
 /* JavaCC - OriginalChecksum=c2ffb17c74b8715328a8320d57b57770 (do not edit this line) */
