@@ -24,7 +24,7 @@ class ASTAssign extends SimpleNode {
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
 			Variable t = children[i].getSymbolInfo(parent);
-			if(parent.put(children[i].name,t)) {
+			if(parent.put(children[i].name,t, errorList)) {
 				res.add(children[i].name);
 			}
 			res.addAll(children[i].checkSymbolsTable(parent, errorList));
