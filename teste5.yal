@@ -3,6 +3,6 @@ module teste5 {
 	
 	function teste(c) {
 		mx = c;
-		b=mx;
+		b = mx;
 	}
 }

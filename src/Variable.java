@@ -32,6 +32,7 @@ public class Variable {
 
 
 	public ASTParameter parameters;
+	public static String moduleName;
 
 	public String toString() {
 		String res = new String();

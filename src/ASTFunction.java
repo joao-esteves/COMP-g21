@@ -48,7 +48,9 @@ class ASTFunction extends SimpleNode {
 				numberOfParameters = children[i].children.length;
 			}
 		}
+		table.print();
 		table.defineRegisters(numberOfParameters);
+		
 		return res;
 	}
 
