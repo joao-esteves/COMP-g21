@@ -18,7 +18,7 @@ SymbolTable s;
 @Override
 public void createJasminFile(StringBuilder file) {
 	Variable var = s.get(this.name);
-	file.append("iload_"+var.register+"\n");
+	file.append("iload_"+var.register+"\r\n");
 	
 }
 

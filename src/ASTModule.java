@@ -34,9 +34,9 @@ class ASTModule extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		file.append(".class public " + this.name + "\n");
-		file.append(".super java/lang/Object\n");
-		file.append("\n");
+		file.append(".class public " + this.name + "\r\n");
+		file.append(".super java/lang/Object\r\n");
+		file.append("\r\n");
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}

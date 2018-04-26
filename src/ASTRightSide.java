@@ -55,19 +55,19 @@ public ASTRightSide(int id) {
 		if(this.op!=null)
 		switch(this.op) {
 		case "+": {
-			file.append("iadd\n");
+			file.append("iadd\r\n");
 			break;
 		}
 		case "*": {
-			file.append("imul\n");
+			file.append("imul\r\n");
 			break;
 		}
 		case "-": {
-			file.append("isub\n");
+			file.append("isub\r\n");
 			break;
 		}
 		case "/": {
-			file.append("idiv\n");
+			file.append("idiv\r\n");
 			break;
 		}
 		default: {

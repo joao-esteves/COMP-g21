@@ -94,18 +94,18 @@ class ASTFunction extends SimpleNode {
 				file.append("[");
 			} file.append("I");
 		}
-		file.append("\n");
+		file.append("\r\n");
 //		TODO: optimizacao 
-		file.append(".limit stack 10\n");
-		file.append(".limit locals 10\n");
+		file.append(".limit stack 10\r\n");
+		file.append(".limit locals 10\r\n");
 		bodyNode.createJasminFile(file);
 		//TODO: Array
 		if(returnNode!=null) {
 			returnNode.createJasminFile(file);
 			file.append("i");
 		}
-		file.append("return\n");
-		file.append(".end method\n");
+		file.append("return\r\n");
+		file.append(".end method\r\n");
 	}
 }
 /* JavaCC - OriginalChecksum=3a695747ef323d5f1c849ef514ea108b (do not edit this line) */
