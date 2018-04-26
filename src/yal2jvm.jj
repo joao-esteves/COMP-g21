@@ -36,7 +36,7 @@ PARSER_BEGIN(Yal2jvm)
 			System.out.println(semanticErrorList.get(i));
 		}
 		
-		System.err.println();
+		System.out.println();
 		
 		if (!semanticErrorList.isEmpty()) {
 		  	System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
@@ -793,7 +793,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;

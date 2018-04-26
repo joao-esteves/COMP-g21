@@ -2,6 +2,7 @@ package src;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -9,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class SemanticTests {
 
-	private SimpleNode readFile(String filename) {
+	private ArrayList readFile(String filename) {
 		FileInputStream input_file = null;
 		try {
 			input_file = new FileInputStream("teste0.yal");
@@ -19,7 +20,10 @@ class SemanticTests {
 		}
 		Yal2jvm parser = new Yal2jvm(input_file);
 		try {
-			return parser.Module();
+			SimpleNode root = parser.Module();
+			ArrayList<String> semanticErrors = new ArrayList<String>();
+			root.checkSymbolsTable(null, semanticErrors);
+			return semanticErrors;
 		} catch (ParseException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -35,56 +39,38 @@ class SemanticTests {
 	@Test
 	@DisplayName("Print hello world")
 	void test0() {
-		SimpleNode root = readFile("teste0.yal");
-		root.checkSymbolsTable(null);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
-		System.out.println(file.toString());
+		ArrayList<String> semanticErrors = readFile("teste0.yal");
+		assert(semanticErrors.size() == 0);
+
 	}
 	
 	@Test
 	@DisplayName("Global variable initialized inside function")
 	void test1()  {
-		SimpleNode root = readFile("teste1.yal");
-		root.checkSymbolsTable(null);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
-		System.out.println(file.toString());
+		ArrayList<String> semanticErrors = readFile("teste1.yal");
 	}
 	
 	@Test
 	@DisplayName("Variables initialized inside if clause")
 	void test2() {
-		SimpleNode root = readFile("teste2.yal");
-		root.checkSymbolsTable(null);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
-		System.out.println(file.toString());
+		ArrayList<String> semanticErrors = readFile("teste2.yal");
 	}
 	
 	@Test
 	@DisplayName("Test if")
 	void test3() {
-		SimpleNode root = readFile("teste3.yal");
-		root.checkSymbolsTable(null);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
+		ArrayList<String> semanticErrors = readFile("teste3.yal");
 	}
 	
 	@Test
 	@DisplayName("Test if")
 	void test4() {
-		SimpleNode root = readFile("teste4.yal");
-		root.checkSymbolsTable(null);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
-		System.out.println(file.toString());
+		ArrayList<String> semanticErrors = readFile("teste4.yal");
 	}
 	
 	@Test
 	void testSumOfArays() {
-		SimpleNode root = readFile("sumArrays.yal");
-		root.checkSymbolsTable(null);
+		ArrayList<String> semanticErrors = readFile("sumArrays.yal");
 	}
 
 }
