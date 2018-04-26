@@ -26,7 +26,7 @@
                         System.out.println(semanticErrorList.get(i));
                 }
 
-                System.err.println();
+                System.out.println();
 
                 if (!semanticErrorList.isEmpty()) {
                         System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
