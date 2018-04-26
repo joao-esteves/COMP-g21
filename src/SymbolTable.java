@@ -3,6 +3,7 @@
  */
 package src;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map.Entry;
@@ -20,7 +21,7 @@ public class SymbolTable {
 		this.parent = parent;
 	}
 
-	public boolean put(String key, Variable value) {
+	public boolean put(String key, Variable value, ArrayList<String> semanticErrorList) {
 		if(this.get(key) == null) {
 			if((value.type == Variable.JJTFUNCTION) 
 					||(value.type == Variable.JJTARGUMENT)
@@ -33,7 +34,7 @@ public class SymbolTable {
 		} else {
 			Variable var = this.get(key);
 			if(var.isArray != value.isArray) {
-				Utils.errorMessage("Diferent types");
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
 				
 			}
 			if(value.isInitialized) {
