@@ -27,10 +27,7 @@ public class SymbolTable {
 					|| (value.type == Variable.JJTLEFTSIDE)
 					|| (value.type == Variable.JJTDECLARATION)) {
 				mine.put(key, value);
-				if(value.isInitialized) {
-					return true;
-				}
-				return false;
+				return value.isInitialized;
 			}
 			return false;
 		} else {
