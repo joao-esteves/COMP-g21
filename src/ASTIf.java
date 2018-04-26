@@ -43,13 +43,15 @@ class ASTIf extends SimpleNode {
 //				TODO: erro
 			}
 		}
+//		parent.print();
 		if(children.length >= 3) {
 			ifBody.forEach((k)->{parent.get(k).isInitialized=false;});
-			
 //			SymbolTable elseSymbol = parent.clone();
 			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
 				elseStmt = (ASTBody) children[2];
 				elseBody = elseStmt.checkSymbolsTable(parent);
+//				System.out.println();
+//				parent.print();
 			} else {
 //				TODO: erro
 			}
@@ -61,7 +63,8 @@ class ASTIf extends SimpleNode {
 			return ifBody;
 		} else {
 			elseBody.forEach((k)->{parent.get(k).isInitialized=false;});
-			//TODO: do intersaction
+			ifBody.retainAll(elseBody);
+			ifBody.forEach((k)->{parent.get(k).isInitialized=true;});
 		}
 		
 		return ifBody;

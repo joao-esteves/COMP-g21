@@ -20,7 +20,8 @@ class ASTModule extends SimpleNode {
 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
 		HashSet<String> res = new HashSet<String>();
-		
+		Variable.moduleName = this.name;
+
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
@@ -45,7 +46,7 @@ class ASTModule extends SimpleNode {
 	@Override
 	public Variable getSymbolInfo(SymbolTable parent) {
 		// TODO Auto-generated method stub
-		return null;
+				return null;
 	}
 }
 /* JavaCC - OriginalChecksum=4cc93cc3c25f80aa05954e4c5497ec09 (do not edit this line) */

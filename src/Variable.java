@@ -32,6 +32,7 @@ public class Variable {
 
 
 	public ASTParameter parameters;
+	public static String moduleName;
 
 	public String toString() {
 		String res = new String();
@@ -78,7 +79,7 @@ public class Variable {
 		}
 		if(parameters == null) return false;
 		if(length != parameters.children.length) {
-			Utils.errorMessage("Not enougth variables!!!!!!!!!!!");
+			Utils.errorMessage("Not enougth variables!!!!!!!!!!! ");
 			return false;
 		}
 		return true;

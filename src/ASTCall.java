@@ -26,6 +26,7 @@ class ASTCall extends SimpleNode {
 		res.isArray = this.isArray;
 		res.value = this.value;
 		res.type = Variable.JJTCALL;
+		res.isArray = null;
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {

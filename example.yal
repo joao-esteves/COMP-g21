@@ -4,9 +4,8 @@ module program1 {
 	mx; // attribute mx
 	mn; // attribute mn
 	
-	function det(d[], a) {
+	function det(d[]) {
 		i=0;
-		k=a;
 		M=d.size-1; //d.size equivalent to d.length (Java)
 		while(i<M) { // version not optimized!
 			a=d[i]; i=i+1; b=d[i];

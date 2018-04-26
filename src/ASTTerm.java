@@ -37,7 +37,7 @@ SymbolTable s;
 				if (parent.get(this.name) == null) {
 					Utils.errorMessage(this.name + " is undefined", this.tokenPosition);
 				} else if (!parent.get(this.name).isInitialized) {
-					s.print();
+//					s.print();
 					Utils.errorMessage(this.name + " is uninitialized", this.tokenPosition);
 				}
 			}
@@ -58,7 +58,16 @@ SymbolTable s;
 		}
 		if(this.name != null && this.children.length == 0) {
 			Variable var = s.get(this.name);
-			file.append("iload_"+var.register+ "\r\n");
+			if(var.register != -1) {
+				file.append("iload_"+var.register+ "\r\n");
+			} else {
+				System.err.println(Variable.moduleName);
+				file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");
+				if(var.isArray) {
+					file.append("[");
+				}
+				file.append("I\n");
+			}
 		}
 		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);

@@ -7,10 +7,10 @@
 .limit locals 10
 
 iload_0
-istore_2
+putstatic teste5/mx I
 
 
-iload_2
+getstatic teste5/mx I
 istore_1
 
 return
