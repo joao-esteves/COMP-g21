@@ -1,6 +1,7 @@
 options {
 	LOOKAHEAD=1;
 	MULTI = true;
+	STATIC = false;
 }
 
 PARSER_BEGIN(Yal2jvm)
@@ -30,7 +31,7 @@ PARSER_BEGIN(Yal2jvm)
 			e.printStackTrace();
 		}
 	}
-	public static void skip_to(int kind){
+	public void skip_to(int kind){
 		Token t;
 		do {
 			t=getNextToken();
