@@ -18,13 +18,13 @@ return
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
 .limit locals 10
-iload_null
+iload_-1
 invokestatic program1/det(I)I
 ldc "max: "
-iload_null
+iload_-1
 invokestatic io/println(Ljava/lang/String;I)V
 ldc "min: "
-iload_null
+iload_-1
 invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method

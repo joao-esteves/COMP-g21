@@ -20,16 +20,19 @@ public class SymbolTable {
 		this.parent = parent;
 	}
 
-	public void put(String key, Variable value) {
+	public boolean put(String key, Variable value) {
 		if(mine.get(key) == null) {
 			if((value.type == Variable.JJTFUNCTION) 
 					||(value.type == Variable.JJTARGUMENT)
 					|| (value.type == Variable.JJTLEFTSIDE)
 					|| (value.type == Variable.JJTDECLARATION)) {
 				mine.put(key, value);
+				return value.isInitialized;
 			}
+			return false;
 		} else {
 //			TODO: do something
+			return false;
 		}
 	}
 
@@ -58,5 +61,13 @@ public class SymbolTable {
 //TODO: see Why?	it.remove(); // avoids a ConcurrentModificationException
 		}
 
+	}
+
+	@Override
+	public SymbolTable clone() {
+		SymbolTable res = new SymbolTable(null);
+		res.mine = (HashMap<String, Variable>) this.mine.clone();
+		res.parent = parent.clone();
+		return res;
 	}
 }

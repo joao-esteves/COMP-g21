@@ -2,6 +2,7 @@
 /*@egen*/options {
 	LOOKAHEAD=1;
 	             
+	STATIC = false;
 }
 
 PARSER_BEGIN(Yal2jvm)
@@ -14,7 +15,7 @@ PARSER_BEGIN(Yal2jvm)
 	import java.io.IOException;
 	import java.io.File;
 	public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants/*@egen*/ {/*@bgen(jjtree)*/
-  protected static JJTYal2jvmState jjtree = new JJTYal2jvmState();
+  protected JJTYal2jvmState jjtree = new JJTYal2jvmState();
 
 /*@egen*/
 		public static void main(String args[]) throws ParseException, FileNotFoundException {
@@ -22,7 +23,17 @@ PARSER_BEGIN(Yal2jvm)
 		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
 		root.dump("");
+
+		System.out.println();
+		System.out.println("Starting semantic analysis.");
+		System.out.println();
+		
 		root.checkSymbolsTable(null);
+		
+		System.out.println();
+		System.out.println("Generating bytecode");
+		System.out.println();
+		
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file);
 		byte data[] = file.toString().getBytes();
@@ -34,7 +45,7 @@ PARSER_BEGIN(Yal2jvm)
 			e.printStackTrace();
 		}
 	}
-	public static void skip_to(int kind){
+	public void skip_to(int kind){
 		Token t;
 		do {
 			t=getNextToken();
@@ -435,7 +446,7 @@ ASTRightSide Rhs()       : {Token t;
   try {
 /*@egen*/
   (
-    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren());}((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
+    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren()); }((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
     { sn.op=t.image;} term=Term(){ sn.jjtAddChild(term, sn.jjtGetNumChildren()); })?)
     | ("[" t=ArraySize() "]"/*@bgen(jjtree)*/
                              {
@@ -493,7 +504,7 @@ ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
                  jjtc001 = false;
                }
 /*@egen*/ { sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
-  | t=<ID> { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); }
+  | t=<ID> { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
   		(
 //  		  { sn.name = t.image; }
   		  v=ArrayAccess() { sn.isArray = true; sn.value = v;}
