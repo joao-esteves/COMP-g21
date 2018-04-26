@@ -62,7 +62,8 @@ class ASTIf extends SimpleNode {
 			return ifBody;
 		} else {
 			elseBody.forEach((k)->{parent.get(k).isInitialized=false;});
-			//TODO: do intersaction
+			ifBody.retainAll(elseBody);
+			ifBody.forEach((k)->{parent.get(k).isInitialized=true;});
 		}
 		
 		return ifBody;

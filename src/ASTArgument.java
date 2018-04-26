@@ -40,7 +40,7 @@ SymbolTable s;
 			try {
 				Integer.parseInt(this.name);
 			} catch(NumberFormatException e) {
-				errorList.add(Utils.getErrorMsg(this.name + " is not declared"));
+				errorList.add(Utils.getErrorMsg(this.name + " is not declared", this.tokenPosition));
 				return res;
 			}
 		}

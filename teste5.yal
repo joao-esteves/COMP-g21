@@ -1,0 +1,8 @@
+module teste5 {
+	mx;
+	
+	function teste(c) {
+		mx = c;
+		b = mx;
+	}
+}

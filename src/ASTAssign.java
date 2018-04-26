@@ -23,7 +23,7 @@ class ASTAssign extends SimpleNode {
 //		TODO: check variable type
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			Variable t=children[i].getSymbolInfo(parent);
+			Variable t = children[i].getSymbolInfo(parent);
 			if(parent.put(children[i].name,t)) {
 				res.add(children[i].name);
 			}

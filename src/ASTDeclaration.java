@@ -22,13 +22,7 @@ class ASTDeclaration extends SimpleNode {
 		res.isArray = this.isArray;
 		res.value = this.value;
 		res.register = -1;
-		if(this.value != null) {
-			res.isInitialized = true;
-		}
-//		System.out.println("NAME: "+res.name);
-//		System.out.println("ARRAY: "+res.isArray);
-//		System.out.println("VALUE: "+res.value);
-//		System.out.println();
+		res.isInitialized = true;
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
@@ -41,8 +35,12 @@ class ASTDeclaration extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
+		file.append(".field static "+this.name+" ");
+		if(this.isArray) {
+			file.append("[");
+		}
 		
+		file.append("I\n");
 	}
 }
 /* JavaCC - OriginalChecksum=232ef208345fb989d3f15f5a7ea2fc52 (do not edit this line) */

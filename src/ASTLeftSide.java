@@ -7,15 +7,15 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTLeftSide extends SimpleNode {
- public ASTLeftSide(int id) {
-  super(id);
- }
+	public ASTLeftSide(int id) {
+		super(id);
+	}
 
- public ASTLeftSide(Yal2jvm p, int id) {
-  super(p, id);
- }
-SymbolTable s;
- public Variable getSymbolInfo(SymbolTable parent) {
+	public ASTLeftSide(Yal2jvm p, int id) {
+		super(p, id);
+	}
+	SymbolTable s;
+	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -27,7 +27,7 @@ SymbolTable s;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
-		
+
 		s=parent;
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
 			errorList.add(Utils.getErrorMsg("Error at line " + this.tokenPosition.getLine() + ". The final field array.size cannot be assigned.\n", this.tokenPosition));
@@ -43,11 +43,27 @@ SymbolTable s;
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		file.append("iload_"+var.register+"\r\n");
+		if(var.register != -1) {
+			file.append("iload_"+var.register+"\r\n");
+			return;
+		}
+		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
+		if(var.isArray) {
+			file.append("[");
+		}
+		file.append("I\n");
 	}
 	public void assignJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		file.append("istore_"+var.register+"\r\n");
+		if(var.register != -1) {
+			file.append("istore_"+var.register+"\r\n");
+			return;
+		}
+		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
+		if(var.isArray) {
+			file.append("[");
+		}
+		file.append("I\n");
 	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

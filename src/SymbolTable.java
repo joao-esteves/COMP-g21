@@ -21,7 +21,7 @@ public class SymbolTable {
 	}
 
 	public boolean put(String key, Variable value) {
-		if(mine.get(key) == null) {
+		if(this.get(key) == null) {
 			if((value.type == Variable.JJTFUNCTION) 
 					||(value.type == Variable.JJTARGUMENT)
 					|| (value.type == Variable.JJTLEFTSIDE)
@@ -31,7 +31,15 @@ public class SymbolTable {
 			}
 			return false;
 		} else {
-//			TODO: do something
+			Variable var = this.get(key);
+			if(var.isArray != value.isArray) {
+				Utils.errorMessage("Diferent types");
+				
+			}
+			if(value.isInitialized) {
+				var.isInitialized = true;
+				return true;
+			}
 			return false;
 		}
 	}
@@ -54,10 +62,10 @@ public class SymbolTable {
 		Iterator<Entry<String, Variable>> it = mine.entrySet().iterator();
 		while (it.hasNext()) {
 			HashMap.Entry<String, Variable> pair = it.next();
-			if(pair.getValue().register != null)
-				continue;
-			pair.getValue().register = numberOfParameters;
-			numberOfParameters++;
+			if(pair.getValue().register == null) {
+				pair.getValue().register = numberOfParameters;
+				numberOfParameters++;
+			}
 //TODO: see Why?	it.remove(); // avoids a ConcurrentModificationException
 		}
 

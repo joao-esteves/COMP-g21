@@ -30,7 +30,7 @@ class ASTFunction extends SimpleNode {
 				break;
 			}
 		}
-
+		res.isArray = null;
 		return res;
 	}
 	//TODO: erro mas funcoes com returnos
@@ -49,7 +49,9 @@ class ASTFunction extends SimpleNode {
 				numberOfParameters = children[i].children.length;
 			}
 		}
+//		table.print();
 		table.defineRegisters(numberOfParameters);
+		
 		return res;
 	}
 
