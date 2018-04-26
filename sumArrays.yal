@@ -4,6 +4,6 @@ module renato {
 		a=[100];
 		//a.size = 10;
 		b=[10];
-		cmp = a < b;
+		cmp = a + b;
 	}
 }
