@@ -9,12 +9,25 @@ package src;
  */
 public class Utils {
 
+	public static String getErrorMsg(String message, TokenPosition errorPos) {
+		return "Error at line " + errorPos.getLine() + ", col " + errorPos.getColumn() + ": " + message;
+	}
+	
 	/**
 	 * Show the error message
 	 * @param message
 	 */
 	public static void errorMessage(String message, TokenPosition errorPos) {
-		System.err.println("Error at line " + errorPos.getLine() + ", col " + errorPos.getColumn() + ": " + message);
+		System.out.println(getErrorMsg(message, errorPos));
+	}
+	
+	/**
+	 * DEPRECATED.
+	 * @param message
+	 * @return
+	 */
+	public static String getErrorMsg(String message) {
+		return message;
 	}
 	
 	/**
@@ -22,6 +35,6 @@ public class Utils {
 	 * @param message
 	 */
 	public static void errorMessage(String message) {
-		System.err.println(message);
+		System.out.println(message);
 	}
 }
