@@ -25,7 +25,7 @@ class ASTIf extends SimpleNode {
 		ASTCondition condition = null;
 		ASTBody ifStmt = null;
 		ASTBody elseStmt = null;
-		if(children.length > 1) {
+		if(children.length >= 1) {
 			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
 				condition = (ASTCondition) children[0];
 				condition.checkSymbolsTable(parent);
@@ -35,7 +35,7 @@ class ASTIf extends SimpleNode {
 		}
 		HashSet<String> ifBody = null;
 		HashSet<String> elseBody = null;
-		if(children.length > 2) {
+		if(children.length >= 2) {
 			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
 				ifStmt = (ASTBody) children[1];
 				ifBody = ifStmt.checkSymbolsTable(parent);
@@ -43,7 +43,7 @@ class ASTIf extends SimpleNode {
 //				TODO: erro
 			}
 		}
-		if(children.length > 3) {
+		if(children.length >= 3) {
 			ifBody.forEach((k)->{parent.get(k).isInitialized=false;});
 			
 //			SymbolTable elseSymbol = parent.clone();
@@ -56,13 +56,12 @@ class ASTIf extends SimpleNode {
 		} else {
 			return ifBody;
 		}
+		
 		if(ifBody.equals(elseBody)) {
-			System.err.println("AKKKKKNXCAKCDJbcd");
 			return ifBody;
 		} else {
 			elseBody.forEach((k)->{parent.get(k).isInitialized=false;});
 			//TODO: do intersaction
-			System.err.println("AKKKKKNXCAKCDJbcd");
 		}
 		
 		return ifBody;
