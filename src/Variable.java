@@ -28,6 +28,7 @@ public class Variable {
 	public Boolean isArray=null;
 	public Object value = null;
 	public Boolean isInitialized = false;
+	public Boolean mayBeUninitialized = false;
 	public Integer register = null;
 
 
