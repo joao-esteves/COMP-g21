@@ -1,0 +1,12 @@
+module teste7 {
+	function teste(c) {
+		if(c==2) {
+			a = 0;
+			b = 10;
+		}else{
+			b = 20;
+			c = 40;
+ 		}
+		k=b;
+	}
+}
