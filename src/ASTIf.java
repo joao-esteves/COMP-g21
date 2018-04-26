@@ -1,5 +1,6 @@
 package src;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 
@@ -21,14 +22,14 @@ class ASTIf extends SimpleNode {
 		res.type = Variable.JJTIF;
 		return res;
 	}
-	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		ASTCondition condition = null;
 		ASTBody ifStmt = null;
 		ASTBody elseStmt = null;
 		if(children.length >= 1) {
 			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
 				condition = (ASTCondition) children[0];
-				condition.checkSymbolsTable(parent);
+				condition.checkSymbolsTable(parent, errorList);
 			} else {
 //				TODO: erro
 			}
@@ -38,7 +39,7 @@ class ASTIf extends SimpleNode {
 		if(children.length >= 2) {
 			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
 				ifStmt = (ASTBody) children[1];
-				ifBody = ifStmt.checkSymbolsTable(parent);
+				ifBody = ifStmt.checkSymbolsTable(parent, errorList);
 			} else {
 //				TODO: erro
 			}
@@ -49,7 +50,7 @@ class ASTIf extends SimpleNode {
 //			SymbolTable elseSymbol = parent.clone();
 			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
 				elseStmt = (ASTBody) children[2];
-				elseBody = elseStmt.checkSymbolsTable(parent);
+				elseBody = elseStmt.checkSymbolsTable(parent, errorList);
 			} else {
 //				TODO: erro
 			}
@@ -61,7 +62,8 @@ class ASTIf extends SimpleNode {
 			return ifBody;
 		} else {
 			elseBody.forEach((k)->{parent.get(k).isInitialized=false;});
-			//TODO: do intersaction
+			ifBody.retainAll(elseBody);
+			ifBody.forEach((k)->{parent.get(k).isInitialized=true;});
 		}
 		
 		return ifBody;

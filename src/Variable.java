@@ -1,5 +1,7 @@
 package src;
 
+import java.util.ArrayList;
+
 /**
  * 
  */
@@ -32,6 +34,7 @@ public class Variable {
 
 
 	public ASTParameter parameters;
+	public static String moduleName;
 
 	public String toString() {
 		String res = new String();
@@ -49,36 +52,36 @@ public class Variable {
 		return res;
 	}
 
-	public void checkArguments(int i, Variable arg) {
+	public void checkArguments(int i, Variable arg, ArrayList<String> errorList) {
 		if(this.type != JJTFUNCTION) {
-			Utils.errorMessage("ERROR: not JJTFunction --> "+this.type);
+			errorList.add(Utils.getErrorMsg("ERROR: not JJTFunction --> "+this.type));
 			return;
 		}
 		if(parameters == null) { 
-			Utils.errorMessage("ERROR: no parameters in function");
+			errorList.add(Utils.getErrorMsg("ERROR: no parameters in function"));
 			return;
 		}
 		if(parameters.children == null) { 
-			Utils.errorMessage("ERROR: parameter without children");
+			errorList.add(Utils.getErrorMsg("ERROR: parameter without children"));
 			return;
 		}
 		if(parameters.children[i] == null) {
-			Utils.errorMessage("ERROR: argument is null");
+			errorList.add(Utils.getErrorMsg("ERROR: argument is null"));
 			return;
 		}
 		if(parameters.children[i].isArray != arg.isArray) {
-			Utils.errorMessage("Error: array wrong"+ parameters.children[i].isArray +arg.isArray+arg.name);
+			errorList.add(Utils.getErrorMsg("Error: array wrong"+ parameters.children[i].isArray +arg.isArray+arg.name));
 			return;
 		}
 	}
 
-	public boolean checkArgumentsList(int length) {
+	public boolean checkArgumentsList(int length, ArrayList<String> errorList) {
 		if(parameters == null && length ==0) {
 			return true;
 		}
 		if(parameters == null) return false;
 		if(length != parameters.children.length) {
-			Utils.errorMessage("Not enougth variables!!!!!!!!!!!");
+			errorList.add(Utils.getErrorMsg("Not enougth variables!!!!!!!!!!!"));
 			return false;
 		}
 		return true;

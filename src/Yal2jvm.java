@@ -7,6 +7,7 @@
         import java.nio.file.Paths;
         import java.io.IOException;
         import java.io.File;
+        import java.util.ArrayList;
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
   protected JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
                 FileInputStream input_file = new FileInputStream(args[0]+".yal");
@@ -15,12 +16,23 @@
                 root.dump("");
 
                 System.out.println();
-                System.out.println("Starting semantic analysis.");
+                System.out.println("Starting semantic analysis");
                 System.out.println();
 
-                root.checkSymbolsTable(null);
+                ArrayList<String> semanticErrorList = new ArrayList<String>();
+                root.checkSymbolsTable(null, semanticErrorList);
 
-                System.out.println();
+                for (int i = 0; i < semanticErrorList.size(); i++) {
+                        System.out.println(semanticErrorList.get(i));
+                }
+
+                System.err.println();
+
+                if (!semanticErrorList.isEmpty()) {
+                        System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
+                        return;
+                }
+
                 System.out.println("Generating bytecode");
                 System.out.println();
 

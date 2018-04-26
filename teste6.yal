@@ -1,0 +1,10 @@
+module teste6 {
+	function teste(c) {
+		if(c==2) {
+			a = 0;
+		}else{
+			a = [20];
+		}
+		b=a;
+	}
+}
