@@ -21,6 +21,7 @@ public class Variable {
 	public static final int JJTWHILE = 12;
 	public static final int JJTSIZE = 13;
 	public static final int JJTRETURN = 14;
+	public static final Integer JJTCONDITION = 15;
 
 	public String name=null;
 	public Integer type=null;
