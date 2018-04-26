@@ -2,6 +2,7 @@
 /*@egen*/options {
 	LOOKAHEAD=1;
 	             
+	STATIC = false;
 }
 
 PARSER_BEGIN(Yal2jvm)
@@ -14,7 +15,7 @@ PARSER_BEGIN(Yal2jvm)
 	import java.io.IOException;
 	import java.io.File;
 	public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants/*@egen*/ {/*@bgen(jjtree)*/
-  protected static JJTYal2jvmState jjtree = new JJTYal2jvmState();
+  protected JJTYal2jvmState jjtree = new JJTYal2jvmState();
 
 /*@egen*/
 		public static void main(String args[]) throws ParseException, FileNotFoundException {
@@ -44,7 +45,7 @@ PARSER_BEGIN(Yal2jvm)
 			e.printStackTrace();
 		}
 	}
-	public static void skip_to(int kind){
+	public void skip_to(int kind){
 		Token t;
 		do {
 			t=getNextToken();
@@ -502,8 +503,8 @@ ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
                  jjtree.closeNodeScope(jjtn001,  false);
                  jjtc001 = false;
                }
-/*@egen*/ { sn.value = t.image;}
-  | t=<ID> { sn.name = t.image; }
+/*@egen*/ { sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
+  | t=<ID> { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
   		(
 //  		  { sn.name = t.image; }
   		  v=ArrayAccess() { sn.isArray = true; sn.value = v;}
@@ -728,7 +729,7 @@ ASTArgument Argument()      : {Token t; ASTArgument sn = new ASTArgument(JJTARGU
     }
   }
 /*@egen*/                
-  { sn.name = t.image; return sn;}
+  { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); return sn;}
 }
 
 Token ArrayAccess()      : {Token t;} {

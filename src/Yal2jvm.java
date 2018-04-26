@@ -8,7 +8,7 @@
         import java.io.IOException;
         import java.io.File;
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
-  protected static JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
+  protected JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
                 FileInputStream input_file = new FileInputStream(args[0]+".yal");
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
@@ -35,7 +35,7 @@
                         e.printStackTrace();
                 }
         }
-        public static void skip_to(int kind){
+        public void skip_to(int kind){
                 Token t;
                 do {
                         t=getNextToken();
@@ -68,7 +68,7 @@
         }
 
 // Error: Skip to LCHAVETA if misspelled "module" or bad identifier.
-  static final public ASTModule Module() throws ParseException {
+  final public ASTModule Module() throws ParseException {
                      /*@bgen(jjtree) Module */
                      ASTModule jjtn000 = new ASTModule(JJTMODULE);
                      boolean jjtc000 = true;
@@ -142,7 +142,7 @@
   }
 
 // Error: Skip to PVIRG.
-  static final public void Declaration() throws ParseException {
+  final public void Declaration() throws ParseException {
  /*@bgen(jjtree) Declaration */
   ASTDeclaration jjtn000 = new ASTDeclaration(JJTDECLARATION);
   boolean jjtc000 = true;
@@ -220,7 +220,7 @@
  * Bad identifiers or equal -> skip to LPAR
  * Bad RPAR -> skip
  */
-  static final public void Function() throws ParseException {
+  final public void Function() throws ParseException {
  /*@bgen(jjtree) Function */
   ASTFunction jjtn000 = new ASTFunction(JJTFUNCTION);
   boolean jjtc000 = true;
@@ -333,7 +333,7 @@
     }
   }
 
-  static final public void Varlist() throws ParseException {
+  final public void Varlist() throws ParseException {
                             /*@bgen(jjtree) Parameter */
                             ASTParameter jjtn000 = new ASTParameter(JJTPARAMETER);
                             boolean jjtc000 = true;
@@ -377,7 +377,7 @@
     }
   }
 
-  static final public void Stmtlst() throws ParseException {
+  final public void Stmtlst() throws ParseException {
                        /*@bgen(jjtree) Body */
   ASTBody jjtn000 = new ASTBody(JJTBODY);
   boolean jjtc000 = true;
@@ -419,7 +419,7 @@
   }
 
 // Error: 
-  static final public void Stmt() throws ParseException {
+  final public void Stmt() throws ParseException {
   Token t = new Token();
   Token v;
   ASTLeftSide sn = new ASTLeftSide(JJTLEFTSIDE);
@@ -483,7 +483,7 @@
     }
   }
 
-  static final public void Lhs(Token t) throws ParseException {
+  final public void Lhs(Token t) throws ParseException {
                               /*@bgen(jjtree) LeftSide */
                               ASTLeftSide jjtn000 = new ASTLeftSide(JJTLEFTSIDE);
                               boolean jjtc000 = true;
@@ -522,7 +522,7 @@
     }
   }
 
-  static final public ASTRightSide Rhs() throws ParseException {
+  final public ASTRightSide Rhs() throws ParseException {
                             Token t;
         ASTRightSide sn = new ASTRightSide(JJTRIGHTSIDE);
         ASTTerm term;
@@ -600,7 +600,7 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public Token ArraySize() throws ParseException {
+  final public Token ArraySize() throws ParseException {
                            Token t;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case ID:
@@ -619,7 +619,7 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public ASTTerm Term() throws ParseException {
+  final public ASTTerm Term() throws ParseException {
                        ASTTerm sn = new ASTTerm(JJTTERM);
         int sign = 1;
         Token sign_t, t, v;
@@ -641,11 +641,11 @@
         t = jj_consume_token(INTEGER);
                  jjtree.closeNodeScope(jjtn001,  false);
                  jjtc001 = false;
-                 sn.value = t.image;
+                 sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);
         break;
       case ID:
         t = jj_consume_token(ID);
-             sn.name = t.image;
+             sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case LPAR:
         case 31:
@@ -699,7 +699,7 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public void CallOrScalarAccess(Token t, ASTTerm sn) throws ParseException {
+  final public void CallOrScalarAccess(Token t, ASTTerm sn) throws ParseException {
                                                      Token v;
                 ASTSize size = new ASTSize(JJTSIZE);
                 ASTCall call = new ASTCall(JJTCALL);
@@ -746,7 +746,7 @@
     }
   }
 
-  static final public void Exprtest() throws ParseException {
+  final public void Exprtest() throws ParseException {
  /*@bgen(jjtree) Condition */
   ASTCondition jjtn000 = new ASTCondition(JJTCONDITION);
   boolean jjtc000 = true;
@@ -790,7 +790,7 @@
     }
   }
 
-  static final public void While() throws ParseException {
+  final public void While() throws ParseException {
                /*@bgen(jjtree) While */
   ASTWhile jjtn000 = new ASTWhile(JJTWHILE);
   boolean jjtc000 = true;
@@ -822,7 +822,7 @@
     }
   }
 
-  static final public void If() throws ParseException {
+  final public void If() throws ParseException {
             /*@bgen(jjtree) If */
   ASTIf jjtn000 = new ASTIf(JJTIF);
   boolean jjtc000 = true;
@@ -875,7 +875,7 @@
     }
   }
 
-  static final public void ArgumentList(ASTCall call) throws ParseException {
+  final public void ArgumentList(ASTCall call) throws ParseException {
                                         ASTArgument elem;
     try {
       jj_consume_token(LPAR);
@@ -928,7 +928,7 @@
     }
   }
 
-  static final public ASTArgument Argument() throws ParseException {
+  final public ASTArgument Argument() throws ParseException {
                                Token t; ASTArgument sn = new ASTArgument(JJTARGUMENT);
     ASTArgument jjtn001 = new ASTArgument(JJTARGUMENT);
     boolean jjtc001 = true;
@@ -954,11 +954,11 @@
       jjtree.closeNodeScope(jjtn001,  false);
     }
     }
-    sn.name = t.image; {if (true) return sn;}
+    sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); {if (true) return sn;}
     throw new Error("Missing return statement in function");
   }
 
-  static final public Token ArrayAccess() throws ParseException {
+  final public Token ArrayAccess() throws ParseException {
                             Token t;
     jj_consume_token(31);
     t = Index();
@@ -967,7 +967,7 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public void ScalarAccess() throws ParseException {
+  final public void ScalarAccess() throws ParseException {
     ASTSize jjtn001 = new ASTSize(JJTSIZE);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
@@ -988,7 +988,7 @@
     }
   }
 
-  static final public Token Index() throws ParseException {
+  final public Token Index() throws ParseException {
                       Token t;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case ID:
@@ -1006,7 +1006,7 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public ASTArgument Elem() throws ParseException {
+  final public ASTArgument Elem() throws ParseException {
                            Token t;
         ASTArgument sn = new ASTArgument(JJTARGUMENT);
     t = jj_consume_token(ID);
@@ -1025,7 +1025,7 @@
     throw new Error("Missing return statement in function");
   }
 
-  static final public void AssignRhs(ASTLeftSide sn) throws ParseException {
+  final public void AssignRhs(ASTLeftSide sn) throws ParseException {
                                           /*@bgen(jjtree) Assign */
                                           ASTAssign jjtn000 = new ASTAssign(JJTASSIGN);
                                           boolean jjtc000 = true;
@@ -1062,7 +1062,7 @@
     }
   }
 
-  static final public void ArrayAssignRhs(ASTLeftSide sn) throws ParseException {
+  final public void ArrayAssignRhs(ASTLeftSide sn) throws ParseException {
                                              Token v;
     jj_consume_token(31);
     v = Index();
@@ -1072,13 +1072,13 @@
     AssignRhs(sn);
   }
 
-  static final public void SizeAssignRhs(ASTLeftSide sn) throws ParseException {
+  final public void SizeAssignRhs(ASTLeftSide sn) throws ParseException {
     sn.isArray = true;
     jj_consume_token(SIZE);
     AssignRhs(sn);
   }
 
-  static final public void IdArguments(Token v) throws ParseException {
+  final public void IdArguments(Token v) throws ParseException {
                                    Token t;
         ASTCall call = new ASTCall(JJTCALL);
     t = jj_consume_token(ID);
@@ -1086,7 +1086,7 @@
     ArgumentList(call);
   }
 
-  static final public void Teste() throws ParseException {
+  final public void Teste() throws ParseException {
               /*@bgen(jjtree) Teste */
   ASTTeste jjtn000 = new ASTTeste(JJTTESTE);
   boolean jjtc000 = true;
@@ -1100,17 +1100,16 @@
     }
   }
 
-  static private boolean jj_initialized_once = false;
   /** Generated Token Manager. */
-  static public Yal2jvmTokenManager token_source;
-  static SimpleCharStream jj_input_stream;
+  public Yal2jvmTokenManager token_source;
+  SimpleCharStream jj_input_stream;
   /** Current token. */
-  static public Token token;
+  public Token token;
   /** Next token. */
-  static public Token jj_nt;
-  static private int jj_ntk;
-  static private int jj_gen;
-  static final private int[] jj_la1 = new int[32];
+  public Token jj_nt;
+  private int jj_ntk;
+  private int jj_gen;
+  final private int[] jj_la1 = new int[32];
   static private int[] jj_la1_0;
   static private int[] jj_la1_1;
   static {
@@ -1130,13 +1129,6 @@
   }
   /** Constructor with InputStream and supplied encoding */
   public Yal2jvm(java.io.InputStream stream, String encoding) {
-    if (jj_initialized_once) {
-      System.out.println("ERROR: Second call to constructor of static parser.  ");
-      System.out.println("       You must either use ReInit() or set the JavaCC option STATIC to false");
-      System.out.println("       during parser generation.");
-      throw new Error();
-    }
-    jj_initialized_once = true;
     try { jj_input_stream = new SimpleCharStream(stream, encoding, 1, 1); } catch(java.io.UnsupportedEncodingException e) { throw new RuntimeException(e); }
     token_source = new Yal2jvmTokenManager(jj_input_stream);
     token = new Token();
@@ -1146,11 +1138,11 @@
   }
 
   /** Reinitialise. */
-  static public void ReInit(java.io.InputStream stream) {
+  public void ReInit(java.io.InputStream stream) {
      ReInit(stream, null);
   }
   /** Reinitialise. */
-  static public void ReInit(java.io.InputStream stream, String encoding) {
+  public void ReInit(java.io.InputStream stream, String encoding) {
     try { jj_input_stream.ReInit(stream, encoding, 1, 1); } catch(java.io.UnsupportedEncodingException e) { throw new RuntimeException(e); }
     token_source.ReInit(jj_input_stream);
     token = new Token();
@@ -1162,13 +1154,6 @@
 
   /** Constructor. */
   public Yal2jvm(java.io.Reader stream) {
-    if (jj_initialized_once) {
-      System.out.println("ERROR: Second call to constructor of static parser. ");
-      System.out.println("       You must either use ReInit() or set the JavaCC option STATIC to false");
-      System.out.println("       during parser generation.");
-      throw new Error();
-    }
-    jj_initialized_once = true;
     jj_input_stream = new SimpleCharStream(stream, 1, 1);
     token_source = new Yal2jvmTokenManager(jj_input_stream);
     token = new Token();
@@ -1178,7 +1163,7 @@
   }
 
   /** Reinitialise. */
-  static public void ReInit(java.io.Reader stream) {
+  public void ReInit(java.io.Reader stream) {
     jj_input_stream.ReInit(stream, 1, 1);
     token_source.ReInit(jj_input_stream);
     token = new Token();
@@ -1190,13 +1175,6 @@
 
   /** Constructor with generated Token Manager. */
   public Yal2jvm(Yal2jvmTokenManager tm) {
-    if (jj_initialized_once) {
-      System.out.println("ERROR: Second call to constructor of static parser. ");
-      System.out.println("       You must either use ReInit() or set the JavaCC option STATIC to false");
-      System.out.println("       during parser generation.");
-      throw new Error();
-    }
-    jj_initialized_once = true;
     token_source = tm;
     token = new Token();
     jj_ntk = -1;
@@ -1214,7 +1192,7 @@
     for (int i = 0; i < 32; i++) jj_la1[i] = -1;
   }
 
-  static private Token jj_consume_token(int kind) throws ParseException {
+  private Token jj_consume_token(int kind) throws ParseException {
     Token oldToken;
     if ((oldToken = token).next != null) token = token.next;
     else token = token.next = token_source.getNextToken();
@@ -1230,7 +1208,7 @@
 
 
 /** Get the next Token. */
-  static final public Token getNextToken() {
+  final public Token getNextToken() {
     if (token.next != null) token = token.next;
     else token = token.next = token_source.getNextToken();
     jj_ntk = -1;
@@ -1239,7 +1217,7 @@
   }
 
 /** Get the specific Token. */
-  static final public Token getToken(int index) {
+  final public Token getToken(int index) {
     Token t = token;
     for (int i = 0; i < index; i++) {
       if (t.next != null) t = t.next;
@@ -1248,19 +1226,19 @@
     return t;
   }
 
-  static private int jj_ntk() {
+  private int jj_ntk() {
     if ((jj_nt=token.next) == null)
       return (jj_ntk = (token.next=token_source.getNextToken()).kind);
     else
       return (jj_ntk = jj_nt.kind);
   }
 
-  static private java.util.List<int[]> jj_expentries = new java.util.ArrayList<int[]>();
-  static private int[] jj_expentry;
-  static private int jj_kind = -1;
+  private java.util.List<int[]> jj_expentries = new java.util.ArrayList<int[]>();
+  private int[] jj_expentry;
+  private int jj_kind = -1;
 
   /** Generate ParseException. */
-  static public ParseException generateParseException() {
+  public ParseException generateParseException() {
     jj_expentries.clear();
     boolean[] la1tokens = new boolean[34];
     if (jj_kind >= 0) {
@@ -1294,11 +1272,11 @@
   }
 
   /** Enable tracing. */
-  static final public void enable_tracing() {
+  final public void enable_tracing() {
   }
 
   /** Disable tracing. */
-  static final public void disable_tracing() {
+  final public void disable_tracing() {
   }
 
 }

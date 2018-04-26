@@ -35,10 +35,10 @@ SymbolTable s;
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
-					Utils.errorMessage("Undefined Variable! --> " + this.name);
+					Utils.errorMessage(this.name + " is undefined", this.tokenPosition);
 				} else if (!parent.get(this.name).isInitialized) {
 					s.print();
-					Utils.errorMessage("Unitialized Variable! --> " + this.name);
+					Utils.errorMessage(this.name + " is uninitialized", this.tokenPosition);
 				}
 			}
 		}

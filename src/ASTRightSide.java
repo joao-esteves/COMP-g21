@@ -32,7 +32,7 @@ public ASTRightSide(int id) {
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
 				if(parent.get(this.value)==null) {
-					Utils.errorMessage("Variable not Inisialized!");
+					Utils.errorMessage("Variable not Initialized!");
 				}
 			}
 		} else {
