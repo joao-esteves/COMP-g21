@@ -245,7 +245,7 @@ ASTRightSide Rhs() #void : {Token t;
 	ASTRightSide sn = new ASTRightSide(JJTRIGHTSIDE); 
 	ASTTerm term;} {
   (
-    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren()); }((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
+    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren());}((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
     { sn.op=t.image;} term=Term(){ sn.jjtAddChild(term, sn.jjtGetNumChildren()); })?)
     | ("[" t=ArraySize() "]" { sn.isArray=true; sn.op=t.image;})
   ) #RightSide(false)
@@ -265,8 +265,8 @@ ASTTerm Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
 	Token sign_t, t, v;} {
  
   (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?
-  (t=<INTEGER> { sn.value = t.image;}
-  | t=<ID> { sn.name = t.image; }
+  (t=<INTEGER> { sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
+  | t=<ID> { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); }
   		(
 //  		  { sn.name = t.image; }
   		  v=ArrayAccess() { sn.isArray = true; sn.value = v;}
@@ -349,7 +349,7 @@ ASTArgument Argument() #void: {Token t; ASTArgument sn = new ASTArgument(JJTARGU
   (
     t=<ID> | t=<STRING> | t=<INTEGER>
   )#Argument(false)
-  { sn.name = t.image; return sn;}
+  { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); return sn;}
 }
 
 Token ArrayAccess() #void: {Token t;} {

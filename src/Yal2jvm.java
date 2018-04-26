@@ -631,11 +631,11 @@
         t = jj_consume_token(INTEGER);
                  jjtree.closeNodeScope(jjtn001,  false);
                  jjtc001 = false;
-                 sn.value = t.image;
+                 sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);
         break;
       case ID:
         t = jj_consume_token(ID);
-             sn.name = t.image;
+             sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
         case LPAR:
         case 31:
@@ -944,7 +944,7 @@
       jjtree.closeNodeScope(jjtn001,  false);
     }
     }
-    sn.name = t.image; {if (true) return sn;}
+    sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); {if (true) return sn;}
     throw new Error("Missing return statement in function");
   }
 

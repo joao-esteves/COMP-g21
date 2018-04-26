@@ -435,7 +435,7 @@ ASTRightSide Rhs()       : {Token t;
   try {
 /*@egen*/
   (
-    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren()); }((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
+    ( term=Term() { sn.jjtAddChild(term, sn.jjtGetNumChildren());}((t=<ARITH_OP> | t=<BITWISE_OP> | t=<ADDSUB_OP>)
     { sn.op=t.image;} term=Term(){ sn.jjtAddChild(term, sn.jjtGetNumChildren()); })?)
     | ("[" t=ArraySize() "]"/*@bgen(jjtree)*/
                              {
@@ -492,8 +492,8 @@ ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
                  jjtree.closeNodeScope(jjtn001,  false);
                  jjtc001 = false;
                }
-/*@egen*/ { sn.value = t.image;}
-  | t=<ID> { sn.name = t.image; }
+/*@egen*/ { sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
+  | t=<ID> { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); }
   		(
 //  		  { sn.name = t.image; }
   		  v=ArrayAccess() { sn.isArray = true; sn.value = v;}
@@ -718,7 +718,7 @@ ASTArgument Argument()      : {Token t; ASTArgument sn = new ASTArgument(JJTARGU
     }
   }
 /*@egen*/                
-  { sn.name = t.image; return sn;}
+  { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn); return sn;}
 }
 
 Token ArrayAccess()      : {Token t;} {
