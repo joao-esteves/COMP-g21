@@ -21,13 +21,13 @@ return
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
 .limit locals 10
-getstatic program1/data [I
+iload_-1
 invokestatic program1/det(I)I
 ldc "max: "
-getstatic program1/mx I
+iload_-1
 invokestatic io/println(Ljava/lang/String;I)V
 ldc "min: "
-getstatic program1/mn I
+iload_-1
 invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method

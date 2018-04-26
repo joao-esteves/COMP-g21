@@ -37,6 +37,9 @@ SymbolTable s;
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
 					errorList.add(Utils.getErrorMsg(this.name + " is undefined", this.tokenPosition));
+					//Utils.errorMessage(this.name + " is undefined", this.tokenPosition);
+				} else if (parent.get(this.name).mayBeUninitialized) {
+					Utils.errorMessage(this.name + " may not be initialized", this.tokenPosition);
 				} else if (!parent.get(this.name).isInitialized) {
 //					s.print();
 					Utils.errorMessage(this.name + " is uninitialized", this.tokenPosition);
