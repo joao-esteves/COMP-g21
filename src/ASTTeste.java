@@ -24,7 +24,10 @@ public void createJasminFile(StringBuilder file) {
 
 @Override
 public HashSet<String> checkSymbolsTable(SymbolTable parent) {
-	return null;
+	HashSet<String> res = new HashSet<String>();
+	
+	return res;
+	
 	// TODO Auto-generated method stub
 	
 }

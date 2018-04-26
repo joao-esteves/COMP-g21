@@ -20,16 +20,22 @@ public class SymbolTable {
 		this.parent = parent;
 	}
 
-	public void put(String key, Variable value) {
+	public boolean put(String key, Variable value) {
 		if(mine.get(key) == null) {
 			if((value.type == Variable.JJTFUNCTION) 
 					||(value.type == Variable.JJTARGUMENT)
 					|| (value.type == Variable.JJTLEFTSIDE)
 					|| (value.type == Variable.JJTDECLARATION)) {
 				mine.put(key, value);
+				if(value.isInitialized) {
+					return true;
+				}
+				return false;
 			}
+			return false;
 		} else {
 //			TODO: do something
+			return false;
 		}
 	}
 

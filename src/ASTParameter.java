@@ -20,12 +20,15 @@ class ASTParameter extends SimpleNode {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			if(parent.put(children[i].name,children[i].getSymbolInfo(parent))) {
+				res.add(children[i].name);
+			}
 //			TODO: see order
 			parent.get(children[i].name).register = i;
 		}
-		return null;
+		return res;
 	}
 	
 	@Override

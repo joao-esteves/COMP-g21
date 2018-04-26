@@ -19,6 +19,8 @@ class ASTModule extends SimpleNode {
 	}
 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
+		
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			table.put(children[i].name,children[i].getSymbolInfo(parent));
@@ -27,7 +29,7 @@ class ASTModule extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(table);
 		}
-		return null;
+		return res;
 	}
 
 	@Override

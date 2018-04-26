@@ -57,10 +57,12 @@ class ASTIf extends SimpleNode {
 			return ifBody;
 		}
 		if(ifBody.equals(elseBody)) {
+			System.err.println("AKKKKKNXCAKCDJbcd");
 			return ifBody;
 		} else {
 			elseBody.forEach((k)->{parent.get(k).isInitialized=false;});
 			//TODO: do intersaction
+			System.err.println("AKKKKKNXCAKCDJbcd");
 		}
 		
 		return ifBody;

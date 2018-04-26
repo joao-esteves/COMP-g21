@@ -31,7 +31,9 @@ class ASTDeclaration extends SimpleNode {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
-		return null;
+		HashSet<String> res = new HashSet<String>();
+		
+		return res;
 		//TODO: What to check
 	}
 

@@ -30,6 +30,7 @@ SymbolTable s;
 	}
 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
 		s=parent;
 		if (children.length == 0) {
 			if (this.value == null) {
@@ -42,9 +43,9 @@ SymbolTable s;
 			}
 		}
 		for (int i = 0; i < children.length; i++) {
-			children[i].checkSymbolsTable(parent);
+			res.addAll(children[i].checkSymbolsTable(parent));
 		}
-		return null;
+		return res;
 	}
 
 

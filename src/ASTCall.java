@@ -29,10 +29,12 @@ class ASTCall extends SimpleNode {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
+		
 		this.func = parent.get(this.name);
 		if(this.method == null) {
 			if(!func.checkArgumentsList(children.length)) {
-				return null;
+				return res;
 			}
 		}
 		for( int i = 0; i < children.length; i++) {
@@ -41,7 +43,7 @@ class ASTCall extends SimpleNode {
 			if(this.method == null)
 				func.checkArguments(i,arg);
 		}
-		return null;
+		return res;
 
 	}
 

@@ -24,10 +24,12 @@ class ASTBody extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			parent.put(children[i].name,children[i].getSymbolInfo(parent));
+			if(parent.put(children[i].name,children[i].getSymbolInfo(parent))) {
+				res.add(children[i].name);
+			}
 			res.addAll(children[i].checkSymbolsTable(parent));
 		}
-		return null;
+		return res;
 	}
 
 	@Override

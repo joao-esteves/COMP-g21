@@ -20,11 +20,15 @@ class ASTAssign extends SimpleNode {
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
 //		TODO: check variable type
+		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			parent.put(children[i].name,children[i].getSymbolInfo(parent));
-			children[i].checkSymbolsTable(parent);
+			Variable t=children[i].getSymbolInfo(parent);
+			if(parent.put(children[i].name,t)) {
+				res.add(children[i].name);
+			}
+			res.addAll(children[i].checkSymbolsTable(parent));
 		}
-		return null;
+		return res;
 	}
 
 	

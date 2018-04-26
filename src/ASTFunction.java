@@ -34,10 +34,13 @@ class ASTFunction extends SimpleNode {
 	}
 	//TODO: erro mas funcoes com returnos
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo(parent));
-			children[i].checkSymbolsTable(table);
+			if(table.put(children[i].name,children[i].getSymbolInfo(parent))) {
+				res.add(children[i].name);
+			}
+			res.addAll(children[i].checkSymbolsTable(table));
 		}
 		int numberOfParameters = 0;
 		for( int i = 0; i < children.length; i++) {
@@ -46,7 +49,7 @@ class ASTFunction extends SimpleNode {
 			}
 		}
 		table.defineRegisters(numberOfParameters);
-		return null;
+		return res;
 	}
 
 	@Override

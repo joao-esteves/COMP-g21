@@ -32,20 +32,21 @@ SymbolTable s;
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
 		s=parent;
-		if(this.name.charAt(0)=='"') return null;
+		if(this.name.charAt(0)=='"') return res;
 		if(parent.get(this.name)== null) {
 			try {
 				Integer.parseInt(this.name);
 			} catch(NumberFormatException e) {
 				Utils.errorMessage(this.name + " is not declared");
-				return null;
+				return res;
 			}
 		}
 		else if(!parent.get(this.name).isInitialized) {
 			Utils.errorMessage(this.name + " may not be initialized!");
 		}
-		return null;
+		return res;
 	}
 
 

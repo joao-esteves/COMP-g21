@@ -31,8 +31,10 @@ public Variable getSymbolInfo(SymbolTable parent) {
 	return res;
 }
 public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+	HashSet<String> res = new HashSet<String>();
+	
 	s=parent;
-	return null;
+	return res;
 }
 }
 /* JavaCC - OriginalChecksum=defe6137cd9231fe209182f220b12c46 (do not edit this line) */

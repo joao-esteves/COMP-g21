@@ -27,6 +27,8 @@ public ASTRightSide(int id) {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent) {
+		HashSet<String> res = new HashSet<String>();
+		
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {
 				if(parent.get(this.value)==null) {
@@ -35,10 +37,10 @@ public ASTRightSide(int id) {
 			}
 		} else {
 			for( int i = 0; i < children.length; i++) {
-				children[i].checkSymbolsTable(parent);
+				res.addAll(children[i].checkSymbolsTable(parent));
 			}
 		}
-		return null;
+		return res;
 		
 	}
 
