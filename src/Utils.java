@@ -37,4 +37,12 @@ public class Utils {
 	public static void errorMessage(String message) {
 		System.out.println(message);
 	}
+
+	public static void jasminLoadConstant(StringBuilder file, int value) {
+		if(value <= 5) {
+			file.append("iconst_"+ value + "\r\n");
+		} else {
+			file.append("bipush "+ value + "\r\n");
+		}
+	}
 }
