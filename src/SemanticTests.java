@@ -140,6 +140,7 @@ class SemanticTests {
 	@Test
 	void initializeAllElementsOfArray() {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error7.yal");
+		root.dump("");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
