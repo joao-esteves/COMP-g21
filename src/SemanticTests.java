@@ -56,13 +56,6 @@ class SemanticTests {
 		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
 	}
 	
-	@Test
-	void duplicatedDeclaration() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error1.yal");
-		assertEquals(1, semanticErrors.size());
-		String expectedErrorMsg = Utils.getErrorMsg(3);
-		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
-	}
 	
 
 }
