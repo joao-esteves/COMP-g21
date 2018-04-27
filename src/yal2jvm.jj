@@ -198,11 +198,13 @@ void Declaration():
   try {
     sn = Elem() { jjtn000.name = sn.name; jjtn000.isArray = sn.isArray;}
     (<ASSIGN>
-  	  ("[" t=ArraySize() "]" { jjtn000.value = t.image; jjtn000.isArray = true;}
-      | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
+  	 (  	    ("[" t=ArraySize() "]" { jjtn000.value = t.image; jjtn000.isArray = true; jjtn000.tokenPosition=new TokenPosition(t.beginLine,t.beginColumn);}
+    )| ((v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>
       { jjtn000.value = sign*Integer.valueOf(t.image);
       jjtn000.isArray = false;
-      })?
+      }))
+      
+   )?
     <PVIRG>
   } catch (ParseException e) {
 	  System.out.println("4");

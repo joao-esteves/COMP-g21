@@ -21,13 +21,26 @@ class ASTDeclaration extends SimpleNode {
 		res.type = Variable.JJTDECLARATION;
 		res.isArray = this.isArray;
 		res.value = this.value;
+		
 		res.register = -1;
 		res.isInitialized = true;
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
-		
+		try {
+		this.value = Integer.valueOf((String) this.value);}
+		catch(Exception e) {}
+		if(this.value != null && this.value.getClass() == String.class) {
+			Variable var = parent.get(this.value);
+			if(var == null) {
+				errorList.add(Utils.getErrorMsg(this.name +" variable not initialized.",this.tokenPosition));
+			} else {
+				if(var.isArray) {
+					errorList.add(Utils.getErrorMsg("can't be array.",this.tokenPosition));
+				}
+			}
+		}
 		return res;
 	}
 

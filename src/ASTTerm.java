@@ -40,7 +40,6 @@ SymbolTable s;
 				} else if (parent.get(this.name).mayBeUninitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " may not be initialized", this.tokenPosition));
 				} else if (!parent.get(this.name).isInitialized) {
-//					s.print();
 					errorList.add(Utils.getErrorMsg(this.name + " is uninitialized", this.tokenPosition));
 				}
 			}
@@ -50,7 +49,6 @@ SymbolTable s;
 		}
 		return res;
 	}
-
 
 
 	@Override
