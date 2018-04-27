@@ -1,0 +1,5 @@
+module example {
+	function c = f1(d) {
+		c = [100]; //c should be a scalar
+	}
+}
