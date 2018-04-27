@@ -1,0 +1,7 @@
+module test {
+	function a[]=f2(N) {
+		a = [N]; // creates an array "a" with N integers
+		a = 1; // initialize all the N elements of array "a" with value
+	}
+}
+

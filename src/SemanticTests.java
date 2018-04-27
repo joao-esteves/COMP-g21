@@ -133,6 +133,24 @@ class SemanticTests {
 	@Test
 	void example2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error6.yal");
+		//printArrayList(semanticErrors);
+		assertEquals(0, semanticErrors.size());
+	}
+	
+	@Test
+	void initializeAllElementsOfArray() {
+		ASTModule root = (ASTModule) getRootNodeFromFile("no_error7.yal");
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size());
+		
+	}
+	
+	@Test
+	void sumConstantWithArrayElem() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error8.yal");
 		printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
