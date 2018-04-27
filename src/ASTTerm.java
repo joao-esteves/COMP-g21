@@ -55,7 +55,7 @@ SymbolTable s;
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		if(this.value!=null) { //TODO: > 5
+		if(this.value!=null) {
 			Utils.jasminLoadConstant(file,(Integer)this.value);
 		}
 		if(this.name != null && this.children.length == 0) {
