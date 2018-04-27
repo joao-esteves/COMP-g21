@@ -173,7 +173,7 @@
             jj_consume_token(31);
             t = ArraySize();
             jj_consume_token(32);
-                                   jjtn000.value = t.image; jjtn000.isArray = true;
+                                     jjtn000.value = t.image; jjtn000.isArray = true; jjtn000.tokenPosition=new TokenPosition(t.beginLine,t.beginColumn);
             break;
           case ADDSUB_OP:
           case INTEGER:
@@ -187,14 +187,14 @@
               ;
             }
             t = jj_consume_token(INTEGER);
+        jjtn000.value = sign*Integer.valueOf(t.image);
+      jjtn000.isArray = false;
             break;
           default:
             jj_la1[3] = jj_gen;
             jj_consume_token(-1);
             throw new ParseException();
           }
-        jjtn000.value = sign*Integer.valueOf(t.image);
-      jjtn000.isArray = false;
           break;
         default:
           jj_la1[4] = jj_gen;

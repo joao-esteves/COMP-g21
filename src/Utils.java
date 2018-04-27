@@ -10,7 +10,9 @@ package src;
 public class Utils {
 
 	public static String getErrorMsg(String message, TokenPosition errorPos) {
-		return "Error at line " + errorPos.getLine() + ", col " + errorPos.getColumn() + ": " + message;
+		return "Error at line " + 
+	errorPos.getLine() + ", col "
+				+ errorPos.getColumn() + ": " + message;
 	}
 	
 	/**
