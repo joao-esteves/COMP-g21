@@ -67,6 +67,7 @@ class SemanticTests {
 		root.checkSymbolsTable(null, semanticErrors);
 		root.table.print();
 	}
+
 	
 	
 

@@ -35,7 +35,9 @@ public class SymbolTable {
 			Variable var = this.get(key);
 			if(var.isArray != value.isArray) {
 				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
-				
+			}
+			if(value.type == Variable.JJTDECLARATION) {
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been declared twice."));
 			}
 			if(value.isInitialized) {
 				var.isInitialized = true;
