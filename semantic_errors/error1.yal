@@ -1,4 +1,8 @@
 module teste {
 	d;
 	d; // variable duplicated
+	function name(){
+		a;
+		a;
+	}
 }

@@ -8,12 +8,20 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class SemanticTests {
 
 	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
+		SimpleNode root = getRootNodeFromFile(filename);
+		if (root != null) {
+			ArrayList<String> semanticErrors = new ArrayList<String>();
+			root.checkSymbolsTable(null, semanticErrors);
+			return semanticErrors;
+		}
+		return null;
+	}
+	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
 		try {
 			input_file = new FileInputStream("semantic_errors/"+filename);
@@ -23,10 +31,7 @@ class SemanticTests {
 		}
 		Yal2jvm parser = new Yal2jvm(input_file);
 		try {
-			SimpleNode root = parser.Module();
-			ArrayList<String> semanticErrors = new ArrayList<String>();
-			root.checkSymbolsTable(null, semanticErrors);
-			return semanticErrors;
+			return parser.Module();
 		} catch (ParseException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -52,17 +57,17 @@ class SemanticTests {
 	void duplicatedDeclaration() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error1.yal");
 		assertEquals(1, semanticErrors.size());
-		String expectedErrorMsg = Utils.getErrorMsg(3);
-		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
 	}
 	
 	@Test
-	void duplicatedDeclaration() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error1.yal");
-		assertEquals(1, semanticErrors.size());
-		String expectedErrorMsg = Utils.getErrorMsg(3);
-		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
+	void no_error() {
+		ASTModule root = (ASTModule) getRootNodeFromFile("no_error.yal");
+		root.dump("");
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		root.table.print();
 	}
+	
 	
 
 }
