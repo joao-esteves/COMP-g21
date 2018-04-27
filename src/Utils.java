@@ -22,6 +22,15 @@ public class Utils {
 	}
 	
 	/**
+	 * Used for tests
+	 * @param message
+	 * @return
+	 */
+	public static String getErrorMsg(TokenPosition errorPos) {
+		return getErrorMsg("",errorPos);
+	}
+	
+	/**
 	 * DEPRECATED.
 	 * @param message
 	 * @return

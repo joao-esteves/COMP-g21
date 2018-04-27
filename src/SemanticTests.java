@@ -40,7 +40,9 @@ class SemanticTests {
 	@Test
 	void variableDefinedOnlyInsideIf() {
 		ArrayList<String> semanticErrors = readFile("error0.yal");
-		assert(!semanticErrors.isEmpty());
+		assert(semanticErrors.size() == 1);
+		String expectedErrorMsg = Utils.getErrorMsg(new TokenPosition(7,27));
+		assert(semanticErrors.get(0).startsWith(expectedErrorMsg));
 	}
 	
 
