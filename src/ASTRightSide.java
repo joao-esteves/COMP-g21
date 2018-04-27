@@ -38,7 +38,7 @@ public ASTRightSide(int id) {
 			}
 		} else if(this.op != null) {
 			for( SimpleNode sn: children) {
-				if(sn.children.length == 0 && !sn.isArray) {
+				if(sn.children.length == 0 && !sn.isArray && parent.get(sn.name) != null &&parent.get(sn.name).isArray) {
 					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
 				}
 			}
