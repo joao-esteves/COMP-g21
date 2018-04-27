@@ -194,6 +194,7 @@
             throw new ParseException();
           }
         jjtn000.value = sign*Integer.valueOf(t.image);
+      jjtn000.isArray = false;
           break;
         default:
           jj_la1[4] = jj_gen;
