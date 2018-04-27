@@ -43,6 +43,12 @@ class SemanticTests {
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 	}
+	
+	void printArrayList(ArrayList<String> a) {
+		for (int i = 0; i < a.size(); i++) {
+			System.out.println(a.get(i));
+		}
+	}
 
 	
 	@Test
@@ -68,6 +74,7 @@ class SemanticTests {
 	@Test
 	void changeArraySize() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error3.yal");
+		printArrayList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
 	
@@ -126,6 +133,7 @@ class SemanticTests {
 	@Test
 	void example2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error6.yal");
+		printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 

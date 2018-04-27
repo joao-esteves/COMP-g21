@@ -1,7 +1,5 @@
 module example {
-	a[]=[10];
-	b[]=1;
-	function f3(a) {
+	function f3() {
 		c=[100];
 		c.size=20;
 	}
