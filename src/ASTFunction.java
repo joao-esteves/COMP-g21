@@ -9,7 +9,7 @@ public
 class ASTFunction extends SimpleNode {
 
 	protected String name_func = null;
-	SymbolTable table;
+	public SymbolTable table;
 
 
 	public ASTFunction(int id) {

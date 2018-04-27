@@ -1,0 +1,7 @@
+module example {
+	function f3() {
+		a = [10];
+		a=ext.f1(); //a should be considered an array
+		ext.f2(a);
+	}
+}

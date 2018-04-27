@@ -1,0 +1,10 @@
+module example {
+	function a[]=f1(b[]) {
+		i = 0;
+		a = [b.size];
+		while(i<b.size) {
+			a[i] = b[i];
+			i = i +1;
+		}
+	}
+}

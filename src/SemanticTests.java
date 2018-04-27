@@ -66,12 +66,67 @@ class SemanticTests {
 	}
 	
 	@Test
-	void no_error() {
-		ASTModule root = (ASTModule) getRootNodeFromFile("no_error.yal");
-		root.dump("");
+	void changeArraySize() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error3.yal");
+		assertEquals(1, semanticErrors.size());
+	}
+	
+	@Test
+	void variableTypeIsUndefined() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error4.yal");
+		assertEquals(1, semanticErrors.size());
+		System.out.println(semanticErrors.get(0));
+	}
+	
+	@Test
+	void variableMayBeUnitialized() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error5.yal");
+		assertEquals(1, semanticErrors.size());
+		System.out.println(semanticErrors.get(0));
+	}
+	
+	
+	
+	@Test
+	void checkIsNotArray() {
+		ASTModule root = (ASTModule) getRootNodeFromFile("no_error1.yal");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(false, root.table.get("a").isArray);
+	}
+	
+	@Test
+	void checkYouCanCallOtherFunctions() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error2.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+	@Test
+	void variableFromAnotherModule_1() {
+		ASTModule root = (ASTModule) getRootNodeFromFile("no_error3.yal");
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		assertEquals(false, ((ASTFunction)root.children[0]).table.get("a").isArray);
+	}
+	
+	@Test
+	void variableFromAnotherModule_2() {
+		ASTModule root = (ASTModule) getRootNodeFromFile("no_error4.yal");
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
+	}
+	
+	@Test
+	void example1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error5.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+	@Test
+	void example2() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error6.yal");
+		assertEquals(0, semanticErrors.size());
 	}
 
 	

@@ -1,0 +1,13 @@
+module f{
+	function f3()
+	{
+		io.println("aqui");
+	}
+	function f1() {
+		f2();
+		f3();
+	}
+	function f2() {
+		io.println("aqui");
+	}
+}
