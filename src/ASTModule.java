@@ -8,7 +8,7 @@ import java.util.HashSet;
 public
 class ASTModule extends SimpleNode {
 
-	SymbolTable table;
+	public SymbolTable table;
 
 	public ASTModule(int id) {
 		super(id);

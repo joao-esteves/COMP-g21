@@ -198,9 +198,13 @@ void Declaration():
   try {
     sn = Elem() { jjtn000.name = sn.name; jjtn000.isArray = sn.isArray;}
     (<ASSIGN>
-  	  ("[" t=ArraySize() "]" { jjtn000.value = t.image; jjtn000.isArray = true;}
-      | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
-      { jjtn000.value = sign*Integer.valueOf(t.image);} )?
+  	 (  	    ("[" t=ArraySize() "]" { jjtn000.value = t.image; jjtn000.isArray = true; jjtn000.tokenPosition=new TokenPosition(t.beginLine,t.beginColumn);}
+    )| ((v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>
+      { jjtn000.value = sign*Integer.valueOf(t.image);
+      jjtn000.isArray = false;
+      }))
+      
+   )?
     <PVIRG>
   } catch (ParseException e) {
 	  System.out.println("4");
@@ -793,7 +797,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;

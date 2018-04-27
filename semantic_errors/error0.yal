@@ -1,0 +1,10 @@
+module teste {
+	function testeif() {
+		c=1;
+		if(c==1){
+			a=0;
+		} else {
+			b=a;
+		}
+	}
+}

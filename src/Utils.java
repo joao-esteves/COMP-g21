@@ -10,7 +10,9 @@ package src;
 public class Utils {
 
 	public static String getErrorMsg(String message, TokenPosition errorPos) {
-		return "Error at line " + errorPos.getLine() + ", col " + errorPos.getColumn() + ": " + message;
+		return "Error at line " + 
+	errorPos.getLine() + ", col "
+				+ errorPos.getColumn() + ": " + message;
 	}
 	
 	/**
@@ -19,6 +21,15 @@ public class Utils {
 	 */
 	public static void errorMessage(String message, TokenPosition errorPos) {
 		System.out.println(getErrorMsg(message, errorPos));
+	}
+	
+	/**
+	 * Used for tests
+	 * @param message
+	 * @return
+	 */
+	public static String getErrorMsg(int line) {
+		return "Error at line " + line;
 	}
 	
 	/**
@@ -36,5 +47,13 @@ public class Utils {
 	 */
 	public static void errorMessage(String message) {
 		System.out.println(message);
+	}
+
+	public static void jasminLoadConstant(StringBuilder file, int value) {
+		if(value <= 5) {
+			file.append("iconst_"+ value + "\r\n");
+		} else {
+			file.append("bipush "+ value + "\r\n");
+		}
 	}
 }
