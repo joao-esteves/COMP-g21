@@ -92,6 +92,20 @@ class SemanticTests {
 		System.out.println(semanticErrors.get(0));
 	}
 	
+	@Test
+	void returnVariableIsScalar() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error6.yal");
+		assertEquals(1, semanticErrors.size());
+		System.out.println(semanticErrors.get(0));
+	}
+	
+	@Test
+	void returnVariableIsArray() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error7.yal");
+		assertEquals(1, semanticErrors.size());
+		System.out.println(semanticErrors.get(0));
+	}
+	
 	
 	
 	@Test
@@ -146,7 +160,6 @@ class SemanticTests {
 		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
 		printArrayList(semanticErrors);
 		assertEquals(0,semanticErrors.size());
-		
 	}
 	
 	@Test

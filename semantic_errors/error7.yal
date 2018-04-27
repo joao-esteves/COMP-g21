@@ -1,0 +1,5 @@
+module example {
+	function c[] = f1(d) {
+		c = 10; 
+	}
+}
