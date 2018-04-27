@@ -34,7 +34,7 @@ public class SymbolTable {
 		} else {
 			Variable var = this.get(key);
 			if(var.isArray != value.isArray) {
-				if(value.isArray == false && value.type ==Variable.JJTLEFTSIDE) {
+				if(value.isArray == false && value.type ==Variable.JJTLEFTSIDE && var.isInitialized) {
 					
 				}else {
 				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
