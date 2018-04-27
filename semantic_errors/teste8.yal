@@ -1,0 +1,6 @@
+module teste8 {
+	a[]=[20];
+	function teste(c[]) {
+		d = a + c;
+	}
+}

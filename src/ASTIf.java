@@ -63,7 +63,7 @@ class ASTIf extends SimpleNode {
 		} else {
 			elseBody.forEach((k)->{parent.get(k).isInitialized=false; parent.get(k).mayBeUninitialized=true;});
 			ifBody.retainAll(elseBody);
-			ifBody.forEach((k)->{parent.get(k).isInitialized=true;});
+			ifBody.forEach((k)->{parent.get(k).isInitialized=true;parent.get(k).mayBeUninitialized=false;});
 		}
 		
 		return ifBody;
