@@ -15,7 +15,9 @@ public class ASTTerm extends SimpleNode {
 	public ASTTerm(Yal2jvm p, int id) {
 		super(p, id);
 	}
-SymbolTable s;
+
+	SymbolTable s;
+
 	public String toString() {
 		String res = super.toString();
 		if (this.isPositive == false)
@@ -32,7 +34,7 @@ SymbolTable s;
 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
-		s=parent;
+		s = parent;
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
@@ -50,29 +52,27 @@ SymbolTable s;
 		return res;
 	}
 
-
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		if(this.value!=null) {
-			Utils.jasminLoadConstant(file,(Integer)this.value);
+		if (this.value != null) {
+			Utils.jasminLoadConstant(file, (Integer) this.value);
 		}
-		if(this.name != null && this.children.length == 0) {
+		if (this.name != null && this.children.length == 0) {
 			Variable var = s.get(this.name);
-			if(var.register != -1) {
-				file.append("iload_"+var.register+ "\r\n");
+			if (var.register != -1) {
+				file.append("iload_" + var.register + "\r\n");
 			} else {
-				System.err.println(Variable.moduleName);
-				file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");
-				if(var.isArray) {
+				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
+				if (var.isArray) {
 					file.append("[");
 				}
 				file.append("I\n");
 			}
 		}
-		for(int i = 0; i < children.length; i++) {
+		for (int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
-		if(!this.isPositive) {
+		if (!this.isPositive) {
 			file.append("ineg\n");
 		}
 	}

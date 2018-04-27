@@ -7,11 +7,11 @@
 .limit stack 10
 .limit locals 10
 
-iload_-1
-istore_0
+getstatic program1/mn I
+putstatic program1/mx I
 
 ldc "max: "
-iload_0
+iload_-1
 invokestatic io/println(Ljava/lang/String;I)V
 ldc "min: "
 iload_-1
