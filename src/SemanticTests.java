@@ -66,6 +66,7 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		root.table.print();
+		assertEquals(false, root.table.get("a").isArray);
 	}
 
 	
