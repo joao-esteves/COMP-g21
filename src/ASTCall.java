@@ -42,6 +42,13 @@ class ASTCall extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent, errorList);
 			Variable arg = parent.get(children[i].name);
+			if (arg == null) {
+				try {
+					arg = Variable.getInt(children[i].name);
+				} catch (NumberFormatException e) {
+					System.err.println("ASTCall checkSymbolsTable: Shouldn't arrive here.");
+				}
+			}
 			if(this.method == null)
 				func.checkArguments(i, arg, errorList);
 		}

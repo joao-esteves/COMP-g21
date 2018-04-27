@@ -1,17 +1,20 @@
 .class public program1
 .super java/lang/Object
 
+.field static data [I
+.field static mx I
+.field static mn I
 .method public static det(I)V
 .limit stack 10
 .limit locals 10
 
 iconst_0
-istore_4
+istore_3
 
 
 iconst_1
 isub
-istore_6
+istore_4
 
 return
 .end method

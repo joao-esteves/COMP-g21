@@ -22,9 +22,9 @@ public class SymbolTable {
 	}
 
 	public boolean put(String key, Variable value, ArrayList<String> semanticErrorList) {
-		if(this.get(key) == null) { // key isn't in table
-			if(value.type == Variable.JJTFUNCTION
-					||value.type == Variable.JJTARGUMENT
+		if (this.get(key) == null) { // key isn't in table
+			if (value.type == Variable.JJTFUNCTION
+					|| value.type == Variable.JJTARGUMENT
 					|| value.type == Variable.JJTLEFTSIDE
 					|| value.type == Variable.JJTDECLARATION
 					|| value.type == Variable.JJTRETURN) {
