@@ -1,0 +1,4 @@
+module teste {
+	d;
+	d; // variable duplicated
+}

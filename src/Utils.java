@@ -26,8 +26,8 @@ public class Utils {
 	 * @param message
 	 * @return
 	 */
-	public static String getErrorMsg(TokenPosition errorPos) {
-		return getErrorMsg("",errorPos);
+	public static String getErrorMsg(int line) {
+		return "Error at line " + line;
 	}
 	
 	/**
