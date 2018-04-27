@@ -60,12 +60,17 @@ class SemanticTests {
 	}
 	
 	@Test
+	void initializeArrayWithArray() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error2.yal");
+		assertEquals(1, semanticErrors.size());
+	}
+	
+	@Test
 	void no_error() {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error.yal");
 		root.dump("");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
-		root.table.print();
 		assertEquals(false, root.table.get("a").isArray);
 	}
 
