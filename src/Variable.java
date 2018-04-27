@@ -37,21 +37,28 @@ public class Variable {
 	public ASTParameter parameters;
 	public static String moduleName;
 
+	@Override
 	public String toString() {
-		String res = new String();
-		res += "Type: "+ type;
-		if(this.isArray == null) {
-			res += " nullARRAY ";
-		} else {
-			if(this.isArray) {
-				res += " ARRAY ";
-			}
-		}
-		if(this.isInitialized) {
-			res += " Esta inicializado";
-		}
-		return res;
+		return "Variable [name=" + name + ", type=" + type + ", isArray=" + isArray + ", value=" + value
+				+ ", isInitialized=" + isInitialized + ", mayBeUninitialized=" + mayBeUninitialized + ", register="
+				+ register + ", parameters=" + parameters + "]";
 	}
+	
+//	public String toString() {
+//		String res = new String();
+//		res += "Type: "+ type;
+//		if(this.isArray == null) {
+//			res += " nullARRAY ";
+//		} else {
+//			if(this.isArray) {
+//				res += " ARRAY ";
+//			}
+//		}
+//		if(this.isInitialized) {
+//			res += " Esta inicializado";
+//		}
+//		return res;
+//	}
 
 	public void checkArguments(int i, Variable arg, ArrayList<String> errorList) {
 		if(this.type != JJTFUNCTION) {
