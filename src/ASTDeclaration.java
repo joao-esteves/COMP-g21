@@ -29,7 +29,6 @@ class ASTDeclaration extends SimpleNode {
 		HashSet<String> res = new HashSet<String>();
 		
 		return res;
-		//TODO: What to check
 	}
 
 
