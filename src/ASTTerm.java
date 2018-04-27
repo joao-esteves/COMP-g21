@@ -40,9 +40,10 @@ SymbolTable s;
 					//Utils.errorMessage(this.name + " is undefined", this.tokenPosition);
 				} else if (parent.get(this.name).mayBeUninitialized) {
 					Utils.errorMessage(this.name + " may not be initialized", this.tokenPosition);
+					errorList.add(Utils.getErrorMsg(this.name + " may not be initialized", this.tokenPosition));
 				} else if (!parent.get(this.name).isInitialized) {
-//					s.print();
-					Utils.errorMessage(this.name + " is uninitialized", this.tokenPosition);
+					//Utils.errorMessage(this.name + " is uninitialized", this.tokenPosition);
+					errorList.add(Utils.getErrorMsg(this.name + " is uninitialized", this.tokenPosition));
 				}
 			}
 		}
@@ -50,6 +51,16 @@ SymbolTable s;
 			res.addAll(children[i].checkSymbolsTable(parent, errorList));
 		}
 		return res;
+	}
+	
+	public Boolean isArraySize(SymbolTable parent) {
+		System.out.println("Numero de filhos do term: "+children.length);
+		if(children.length == 1) {
+			System.out.println("So tem um filho. vai ser array size.");
+			System.out.println("Tipo do filho: "+ children[0].getSymbolInfo(parent).type);
+			return children[0].getSymbolInfo(parent).type == Variable.JJTSIZE;
+		}
+		return false;
 	}
 
 

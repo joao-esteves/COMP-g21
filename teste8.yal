@@ -1,6 +1,6 @@
 module teste7 {
 	a[]=[20];
 	function teste(c[]) {
-		d = a+c;
+		d = a + c;
 	}
 }
