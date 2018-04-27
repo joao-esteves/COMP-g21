@@ -159,7 +159,9 @@ void Declaration():
     (<ASSIGN>
   	  ("[" t=ArraySize() "]" { jjtThis.value = t.image; jjtThis.isArray = true;}
       | (v=<ADDSUB_OP> { if(v.image.equals("-")) sign = -1;})? t=<INTEGER>)
-      { jjtThis.value = sign*Integer.valueOf(t.image);} )?
+      { jjtThis.value = sign*Integer.valueOf(t.image);
+      jjtThis.isArray = false;
+      })?
     <PVIRG>
   } catch (ParseException e) {
 	  System.out.println("4");
