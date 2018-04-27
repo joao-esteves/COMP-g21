@@ -1,4 +1,4 @@
-.class public teste7
+.class public teste8
 .super java/lang/Object
 
 .field static a [I
@@ -7,7 +7,7 @@
 .limit locals 10
 
 iload_0
-getstatic teste7/a [I
+getstatic teste8/a [I
 iadd
 istore_1
 

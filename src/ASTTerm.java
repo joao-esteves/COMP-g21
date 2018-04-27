@@ -56,9 +56,8 @@ SymbolTable s;
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		//TODO: negativos
 		if(this.value!=null) { //TODO: > 5
-			file.append("iconst_"+this.value+ "\r\n");
+			Utils.jasminLoadConstant(file,(Integer)this.value);
 		}
 		if(this.name != null && this.children.length == 0) {
 			Variable var = s.get(this.name);
@@ -75,6 +74,9 @@ SymbolTable s;
 		}
 		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
+		}
+		if(!this.isPositive) {
+			file.append("ineg\n");
 		}
 	}
 }
