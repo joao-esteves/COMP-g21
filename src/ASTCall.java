@@ -46,7 +46,7 @@ class ASTCall extends SimpleNode {
 				try {
 					arg = Variable.getInt(children[i].name);
 				} catch (NumberFormatException e) {
-					System.err.println("ASTCall checkSymbolsTable: Shouldn't arrive here.");
+					//System.err.println("ASTCall checkSymbolsTable: Shouldn't arrive here.");
 				}
 			}
 			if(this.method == null)
