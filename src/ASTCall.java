@@ -34,22 +34,22 @@ class ASTCall extends SimpleNode {
 		HashSet<String> res = new HashSet<String>();
 		
 		this.func = parent.get(this.name);
-		if(this.method == null) {
-			if(func == null) {
+		if (this.method == null) {
+			if (func == null) {
 				errorList.add(Utils.getErrorMsg("The function named " + this.name + " does not exist", this.tokenPosition));
 			}
-			if(func != null && !func.checkArgumentsList(children.length, errorList)) {
+			if (func != null && !func.checkArgumentsList(children.length, errorList)) {
 				return res;
 			}
 		}
-		for( int i = 0; i < children.length; i++) {
+		for (int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent, errorList);
 			Variable arg = parent.get(children[i].name);
 			if (arg == null) {
 				try {
-					arg = Variable.getInt(children[i].name);
+					arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable
 				} catch (NumberFormatException e) {
-					//System.err.println("ASTCall checkSymbolsTable: Shouldn't arrive here.");
+					continue; // argument isn't scalar, it's an unknown variable or String
 				}
 			}
 			if(this.method == null && func != null)
