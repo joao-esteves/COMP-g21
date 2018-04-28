@@ -573,8 +573,8 @@ void CallOrScalarAccess(Token t, ASTTerm sn)      : {Token v;
                     }
 /*@egen*/            
 			| v=<ID> {call.name = t.image; call.method=v.image;
-				sn.jjtAddChild(call, sn.jjtGetNumChildren());} ArgumentList(call))
-	| {call.name = t.image; sn.jjtAddChild(call, sn.jjtGetNumChildren());}ArgumentList(call) 
+				call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren()); } ArgumentList(call))
+	| {call.name = t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren());}ArgumentList(call) 
 }
 
 void Exprtest()            :
@@ -705,19 +705,19 @@ void ArgumentList(ASTCall call)      : {ASTArgument elem;} {
 	}
   try {
      (elem=Argument()  { call.jjtAddChild(elem, call.jjtGetNumChildren());}
-    (<VIRG> elem=Argument(){ call.jjtAddChild(elem, call.jjtGetNumChildren());})*)?/*@bgen(jjtree) #Call( false) */
-                                                                                    {
-                                                                                      ASTCall jjtn001 = new ASTCall(JJTCALL);
-                                                                                      boolean jjtc001 = true;
-                                                                                      jjtree.openNodeScope(jjtn001);
-                                                                                    }
-                                                                                    try {
+    (<VIRG> elem=Argument(){ call.jjtAddChild(elem, call.jjtGetNumChildren()); })*)?/*@bgen(jjtree) #Call( false) */
+                                                                                     {
+                                                                                       ASTCall jjtn001 = new ASTCall(JJTCALL);
+                                                                                       boolean jjtc001 = true;
+                                                                                       jjtree.openNodeScope(jjtn001);
+                                                                                     }
+                                                                                     try {
 /*@egen*/ <RPAR>/*@bgen(jjtree)*/
-                                                                                    } finally {
-                                                                                      if (jjtc001) {
-                                                                                        jjtree.closeNodeScope(jjtn001,  false);
-                                                                                      }
-                                                                                    }
+                                                                                     } finally {
+                                                                                       if (jjtc001) {
+                                                                                         jjtree.closeNodeScope(jjtn001,  false);
+                                                                                       }
+                                                                                     }
 /*@egen*/
                 
   } catch (ParseException e) {
@@ -843,7 +843,7 @@ void SizeAssignRhs(ASTLeftSide sn)      : {} {
 
 void IdArguments(Token v)       : {Token t;
 	ASTCall call = new ASTCall(JJTCALL);} {
-  t=<ID> { call.name=v.image; call.method=t.image; jjtree.pushNode(call);} ArgumentList(call)
+  t=<ID> { call.name=v.image; call.method=t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); jjtree.pushNode(call);} ArgumentList(call)
 }
 
 void Teste():{/*@bgen(jjtree) Teste */

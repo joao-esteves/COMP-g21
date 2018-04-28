@@ -739,7 +739,7 @@
       case ID:
         v = jj_consume_token(ID);
                                   call.name = t.image; call.method=v.image;
-                                sn.jjtAddChild(call, sn.jjtGetNumChildren());
+                                call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren());
         ArgumentList(call);
         break;
       default:
@@ -749,7 +749,7 @@
       }
       break;
     case LPAR:
-           call.name = t.image; sn.jjtAddChild(call, sn.jjtGetNumChildren());
+           call.name = t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren());
       ArgumentList(call);
       break;
     default:
@@ -923,15 +923,15 @@
         jj_la1[27] = jj_gen;
         ;
       }
-                                                                                      ASTCall jjtn001 = new ASTCall(JJTCALL);
-                                                                                      boolean jjtc001 = true;
-                                                                                      jjtree.openNodeScope(jjtn001);
+                                                                                       ASTCall jjtn001 = new ASTCall(JJTCALL);
+                                                                                       boolean jjtc001 = true;
+                                                                                       jjtree.openNodeScope(jjtn001);
       try {
         jj_consume_token(RPAR);
       } finally {
-                                                                                      if (jjtc001) {
-                                                                                        jjtree.closeNodeScope(jjtn001,  false);
-                                                                                      }
+                                                                                       if (jjtc001) {
+                                                                                         jjtree.closeNodeScope(jjtn001,  false);
+                                                                                       }
       }
     } catch (ParseException e) {
           printErrorLocation(e);
@@ -1095,7 +1095,7 @@
                                    Token t;
         ASTCall call = new ASTCall(JJTCALL);
     t = jj_consume_token(ID);
-           call.name=v.image; call.method=t.image; jjtree.pushNode(call);
+           call.name=v.image; call.method=t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); jjtree.pushNode(call);
     ArgumentList(call);
   }
 

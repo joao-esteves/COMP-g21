@@ -36,7 +36,7 @@ class ASTCall extends SimpleNode {
 		this.func = parent.get(this.name);
 		if(this.method == null) {
 			if(func == null) {
-				errorList.add(Utils.getErrorMsg(this.name + " function doesn't exist"));
+				errorList.add(Utils.getErrorMsg("The function named " + this.name + " does not exist", this.tokenPosition));
 			}
 			if(func != null && !func.checkArgumentsList(children.length, errorList)) {
 				return res;
