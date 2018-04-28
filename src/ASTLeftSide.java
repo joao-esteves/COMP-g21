@@ -44,7 +44,8 @@ class ASTLeftSide extends SimpleNode {
 	public void createJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
-			file.append("iload_"+var.register+"\r\n");
+			String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
+			file.append(iload);
 			return;
 		}
 		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
@@ -56,7 +57,8 @@ class ASTLeftSide extends SimpleNode {
 	public void assignJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
-			file.append("istore_"+var.register+"\r\n");
+			String istore = var.register > 3 ? "istore " + var.register + "\r\n" : "istore_" + var.register + "\r\n";
+			file.append(istore);
 			return;
 		}
 		file.append("putstatic "+var.moduleName+"/"+var.name+" ");

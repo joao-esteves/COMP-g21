@@ -11,7 +11,7 @@ module all {
 	}
 	
 	function main() {
-		/*io.println("a = ", a);
+		io.println("a = ", a);
 		io.println("b = ", b);
 		io.println("1 = ", 1);
 		sum = a+b;
@@ -21,7 +21,7 @@ module all {
 		io.println("sum = ", sum);
 		io.println("dif = ", dif);
 		io.println("mul = ", mul);
-		io.println("div = ", div);*/
+		io.println("div = ", div);
 		
 		c = a + b;
 		io.println("c = ", c);
@@ -32,10 +32,10 @@ module all {
 		io.println("funcBelow of b c = ", below);
 	}
 	
-	/*function ret = funcBelow(arg1, arg2) {
+	function ret = funcBelow(arg1, arg2) {
 		io.println("arg1 = ", arg1);
 		io.println("arg2 = ", arg2);
 		ret = arg1 + arg2;
 		io.println("ret in funcBelow() = ", ret);
-	}*/
+	}
 }

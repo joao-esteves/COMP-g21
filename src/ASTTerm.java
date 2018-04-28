@@ -73,7 +73,8 @@ public class ASTTerm extends SimpleNode {
 				}
 			}
 			if (var.register != -1) {
-				file.append("iload_" + var.register + "\r\n");
+				String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
+				file.append(iload);
 			} else {
 				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 				if (var.isArray) {
