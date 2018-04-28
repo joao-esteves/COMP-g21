@@ -13,8 +13,8 @@ ldc "arg2 = "
 iload_1
 invokestatic io/println(Ljava/lang/String;I)V
 
-iload_1
 iload_0
+iload_1
 iadd
 istore_2
 
@@ -28,8 +28,8 @@ ireturn
 .limit stack 10
 .limit locals 10
 
-getstatic all/b I
 getstatic all/a I
+getstatic all/b I
 iadd
 istore_0
 
@@ -66,8 +66,8 @@ ldc "arg2 = "
 iload_1
 invokestatic io/println(Ljava/lang/String;I)V
 
-iload_1
 iload_0
+iload_1
 iadd
 istore_2
 

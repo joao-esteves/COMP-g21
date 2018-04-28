@@ -57,7 +57,7 @@ public ASTRightSide(int id) {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		//TODO: arrays
-		for(int i = (children.length-1); i>=0; i--) {
+		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
 		if(this.op!=null)
