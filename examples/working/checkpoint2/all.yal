@@ -21,10 +21,14 @@ module all {
 		io.println("sum = ", sum);
 		io.println("dif = ", dif);
 		io.println("mul = ", mul);
-		io.println("div = ", div);*/
+		io.println("div = ", div);
+		
+		io.println();*/
 		
 		c = a + b;
 		io.println("c = ", c);
+		
+		io.println();
 		
 		above = funcAbove(b, c);
 		below = funcBelow(b, c);
@@ -32,10 +36,10 @@ module all {
 		io.println("funcBelow of b c = ", below);
 	}
 	
-	/*function ret = funcBelow(arg1, arg2) {
+	function ret = funcBelow(arg1, arg2) {
 		io.println("arg1 = ", arg1);
 		io.println("arg2 = ", arg2);
 		ret = arg1 + arg2;
-		io.println("ret in funcBelow() = ", ret);
-	}*/
+		io.println("ret in funcBelow = ", ret);
+	}
 }
