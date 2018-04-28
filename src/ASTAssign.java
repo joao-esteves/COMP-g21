@@ -22,13 +22,20 @@ class ASTAssign extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 //		TODO: check variable type
 		HashSet<String> res = new HashSet<String>();
-		for( int i = 0; i < children.length; i++) {
-			Variable t = children[i].getSymbolInfo(parent);
-			if(parent.put(children[i].name,t, errorList)) {
-				res.add(children[i].name);
-			}
-			res.addAll(children[i].checkSymbolsTable(parent, errorList));
+		if(children.length != 2) {
+			System.err.println("What?? This shouldn't happen!");
 		}
+		ASTLeftSide left = (ASTLeftSide) children[0];
+		if(parent.put(left.name,left.getSymbolInfo(parent),errorList)) {
+			res.add(left.name);
+		}
+		res.addAll(left.checkSymbolsTable(parent, errorList));
+	
+		ASTRightSide right =  (ASTRightSide) children[1];
+		if(parent.put(right.name,right.getSymbolInfo(parent), errorList)) {
+			res.add(right.name);
+		}
+		res.addAll(right.checkSymbolsTable(parent, errorList));
 		return res;
 	}
 

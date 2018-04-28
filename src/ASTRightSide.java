@@ -42,11 +42,12 @@ public ASTRightSide(int id) {
 					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
 				}
 			}
-		} else {
+		} 
+//		else {
 			for( int i = 0; i < children.length; i++) {
 				res.addAll(children[i].checkSymbolsTable(parent, errorList));
 			}
-		}
+//		}
 		return res;
 		
 	}

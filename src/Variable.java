@@ -95,4 +95,13 @@ public class Variable {
 		return true;
 	}
 
+	public static Variable getInt(String valueStr) {
+		int value = Integer.parseInt(valueStr);
+		Variable a = new Variable();
+		a.name = valueStr;
+		a.value = value;
+		a.isArray = false;
+		return a;
+	}
+
 }

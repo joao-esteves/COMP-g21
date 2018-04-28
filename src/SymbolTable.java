@@ -22,22 +22,25 @@ public class SymbolTable {
 	}
 
 	public boolean put(String key, Variable value, ArrayList<String> semanticErrorList) {
-		if(this.get(key) == null) {
-			if((value.type == Variable.JJTFUNCTION) 
-					||(value.type == Variable.JJTARGUMENT)
-					|| (value.type == Variable.JJTLEFTSIDE)
-					|| (value.type == Variable.JJTDECLARATION)) {
+		if (this.get(key) == null) { // key isn't in table
+			if (value.type == Variable.JJTFUNCTION
+					|| value.type == Variable.JJTARGUMENT
+					|| value.type == Variable.JJTLEFTSIDE
+					|| value.type == Variable.JJTDECLARATION
+					|| value.type == Variable.JJTRETURN) {
 				mine.put(key, value);
 				return value.isInitialized;
 			}
 			return false;
-		} else {
+		} else { // key is in table
 			Variable var = this.get(key);
-			if(var.isArray != value.isArray) {
-				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
+			if(var.isArray != value.isArray) { // if already exists in table with different type
+				if (!(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not specific case of filling array with a scalar value
+					semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
+				}
 			}
 			if(value.type == Variable.JJTDECLARATION) {
-				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been declared twice."));
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been redeclared."));
 			}
 			if(value.isInitialized) {
 				var.isInitialized = true;
