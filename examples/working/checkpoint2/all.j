@@ -7,26 +7,26 @@
 .limit stack 10
 .limit locals 10
 
-getstatic all/b I
 getstatic all/a I
+getstatic all/b I
 iadd
 istore_3
 
 
-getstatic all/b I
 getstatic all/a I
+getstatic all/b I
 isub
 istore_0
 
 
-getstatic all/b I
 getstatic all/a I
+getstatic all/b I
 imul
 istore_2
 
 
-getstatic all/b I
 getstatic all/a I
+getstatic all/b I
 idiv
 istore_1
 
