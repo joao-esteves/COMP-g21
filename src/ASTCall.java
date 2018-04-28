@@ -35,7 +35,10 @@ class ASTCall extends SimpleNode {
 		
 		this.func = parent.get(this.name);
 		if(this.method == null) {
-			if(!func.checkArgumentsList(children.length, errorList)) {
+			if(func == null) {
+				errorList.add(Utils.getErrorMsg(this.name + " function doesn't exist"));
+			}
+			if(func != null && !func.checkArgumentsList(children.length, errorList)) {
 				return res;
 			}
 		}
@@ -49,7 +52,7 @@ class ASTCall extends SimpleNode {
 					//System.err.println("ASTCall checkSymbolsTable: Shouldn't arrive here.");
 				}
 			}
-			if(this.method == null)
+			if(this.method == null && func != null)
 				func.checkArguments(i, arg, errorList);
 		}
 		return res;
