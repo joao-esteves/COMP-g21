@@ -34,9 +34,7 @@ public class ASTTerm extends SimpleNode {
 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
-		System.out.println(parent);
 		s = parent;
-		System.out.println(s);
 		if (children.length == 0) {
 			if (this.value == null) {
 				if (parent.get(this.name) == null) {
@@ -66,8 +64,6 @@ public class ASTTerm extends SimpleNode {
 			Utils.jasminLoadConstant(file, value);
 		}
 		if (this.name != null && this.children.length == 0) {
-			System.out.println(s);
-//			System.out.println(this.name);
 			Variable var = s.get(this.name);
 			if (var == null) {
 				try {
