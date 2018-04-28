@@ -89,7 +89,7 @@ public class Variable {
 		}
 		if(parameters == null) return false;
 		if(length != parameters.children.length) {
-			errorList.add(Utils.getErrorMsg("Not enougth variables!!!!!!!!!!!"));
+			errorList.add(Utils.getErrorMsg("Not enougth variables!"));
 			return false;
 		}
 		return true;

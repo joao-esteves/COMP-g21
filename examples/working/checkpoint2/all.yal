@@ -32,10 +32,10 @@ module all {
 		io.println("funcBelow of b c = ", below);
 	}
 	
-	function ret = funcBelow(arg1, arg2) {
+	/*function ret = funcBelow(arg1, arg2) {
 		io.println("arg1 = ", arg1);
 		io.println("arg2 = ", arg2);
 		ret = arg1 + arg2;
 		io.println("ret in funcBelow() = ", ret);
-	}
+	}*/
 }
