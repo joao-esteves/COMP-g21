@@ -52,7 +52,11 @@ class ASTDeclaration extends SimpleNode {
 			file.append("[");
 		}
 		
-		file.append("I\n");
+		file.append("I");
+		if (this.value != null) {
+			file.append(" = " + this.value);
+		}
+		file.append("\n");
 	}
 }
 /* JavaCC - OriginalChecksum=232ef208345fb989d3f15f5a7ea2fc52 (do not edit this line) */
