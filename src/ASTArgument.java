@@ -62,7 +62,15 @@ SymbolTable s;
 			k=Integer.parseInt(this.name);
 		} catch(NumberFormatException e) {
 			Variable var=s.get(this.name);
-			file.append("iload_"+var.register+"\n");
+			if (var.register != -1) {
+				file.append("iload_" + var.register + "\r\n");
+			} else {
+				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
+				if (var.isArray) {
+					file.append("[");
+				}
+				file.append("I\n");
+			}
 			return;
 		}
 		file.append("iconst_"+k+"\n");
