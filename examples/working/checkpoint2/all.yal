@@ -11,7 +11,7 @@ module all {
 	}
 	
 	function main() {
-		/*io.println("a = ", a);
+		io.println("a = ", a);
 		io.println("b = ", b);
 		io.println("1 = ", 1);
 		sum = a+b;
@@ -22,8 +22,11 @@ module all {
 		io.println("dif = ", dif);
 		io.println("mul = ", mul);
 		io.println("div = ", div);
+<<<<<<< HEAD
 		
 		io.println();*/
+=======
+>>>>>>> branch 'master' of https://Joao611@bitbucket.org/FEUP_COMP1718/g21.git
 		
 		c = a + b;
 		io.println("c = ", c);
@@ -40,6 +43,10 @@ module all {
 		io.println("arg1 = ", arg1);
 		io.println("arg2 = ", arg2);
 		ret = arg1 + arg2;
+<<<<<<< HEAD
 		io.println("ret in funcBelow = ", ret);
+=======
+		io.println("ret in funcBelow() = ", ret);
+>>>>>>> branch 'master' of https://Joao611@bitbucket.org/FEUP_COMP1718/g21.git
 	}
 }
