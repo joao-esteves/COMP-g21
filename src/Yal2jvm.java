@@ -482,7 +482,7 @@
         t = jj_consume_token(PVIRG);
       } catch (ParseException e) {
     printErrorLocation(e);
-    System.out.println("\u005ctStatment: Bad format.");
+    System.out.println("\u005ctStatement: Bad format.");
     printExpectingTokens(e);
     if (t.kind != PVIRG) { // if happened before PVIRG
       skip_to(PVIRG);

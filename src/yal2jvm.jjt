@@ -252,7 +252,7 @@ void Stmt() #void:
     t=<PVIRG>)
   } catch (ParseException e) {
     printErrorLocation(e);
-    System.out.println("\tStatment: Bad format.");
+    System.out.println("\tStatement: Bad format.");
     printExpectingTokens(e);
     if (t.kind != PVIRG) { // if happened before PVIRG
       skip_to(PVIRG);

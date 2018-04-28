@@ -1,0 +1,35 @@
+module all {
+	
+	a = 1;
+	b; // 0 by default
+	
+	function ret = funcAbove(arg1, arg2) {
+		io.println("arg1 = ", arg1);
+		io.println("arg2 = ", arg2);
+		ret = arg1 + arg2;
+		io.println("ret in funcAbove() = ", ret);
+	}
+	
+	function main() {
+		io.println("a = ", a);
+		io.println("b = ", b);
+		io.println("1 = ", 1);
+		io.println("a+b = ", a+b);
+		io.println("a-b = ", a-b);
+		io.println("a*b = ", a*b);
+		io.println("a/b = ", a/b);
+		
+		c = a + b;
+		io.println("c = ", c);
+		
+		io.println("funcAbove(b, c) = ", funcAbove(b, c));
+		io.println("funcBelow(b, c) = ", funcBelow(b, c));
+	}
+	
+	function ret = funcBelow(arg1, arg2) {
+		io.println("arg1 = ", arg1);
+		io.println("arg2 = ", arg2);
+		ret = arg1 + arg2;
+		io.println("ret in funcBelow() = ", ret);
+	}
+}
