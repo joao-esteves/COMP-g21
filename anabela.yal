@@ -1,9 +1,13 @@
 module anabela {
 
 	function main() {
-		a=5;
-		b=13;
-		c=a^b;
-		io.println(c);
+		a=-60;
+		b=2;
+		c=a<<b;
+		io.println("ll",c);
+		c=a>>b;
+		io.println("rr",c);
+		c=a>>>b;
+		io.println("rrr",c);
 	}
 }

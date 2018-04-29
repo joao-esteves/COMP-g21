@@ -5,20 +5,40 @@
 .limit stack 10
 .limit locals 10
 
-iconst_5
+bipush 60
+ineg
 istore_0
 
 
-bipush 13
+iconst_2
 istore_1
 
 
 iload_0
 iload_1
-ixor
+ishl
 istore_2
 
+ldc "ll"
 iload_2
-invokestatic io/println(I)V
+invokestatic io/println(Ljava/lang/String;I)V
+
+iload_0
+iload_1
+ishr
+istore_2
+
+ldc "rr"
+iload_2
+invokestatic io/println(Ljava/lang/String;I)V
+
+iload_0
+iload_1
+iushr
+istore_2
+
+ldc "rrr"
+iload_2
+invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method
