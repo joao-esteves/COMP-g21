@@ -78,6 +78,16 @@ public ASTRightSide(int id) {
 			file.append("idiv\r\n");
 			break;
 		}
+		case "|": {
+			file.append("ior\r\n");
+			break;
+		}case "&": {
+			file.append("iand\r\n");
+			break;
+		}case "^": {
+			file.append("ixor\r\n");
+			break;
+		}
 		default: {
 			Utils.errorMessage("Unexpected OP: " + this.op);
 		}
