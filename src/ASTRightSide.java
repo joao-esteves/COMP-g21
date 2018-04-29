@@ -81,11 +81,25 @@ public ASTRightSide(int id) {
 		case "|": {
 			file.append("ior\r\n");
 			break;
-		}case "&": {
+		}
+		case "&": {
 			file.append("iand\r\n");
 			break;
-		}case "^": {
+		}
+		case "^": {
 			file.append("ixor\r\n");
+			break;
+		}
+		case "<<": {
+			file.append("ishl\r\n");
+			break;
+		}
+		case ">>": {
+			file.append("ishr\r\n");
+			break;
+		}
+		case ">>>": {
+			file.append("iushr\r\n");
 			break;
 		}
 		default: {
