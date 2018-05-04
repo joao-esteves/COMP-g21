@@ -41,8 +41,39 @@ class ASTCondition extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
-		
+		for( int i = 0; i < children.length; i++) {
+			children[i].createJasminFile(file);
+		}
+		switch(op) {
+			case "==":{
+				file.append("if_icmpne ");
+				break;
+			}
+			case "!=":{
+				file.append("if_icmpeq ");
+				break;
+			}
+			case "<":{
+				file.append("if_icmpge ");
+				break;
+			}
+			case ">":{
+				file.append("if_icmple ");
+				break;
+			}
+			case "<=":{
+				file.append("if_icmpgt ");
+				break;
+			}
+			case ">=":{
+				file.append("if_icmplt ");
+				break;
+			}
+			default: {
+				System.err.println("Error: Operation impossivel to create code");
+				return;
+			}
+		}
 	}
 
 }

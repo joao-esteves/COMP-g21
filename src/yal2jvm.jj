@@ -412,43 +412,49 @@ void Stmt()      :
   }
 }
 
-void Lhs(Token t)          : {/*@bgen(jjtree) LeftSide */
-                              ASTLeftSide jjtn000 = new ASTLeftSide(JJTLEFTSIDE);
-                              boolean jjtc000 = true;
-                              jjtree.openNodeScope(jjtn000);
-/*@egen*/Token v;} {/*@bgen(jjtree) LeftSide */
+ASTLeftSide Lhs(Token t)      : {Token v;
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE); 
+} {/*@bgen(jjtree) #LeftSide( false) */
+        {
+          ASTLeftSide jjtn001 = new ASTLeftSide(JJTLEFTSIDE);
+          boolean jjtc001 = true;
+          jjtree.openNodeScope(jjtn001);
+        }
         try {
 /*@egen*/
 	(
-    v=ArrayAccess() { jjtn000.isArray = true; jjtn000.value = v;}
+    v=ArrayAccess()/*@bgen(jjtree)*/
+                    {
+                      jjtree.closeNodeScope(jjtn001,  false);
+                      jjtc001 = false;
+                    }
+/*@egen*/ { lhs.isArray = true; lhs.value = v;}
     | ScalarAccess()
 	)/*@bgen(jjtree)*/
-        {
-          jjtree.closeNodeScope(jjtn000, true);
-          jjtc000 = false;
-        }
-/*@egen*/
-	{ jjtn000.name = t.image; jjtn000.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);}/*@bgen(jjtree)*/
-        } catch (Throwable jjte000) {
-          if (jjtc000) {
-            jjtree.clearNodeScope(jjtn000);
-            jjtc000 = false;
+        } catch (Throwable jjte001) {
+          if (jjtc001) {
+            jjtree.clearNodeScope(jjtn001);
+            jjtc001 = false;
           } else {
             jjtree.popNode();
           }
-          if (jjte000 instanceof RuntimeException) {
-            throw (RuntimeException)jjte000;
+          if (jjte001 instanceof RuntimeException) {
+            throw (RuntimeException)jjte001;
           }
-          if (jjte000 instanceof ParseException) {
-            throw (ParseException)jjte000;
+          if (jjte001 instanceof ParseException) {
+            throw (ParseException)jjte001;
           }
-          throw (Error)jjte000;
+          throw (Error)jjte001;
         } finally {
-          if (jjtc000) {
-            jjtree.closeNodeScope(jjtn000, true);
+          if (jjtc001) {
+            jjtree.closeNodeScope(jjtn001,  false);
           }
         }
-/*@egen*/
+/*@egen*/                
+	{ lhs.name = t.image; lhs.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);
+	return lhs;
+	}
+	
 }
 
 ASTRightSide Rhs()       : {Token t;
@@ -585,14 +591,16 @@ void Exprtest()            :
 /*@egen*/
   Token t,v;
 	ASTRightSide rhs = new ASTRightSide(JJTRIGHTSIDE);
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE);
 }
 {/*@bgen(jjtree) Condition */
   try {
 /*@egen*/
   try {
-    <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtn000.op = t.image;}
-    rhs=Rhs() <RPAR>
-    { jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
+    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtn000.op = t.image;}
+    rhs = Rhs() <RPAR>
+    { jjtn000.jjtAddChild(lhs, jjtn000.jjtGetNumChildren());
+     jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
   } catch (ParseException e) {
 	  printErrorLocation(e);
 	  System.out.println("\tInvalid condition.");
@@ -797,7 +805,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;
