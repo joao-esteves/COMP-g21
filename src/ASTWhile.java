@@ -44,7 +44,7 @@ class ASTWhile extends SimpleNode {
 		file.append(String.format("while_%d_out", whileLabel) + "\r\n");
 		body.createJasminFile(file);
 		file.append(String.format("goto while_%d_begin", whileLabel) + "\r\n");
-		file.append(String.format("while_$d_out:", whileLabel) + "\r\n");
+		file.append(String.format("while_%d_out:", whileLabel) + "\r\n");
 	}
 
 }

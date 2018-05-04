@@ -22,7 +22,7 @@ iadd
 istore_0
 
 goto while_0_begin
-while_$d_out:
+while_0_out:
 ldc "Exited loop"
 invokestatic io/println(Ljava/lang/String;)V
 return
