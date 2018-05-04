@@ -248,7 +248,16 @@ class SemanticTests {
 			e.printStackTrace();
 		}
 	}
-
-
-
+	
+	@Test
+	void test_cond1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("cond1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+	@Test
+	void test_cond2() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("cond2.yal");
+		assertEquals(0, semanticErrors.size());
+	}
 }
