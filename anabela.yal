@@ -1,14 +1,14 @@
 module anabela {
 
-	function a=f(b, c) {
-		a = b*c;
-	}
-
 	function main() {
-		j=[100];
-		k=j;
-		a=2;
-		b=f(a,a);
-		io.print (b);
+		a = 0;
+		b = 0;
+		if(a < b){
+			c = 1;
+		} else {
+			c = 2;
+		}
+		io.println(c);
+		
 	}
 }

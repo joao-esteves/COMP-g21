@@ -260,12 +260,17 @@ void Stmt() #void:
   }
 }
 
-void Lhs(Token t) #LeftSide: {Token v;} {
+ASTLeftSide Lhs(Token t) #void: {Token v;
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE); 
+} {
 	(
-    v=ArrayAccess() { jjtThis.isArray = true; jjtThis.value = v;}
+    v=ArrayAccess() { lhs.isArray = true; lhs.value = v;}
     | ScalarAccess()
-	)
-	{ jjtThis.name = t.image; jjtThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);}
+	)#LeftSide(false)
+	{ lhs.name = t.image; lhs.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);
+	return lhs;
+	}
+	
 }
 
 ASTRightSide Rhs() #void : {Token t;
@@ -316,12 +321,14 @@ void Exprtest() #Condition :
 {
   Token t,v;
 	ASTRightSide rhs = new ASTRightSide(JJTRIGHTSIDE);
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE);
 }
 {
   try {
-    <LPAR> v=<ID> Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
-    rhs=Rhs() <RPAR>
-    { jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
+    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
+    rhs = Rhs() <RPAR>
+    { jjtThis.jjtAddChild(lhs, jjtThis.jjtGetNumChildren());
+      jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
   } catch (ParseException e) {
 	  printErrorLocation(e);
 	  System.out.println("\tInvalid condition.");

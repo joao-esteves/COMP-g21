@@ -71,7 +71,38 @@ class ASTIf extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
+		ASTCondition condition = null;
+		ASTBody ifStmt = null;
+		ASTBody elseStmt = null;
+		if(children.length >= 1) {
+			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
+				condition = (ASTCondition) children[0];
+			} else {
+//				TODO: erro
+			}
+		}
+		if(children.length >= 2) {
+			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
+				ifStmt = (ASTBody) children[1];
+			} else {
+//				TODO: erro
+			}
+		}
+		if(children.length >= 3) {
+			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
+				elseStmt = (ASTBody) children[2];
+			} else {
+//				TODO: erro
+			}
+		} 
+//		TODO: Change label identifier
+		condition.createJasminFile(file);
+		file.append("LABELIF\n");
+		ifStmt.createJasminFile(file);
+		file.append("goto LABELEND\n");
+		file.append("LABELIF:\n");
+		elseStmt.createJasminFile(file);
+		file.append("LABELEND:\n");
 		
 	}
 }
