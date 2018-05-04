@@ -1,0 +1,14 @@
+module cond1 {
+
+	function main() {
+		a = 0;
+		b = 0;
+		if(a < b){
+			c = 1;
+		} else {
+			c = 2;
+		}
+		
+		io.println(c);
+	}
+}

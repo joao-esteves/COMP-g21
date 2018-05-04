@@ -102,7 +102,9 @@ class ASTIf extends SimpleNode {
 		thenBlock.createJasminFile(file);
 		file.append(String.format("goto if_%d_out", ifLabel) + "\r\n");
 		file.append(String.format("if_%d_else:\r\n", ifLabel) + "\r\n");
-		elseBlock.createJasminFile(file);
+		if (elseBlock != null) {
+			elseBlock.createJasminFile(file);
+		}
 		file.append(String.format("if_%d_out:", ifLabel) + "\r\n");
 		
 	}

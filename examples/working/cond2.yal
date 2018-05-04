@@ -1,0 +1,16 @@
+module cond2 {
+	
+	a = 1;
+	
+	function main() {
+		if (a == 1) {
+			a = 2;
+			if (a == 2) {
+				if (a == a) {
+					io.println("Success reached innermost if");
+				}
+			}
+		}
+		io.println("Exited ifs");
+	}
+}
