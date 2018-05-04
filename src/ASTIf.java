@@ -96,7 +96,7 @@ class ASTIf extends SimpleNode {
 			}
 		}
 		
-		int ifLabel = Utils.getNewLabelNum();
+		int ifLabel = Utils.getNewIfLabelNum();
 		condition.createJasminFile(file);
 		file.append(String.format("if_%d_else", ifLabel) + "\r\n");
 		thenBlock.createJasminFile(file);

@@ -35,8 +35,16 @@ class ASTWhile extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		// TODO Auto-generated method stub
+		ASTCondition condition = (ASTCondition) children[0];
+		ASTBody body = (ASTBody) children[1];
 		
+		int whileLabel = Utils.getNewWhileLabelNum();
+		file.append(String.format("while_%d_begin:", whileLabel) + "\r\n");
+		condition.createJasminFile(file);
+		file.append(String.format("while_%d_out", whileLabel) + "\r\n");
+		body.createJasminFile(file);
+		file.append(String.format("goto while_%d_begin", whileLabel) + "\r\n");
+		file.append(String.format("while_$d_out:", whileLabel) + "\r\n");
 	}
 
 }

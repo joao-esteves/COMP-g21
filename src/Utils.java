@@ -9,7 +9,8 @@ package src;
  */
 public class Utils {
 
-	private static int labelNum = 0;
+	private static int ifLabelNum = 0;
+	private static int whileLabelNum = 0;
 	
 	public static String getErrorMsg(String message, TokenPosition errorPos) {
 		return "Error at line " + 
@@ -60,13 +61,24 @@ public class Utils {
 	}
 	
 	/**
-	 * Returns an integer and increments it in the backend,
+	 * Returns an integer for 'if' labels and increments it in the backend,
 	 * meaning the next time it's called it'll return the previous integer + 1.
 	 * @return Unique positive or zero integer.
 	 */
-	public static int getNewLabelNum() {
-		int res = labelNum;
-		labelNum++;
+	public static int getNewIfLabelNum() {
+		int res = ifLabelNum;
+		ifLabelNum++;
+		return res;
+	}
+	
+	/**
+	 * Returns an integer for 'while' labels and increments it in the backend,
+	 * meaning the next time it's called it'll return the previous integer + 1.
+	 * @return Unique positive or zero integer.
+	 */
+	public static int getNewWhileLabelNum() {
+		int res = whileLabelNum;
+		whileLabelNum++;
 		return res;
 	}
 }
