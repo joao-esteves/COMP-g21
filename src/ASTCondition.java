@@ -44,6 +44,10 @@ class ASTCondition extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
+		operatorJump(file);
+	}
+
+	private void operatorJump(StringBuilder file) {
 		switch(op) {
 			case "==":{
 				file.append("if_icmpne ");
