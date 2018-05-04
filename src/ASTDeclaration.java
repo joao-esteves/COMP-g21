@@ -36,6 +36,7 @@ class ASTDeclaration extends SimpleNode {
 			if(var == null) {
 				errorList.add(Utils.getErrorMsg(this.name +" variable not initialized.",this.tokenPosition));
 			} else {
+				this.value = var.value;
 				if(var.isArray) {
 					errorList.add(Utils.getErrorMsg("can't be array.",this.tokenPosition));
 				}
@@ -53,7 +54,7 @@ class ASTDeclaration extends SimpleNode {
 		}
 		
 		file.append("I");
-		if (this.value != null) {
+		if (this.value != null) {	
 			file.append(" = " + this.value);
 		}
 		file.append("\n");

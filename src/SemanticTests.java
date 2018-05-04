@@ -5,6 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -38,19 +42,19 @@ class SemanticTests {
 		}
 		return null;
 	}
-	
-	
+
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 	}
-	
+
 	void printArrayList(ArrayList<String> a) {
 		for (int i = 0; i < a.size(); i++) {
 			System.out.println(a.get(i));
 		}
 	}
 
-	
+
 	@Test
 	void variableDefinedOnlyInsideIf() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error0.yal");
@@ -58,56 +62,56 @@ class SemanticTests {
 		String expectedErrorMsg = Utils.getErrorMsg(7);
 		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
 	}
-	
+
 	@Test
 	void duplicatedDeclaration() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error1.yal");
 		assertEquals(1, semanticErrors.size());
 	}
-	
+
 	@Test
 	void initializeArrayWithArray() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error2.yal");
 		assertEquals(1, semanticErrors.size());
 	}
-	
+
 	@Test
 	void changeArraySize() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error3.yal");
 		printArrayList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
-	
+
 	@Test
 	void variableTypeIsUndefined() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error4.yal");
 		assertEquals(1, semanticErrors.size());
 		System.out.println(semanticErrors.get(0));
 	}
-	
+
 	@Test
 	void variableMayBeUnitialized() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error5.yal");
 		assertEquals(1, semanticErrors.size());
 		System.out.println(semanticErrors.get(0));
 	}
-	
+
 	@Test
 	void returnVariableIsScalar() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error6.yal");
 		assertEquals(1, semanticErrors.size());
 		System.out.println(semanticErrors.get(0));
 	}
-	
+
 	@Test
 	void returnVariableIsArray() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error7.yal");
 		assertEquals(1, semanticErrors.size());
 		System.out.println(semanticErrors.get(0));
 	}
-	
-	
-	
+
+
+
 	@Test
 	void checkIsNotArray() {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error1.yal");
@@ -115,13 +119,13 @@ class SemanticTests {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(false, root.table.get("a").isArray);
 	}
-	
+
 	@Test
 	void checkYouCanCallOtherFunctions() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error2.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-	
+
 	@Test
 	void variableFromAnotherModule_1() {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error3.yal");
@@ -129,7 +133,7 @@ class SemanticTests {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(false, ((ASTFunction)root.children[0]).table.get("a").isArray);
 	}
-	
+
 	@Test
 	void variableFromAnotherModule_2() {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error4.yal");
@@ -137,20 +141,20 @@ class SemanticTests {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
 	}
-	
+
 	@Test
 	void example1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error5.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-	
+
 	@Test
 	void example2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error6.yal");
 		//printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
-	
+
 	@Test
 	void initializeAllElementsOfArray() {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error7.yal");
@@ -161,7 +165,7 @@ class SemanticTests {
 		printArrayList(semanticErrors);
 		assertEquals(0,semanticErrors.size());
 	}
-	
+
 	@Test
 	void sumConstantWithArrayElem() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error8.yal");
@@ -174,60 +178,77 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste0.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-@Test
+	@Test
 	void teste1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste1.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-@Test
+	@Test
 	void teste2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste2.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-@Test
+	@Test
 	void teste3() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste3.yal");
 		assertEquals(1, semanticErrors.size());
 		printArrayList(semanticErrors);
-			
-}
-@Test
+
+	}
+	@Test
 	void teste4() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste4.yal");
 		assertEquals(1, semanticErrors.size());
 		printArrayList(semanticErrors);
-		}
-@Test
+	}
+	@Test
 	void teste5() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste5.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-@Test
+	@Test
 	void teste6() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste6.yal");
 		assertEquals(1, semanticErrors.size());
 		printArrayList(semanticErrors);
-		}
-@Test
+	}
+	@Test
 	void teste7() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste7.yal");
 		printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
-@Test
+	@Test
 	void teste8() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste8.yal");
 		printArrayList(semanticErrors);
-		
+
 		assertEquals(2, semanticErrors.size());
-		
+
 	}
-@Test
+	@Test
 	void teste9() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste9.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-	
-	
+	@Test
+	void test_array_1() {
+		ASTModule root = (ASTModule) getRootNodeFromFile("test_array_1.yal");
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		assertEquals(0, semanticErrors.size());
+		StringBuilder file = new StringBuilder();
+		root.createJasminFile(file);
+		byte data[] = file.toString().getBytes();
+		Path p = Paths.get("test_array_1.j");
+		try {
+			Files.write(p, data);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+
+
 
 }

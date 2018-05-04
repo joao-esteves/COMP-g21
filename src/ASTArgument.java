@@ -16,7 +16,7 @@ class ASTArgument extends SimpleNode {
 	public ASTArgument(Yal2jvm p, int id) {
 		super(p, id);
 	}
-SymbolTable s;
+	SymbolTable s;
 	public String toString() {
 		String res = super.toString();
 		if (this.value_string != null) res += " -> String(" + this.value_string + ")";
