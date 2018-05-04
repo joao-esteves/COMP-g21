@@ -70,7 +70,7 @@ class ASTCondition extends SimpleNode {
 				break;
 			}
 			default: {
-				System.err.println("Error: Operation impossivel to create code");
+				System.err.println("Error: Invalid comparison operator");
 				return;
 			}
 		}

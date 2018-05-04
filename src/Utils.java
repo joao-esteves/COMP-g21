@@ -9,6 +9,8 @@ package src;
  */
 public class Utils {
 
+	private static int labelNum = 0;
+	
 	public static String getErrorMsg(String message, TokenPosition errorPos) {
 		return "Error at line " + 
 	errorPos.getLine() + ", col "
@@ -55,5 +57,16 @@ public class Utils {
 		} else {
 			file.append("bipush "+ value + "\r\n");
 		}
+	}
+	
+	/**
+	 * Returns an integer and increments it in the backend,
+	 * meaning the next time it's called it'll return the previous integer + 1.
+	 * @return Unique positive or zero integer.
+	 */
+	public static int getNewLabelNum() {
+		int res = labelNum;
+		labelNum++;
+		return res;
 	}
 }

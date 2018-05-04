@@ -8,7 +8,7 @@ module anabela {
 		} else {
 			c = 2;
 		}
-		io.println(c);
 		
+		io.println(c);
 	}
 }

@@ -72,8 +72,8 @@ class ASTIf extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		ASTCondition condition = null;
-		ASTBody ifStmt = null;
-		ASTBody elseStmt = null;
+		ASTBody thenBlock = null;
+		ASTBody elseBlock = null;
 		if(children.length >= 1) {
 			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
 				condition = (ASTCondition) children[0];
@@ -83,26 +83,27 @@ class ASTIf extends SimpleNode {
 		}
 		if(children.length >= 2) {
 			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
-				ifStmt = (ASTBody) children[1];
+				thenBlock = (ASTBody) children[1];
 			} else {
 //				TODO: erro
 			}
 		}
 		if(children.length >= 3) {
 			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
-				elseStmt = (ASTBody) children[2];
+				elseBlock = (ASTBody) children[2];
 			} else {
 //				TODO: erro
 			}
-		} 
-//		TODO: Change label identifier
+		}
+		
+		int ifLabel = Utils.getNewLabelNum();
 		condition.createJasminFile(file);
-		file.append("LABELIF\n");
-		ifStmt.createJasminFile(file);
-		file.append("goto LABELEND\n");
-		file.append("LABELIF:\n");
-		elseStmt.createJasminFile(file);
-		file.append("LABELEND:\n");
+		file.append(String.format("if_%d_else", ifLabel) + "\r\n");
+		thenBlock.createJasminFile(file);
+		file.append(String.format("goto if_%d_out", ifLabel) + "\r\n");
+		file.append(String.format("if_%d_else:\r\n", ifLabel) + "\r\n");
+		elseBlock.createJasminFile(file);
+		file.append(String.format("if_%d_out:", ifLabel) + "\r\n");
 		
 	}
 }

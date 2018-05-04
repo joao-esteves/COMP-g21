@@ -14,18 +14,19 @@ istore_1
 
 iload_0
 iload_1
-if_icmpge LABELIF
+if_icmpge if_0_else
 
 iconst_1
 istore_2
 
-goto LABELEND
-LABELIF:
+goto if_0_out
+if_0_else:
+
 
 iconst_2
 istore_2
 
-LABELEND:
+if_0_out:
 iload_2
 invokestatic io/println(I)V
 return
