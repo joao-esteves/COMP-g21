@@ -15,6 +15,7 @@ PARSER_BEGIN(Yal2jvm)
 	import java.io.IOException;
 	import java.io.File;
 	import java.util.ArrayList;
+	import jasmin.Main;
 	public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants/*@egen*/ {/*@bgen(jjtree)*/
   protected JJTYal2jvmState jjtree = new JJTYal2jvmState();
 
@@ -56,6 +57,7 @@ PARSER_BEGIN(Yal2jvm)
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		Main.main(new String[] {args[0]+".j"});
 	}
 	public void skip_to(int kind){
 		Token t;
@@ -600,7 +602,7 @@ void Exprtest()            :
     <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtn000.op = t.image;}
     rhs = Rhs() <RPAR>
     { jjtn000.jjtAddChild(lhs, jjtn000.jjtGetNumChildren());
-     jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
+      jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
   } catch (ParseException e) {
 	  printErrorLocation(e);
 	  System.out.println("\tInvalid condition.");

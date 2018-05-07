@@ -8,6 +8,7 @@
         import java.io.IOException;
         import java.io.File;
         import java.util.ArrayList;
+        import jasmin.Main;
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
   protected JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
                 FileInputStream input_file = new FileInputStream(args[0]+".yal");
@@ -46,6 +47,7 @@
                         // TODO Auto-generated catch block
                         e.printStackTrace();
                 }
+                Main.main(new String[] {args[0]+".j"});
         }
         public void skip_to(int kind){
                 Token t;
@@ -779,7 +781,7 @@
         rhs = Rhs();
         jj_consume_token(RPAR);
       jjtn000.jjtAddChild(lhs, jjtn000.jjtGetNumChildren());
-     jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
+      jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren());
       } catch (ParseException e) {
           printErrorLocation(e);
           System.out.println("\u005ctInvalid condition.");
