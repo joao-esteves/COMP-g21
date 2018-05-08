@@ -38,8 +38,8 @@ class CodeGenerationTests {
 		try {
 			input_file = new FileInputStream("codeGenerationTest/"+filename);
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
+			return null;
 		}
 		Yal2jvm parser = new Yal2jvm(input_file);
 		try {

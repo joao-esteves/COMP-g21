@@ -45,7 +45,6 @@ class ASTModule extends SimpleNode {
 
 	@Override
 	public Variable getSymbolInfo(SymbolTable parent) {
-		// TODO Auto-generated method stub
 				return null;
 	}
 }

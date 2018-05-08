@@ -44,7 +44,6 @@
                 try {
                         Files.write(p, data);
                 } catch (IOException e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                 }
                 Main.main(new String[] {args[0]+".j"});

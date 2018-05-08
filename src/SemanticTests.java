@@ -30,14 +30,12 @@ class SemanticTests {
 		try {
 			input_file = new FileInputStream("semantic_errors/"+filename);
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		Yal2jvm parser = new Yal2jvm(input_file);
 		try {
 			return parser.Module();
 		} catch (ParseException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return null;
@@ -244,7 +242,6 @@ class SemanticTests {
 		try {
 			Files.write(p, data);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}

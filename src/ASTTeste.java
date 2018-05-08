@@ -19,7 +19,6 @@ class ASTTeste extends SimpleNode {
 
 @Override
 public void createJasminFile(StringBuilder file) {
-	// TODO Auto-generated method stub
 	
 }
 
@@ -29,13 +28,10 @@ public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> e
 	
 	return res;
 	
-	// TODO Auto-generated method stub
-	
 }
 
 @Override
 public Variable getSymbolInfo(SymbolTable parent) {
-	// TODO Auto-generated method stub
 	return null;
 }
 
