@@ -74,7 +74,7 @@ class ASTArgument extends SimpleNode {
 			}
 			return;
 		}
-		file.append("iconst_"+k+"\n");
+		Utils.jasminLoadConstant(file, k);
 	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */

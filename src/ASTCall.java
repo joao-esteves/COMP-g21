@@ -68,10 +68,10 @@ class ASTCall extends SimpleNode {
 			children[i].createJasminFile(file);
 		}
 		file.append("invokestatic ");
-		if(this.method!=null) {
+		if(this.method != null) {
 			file.append(this.name+"/"+this.method);
 		} else {
-			file.append(this.func.parameters.parent.parent.name + "/" + this.name);
+			file.append(Variable.moduleName + "/" + this.name);
 		}
 		file.append("(");
 		for( int i = 0; i < children.length; i++) {

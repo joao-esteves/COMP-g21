@@ -36,7 +36,7 @@ class CodeGenerationTests {
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
 		try {
-			input_file = new FileInputStream("semantic_errors/"+filename);
+			input_file = new FileInputStream("codeGenerationTest/"+filename);
 		} catch (FileNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -62,12 +62,99 @@ class CodeGenerationTests {
 	}
 
 	@Test
-	void variableDefinedOnlyInsideIf() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error0.yal");
-		assertEquals(1,semanticErrors.size(),"Expected one semantic error");
-		String expectedErrorMsg = Utils.getErrorMsg(7);
-		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
+	void array1() {
+		int i = getErrosInGeneratingCode("array1");
+		assertEquals(0,i,"Erros running Jasmin");
+
 	}
+	@Test
+	void array2() {
+		int i = getErrosInGeneratingCode("array2");
+		assertEquals(0,i,"Erros running Jasmin");
+	}
+	@Test
+	void aval1() {
+		int i = getErrosInGeneratingCode("aval1");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval2() {
+		int i = getErrosInGeneratingCode("aval2");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval3() {
+		int i = getErrosInGeneratingCode("aval3");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval4() {
+		int i = getErrosInGeneratingCode("aval4");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval5() {
+		int i = getErrosInGeneratingCode("aval5");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval6() {
+		int i = getErrosInGeneratingCode("aval6");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval7() {
+		int i = getErrosInGeneratingCode("aval7");
+		assertEquals(1,i,"Erros running Jasmin");
+	}@Test
+	void aval8() {
+		int i = getErrosInGeneratingCode("aval8");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	
+	@Test
+	void library1() {
+		int i = getErrosInGeneratingCode("library1");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void max_array() {
+		int i = getErrosInGeneratingCode("max_array");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void max() {
+		int i = getErrosInGeneratingCode("max");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void max1() {
+		int i = getErrosInGeneratingCode("max1");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void maxmin() {
+		int i = getErrosInGeneratingCode("maxmin");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void programa1() {
+		int i = getErrosInGeneratingCode("programa1");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void programa2() {
+		int i = getErrosInGeneratingCode("programa2");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void programa3() {
+		int i = getErrosInGeneratingCode("programa3");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	@Test
+	void sqrt() {
+		int i = getErrosInGeneratingCode("sqrt");
+		assertEquals(1,i,"Erros running Jasmin");
+	}
+	
+
+	
+	
 
 	private Integer getErrosInGeneratingCode(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename+".yal");
@@ -85,20 +172,20 @@ class CodeGenerationTests {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
+
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);
-		
+
 		PrintStream console = System.err;
 		System.setErr(ps);
 
 		Main.main(new String[] {filename+".j"});
-		
+
 		System.setErr(console);
 		ps.close();
 		byte[] errors = out.toByteArray();
 		String s = new String(errors);
-		
+		System.err.println(s);
 		return s.split("\n").length;
 	}
 }
