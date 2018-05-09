@@ -5,7 +5,6 @@
 .limit stack 10
 .limit locals 10
 
-aload_1
 iload_0
 newarray int
 astore_1

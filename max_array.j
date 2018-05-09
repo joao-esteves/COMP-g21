@@ -48,7 +48,6 @@ ireturn
 .limit stack 10
 .limit locals 10
 
-aload_0
 bipush 10
 newarray int
 astore_0

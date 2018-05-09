@@ -72,6 +72,7 @@ public class ASTTerm extends SimpleNode {
 			}
 			if (this.name != null && this.children.length == 0) {
 				Variable var = s.get(this.name);
+				System.err.println(this.name + " | " + var);
 				if (var == null) {
 					try {
 						var = Variable.getInt(this.name);
@@ -82,6 +83,7 @@ public class ASTTerm extends SimpleNode {
 				if (var.register != -1) {
 					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
 					file.append(iload);
+					System.err.println(iload);
 				} else {
 					file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 					if (var.isArray) {

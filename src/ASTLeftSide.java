@@ -46,9 +46,11 @@ class ASTLeftSide extends SimpleNode {
 		}
 		
 		if (this.value != null) { // assigning array element
-			String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
-			file.append(aload);
-			file.append(Utils.getIndexJasmin(this.value.toString(), s));
+			if (!this.value.equals("not index")) {
+				String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
+				file.append(aload);
+				file.append(Utils.getIndexJasmin(this.value.toString(), s));
+			}
 			return;
 		}
 		

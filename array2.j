@@ -41,7 +41,6 @@ bipush 16
 istore_3
 
 
-aload_0
 iload_3
 newarray int
 astore_0
