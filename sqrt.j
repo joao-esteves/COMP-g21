@@ -32,7 +32,6 @@ iconst_0
 istore_2
 
 while_8_begin:
-iload_3
 bipush 6
 if_icmpge while_8_out
 
@@ -89,7 +88,6 @@ iconst_2
 ishl
 istore 9
 
-iload_1
 iload 10
 if_icmpgt if_1_else
 

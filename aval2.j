@@ -4,7 +4,6 @@
 .method public static f(II)I
 .limit stack 10
 .limit locals 10
-iload_0
 iload_1
 if_icmpne if_2_else
 

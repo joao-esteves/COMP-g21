@@ -8,11 +8,9 @@
 invokestatic io/read()V
 istore_0
 
-iload_0
 iconst_0
 if_icmpge if_0_else
 while_3_begin:
-iload_0
 iconst_0
 if_icmpge while_3_out
 
@@ -27,7 +25,6 @@ goto if_0_out
 if_0_else:
 
 while_4_begin:
-iload_0
 iconst_0
 if_icmple while_4_out
 

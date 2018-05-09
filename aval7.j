@@ -14,7 +14,6 @@ ineg
 istore_3
 
 while_12_begin:
-iload_3
 bipush 32
 if_icmpge while_12_out
 
@@ -23,7 +22,6 @@ iconst_1
 iand
 istore_1
 
-iload_1
 iconst_1
 if_icmpne if_6_else
 

@@ -39,13 +39,31 @@ class ASTLeftSide extends SimpleNode {
 	}
 
 
-
+	private String getIndexJasmin() {
+		if (this.value.equals("not index")) {
+			return "";
+		}
+		Variable indexVar = s.get(this.value.toString());
+		if (indexVar == null) {
+			return "bipush " + this.value + "\r\n";
+		}
+		return indexVar.register > 3 ? "iload " + indexVar.register + "\r\n" : "iload_" + indexVar.register + "\r\n";
+	}
+	
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		if (var.type != Variable.JJTDECLARATION) { // if not global
+		if (var.type != Variable.JJTDECLARATION && this.value == null) { // if not global and local array declaration
 			return; // local array declaration, first created on right node
 		}
+		
+		if (this.value != null) { // assigning array element
+			String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
+			file.append(aload);
+			file.append(getIndexJasmin());
+			return;
+		}
+		
 		if(var.register != -1 && !var.isArray) {
 			String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
 			file.append(iload);
@@ -63,7 +81,7 @@ class ASTLeftSide extends SimpleNode {
 	}
 	public void assignJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		if(var.register != -1) {
+		if(var.register != -1 && (this.value == null || this.value.equals("not index"))) {
 			String storeOp = var.isArray ? "astore" : "istore";
 			String store = var.register > 3 ? String.format("%s %d\r\n", storeOp, var.register) : String.format("%s_%d\r\n", storeOp, var.register);
 			file.append(store);
@@ -73,6 +91,7 @@ class ASTLeftSide extends SimpleNode {
 			file.append("iastore\r\n");
 			return;
 		}
+		
 		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
 		file.append("I\n");
 	}

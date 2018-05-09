@@ -5,7 +5,6 @@
 .limit stack 10
 .limit locals 10
 while_9_begin:
-iload_0
 iload_1
 if_icmpge while_9_out
 

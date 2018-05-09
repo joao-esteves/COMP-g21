@@ -25,7 +25,6 @@ iconst_0
 istore_3
 
 while_11_begin:
-iload 4
 bipush 6
 if_icmpge while_11_out
 
@@ -82,7 +81,6 @@ iconst_2
 ishl
 istore 9
 
-iload_2
 iload 10
 if_icmpgt if_5_else
 

@@ -1,0 +1,7 @@
+module array4 {
+	function main() {
+		a = [5];
+		b = 1;
+		a[b] = 1;
+	}
+}

@@ -4,7 +4,6 @@
 .method public static max(II)I
 .limit stack 10
 .limit locals 10
-iload_0
 iload_1
 if_icmple if_9_else
 
@@ -25,7 +24,6 @@ ireturn
 .method public static min(II)I
 .limit stack 10
 .limit locals 10
-iload_0
 iload_1
 if_icmple if_10_else
 

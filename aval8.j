@@ -16,7 +16,6 @@ istore_1
 iload_1
 istore_3
 
-iload_0
 iload_1
 if_icmple if_7_else
 
@@ -36,7 +35,6 @@ istore_2
 ldc "a"
 iload_0
 invokestatic io/print(Ljava/lang/String;I)V
-iload_0
 bipush 23
 ineg
 if_icmpge if_8_else
