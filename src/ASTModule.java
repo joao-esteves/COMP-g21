@@ -41,6 +41,23 @@ class ASTModule extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
+		
+		initializeArrays(file);
+	}
+
+	private void initializeArrays(StringBuilder file) {
+		file.append(".method public static <clinit>()V\r\n");
+//		TODO: optimizacao 
+		file.append(".limit stack 10\r\n");
+		file.append(".limit locals 10\r\n");
+		for( int i = 0; i < children.length; i++) {
+			if(children[i].id == Yal2jvmTreeConstants.JJTDECLARATION) {
+				((ASTDeclaration) children[i]).initializeArrays(file);
+			}
+		}
+		
+		file.append("return\r\n");
+		file.append(".end method\r\n");
 	}
 
 	@Override

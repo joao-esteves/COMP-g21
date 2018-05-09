@@ -54,10 +54,18 @@ class ASTDeclaration extends SimpleNode {
 		}
 		
 		file.append("I");
-		if (this.value != null) {	
+		if (this.value != null && !isArray) {	
 			file.append(" = " + this.value);
 		}
 		file.append("\n");
+	}
+
+	public void initializeArrays(StringBuilder file) {
+		if(this.isArray) {
+			Utils.jasminLoadConstant(file, (int) value);
+			file.append("newarray int\r\n");
+			file.append("putstatic "+Variable.moduleName+"/"+name+" [I\r\n");
+		}
 	}
 }
 /* JavaCC - OriginalChecksum=232ef208345fb989d3f15f5a7ea2fc52 (do not edit this line) */
