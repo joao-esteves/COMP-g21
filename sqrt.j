@@ -31,9 +31,9 @@ istore 10
 iconst_0
 istore_2
 
-while_8_begin:
+while_11_begin:
 bipush 6
-if_icmpge while_8_out
+if_icmpge while_11_out
 
 iload 13
 iload_0
@@ -89,7 +89,7 @@ ishl
 istore 9
 
 iload 10
-if_icmpgt if_1_else
+if_icmpgt if_2_else
 
 iload 8
 iconst_1
@@ -100,8 +100,8 @@ istore_0
 iload_1
 istore 13
 
-goto if_1_out
-if_1_else:
+goto if_2_out
+if_2_else:
 
 
 iload 8
@@ -113,15 +113,15 @@ iconst_2
 ishl
 istore 13
 
-if_1_out:
+if_2_out:
 
 iload_2
 iconst_1
 iadd
 istore_2
 
-goto while_8_begin
-while_8_out:
+goto while_11_begin
+while_11_out:
 ldc "sqrt: "
 iload_0
 invokestatic io/println(Ljava/lang/String;I)V

@@ -54,7 +54,7 @@ class ASTArgument extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		if(this.name.charAt(0)=='"') {
-			file.append("ldc "+ this.name+"\n");
+			file.append("ldc "+ this.name+"\r\n");
 			return;
 		}
 		int k;
@@ -70,7 +70,7 @@ class ASTArgument extends SimpleNode {
 				if (var.isArray) {
 					file.append("[");
 				}
-				file.append("I\n");
+				file.append("I\r\n");
 			}
 			return;
 		}

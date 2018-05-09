@@ -2,68 +2,70 @@
 .super java/lang/Object
 
 .method public static print_array(I)V
-.limit locals 4
-.limit stack 3
+.limit stack 10
+.limit locals 10
+
+aload_1
 iload_0
 newarray int
 astore_1
 
-iconst_0
-istore_2
-
-loop0:
-
-iload_2
-iload_0
-if_icmpge loop0_end
-
-aload_1
-iload_2
-iload_2
-iastore
-iinc 2 1
-goto loop0
-
-loop0_end:
 
 iconst_0
-istore_2
-
-loop2:
-
-iload_2
-iload_0
-if_icmpge loop2_end
-
-aload_1
-iload_2
-iaload
 istore_3
 
-ldc "a: "
+while_0_begin:
+iload_0
+if_icmpge while_0_out
+
+aload_1
 iload_3
+iload_3
+iastore
+
+
+iload_3
+iconst_1
+iadd
+istore_3
+
+goto while_0_begin
+while_0_out:
+
+iconst_0
+istore_3
+
+while_1_begin:
+iload_0
+if_icmpge while_1_out
+
+aload_1
+iload_3
+iaload
+istore_2
+
+ldc "a: "
+iload_2
 invokestatic io/print(Ljava/lang/String;I)V
 
-iinc 2 1
-goto loop2
+iload_3
+iconst_1
+iadd
+istore_3
 
-loop2_end:
-
+goto while_1_begin
+while_1_out:
 return
 .end method
-
 .method public static main([Ljava/lang/String;)V
-.limit locals 1
-.limit stack 1
+.limit stack 10
+.limit locals 10
 bipush 10
-invokestatic array1/print_array(I)V
-
+invokestatic array1/print_array(I)I
 return
 .end method
-
-
-.method static public <clinit>()V 
-.limit stack 0
-.limit locals 0
-return 
-.end method 
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
+return
+.end method

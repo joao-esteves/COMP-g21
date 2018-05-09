@@ -8,6 +8,8 @@ import java.util.HashSet;
 public
 class ASTRightSide extends SimpleNode {
  String op;
+ SymbolTable parentTable;
+ 
 public ASTRightSide(int id) {
   super(id);
  }
@@ -28,6 +30,7 @@ public ASTRightSide(int id) {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		this.parentTable = parent;
 		HashSet<String> res = new HashSet<String>();
 		
 		if(this.isArray && (this.value != null)) {
@@ -57,7 +60,7 @@ public ASTRightSide(int id) {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		if (this.isArray) {
-			file.append("bipush " + this.op + "\r\n");
+			file.append(Utils.getArraySizeJasmin(this.op, this.parentTable));
 			file.append("newarray int\r\n");
 			return;
 		}

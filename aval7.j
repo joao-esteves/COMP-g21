@@ -13,9 +13,9 @@ iconst_1
 ineg
 istore_3
 
-while_12_begin:
+while_15_begin:
 bipush 32
-if_icmpge while_12_out
+if_icmpge while_15_out
 
 iload_0
 iconst_1
@@ -23,17 +23,17 @@ iand
 istore_1
 
 iconst_1
-if_icmpne if_6_else
+if_icmpne if_7_else
 
 iload_2
 iconst_1
 iadd
 istore_2
 
-goto if_6_out
-if_6_else:
+goto if_7_out
+if_7_else:
 
-if_6_out:
+if_7_out:
 
 iload_0
 iconst_1
@@ -46,8 +46,8 @@ iconst_1
 iadd
 istore_3
 
-goto while_12_begin
-while_12_out:
+goto while_15_begin
+while_15_out:
 iload_2
 ireturn
 .end method

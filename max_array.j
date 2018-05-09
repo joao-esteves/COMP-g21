@@ -1,0 +1,88 @@
+.class public max_array
+.super java/lang/Object
+
+.method public static maxarray(I)I
+.limit stack 10
+.limit locals 10
+
+aload_0
+bipush 0
+iaload
+istore_1
+
+
+iconst_1
+istore_2
+
+while_9_begin:
+if_icmpge while_9_out
+aload_0
+iload_2
+iaload
+if_icmpge if_1_else
+
+aload_0
+iload_2
+iaload
+istore_1
+
+goto if_1_out
+if_1_else:
+
+if_1_out:
+
+iload_2
+iconst_1
+iadd
+istore_2
+
+goto while_9_begin
+while_9_out:
+ldc "max: "
+iload_1
+invokestatic io/print(Ljava/lang/String;I)V
+iload_1
+ireturn
+.end method
+.method public static main([Ljava/lang/String;)V
+.limit stack 10
+.limit locals 10
+
+aload_0
+bipush 10
+newarray int
+astore_0
+
+
+iconst_0
+istore_2
+
+while_10_begin:
+bipush 10
+if_icmpge while_10_out
+
+aload_0
+iload_2
+iload_2
+iastore
+
+
+iload_2
+iconst_1
+iadd
+istore_2
+
+goto while_10_begin
+while_10_out:
+
+iload_0
+invokestatic max_array/maxarray(I)I
+istore_1
+
+return
+.end method
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
+return
+.end method

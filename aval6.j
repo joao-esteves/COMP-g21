@@ -24,9 +24,9 @@ istore 10
 iconst_0
 istore_3
 
-while_11_begin:
+while_14_begin:
 bipush 6
-if_icmpge while_11_out
+if_icmpge while_14_out
 
 iload 13
 iload_1
@@ -82,7 +82,7 @@ ishl
 istore 9
 
 iload 10
-if_icmpgt if_5_else
+if_icmpgt if_6_else
 
 iload 8
 iconst_1
@@ -93,8 +93,8 @@ istore_1
 iload_2
 istore 13
 
-goto if_5_out
-if_5_else:
+goto if_6_out
+if_6_else:
 
 
 iload 8
@@ -106,15 +106,15 @@ iconst_2
 ishl
 istore 13
 
-if_5_out:
+if_6_out:
 
 iload_3
 iconst_1
 iadd
 istore_3
 
-goto while_11_begin
-while_11_out:
+goto while_14_begin
+while_14_out:
 iload_1
 ireturn
 .end method

@@ -17,15 +17,15 @@ iload_1
 istore_3
 
 iload_1
-if_icmple if_7_else
+if_icmple if_8_else
 
 iload_0
 istore_3
 
-goto if_7_out
-if_7_else:
+goto if_8_out
+if_8_else:
 
-if_7_out:
+if_8_out:
 
 iconst_2
 iconst_4
@@ -37,13 +37,13 @@ iload_0
 invokestatic io/print(Ljava/lang/String;I)V
 bipush 23
 ineg
-if_icmpge if_8_else
+if_icmpge if_9_else
 
 iconst_0
 istore 4
 
-goto if_8_out
-if_8_else:
+goto if_9_out
+if_9_else:
 
 
 iconst_2
@@ -52,7 +52,7 @@ iconst_4
 imul
 istore 4
 
-if_8_out:
+if_9_out:
 
 iload 4
 istore_3

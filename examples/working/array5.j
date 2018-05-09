@@ -12,23 +12,33 @@ newarray int
 astore_0
 
 
-iconst_1
+iconst_2
 istore_1
 
 
 aload_0
-iload_1
-iconst_1
+bipush 1
+iconst_3
 iastore
 
 
 aload_0
 iload_1
+iconst_4
+iastore
+
+
+aload_0
+bipush 1
 iaload
+aload_0
+iload_1
+iaload
+iadd
 istore_2
 
-ldc "c="
-iload_2
+ldc "a ="
+iload_0
 invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method

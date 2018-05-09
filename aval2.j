@@ -5,15 +5,15 @@
 .limit stack 10
 .limit locals 10
 iload_1
-if_icmpne if_2_else
+if_icmpne if_3_else
 
 iconst_2
 istore_2
 
-goto if_2_out
-if_2_else:
+goto if_3_out
+if_3_else:
 
-if_2_out:
+if_3_out:
 iload_2
 ireturn
 .end method

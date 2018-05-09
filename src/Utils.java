@@ -52,11 +52,28 @@ public class Utils {
 		System.out.println(message);
 	}
 
+	public static void jasminLoadConstant(StringBuilder file, String valueStr) {
+		int value = Integer.parseInt(valueStr);
+		if(value <= 5) {
+			file.append("iconst_"+ value + "\r\n");
+		} else {
+			file.append("bipush "+ value + "\r\n");
+		}
+	}
+	
 	public static void jasminLoadConstant(StringBuilder file, int value) {
 		if(value <= 5) {
 			file.append("iconst_"+ value + "\r\n");
 		} else {
 			file.append("bipush "+ value + "\r\n");
+		}
+	}
+	
+	public static String jasminLoadConstant(int value) {
+		if(value <= 5) {
+			return "iconst_"+ value + "\r\n";
+		} else {
+			return "bipush "+ value + "\r\n";
 		}
 	}
 	
@@ -97,5 +114,13 @@ public class Utils {
 			return "bipush " + index + "\r\n";
 		}
 		return indexVar.register > 3 ? "iload " + indexVar.register + "\r\n" : "iload_" + indexVar.register + "\r\n";
+	}
+
+	public static String getArraySizeJasmin(String size, SymbolTable parentTable) {
+		Variable sizeVar = parentTable.get(size);
+		if (sizeVar == null) {
+			return jasminLoadConstant(Integer.parseInt(size));
+		}
+		return "iload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
 	}
 }

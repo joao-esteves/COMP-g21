@@ -9,26 +9,26 @@ bipush 10
 istore_2
 
 iload_1
-if_icmpne if_4_else
-while_10_begin:
+if_icmpne if_5_else
+while_13_begin:
 iload_2
-if_icmpge while_10_out
+if_icmpge while_13_out
 
 iload_0
 iconst_1
 iadd
 istore_0
 
-goto while_10_begin
-while_10_out:
+goto while_13_begin
+while_13_out:
 
 iload_0
 iconst_2
 ishl
 istore_1
 
-goto if_4_out
-if_4_else:
+goto if_5_out
+if_5_else:
 
 
 iload_1
@@ -36,7 +36,7 @@ iload_0
 iadd
 istore_1
 
-if_4_out:
+if_5_out:
 iload_1
 ireturn
 .end method

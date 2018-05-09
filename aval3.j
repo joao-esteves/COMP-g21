@@ -5,19 +5,19 @@
 .limit stack 10
 .limit locals 10
 iload_1
-if_icmplt if_3_else
+if_icmplt if_4_else
 
 iconst_2
 istore_2
 
-goto if_3_out
-if_3_else:
+goto if_4_out
+if_4_else:
 
 
 iconst_4
 istore_2
 
-if_3_out:
+if_4_out:
 iload_2
 ireturn
 .end method
