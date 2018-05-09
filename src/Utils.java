@@ -81,4 +81,21 @@ public class Utils {
 		whileLabelNum++;
 		return res;
 	}
+	
+	/**
+	 * Generates load index code for the given index name in the yal code, according to the passed symbol table.
+	 * @param index Index name, be it a scalar variable or a constant.
+	 * @param s Current symbol table.
+	 * @return Generated code.
+	 */
+	public static String getIndexJasmin(String index, SymbolTable s) {
+		if (index.equals("not index")) {
+			return "";
+		}
+		Variable indexVar = s.get(index);
+		if (indexVar == null) {
+			return "bipush " + index + "\r\n";
+		}
+		return indexVar.register > 3 ? "iload " + indexVar.register + "\r\n" : "iload_" + indexVar.register + "\r\n";
+	}
 }

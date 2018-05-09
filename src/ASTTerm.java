@@ -54,35 +54,44 @@ public class ASTTerm extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		if (this.value != null) {
-			int value;
-			if (this.value instanceof String) {
-				value = Integer.parseInt((String) this.value);
-			} else {
-				value = (Integer) this.value;
+		if (this.isArray) {
+			Variable array = s.get(this.name);
+			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
+			file.append(aload);
+			file.append(Utils.getIndexJasmin(this.value.toString(), s));
+			file.append("iaload\r\n");
+		} else {
+			if (this.value != null) {
+				int value;
+				if (this.value instanceof String) {
+					value = Integer.parseInt(this.value.toString());
+				} else {
+					value = (Integer) this.value;
+				}
+				Utils.jasminLoadConstant(file, value);
 			}
-			Utils.jasminLoadConstant(file, value);
-		}
-		if (this.name != null && this.children.length == 0) {
-			Variable var = s.get(this.name);
-			if (var == null) {
-				try {
-					var = Variable.getInt(this.name);
-				} catch (NumberFormatException e) {
-					System.err.println("ASTTerm createJasminFile(): Shouldn't arrive here.");
+			if (this.name != null && this.children.length == 0) {
+				Variable var = s.get(this.name);
+				if (var == null) {
+					try {
+						var = Variable.getInt(this.name);
+					} catch (NumberFormatException e) {
+						System.err.println("ASTTerm createJasminFile(): Shouldn't arrive here.");
+					}
+				}
+				if (var.register != -1) {
+					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
+					file.append(iload);
+				} else {
+					file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
+					if (var.isArray) {
+						file.append("[");
+					}
+					file.append("I\n");
 				}
 			}
-			if (var.register != -1) {
-				String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
-				file.append(iload);
-			} else {
-				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
-				if (var.isArray) {
-					file.append("[");
-				}
-				file.append("I\n");
-			}
 		}
+		
 		for (int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}

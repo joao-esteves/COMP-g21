@@ -1,0 +1,11 @@
+module array5 {
+	e = 1;
+	function main() {
+		a = [5];
+		b = 1;
+		a[b] = 1;
+		c = a[b];
+		
+		io.println("c=", c);
+	}
+}
