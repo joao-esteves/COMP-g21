@@ -54,6 +54,7 @@ class ASTLeftSide extends SimpleNode {
 		}
 		file.append("I\n");
 		if(var.isArray) {
+			//TODO token.image
 			Utils.jasminLoadConstant(file, (int) value);
 		}
 	}
