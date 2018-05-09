@@ -56,7 +56,12 @@ public ASTRightSide(int id) {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		//TODO: arrays
+		if (this.isArray) {
+			file.append("bipush " + this.op + "\r\n");
+			file.append("newarray int\r\n");
+			return;
+		}
+		
 		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}

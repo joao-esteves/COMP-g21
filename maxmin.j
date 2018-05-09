@@ -57,3 +57,8 @@ iload_0
 invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
+return
+.end method

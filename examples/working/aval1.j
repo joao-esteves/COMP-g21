@@ -5,8 +5,8 @@
 .limit stack 10
 .limit locals 10
 
-iload_1
 iload_0
+iload_1
 imul
 istore_2
 
@@ -24,5 +24,10 @@ istore_0
 
 iload_0
 invokestatic io/println(I)V
+return
+.end method
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
 return
 .end method

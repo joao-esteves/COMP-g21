@@ -43,3 +43,8 @@ if_10_out:
 iload_2
 ireturn
 .end method
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
+return
+.end method
