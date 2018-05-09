@@ -38,9 +38,6 @@ class ASTAssign extends SimpleNode {
 		res.addAll(right.checkSymbolsTable(parent, errorList));
 		return res;
 	}
-
-	
-
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		ASTLeftSide leftNode = null;
@@ -60,6 +57,9 @@ class ASTAssign extends SimpleNode {
 			}
 		}
 		file.append("\r\n");
+		if(leftNode.isArray) {
+			leftNode.createJasminFile(file);
+		}
 		rigthNode.createJasminFile(file);
 		leftNode.assignJasminFile(file);
 		file.append("\r\n");

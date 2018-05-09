@@ -3,7 +3,7 @@ module anabela {
 	b[] = [10];
 
 	function main() {
-		
+		b[1] = 10;
 		io.println();
 	}
 }

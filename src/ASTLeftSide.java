@@ -53,6 +53,9 @@ class ASTLeftSide extends SimpleNode {
 			file.append("[");
 		}
 		file.append("I\n");
+		if(var.isArray) {
+			Utils.jasminLoadConstant(file, (int) value);
+		}
 	}
 	public void assignJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
@@ -61,10 +64,11 @@ class ASTLeftSide extends SimpleNode {
 			file.append(istore);
 			return;
 		}
-		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
-		if(var.isArray) {
-			file.append("[");
+		if(isArray) {
+			file.append("iastore\r\n");
+			return;
 		}
+		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
 		file.append("I\n");
 	}
 }
