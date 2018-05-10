@@ -8,9 +8,11 @@
 bipush 10
 istore_2
 
+iload_0
 iload_1
 if_icmpne if_5_else
 while_13_begin:
+iload_0
 iload_2
 if_icmpge while_13_out
 

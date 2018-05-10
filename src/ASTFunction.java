@@ -24,21 +24,23 @@ class ASTFunction extends SimpleNode {
 		Variable res = new Variable();
 		res.name = this.name;
 		res.type = Variable.JJTFUNCTION;
+		res.isArray = null;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
 				res.parameters = (ASTParameter) this.children[i];
-				break;
+			}
+			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+				res.isArray = this.children[i].isArray;
 			}
 		}
-		res.isArray = null;
 		return res;
 	}
 	//TODO: erro mas funcoes com returnos
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		table = new SymbolTable(parent);
-		for( int i = 0; i < children.length; i++) {
-			if(table.put(children[i].name,children[i].getSymbolInfo(parent), errorList)) {
+		for (int i = 0; i < children.length; i++) {
+			if (table.put(children[i].name,children[i].getSymbolInfo(parent), errorList)) {
 				res.add(children[i].name);
 			}
 			res.addAll(children[i].checkSymbolsTable(table, errorList));

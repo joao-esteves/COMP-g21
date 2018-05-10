@@ -83,12 +83,18 @@ class ASTCall extends SimpleNode {
 			file.append("I");
 		}}
 		file.append(")");
-//		TODO: alterar returno da função
-		if(func != null) { //TODO: ver certo
-			file.append("I");
+		file.append(getReturnJasmin());
+		file.append("\r\n");
+	}
+	private String getReturnJasmin() {
+		if (func == null || func.isArray == null) {
+			return "V";
+		} else if (func.isArray == true) {
+			return "[I";
 		} else {
-		file.append("V");
-		}file.append("\r\n");
+			return "I";
+		}
+		
 	}
 
 }

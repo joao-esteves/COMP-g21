@@ -1,7 +1,7 @@
 .class public array1
 .super java/lang/Object
 
-.method public static print_array(I)V
+.method public static print_array(I)[I
 .limit stack 10
 .limit locals 10
 
@@ -56,13 +56,14 @@ istore_3
 
 goto while_1_begin
 while_1_out:
-return
+iload_1
+ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
 .limit locals 10
 bipush 10
-invokestatic array1/print_array(I)I
+invokestatic array1/print_array(I)[I
 return
 .end method
 .method public static <clinit>()V

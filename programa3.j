@@ -14,6 +14,7 @@ newarray int
 astore_1
 
 while_8_begin:
+iload_2
 if_icmpge while_8_out
 
 aload_1
@@ -71,7 +72,7 @@ iastore
 
 
 iload_1
-invokestatic programa3/f1(I)I
+invokestatic programa3/f1(I)[I
 istore_0
 
 
@@ -94,7 +95,7 @@ iload_2
 invokestatic io/println(Ljava/lang/String;I)V
 
 bipush 100
-invokestatic programa3/f2(I)I
+invokestatic programa3/f2(I)[I
 istore_0
 
 

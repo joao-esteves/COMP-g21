@@ -193,7 +193,7 @@ void Function():
 	  getNextToken();
   }
   try {
-    (( ("[" "]" { sn.isArray= true; })? {sn.name = t.image;}
+    (( ("[" "]" { sn.isArray= true;})? {sn.name = t.image;}
     {jjtree.pushNode(sn);}
           <ASSIGN> t=<ID> <LPAR> (Varlist())? <RPAR>)
       | (<LPAR> (Varlist())? <RPAR>))

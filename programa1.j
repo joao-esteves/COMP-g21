@@ -17,6 +17,7 @@ isub
 istore 4
 
 while_6_begin:
+iload_3
 iload 4
 if_icmpge while_6_out
 
@@ -57,7 +58,7 @@ return
 .limit stack 10
 .limit locals 10
 getstatic programa1/data [I
-invokestatic programa1/det(I)I
+invokestatic programa1/det(I)V
 ldc "max: "
 getstatic programa1/mx I
 invokestatic io/println(Ljava/lang/String;I)V

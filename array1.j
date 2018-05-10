@@ -14,6 +14,7 @@ iconst_0
 istore_3
 
 while_0_begin:
+iload_3
 iload_0
 if_icmpge while_0_out
 
@@ -35,6 +36,7 @@ iconst_0
 istore_3
 
 while_1_begin:
+iload_3
 iload_0
 if_icmpge while_1_out
 
@@ -60,7 +62,7 @@ return
 .limit stack 10
 .limit locals 10
 bipush 10
-invokestatic array1/print_array(I)I
+invokestatic array1/print_array(I)V
 return
 .end method
 .method public static <clinit>()V

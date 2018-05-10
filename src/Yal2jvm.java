@@ -263,7 +263,7 @@
             jj_la1[5] = jj_gen;
             ;
           }
-                                         sn.name = t.image;
+                                        sn.name = t.image;
      jjtree.pushNode(sn);
           jj_consume_token(ASSIGN);
           t = jj_consume_token(ID);

@@ -15,7 +15,9 @@ iconst_1
 istore_2
 
 while_9_begin:
+iload_2
 if_icmpge while_9_out
+iload_1
 aload_0
 iload_2
 iaload
@@ -57,6 +59,7 @@ iconst_0
 istore_2
 
 while_10_begin:
+iload_2
 bipush 10
 if_icmpge while_10_out
 

@@ -35,7 +35,7 @@ public class SymbolTable {
 		} else { // key is in table
 			Variable var = this.get(key);
 			if(var.isArray != value.isArray) { // if already exists in table with different type
-				if (!(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not specific case of filling array with a scalar value
+				if (value.type != Variable.JJTCALL && !(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not specific case of filling array with a scalar value
 					semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
 					System.err.println(value);
 					System.err.println(var);
