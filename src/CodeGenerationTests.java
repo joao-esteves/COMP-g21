@@ -152,7 +152,17 @@ class CodeGenerationTests {
 		assertEquals(1,i,"Errors running Jasmin");
 	}
 	
-
+	@Test
+	void call1() {
+		int i = getErrorsInGeneratingCode("call1");
+		assertEquals(0, i, "Errors running Jasmin");
+	}
+	
+	@Test
+	void static1() {
+		int i = getErrorsInGeneratingCode("static1");
+		assertEquals(0, i, "Errors running Jasmin");
+	}
 	
 	
 
