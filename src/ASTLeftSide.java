@@ -41,7 +41,7 @@ class ASTLeftSide extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		if (var.type != Variable.JJTDECLARATION && this.value == null) { // if not global and local array declaration
+		if (var.type != Variable.JJTDECLARATION && this.isArray && this.value == null) { // if not global and local array declaration
 			return; // local array declaration, first created on right node
 		}
 		

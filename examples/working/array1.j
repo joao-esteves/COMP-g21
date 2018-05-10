@@ -14,6 +14,7 @@ iconst_0
 istore_3
 
 while_0_begin:
+iload_3
 iload_0
 if_icmpge while_0_out
 
@@ -35,6 +36,7 @@ iconst_0
 istore_3
 
 while_1_begin:
+iload_3
 iload_0
 if_icmpge while_1_out
 
