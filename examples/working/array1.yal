@@ -3,7 +3,7 @@ module array1
 {
 
 
-  function a[]=print_array(N)
+  function print_array(N)
   {
 
    a=[N];
@@ -19,7 +19,7 @@ module array1
 	i=0;
 	while(i < N) {
 		ai=a[i];
-		io.print("a: ",ai);
+		io.println("a: ",ai);
 		i=i+1;
 	}
 	}
