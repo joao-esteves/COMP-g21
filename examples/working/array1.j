@@ -63,6 +63,10 @@ areturn
 .limit stack 10
 .limit locals 10
 
+iconst_0
+istore_0
+
+
 bipush 10
 invokestatic array1/print_array(I)[I
 istore_0

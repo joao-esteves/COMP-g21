@@ -257,4 +257,10 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("cond2.yal");
 		assertEquals(0, semanticErrors.size());
 	}
+	
+	@Test
+	void call1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("call1.yal");
+		assertEquals(1, semanticErrors.size());
+	}
 }

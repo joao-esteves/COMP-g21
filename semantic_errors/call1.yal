@@ -1,0 +1,11 @@
+module call1 {
+	
+	function ret[] = arrayReturn() {
+		ret = [5];
+	}
+	
+	function main() {
+		a = 0;
+		b = arrayReturn(); // semantic error: assigning array return to scalar
+	}
+}

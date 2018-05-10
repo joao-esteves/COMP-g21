@@ -6,6 +6,8 @@
 .limit stack 10
 .limit locals 10
 
+aload_-1
+bipush 1
 bipush 10
 iastore
 
