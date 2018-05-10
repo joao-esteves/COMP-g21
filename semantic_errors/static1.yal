@@ -1,0 +1,8 @@
+// no error
+module static1 {
+	a = 1;
+	
+	function main() {
+		b = 2;
+	}
+}

@@ -63,100 +63,100 @@ class CodeGenerationTests {
 
 	@Test
 	void array1() {
-		int i = getErrosInGeneratingCode("array1");
-		assertEquals(0,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("array1");
+		assertEquals(0,i,"Errors running Jasmin");
 
 	}
 	@Test
 	void array2() {
-		int i = getErrosInGeneratingCode("array2");
-		assertEquals(0,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("array2");
+		assertEquals(0,i,"Errors running Jasmin");
 	}
 	@Test
 	void aval1() {
-		int i = getErrosInGeneratingCode("aval1");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval1");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval2() {
-		int i = getErrosInGeneratingCode("aval2");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval2");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval3() {
-		int i = getErrosInGeneratingCode("aval3");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval3");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval4() {
-		int i = getErrosInGeneratingCode("aval4");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval4");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval5() {
-		int i = getErrosInGeneratingCode("aval5");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval5");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval6() {
-		int i = getErrosInGeneratingCode("aval6");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval6");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval7() {
-		int i = getErrosInGeneratingCode("aval7");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval7");
+		assertEquals(1,i,"Errors running Jasmin");
 	}@Test
 	void aval8() {
-		int i = getErrosInGeneratingCode("aval8");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("aval8");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	
 	@Test
 	void library1() {
-		int i = getErrosInGeneratingCode("library1");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("library1");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void max_array() {
-		int i = getErrosInGeneratingCode("max_array");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("max_array");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void max() {
-		int i = getErrosInGeneratingCode("max");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("max");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void max1() {
-		int i = getErrosInGeneratingCode("max1");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("max1");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void maxmin() {
-		int i = getErrosInGeneratingCode("maxmin");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("maxmin");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void programa1() {
-		int i = getErrosInGeneratingCode("programa1");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("programa1");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void programa2() {
-		int i = getErrosInGeneratingCode("programa2");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("programa2");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void programa3() {
-		int i = getErrosInGeneratingCode("programa3");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("programa3");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void sqrt() {
-		int i = getErrosInGeneratingCode("sqrt");
-		assertEquals(1,i,"Erros running Jasmin");
+		int i = getErrorsInGeneratingCode("sqrt");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	
 
 	
 	
 
-	private Integer getErrosInGeneratingCode(String filename) {
+	private Integer getErrorsInGeneratingCode(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename+".yal");
 		if (root == null) { 
 			return null;
