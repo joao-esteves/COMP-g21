@@ -35,13 +35,13 @@ public ASTRightSide(int id) {
 		
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {//este nó é o size de um array
-				if(parent.get(this.value)==null) {
+				if(parent.get(this.value.toString(), false)==null) {
 					errorList.add(Utils.getErrorMsg("Variable not Initialized!"));
 				}
 			}
 		} else if(this.op != null) {
 			for( SimpleNode sn: children) {
-				if(sn.children.length == 0 && !sn.isArray && parent.get(sn.name) != null &&parent.get(sn.name).isArray) {
+				if(sn.children.length == 0 && !sn.isArray && parent.get(sn.name, false) != null && parent.get(sn.name, false).isArray) {
 					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
 				}
 			}

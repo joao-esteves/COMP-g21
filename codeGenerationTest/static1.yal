@@ -3,6 +3,7 @@ module static1 {
 	a = 1;
 	
 	function main() {
-		b = 2;
+		a = 2;
+		io.println("a=", a);
 	}
 }

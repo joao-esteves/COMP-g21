@@ -36,7 +36,7 @@ class ASTArgument extends SimpleNode {
 		HashSet<String> res = new HashSet<String>();
 		s=parent;
 		if(this.name.charAt(0)=='"') return res;
-		if(parent.get(this.name)== null) {
+		if(parent.get(this.name, false)== null) {
 			try {
 				Integer.parseInt(this.name);
 			} catch(NumberFormatException e) {
@@ -44,7 +44,7 @@ class ASTArgument extends SimpleNode {
 				return res;
 			}
 		}
-		else if(!parent.get(this.name).isInitialized) {
+		else if(!parent.get(this.name, false).isInitialized) {
 			errorList.add(Utils.getErrorMsg(this.name + " may not be initialized!"));
 		}
 		return res;
@@ -61,7 +61,7 @@ class ASTArgument extends SimpleNode {
 		try {
 			k=Integer.parseInt(this.name);
 		} catch(NumberFormatException e) {
-			Variable var=s.get(this.name);
+			Variable var=s.get(this.name, false);
 			if (var.register != -1) {
 				String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
 				file.append(iload);

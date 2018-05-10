@@ -109,7 +109,7 @@ public class Utils {
 		if (index.equals("not index")) {
 			return "";
 		}
-		Variable indexVar = s.get(index);
+		Variable indexVar = s.get(index, false);
 		if (indexVar == null) {
 			return "bipush " + index + "\r\n";
 		}
@@ -117,7 +117,7 @@ public class Utils {
 	}
 
 	public static String getArraySizeJasmin(String size, SymbolTable parentTable) {
-		Variable sizeVar = parentTable.get(size);
+		Variable sizeVar = parentTable.get(size, false);
 		if (sizeVar == null) {
 			return jasminLoadConstant(Integer.parseInt(size));
 		}

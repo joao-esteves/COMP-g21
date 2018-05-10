@@ -37,11 +37,11 @@ public class ASTTerm extends SimpleNode {
 		s = parent;
 		if (children.length == 0) {
 			if (this.value == null) {
-				if (parent.get(this.name) == null) {
+				if (parent.get(this.name, false) == null) {
 					errorList.add(Utils.getErrorMsg(this.name + " is undefined", this.tokenPosition));
-				} else if (parent.get(this.name).mayBeUninitialized) {
+				} else if (parent.get(this.name, false).mayBeUninitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " may not be initialized", this.tokenPosition));
-				} else if (!parent.get(this.name).isInitialized) {
+				} else if (!parent.get(this.name, false).isInitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " is uninitialized", this.tokenPosition));
 				}
 			}
@@ -55,7 +55,7 @@ public class ASTTerm extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		if (this.isArray) {
-			Variable array = s.get(this.name);
+			Variable array = s.get(this.name, false);
 			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
 			file.append(aload);
 			file.append(Utils.getIndexJasmin(this.value.toString(), s));
@@ -70,8 +70,8 @@ public class ASTTerm extends SimpleNode {
 				}
 				Utils.jasminLoadConstant(file, value);
 			}
-			if (this.name != null && this.children.length == 0) {
-				Variable var = s.get(this.name);
+			if (this.name != null && this.children.length == 0) { // no children, isn't function call
+				Variable var = s.get(this.name, false);
 				if (var == null) {
 					try {
 						var = Variable.getInt(this.name);

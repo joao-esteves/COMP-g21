@@ -64,13 +64,13 @@ class CodeGenerationTests {
 	@Test
 	void array1() {
 		int i = getErrorsInGeneratingCode("array1");
-		assertEquals(0,i,"Errors running Jasmin");
+		assertEquals(1,i,"Errors running Jasmin");
 
 	}
 	@Test
 	void array2() {
 		int i = getErrorsInGeneratingCode("array2");
-		assertEquals(0,i,"Errors running Jasmin");
+		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
 	void aval1() {
@@ -155,13 +155,13 @@ class CodeGenerationTests {
 	@Test
 	void call1() {
 		int i = getErrorsInGeneratingCode("call1");
-		assertEquals(0, i, "Errors running Jasmin");
+		assertEquals(1, i, "Errors running Jasmin");
 	}
 	
 	@Test
 	void static1() {
 		int i = getErrorsInGeneratingCode("static1");
-		assertEquals(0, i, "Errors running Jasmin");
+		assertEquals(1, i, "Errors running Jasmin");
 	}
 	
 	

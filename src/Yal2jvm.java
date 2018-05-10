@@ -295,7 +295,7 @@
           jj_consume_token(-1);
           throw new ParseException();
         }
-        jjtn000.name= t.image;
+        jjtn000.name = t.image;
         jj_consume_token(LCHAVETA);
       } catch (ParseException e) {
     printErrorLocation(e);
@@ -458,7 +458,7 @@
           break;
         case LPAR:
           ArgumentList(call);
-                                    call.name=v.image; call.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); jjtree.pushNode(call);
+                                    call.name = v.image; call.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); jjtree.pushNode(call);
           break;
         case 33:
           jj_consume_token(33);
@@ -742,7 +742,7 @@
         break;
       case ID:
         v = jj_consume_token(ID);
-                                  call.name = t.image; call.method=v.image;
+                                  call.name = t.image; call.method = v.image;
                                 call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren());
         ArgumentList(call);
         break;

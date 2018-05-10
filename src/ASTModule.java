@@ -25,7 +25,8 @@ class ASTModule extends SimpleNode {
 
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			table.put(children[i].name,children[i].getSymbolInfo(parent), errorList);
+			boolean isFunction = children[i].id == Yal2jvmTreeConstants.JJTFUNCTION;
+			table.put(children[i].name,children[i].getSymbolInfo(parent), isFunction, errorList);
 		}
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(table, errorList);

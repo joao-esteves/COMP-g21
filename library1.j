@@ -6,19 +6,19 @@
 .limit locals 10
 iload_0
 iload_1
-if_icmple if_10_else
+if_icmple if_18_else
 
 iload_0
 istore_2
 
-goto if_10_out
-if_10_else:
+goto if_18_out
+if_18_else:
 
 
 iload_1
 istore_2
 
-if_10_out:
+if_18_out:
 iload_2
 ireturn
 .end method
@@ -27,19 +27,19 @@ ireturn
 .limit locals 10
 iload_0
 iload_1
-if_icmple if_11_else
+if_icmple if_19_else
 
 iload_1
 istore_2
 
-goto if_11_out
-if_11_else:
+goto if_19_out
+if_19_else:
 
 
 iload_0
 istore_2
 
-if_11_out:
+if_19_out:
 iload_2
 ireturn
 .end method

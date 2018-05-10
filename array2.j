@@ -55,10 +55,8 @@ iload_1
 iload_3
 if_icmpge while_3_out
 
-aload_0
-iload_1
 iconst_1
-iastore
+putstatic array2/a I
 
 
 iload_1

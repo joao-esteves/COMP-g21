@@ -40,7 +40,7 @@ class ASTLeftSide extends SimpleNode {
 	
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		Variable var = s.get(this.name);
+		Variable var = s.get(this.name, false);
 		if (var.type != Variable.JJTDECLARATION && this.isArray && this.value == null) { // if not global and local array declaration
 			return; // local array declaration, first created on right node
 		}
@@ -70,7 +70,7 @@ class ASTLeftSide extends SimpleNode {
 		}
 	}
 	public void assignJasminFile(StringBuilder file) {
-		Variable var = s.get(this.name);
+		Variable var = s.get(this.name, false);
 		if(var.register != -1 && (this.value == null || this.value.equals("not index"))) {
 			String storeOp = var.isArray ? "astore" : "istore";
 			String store = var.register > 3 ? String.format("%s %d\r\n", storeOp, var.register) : String.format("%s_%d\r\n", storeOp, var.register);

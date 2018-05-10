@@ -25,17 +25,17 @@ istore_1
 
 iload_1
 iconst_1
-if_icmpne if_7_else
+if_icmpne if_15_else
 
 iload_2
 iconst_1
 iadd
 istore_2
 
-goto if_7_out
-if_7_else:
+goto if_15_out
+if_15_else:
 
-if_7_out:
+if_15_out:
 
 iload_0
 iconst_1

@@ -33,7 +33,7 @@ class ASTCall extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		
-		this.func = parent.get(this.name);
+		this.func = parent.get(this.name, true);
 		if (this.method == null) {
 			if (func == null) {
 				errorList.add(Utils.getErrorMsg("The function named " + this.name + " does not exist", this.tokenPosition));
@@ -44,7 +44,7 @@ class ASTCall extends SimpleNode {
 		}
 		for (int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent, errorList);
-			Variable arg = parent.get(children[i].name);
+			Variable arg = parent.get(children[i].name, false);
 			if (arg == null) {
 				try {
 					arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable

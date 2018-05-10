@@ -17,12 +17,10 @@ while_8_begin:
 iload_2
 if_icmpge while_8_out
 
-aload_1
-iload_2
 aload_0
 iload_2
 iaload
-iastore
+putstatic programa3/a I
 
 
 iload_2
@@ -59,16 +57,12 @@ newarray int
 astore_1
 
 
-aload_1
-bipush 0
 iconst_1
-iastore
+putstatic programa3/b I
 
 
-aload_1
-bipush 99
 iconst_2
-iastore
+putstatic programa3/b I
 
 
 iload_1

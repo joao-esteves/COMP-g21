@@ -197,7 +197,7 @@ void Function():
     {jjtree.pushNode(sn);}
           <ASSIGN> t=<ID> <LPAR> (Varlist())? <RPAR>)
       | (<LPAR> (Varlist())? <RPAR>))
-      { jjtThis.name= t.image; }
+      { jjtThis.name = t.image; }
     <LCHAVETA>
     
   } catch (ParseException e) {
@@ -248,7 +248,7 @@ void Stmt() #void:
   | try {
     (v=<ID> { sn.name= v.image;sn.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); } (AssignRhs(sn)
           | ArrayAssignRhs(sn)
-          |  (ArgumentList(call)  { call.name=v.image; call.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); jjtree.pushNode(call); } )
+          |  (ArgumentList(call)  { call.name = v.image; call.tokenPosition = new TokenPosition(v.beginLine,v.beginColumn); jjtree.pushNode(call); } )
           | ("." (SizeAssignRhs(sn) | IdArguments(v))))
     t=<PVIRG>)
   } catch (ParseException e) {
@@ -313,7 +313,7 @@ void CallOrScalarAccess(Token t, ASTTerm sn) #void: {Token v;
 		ASTCall call = new ASTCall(JJTCALL);} {
 	"." (<SIZE> {size.name = t.image;
 				sn.jjtAddChild(size, sn.jjtGetNumChildren());}#Size(false)
-			| v=<ID> {call.name = t.image; call.method=v.image;
+			| v=<ID> {call.name = t.image; call.method = v.image;
 				call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren()); } ArgumentList(call))
 	| {call.name = t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); sn.jjtAddChild(call, sn.jjtGetNumChildren());}ArgumentList(call) 
 }

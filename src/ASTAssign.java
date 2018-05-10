@@ -26,15 +26,16 @@ class ASTAssign extends SimpleNode {
 			System.err.println("What?? This shouldn't happen!");
 		}
 		ASTLeftSide left = (ASTLeftSide) children[0];
-		if(parent.put(left.name,left.getSymbolInfo(parent),errorList)) {
+		if(parent.put(left.name, left.getSymbolInfo(parent), false, errorList)) {
 			res.add(left.name);
 		}
 		res.addAll(left.checkSymbolsTable(parent, errorList));
 	
 		ASTRightSide right =  (ASTRightSide) children[1];
-		if(parent.put(right.name,right.getSymbolInfo(parent), errorList)) {
+		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList)) {
 			res.add(right.name);
 		}
+		left.isArray = right.isArray;
 		res.addAll(right.checkSymbolsTable(parent, errorList));
 		return res;
 	}

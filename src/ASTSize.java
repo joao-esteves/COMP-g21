@@ -27,7 +27,7 @@ class ASTSize extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			if(parent.put(children[i].name,children[i].getSymbolInfo(parent), errorList)) {
+			if(parent.put(children[i].name, children[i].getSymbolInfo(parent), false, errorList)) {
 				res.add(children[i].name);
 			}
 			res.addAll(children[i].checkSymbolsTable(parent, errorList));

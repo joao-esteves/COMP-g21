@@ -40,7 +40,7 @@ class ASTFunction extends SimpleNode {
 		HashSet<String> res = new HashSet<String>();
 		table = new SymbolTable(parent);
 		for (int i = 0; i < children.length; i++) {
-			if (table.put(children[i].name,children[i].getSymbolInfo(parent), errorList)) {
+			if (table.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList)) {
 				res.add(children[i].name);
 			}
 			res.addAll(children[i].checkSymbolsTable(table, errorList));

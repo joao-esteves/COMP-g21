@@ -84,7 +84,7 @@ istore 9
 
 iload_2
 iload 10
-if_icmpgt if_6_else
+if_icmpgt if_14_else
 
 iload 8
 iconst_1
@@ -95,8 +95,8 @@ istore_1
 iload_2
 istore 13
 
-goto if_6_out
-if_6_else:
+goto if_14_out
+if_14_else:
 
 
 iload 8
@@ -108,7 +108,7 @@ iconst_2
 ishl
 istore 13
 
-if_6_out:
+if_14_out:
 
 iload_3
 iconst_1

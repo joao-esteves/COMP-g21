@@ -63,10 +63,8 @@ iload_2
 bipush 10
 if_icmpge while_10_out
 
-aload_0
 iload_2
-iload_2
-iastore
+putstatic max_array/a I
 
 
 iload_2

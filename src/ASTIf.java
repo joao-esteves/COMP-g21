@@ -45,7 +45,7 @@ class ASTIf extends SimpleNode {
 			}
 		}
 		if(children.length >= 3) {
-			ifBody.forEach((k)->{parent.get(k).isInitialized=false;});
+			ifBody.forEach((k)->{parent.get(k, false).isInitialized=false;});
 			
 //			SymbolTable elseSymbol = parent.clone();
 			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
@@ -61,9 +61,9 @@ class ASTIf extends SimpleNode {
 		if(ifBody.equals(elseBody)) {
 			return ifBody;
 		} else {
-			elseBody.forEach((k)->{parent.get(k).isInitialized=false; parent.get(k).mayBeUninitialized=true;});
+			elseBody.forEach((k)->{parent.get(k, false).isInitialized=false; parent.get(k, false).mayBeUninitialized=true;});
 			ifBody.retainAll(elseBody);
-			ifBody.forEach((k)->{parent.get(k).isInitialized=true;parent.get(k).mayBeUninitialized=false;});
+			ifBody.forEach((k)->{parent.get(k, false).isInitialized=true;parent.get(k, false).mayBeUninitialized=false;});
 		}
 		
 		return ifBody;

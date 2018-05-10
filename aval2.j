@@ -6,15 +6,15 @@
 .limit locals 10
 iload_0
 iload_1
-if_icmpne if_3_else
+if_icmpne if_11_else
 
 iconst_2
 istore_2
 
-goto if_3_out
-if_3_else:
+goto if_11_out
+if_11_else:
 
-if_3_out:
+if_11_out:
 iload_2
 ireturn
 .end method
