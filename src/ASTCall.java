@@ -89,7 +89,7 @@ class ASTCall extends SimpleNode {
 	private String getReturnJasmin() {
 		if (func == null || func.isArray == null) {
 			return "V";
-		} else if (func.isArray == true) {
+		} else if (func.isArray) {
 			return "[I";
 		} else {
 			return "I";
