@@ -7,6 +7,10 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTLeftSide extends SimpleNode {
+
+	SymbolTable s;
+	public boolean assignedArray = false;
+	
 	public ASTLeftSide(int id) {
 		super(id);
 	}
@@ -14,7 +18,7 @@ class ASTLeftSide extends SimpleNode {
 	public ASTLeftSide(Yal2jvm p, int id) {
 		super(p, id);
 	}
-	SymbolTable s;
+	
 	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.name = this.name;
@@ -54,9 +58,10 @@ class ASTLeftSide extends SimpleNode {
 			return;
 		}
 		
-		if(var.register != -1 && !var.isArray) {
-			String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
-			file.append(iload);
+		if(var.register != -1) {
+			String loadOp = var.isArray ? "aload" : "iload";
+			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
+			file.append(load);
 			return;
 		}
 		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
@@ -71,6 +76,9 @@ class ASTLeftSide extends SimpleNode {
 	}
 	public void assignJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name, false);
+//		if (assignedArray) {
+//			var.isArray = true;
+//		}
 		if(var.register != -1 && (this.value == null || this.value.equals("not index"))) {
 			String storeOp = var.isArray ? "astore" : "istore";
 			String store = var.register > 3 ? String.format("%s %d\r\n", storeOp, var.register) : String.format("%s_%d\r\n", storeOp, var.register);

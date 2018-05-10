@@ -7,6 +7,7 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTAssign extends SimpleNode {
+	
 	public ASTAssign(int id) {
 		super(id);
 	}
@@ -35,10 +36,15 @@ class ASTAssign extends SimpleNode {
 		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList)) {
 			res.add(right.name);
 		}
-		left.isArray = right.isArray;
 		res.addAll(right.checkSymbolsTable(parent, errorList));
 		return res;
 	}
+	
+	public void setLeftVarAsArray(ArrayList<String> errorList) {
+		ASTLeftSide left = (ASTLeftSide) children[0];
+		left.assignedArray = true;
+	}
+	
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		ASTLeftSide leftNode = null;

@@ -37,19 +37,19 @@ istore_1
 iload_0
 iload_1
 invokestatic aval3/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V
 
 bipush 6
-istore_0
+astore_0
 
 
 iload_0
 iload_1
 invokestatic aval3/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

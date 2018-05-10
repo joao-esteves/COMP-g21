@@ -6,6 +6,6 @@ module call1 {
 	
 	function main() {
 		a = 0;
-		b = arrayReturn(); // semantic error: assigning array return to scalar
+		a = arrayReturn(); // semantic error: assigning array return to scalar
 	}
 }

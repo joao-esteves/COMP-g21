@@ -60,10 +60,10 @@ return
 getstatic programa1/data [I
 invokestatic programa1/det(I)V
 ldc "max: "
-getstatic programa1/mx I
+getstatic programa1/mx [I
 invokestatic io/println(Ljava/lang/String;I)V
 ldc "min: "
-getstatic programa1/mn I
+getstatic programa1/mn [I
 invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method

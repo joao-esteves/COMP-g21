@@ -39,9 +39,9 @@ public ASTRightSide(int id) {
 					errorList.add(Utils.getErrorMsg("Variable not Initialized!"));
 				}
 			}
-		} else if(this.op != null) {
-			for( SimpleNode sn: children) {
-				if(sn.children.length == 0 && !sn.isArray && parent.get(sn.name, false) != null && parent.get(sn.name, false).isArray) {
+		} else if (this.op != null) {
+			for (SimpleNode sn: children) {
+				if (sn.children.length == 0 && !sn.isArray && parent.get(sn.name, false) != null && parent.get(sn.name, false).isArray) {
 					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
 				}
 			}
@@ -54,8 +54,6 @@ public ASTRightSide(int id) {
 		return res;
 		
 	}
-
-
 
 	@Override
 	public void createJasminFile(StringBuilder file) {

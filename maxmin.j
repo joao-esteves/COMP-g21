@@ -6,20 +6,20 @@
 .limit locals 10
 
 invokestatic io/read()V
-istore_0
+astore_0
 
-iload_0
+aload_0
 iconst_0
 if_icmpge if_0_else
 while_4_begin:
-iload_0
+aload_0
 iconst_0
 if_icmpge while_4_out
 
 iload_0
 iconst_1
 iadd
-istore_0
+astore_0
 
 goto while_4_begin
 while_4_out:
@@ -27,14 +27,14 @@ goto if_0_out
 if_0_else:
 
 while_5_begin:
-iload_0
+aload_0
 iconst_0
 if_icmple while_5_out
 
 iload_0
 iconst_1
 isub
-istore_0
+astore_0
 
 goto while_5_begin
 while_5_out:
@@ -50,7 +50,7 @@ ireturn
 .limit locals 10
 
 invokestatic maxmin/maxmin()I
-istore_0
+astore_0
 
 ldc "a="
 iload_0

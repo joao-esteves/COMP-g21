@@ -59,7 +59,7 @@ ireturn
 
 iconst_3
 invokestatic aval7/Count(I)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

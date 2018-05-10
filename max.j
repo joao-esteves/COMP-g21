@@ -65,7 +65,7 @@ iconst_3
 iconst_4
 iconst_3
 invokestatic max/max(IIIII)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V
@@ -76,7 +76,7 @@ iconst_3
 iconst_4
 iconst_5
 invokestatic max/max(IIIII)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

@@ -49,7 +49,7 @@ ireturn
 iconst_4
 iconst_5
 invokestatic aval5/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V
@@ -57,7 +57,7 @@ invokestatic io/println(I)V
 iconst_2
 iconst_2
 invokestatic aval5/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

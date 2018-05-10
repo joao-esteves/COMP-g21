@@ -6,7 +6,7 @@
 .limit locals 10
 
 invokestatic io/read()V
-istore 7
+astore 7
 
 ldc "vsqn: "
 iload 7
@@ -135,7 +135,7 @@ ireturn
 .limit locals 10
 
 invokestatic sqrt/sqrt()I
-istore_0
+astore_0
 
 return
 .end method

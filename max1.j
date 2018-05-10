@@ -6,23 +6,23 @@
 .limit locals 10
 
 invokestatic io/read()V
-istore_0
+astore_0
 
 
 invokestatic io/read()V
-istore_1
+astore_1
 
 
 invokestatic io/read()V
-istore_2
+astore_2
 
 
 invokestatic io/read()V
-istore_3
+astore_3
 
 
 invokestatic io/read()V
-istore 5
+astore 5
 
 
 iload_0
@@ -83,7 +83,7 @@ ireturn
 .limit locals 10
 
 invokestatic max1/max()I
-istore_0
+astore_0
 
 return
 .end method

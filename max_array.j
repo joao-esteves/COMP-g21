@@ -63,8 +63,10 @@ iload_2
 bipush 10
 if_icmpge while_10_out
 
+aload_0
 iload_2
-putstatic max_array/a I
+iload_2
+iastore
 
 
 iload_2
@@ -77,7 +79,7 @@ while_10_out:
 
 iload_0
 invokestatic max_array/maxarray(I)I
-istore_1
+astore_1
 
 return
 .end method

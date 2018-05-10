@@ -18,8 +18,10 @@ iload_3
 iload_0
 if_icmpge while_0_out
 
+aload_1
 iload_3
-putstatic array1/a I
+iload_3
+iastore
 
 
 iload_3

@@ -55,8 +55,10 @@ iload_1
 iload_3
 if_icmpge while_3_out
 
+aload_0
+iload_1
 iconst_1
-putstatic array2/a I
+iastore
 
 
 iload_1
@@ -69,7 +71,7 @@ while_3_out:
 
 iload_0
 invokestatic array2/sum_array(I)I
-istore_2
+astore_2
 
 ldc "sum of array elements = "
 iload_2

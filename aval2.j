@@ -25,7 +25,7 @@ ireturn
 iconst_2
 bipush 12
 invokestatic aval2/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V
@@ -33,19 +33,19 @@ invokestatic io/println(I)V
 iconst_4
 iconst_2
 invokestatic aval2/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V
 
 iconst_3
-istore_0
+astore_0
 
 
 iconst_4
 iconst_2
 invokestatic aval2/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

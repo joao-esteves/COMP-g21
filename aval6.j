@@ -126,7 +126,7 @@ ireturn
 
 bipush 17
 invokestatic aval6/sqrt(I)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

@@ -10,17 +10,17 @@ iload_1
 if_icmpge while_12_out
 
 invokestatic io/read()V
-istore_2
+astore_2
 
 
 invokestatic io/read()V
-istore_0
+astore_0
 
 
 iload_0
 iload_2
 iadd
-istore_0
+astore_0
 
 goto while_12_begin
 while_12_out:
@@ -34,7 +34,7 @@ ireturn
 iconst_5
 bipush 6
 invokestatic aval4/f(II)I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

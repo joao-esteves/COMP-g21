@@ -6,17 +6,17 @@
 .limit locals 10
 
 invokestatic io/read()V
-istore_0
+astore_0
 
 
 invokestatic io/read()V
-istore_1
+astore_1
 
 
 iload_1
 istore_3
 
-iload_0
+aload_0
 iload_1
 if_icmple if_16_else
 
@@ -36,7 +36,7 @@ istore_2
 ldc "a"
 iload_0
 invokestatic io/print(Ljava/lang/String;I)V
-iload_0
+aload_0
 bipush 23
 ineg
 if_icmpge if_17_else
@@ -67,7 +67,7 @@ ireturn
 .limit locals 10
 
 invokestatic aval8/max1()I
-istore_0
+astore_0
 
 iload_0
 invokestatic io/println(I)V

@@ -25,7 +25,6 @@ public class SymbolTable {
 		if (isFunction) {
 			key = functify(key);
 		}
-		System.err.println("put | " + isFunction + " | " + key);
 		if (this.get(key, isFunction) == null) { // key isn't in table
 			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
 					|| value.type == Variable.JJTLEFTSIDE || value.type == Variable.JJTDECLARATION
@@ -70,7 +69,6 @@ public class SymbolTable {
 		} else {
 			funcValue = value;
 		}
-		System.err.println("get | " + isFunction + " | " + funcValue);
 		Variable res = mine.get(funcValue);
 		if (res != null) {
 			res.name = value;
