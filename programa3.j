@@ -32,8 +32,8 @@ istore_2
 
 goto while_8_begin
 while_8_out:
-iload_1
-ireturn
+aload_1
+areturn
 .end method
 .method public static f2(I)[I
 .limit stack 10
@@ -47,8 +47,8 @@ astore_1
 iconst_1
 astore_1
 
-iload_1
-ireturn
+aload_1
+areturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10

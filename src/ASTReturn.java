@@ -19,9 +19,10 @@ class ASTReturn extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		Variable var = s.get(this.name);
-		if(var.register != -1) { 
-			String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
-			file.append(iload);
+		if(var.register != -1) {
+			String loadOp = this.isArray ? "aload" : "iload";
+			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
+			file.append(load);
 			return;	
 		}
 		file.append("getstatic "+var.moduleName+"/"+var.name+" ");

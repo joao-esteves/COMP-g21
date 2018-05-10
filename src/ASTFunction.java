@@ -105,7 +105,11 @@ class ASTFunction extends SimpleNode {
 		//TODO: Array
 		if(returnNode!=null) {
 			returnNode.createJasminFile(file);
-			file.append("i");
+			if (returnNode.isArray) {
+				file.append("a");
+			} else {
+				file.append("i");
+			}
 		}
 		file.append("return\r\n");
 		file.append(".end method\r\n");
