@@ -1,0 +1,12 @@
+* Nice test bench!
+* This checkpoint required you to print your symbol table!
+* Does not verify functions with the same signature (i.e. same name and same parameters)
+* Not enougth variables! <-- improve this error message (tested with test1.yal by adding an argument to det call @ line 18)
+* "Error: a can be either a scalar or an array." <- add error location (e.g. function name and line number)
+* Parcial initialization is not well addressed. The following example does not verify if "i" and "b" exist/are initialized
+	if( i > 0){ //i is not verified
+		b=10;
+	} // It is only verifying "b" when else-clause is present
+	io.print(b); //should say: warning b may not be initialized
+* Does not verify if called function is returning the specified type (e.g. void function should not be called in an assignment)
+* When invoking a void method you are generating the method signature with integer. E.g. test1.yal method det is defined with correct signature, det(I)V, but invocation is using det(I)I
