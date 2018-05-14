@@ -1,0 +1,6 @@
+* Include usage message when no inputs (or bad inputs) are given. E.g. print the following message and exit: "usage: java Yal2jvm <input_file>"
+* missing variable annotations for Term. E.g. (b*c) only says b and c are both Term and not Term (b) and term (c)
+* while condition is missing right-hand side
+* In error messages: replace the "name of the token" by the actual value of the token. 
+E.g. in the message: Encountered <ADDSUB_OP> and was expecting one of: ")", ",", "[" <-- replace <ADDSUB_OP> by its value (in this case it could be, for instance, "+" (token type = <ADDSUB_OP>))
+*  Statment: Bad format. <-- statement
