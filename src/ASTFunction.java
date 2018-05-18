@@ -40,7 +40,7 @@ class ASTFunction extends SimpleNode {
 		HashSet<String> res = new HashSet<String>();
 		table = new SymbolTable(parent);
 		for (int i = 0; i < children.length; i++) {
-			if (table.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList)) {
+			if (table.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
 				res.add(children[i].name);
 			}
 			res.addAll(children[i].checkSymbolsTable(table, errorList));
@@ -114,5 +114,12 @@ class ASTFunction extends SimpleNode {
 		file.append("return\r\n");
 		file.append(".end method\r\n");
 	}
+
+	@Override
+	public void printSymbolTable() {
+		System.out.println("SymbolTable of "+name+": ");
+		table.print();
+	}
+
 }
 /* JavaCC - OriginalChecksum=3a695747ef323d5f1c849ef514ea108b (do not edit this line) */

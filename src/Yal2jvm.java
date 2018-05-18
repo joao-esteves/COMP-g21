@@ -37,7 +37,7 @@
                         System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
                         return;
                 }
-
+                root.printSymbolTable();
                 System.out.println("Generating bytecode");
                 System.out.println();
 
