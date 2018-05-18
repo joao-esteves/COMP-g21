@@ -1,9 +1,9 @@
 module anabela {
 
-	b[] = [10];
-
+	a=0;
+	b=0;
+	c=2;
 	function main() {
-		b[1] = 10;
-		io.println();
+       a=[0];
 	}
 }

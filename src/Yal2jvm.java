@@ -11,6 +11,10 @@
         import jasmin.Main;
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
   protected JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws ParseException, FileNotFoundException {
+                  if(args.length != 1) {
+                        System.out.println("Usage: java Yal2jvm <input_file>");
+                        return;
+                  }
                 FileInputStream input_file = new FileInputStream(args[0]+".yal");
                 Yal2jvm parser = new Yal2jvm(input_file);
                 SimpleNode root  = parser.Module();
@@ -33,7 +37,7 @@
                         System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
                         return;
                 }
-
+                root.printSymbolTable();
                 System.out.println("Generating bytecode");
                 System.out.println();
 
@@ -58,7 +62,7 @@
                 System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
         }
         public static void printExpectingTokens(ParseException e) {
-                String s = "\u005ctEncountered "+tokenImage[e.currentToken.next.kind] + " ";
+                String s = "\u005ctEncountered '"+ e.currentToken.next.image + "'(token type = "+tokenImage[e.currentToken.next.kind]+") ";
                 StringBuffer expected = new StringBuffer();
                 int maxSize = 0;
                 for (int i = 0; i < e.expectedTokenSequences.length; i++) {

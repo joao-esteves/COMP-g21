@@ -7,15 +7,15 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTWhile extends SimpleNode {
- public ASTWhile(int id) {
-  super(id);
- }
+	public ASTWhile(int id) {
+		super(id);
+	}
 
- public ASTWhile(Yal2jvm p, int id) {
-  super(p, id);
- }
+	public ASTWhile(Yal2jvm p, int id) {
+		super(p, id);
+	}
 
- public Variable getSymbolInfo(SymbolTable parent) {
+	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.type = Variable.JJTWHILE;
 		return res;
@@ -23,7 +23,7 @@ class ASTWhile extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			if(parent.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList)) {
+			if(parent.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
 				res.add(children[i].name);
 			}
 			children[i].checkSymbolsTable(parent, errorList);
@@ -37,7 +37,7 @@ class ASTWhile extends SimpleNode {
 	public void createJasminFile(StringBuilder file) {
 		ASTCondition condition = (ASTCondition) children[0];
 		ASTBody body = (ASTBody) children[1];
-		
+
 		int whileLabel = Utils.getNewWhileLabelNum();
 		file.append(String.format("while_%d_begin:", whileLabel) + "\r\n");
 		condition.createJasminFile(file);

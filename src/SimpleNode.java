@@ -98,6 +98,10 @@ class SimpleNode implements Node {
 	abstract public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList);
 	abstract public Variable getSymbolInfo(SymbolTable parent);
 	abstract public void createJasminFile(StringBuilder file);
+
+	public void printSymbolTable() {
+		
+	}
 }
 
 /* JavaCC - OriginalChecksum=3d9d1f5866290ba968ffb0c4f85d9f8d (do not edit this line) */

@@ -12,6 +12,8 @@ class ASTAssign extends SimpleNode {
 		super(id);
 	}
 
+	
+	//TODO: token POsition pode estar mal em alguns put da tabela de simbolos
 	public ASTAssign(Yal2jvm p, int id) {
 		super(p, id);
 	}
@@ -27,14 +29,15 @@ class ASTAssign extends SimpleNode {
 			System.err.println("ASTAssign should not have a number of childs != 2.");
 		}
 		ASTLeftSide left = (ASTLeftSide) children[0];
-		if(parent.put(left.name, left.getSymbolInfo(parent), false, errorList)) {
+		if(parent.put(left.name, left.getSymbolInfo(parent), false, errorList,
+				left.tokenPosition)) {
 			res.add(left.name);
 		}
 		System.err.println(left);
 		res.addAll(left.checkSymbolsTable(parent, errorList));
 	
 		ASTRightSide right =  (ASTRightSide) children[1];
-		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList)) {
+		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
 			res.add(right.name);
 		}
 		res.addAll(right.checkSymbolsTable(parent, errorList));

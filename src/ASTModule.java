@@ -26,7 +26,7 @@ class ASTModule extends SimpleNode {
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
 			boolean isFunction = children[i].id == Yal2jvmTreeConstants.JJTFUNCTION;
-			table.put(children[i].name,children[i].getSymbolInfo(parent), isFunction, errorList);
+			table.put(children[i].name,children[i].getSymbolInfo(parent), isFunction, errorList,this.tokenPosition);
 		}
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(table, errorList);
@@ -42,13 +42,13 @@ class ASTModule extends SimpleNode {
 		for( int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
-		
+
 		initializeArrays(file);
 	}
 
 	private void initializeArrays(StringBuilder file) {
 		file.append(".method public static <clinit>()V\r\n");
-//		TODO: optimizacao 
+		//		TODO: optimizacao 
 		file.append(".limit stack 10\r\n");
 		file.append(".limit locals 10\r\n");
 		for( int i = 0; i < children.length; i++) {
@@ -56,14 +56,21 @@ class ASTModule extends SimpleNode {
 				((ASTDeclaration) children[i]).initializeArrays(file);
 			}
 		}
-		
+
 		file.append("return\r\n");
 		file.append(".end method\r\n");
 	}
-
+	@Override
+	public void printSymbolTable() {
+		System.out.println("SymbolTable: ");
+		table.print();
+		for(int i = 0; i < children.length; i++) {
+			children[i].printSymbolTable();
+		}
+	}
 	@Override
 	public Variable getSymbolInfo(SymbolTable parent) {
-				return null;
+		return null;
 	}
 }
 /* JavaCC - OriginalChecksum=4cc93cc3c25f80aa05954e4c5497ec09 (do not edit this line) */

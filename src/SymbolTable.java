@@ -21,7 +21,7 @@ public class SymbolTable {
 		this.parent = parent;
 	}
 
-	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList) {
+	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList,TokenPosition position) {
 		if (isFunction) {
 			key = functify(key);
 		}
@@ -37,22 +37,15 @@ public class SymbolTable {
 			Variable var = this.get(key, isFunction);
 			if (var.isArray != value.isArray) { // if already exists in table with different type
 				if (value.type != Variable.JJTCALL
-						&& !(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not
-																											// specific
-																											// case of
-																											// filling
-																											// array
-																											// with a
-																											// scalar
-																											// value
+						&& !(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not specific case of filling array with a scalar value
 					semanticErrorList
-							.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array."));
+							.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array.",position));
 					System.err.println(value);
 					System.err.println(var);
 				}
 			}
 			if (value.type == Variable.JJTDECLARATION) {
-				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been redeclared."));
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been redeclared.",position));
 			}
 			if (value.isInitialized) {
 				var.isInitialized = true;
