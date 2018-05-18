@@ -33,10 +33,10 @@ class ASTCall extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		
-		if (this.parent.parent.parent instanceof ASTAssign) {
-			ASTAssign assignNode = (ASTAssign) this.parent.parent.parent;
-			assignNode.setLeftVarAsArray(errorList);
-		}
+//		if (this.parent.parent.parent instanceof ASTAssign) {
+//			ASTAssign assignNode = (ASTAssign) this.parent.parent.parent;
+//			assignNode.setLeftVarAsArray(errorList);
+//		}
 		this.func = parent.get(this.name, true);
 		if (this.method == null) {
 			if (func == null) {

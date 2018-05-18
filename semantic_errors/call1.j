@@ -16,12 +16,13 @@ areturn
 .limit stack 10
 .limit locals 10
 
-iconst_0
-istore_0
+iconst_1
+newarray int
+astore_0
 
 
 invokestatic call1/arrayReturn()[I
-istore_0
+astore_0
 
 return
 .end method

@@ -9,7 +9,7 @@ public
 class ASTLeftSide extends SimpleNode {
 
 	SymbolTable s;
-	public boolean assignedArray = false;
+	//public boolean assignedArray = false;
 	
 	public ASTLeftSide(int id) {
 		super(id);

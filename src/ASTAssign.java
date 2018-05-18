@@ -8,6 +8,9 @@ import java.util.HashSet;
 public
 class ASTAssign extends SimpleNode {
 	
+	ASTLeftSide left;
+	ASTRightSide right;
+	
 	public ASTAssign(int id) {
 		super(id);
 	}
@@ -22,32 +25,52 @@ class ASTAssign extends SimpleNode {
 		res.type = Variable.JJTASSIGN;
 		return res;
 	}
+	
+	public void checkCallRet(SymbolTable parent, ArrayList<String> errorList) {
+		if (right.children.length == 0) {
+			return;
+		}
+		Variable varFunc = parent.get(right.children[0].name, true);
+		Variable varTerm = parent.get(right.children[0].name, false);
+		boolean rightsideIsArray = right.children[0].isArray || (varFunc != null && varFunc.isArray) || (varTerm != null && varTerm.isArray);
+		
+		Variable leftVar = parent.get(left.name, false);
+		System.err.println(leftVar);
+		
+		if (leftVar != null && leftVar.isArray != rightsideIsArray) {
+			errorList.add(Utils.getErrorMsg("Left and right side of assign are of incompatible types.", left.tokenPosition));
+		}
+	}
+	
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 //		TODO: check variable type
 		HashSet<String> res = new HashSet<String>();
 		if(children.length != 2) {
 			System.err.println("ASTAssign should not have a number of childs != 2.");
 		}
-		ASTLeftSide left = (ASTLeftSide) children[0];
-		if(parent.put(left.name, left.getSymbolInfo(parent), false, errorList,
-				left.tokenPosition)) {
-			res.add(left.name);
-		}
-		System.err.println(left);
-		res.addAll(left.checkSymbolsTable(parent, errorList));
-	
-		ASTRightSide right =  (ASTRightSide) children[1];
+		
+		left = (ASTLeftSide) children[0];
+		right = (ASTRightSide) children[1];
 		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
 			res.add(right.name);
 		}
 		res.addAll(right.checkSymbolsTable(parent, errorList));
+		checkCallRet(parent, errorList);
+		
+		if(parent.put(left.name, left.getSymbolInfo(parent), false, errorList,
+				left.tokenPosition)) {
+			res.add(left.name);
+		}
+		//System.err.println(left);
+		res.addAll(left.checkSymbolsTable(parent, errorList));
+		
 		return res;
 	}
 	
-	public void setLeftVarAsArray(ArrayList<String> errorList) {
-		ASTLeftSide left = (ASTLeftSide) children[0];
-		left.assignedArray = true;
-	}
+//	public void setLeftVarAsArray(ArrayList<String> errorList) {
+//		ASTLeftSide left = (ASTLeftSide) children[0];
+//		left.assignedArray = true;
+//	}
 	
 	@Override
 	public void createJasminFile(StringBuilder file) {
