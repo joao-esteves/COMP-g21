@@ -21,6 +21,10 @@ PARSER_BEGIN(Yal2jvm)
 
 /*@egen*/
 		public static void main(String args[]) throws ParseException, FileNotFoundException {
+		  if(args.length != 1) {
+			System.out.println("Usage: java Yal2jvm <input_file>");
+			return;
+		  }
 		FileInputStream input_file = new FileInputStream(args[0]+".yal");
 		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
@@ -68,7 +72,7 @@ PARSER_BEGIN(Yal2jvm)
 		System.out.format("Error at line %d, column %d:\n", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
 	}
 	public static void printExpectingTokens(ParseException e) {
-		String s = "\tEncountered "+tokenImage[e.currentToken.next.kind] + " ";
+		String s = "\tEncountered '"+ e.currentToken.next.image + "'(token type = "+tokenImage[e.currentToken.next.kind]+") ";
 		StringBuffer expected = new StringBuffer();
 		int maxSize = 0;
 		for (int i = 0; i < e.expectedTokenSequences.length; i++) {
@@ -806,7 +810,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;
