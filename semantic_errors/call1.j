@@ -21,7 +21,7 @@ istore_0
 
 
 invokestatic call1/arrayReturn()[I
-istore_1
+istore_0
 
 return
 .end method

@@ -38,18 +38,29 @@ public ASTRightSide(int id) {
 				if(parent.get(this.value.toString(), false)==null) {
 					errorList.add(Utils.getErrorMsg("Variable not Initialized!"));
 				}
+			} else if (this.children.length == 0) {
+				// is not array size
 			}
-		} else if (this.op != null) {
-			for (SimpleNode sn: children) {
-				if (sn.children.length == 0 && !sn.isArray && parent.get(sn.name, false) != null && parent.get(sn.name, false).isArray) {
-					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
+		}
+//		} else if (this.op != null) {
+//			for (SimpleNode sn: children) {
+//				if (sn.children.length == 0 && !sn.isArray && parent.get(sn.name, false) != null && parent.get(sn.name, false).isArray) {
+//					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
+//				}
+//			}
+//		} 
+//		else {
+		for( int i = 0; i < children.length; i++) {
+			Variable termVar = parent.get(children[i].name, false);
+			Variable termFunc = parent.get(children[i].name, true);
+			if ((termVar != null && termVar.isArray) || (termFunc != null && termFunc.isArray)) {
+				if (children.length > 1) {
+					errorList.add(Utils.getErrorMsg(children[i].name + " is an array. Arithmetic operations with arrays are impossible.", children[i].tokenPosition));
 				}
 			}
-		} 
-//		else {
-			for( int i = 0; i < children.length; i++) {
-				res.addAll(children[i].checkSymbolsTable(parent, errorList));
-			}
+			
+			res.addAll(children[i].checkSymbolsTable(parent, errorList));
+		}
 //		}
 		return res;
 		

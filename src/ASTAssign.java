@@ -24,12 +24,13 @@ class ASTAssign extends SimpleNode {
 //		TODO: check variable type
 		HashSet<String> res = new HashSet<String>();
 		if(children.length != 2) {
-			System.err.println("What?? This shouldn't happen!");
+			System.err.println("ASTAssign should not have a number of childs != 2.");
 		}
 		ASTLeftSide left = (ASTLeftSide) children[0];
 		if(parent.put(left.name, left.getSymbolInfo(parent), false, errorList)) {
 			res.add(left.name);
 		}
+		System.err.println(left);
 		res.addAll(left.checkSymbolsTable(parent, errorList));
 	
 		ASTRightSide right =  (ASTRightSide) children[1];
