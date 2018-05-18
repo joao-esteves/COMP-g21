@@ -7,28 +7,33 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTRightSide extends SimpleNode {
- String op;
- SymbolTable parentTable;
- 
-public ASTRightSide(int id) {
-  super(id);
- }
-
- public ASTRightSide(Yal2jvm p, int id) {
-  super(p, id);
- }
-
- public String toString() {
-	 String res = super.toString();
-	 if (this.op != null) res += "("+this.op + ")";
-	 return res;
- }
- public Variable getSymbolInfo(SymbolTable parent) {
-		Variable res = new Variable();
-		res.isArray = this.isArray;
-		res.type = Variable.JJTRIGHTSIDE;
-		return res;
+	String op;
+	SymbolTable parentTable;
+	 
+	public ASTRightSide(int id) {
+	  super(id);
 	}
+	
+	public ASTRightSide(Yal2jvm p, int id) {
+	  super(p, id);
+	}
+	
+	public String toString() {
+		 String res = super.toString();
+		 if (this.op != null) res += "("+this.op + ")";
+		 return res;
+	}
+	public Variable getSymbolInfo(SymbolTable parent) {
+			Variable res = new Variable();
+			res.isArray = this.isArray;
+			res.type = Variable.JJTRIGHTSIDE;
+			return res;
+	}
+ 
+	private boolean isArrayAccess(SimpleNode term) {
+		return term.value != null;
+	}
+ 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		this.parentTable = parent;
 		HashSet<String> res = new HashSet<String>();
@@ -50,10 +55,10 @@ public ASTRightSide(int id) {
 //			}
 //		} 
 //		else {
-		for( int i = 0; i < children.length; i++) {
+		for (int i = 0; i < children.length; i++) {
 			Variable termVar = parent.get(children[i].name, false);
 			Variable termFunc = parent.get(children[i].name, true);
-			if ((termVar != null && termVar.isArray) || (termFunc != null && termFunc.isArray)) {
+			if ((termVar != null && termVar.isArray && children[i].children.length == 0 && !isArrayAccess(children[i])) || (termFunc != null && termFunc.isArray)) {
 				if (children.length > 1) {
 					errorList.add(Utils.getErrorMsg(children[i].name + " is an array. Arithmetic operations with arrays are impossible.", children[i].tokenPosition));
 				}
