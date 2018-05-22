@@ -12,9 +12,9 @@ istore_1
 iconst_0
 istore_2
 
-while_0_begin:
+while_2_begin:
 iload_1
-if_icmpge while_0_out
+if_icmpge while_2_out
 
 iload_2
 aload_0
@@ -29,8 +29,8 @@ iconst_1
 iadd
 istore_1
 
-goto while_0_begin
-while_0_out:
+goto while_2_begin
+while_2_out:
 iload_2
 ireturn
 .end method
@@ -50,10 +50,10 @@ astore_0
 iconst_0
 istore_1
 
-while_1_begin:
+while_3_begin:
 iload_1
 iload_3
-if_icmpge while_1_out
+if_icmpge while_3_out
 
 aload_0
 iload_1
@@ -66,8 +66,8 @@ iconst_1
 iadd
 istore_1
 
-goto while_1_begin
-while_1_out:
+goto while_3_begin
+while_3_out:
 
 iload_0
 invokestatic array2/sum_array(I)I

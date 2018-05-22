@@ -12,6 +12,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -36,7 +41,7 @@ class CodeGenerationTests {
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
 		try {
-			input_file = new FileInputStream("codeGenerationTest/"+filename);
+			input_file = new FileInputStream(filename);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 			return null;
@@ -76,6 +81,14 @@ class CodeGenerationTests {
 	void aval1() {
 		int i = getErrorsInGeneratingCode("aval1");
 		assertEquals(1,i,"Errors running Jasmin");
+			try {
+				assertEquals(6,runGeneratedCode("aval1","main"),"Code is running wrong");
+			} catch (MalformedURLException | ClassNotFoundException | NoSuchMethodException | SecurityException
+					| IllegalAccessException | IllegalArgumentException | InvocationTargetException
+					| InstantiationException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 	}@Test
 	void aval2() {
 		int i = getErrorsInGeneratingCode("aval2");
@@ -105,7 +118,7 @@ class CodeGenerationTests {
 		int i = getErrorsInGeneratingCode("aval8");
 		assertEquals(1,i,"Errors running Jasmin");
 	}
-	
+
 	@Test
 	void library1() {
 		int i = getErrorsInGeneratingCode("library1");
@@ -151,23 +164,52 @@ class CodeGenerationTests {
 		int i = getErrorsInGeneratingCode("sqrt");
 		assertEquals(1,i,"Errors running Jasmin");
 	}
-	
+
 	@Test
 	void call1() {
 		int i = getErrorsInGeneratingCode("call1");
 		assertEquals(1, i, "Errors running Jasmin");
 	}
-	
+
 	@Test
 	void static1() {
 		int i = getErrorsInGeneratingCode("static1");
 		assertEquals(1, i, "Errors running Jasmin");
 	}
-	
-	
 
+
+	private int runGeneratedCode(String filename, String method) throws MalformedURLException, ClassNotFoundException, NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, InstantiationException {
+		File file = new File(filename+".class");
+		
+		// load the compiled class
+		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] {file.toURI().toURL()});
+		Class<?> helloClass = classLoader.loadClass(filename);
+		
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		PrintStream ps = new PrintStream(out);
+
+		PrintStream console = System.out;
+		System.setOut(ps);
+
+		
+		Method helloMethod = helloClass.getDeclaredMethod(method, String[].class);
+		helloMethod.invoke(null, new Object[] {
+				new String[0]
+		});
+
+		System.setOut(console);
+		ps.close();
+		byte[] result = out.toByteArray();
+		String s = new String(result);
+//		System.err.println(s);
+		s.trim();
+		s = s.replaceAll("\n","");
+//		System.err.println(s);
+		
+		return Integer.valueOf(s);
+	}
 	private Integer getErrorsInGeneratingCode(String filename) {
-		SimpleNode root = getRootNodeFromFile(filename+".yal");
+		SimpleNode root = getRootNodeFromFile("codeGenerationTest/"+filename+".yal");
 		if (root == null) { 
 			return null;
 		}
@@ -176,7 +218,7 @@ class CodeGenerationTests {
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file);
 		byte data[] = file.toString().getBytes();
-		Path p = Paths.get(filename+".j");
+		Path p = Paths.get("codeGenerationTest/"+filename+".j");
 		try {
 			Files.write(p, data);
 		} catch (IOException e) {
@@ -189,7 +231,7 @@ class CodeGenerationTests {
 		PrintStream console = System.err;
 		System.setErr(ps);
 
-		Main.main(new String[] {filename+".j"});
+		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
 
 		System.setErr(console);
 		ps.close();

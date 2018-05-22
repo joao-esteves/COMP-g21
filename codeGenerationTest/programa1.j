@@ -1,4 +1,4 @@
-.class public program1
+.class public programa1
 .super java/lang/Object
 
 .field static data [I
@@ -16,10 +16,10 @@ iconst_1
 isub
 istore 4
 
-while_0_begin:
+while_6_begin:
 iload_3
 iload 4
-if_icmpge while_0_out
+if_icmpge while_6_out
 
 aload_0
 iload_3
@@ -42,28 +42,28 @@ istore_2
 iload_1
 iload_2
 invokestatic library1/max(II)V
-putstatic program1/mx I
+putstatic programa1/mx I
 
 
 iload_1
 iload_2
 invokestatic library1/min(II)V
-putstatic program1/mn I
+putstatic programa1/mn I
 
-goto while_0_begin
-while_0_out:
+goto while_6_begin
+while_6_out:
 return
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
 .limit locals 10
-getstatic program1/data [I
-invokestatic program1/det(I)V
+getstatic programa1/data [I
+invokestatic programa1/det(I)V
 ldc "max: "
-getstatic program1/mx I
+getstatic programa1/mx I
 invokestatic io/println(Ljava/lang/String;I)V
 ldc "min: "
-getstatic program1/mn I
+getstatic programa1/mn I
 invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method
@@ -72,6 +72,6 @@ return
 .limit locals 10
 bipush 100
 newarray int
-putstatic program1/data [I
+putstatic programa1/data [I
 return
 .end method

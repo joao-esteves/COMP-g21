@@ -10,31 +10,9 @@ istore 5
 
 iload 5
 iload_1
-if_icmpge if_0_else
-
-iload_1
-istore 5
-
-goto if_0_out
-if_0_else:
-
-if_0_out:
-iload 5
-iload_2
-if_icmpge if_1_else
-
-iload_2
-istore 5
-
-goto if_1_out
-if_1_else:
-
-if_1_out:
-iload 5
-iload_3
 if_icmpge if_2_else
 
-iload_3
+iload_1
 istore 5
 
 goto if_2_out
@@ -42,16 +20,38 @@ if_2_else:
 
 if_2_out:
 iload 5
-iload 4
+iload_2
 if_icmpge if_3_else
 
-iload 4
+iload_2
 istore 5
 
 goto if_3_out
 if_3_else:
 
 if_3_out:
+iload 5
+iload_3
+if_icmpge if_4_else
+
+iload_3
+istore 5
+
+goto if_4_out
+if_4_else:
+
+if_4_out:
+iload 5
+iload 4
+if_icmpge if_5_else
+
+iload 4
+istore 5
+
+goto if_5_out
+if_5_else:
+
+if_5_out:
 iload 5
 ireturn
 .end method

@@ -18,15 +18,15 @@ istore_3
 
 iload_0
 iload_1
-if_icmple if_0_else
+if_icmple if_16_else
 
 iload_0
 istore_3
 
-goto if_0_out
-if_0_else:
+goto if_16_out
+if_16_else:
 
-if_0_out:
+if_16_out:
 
 iconst_2
 iconst_4
@@ -39,13 +39,13 @@ invokestatic io/print(Ljava/lang/String;I)V
 iload_0
 bipush 23
 ineg
-if_icmpge if_1_else
+if_icmpge if_17_else
 
 iconst_0
 istore 4
 
-goto if_1_out
-if_1_else:
+goto if_17_out
+if_17_else:
 
 
 iconst_2
@@ -54,7 +54,7 @@ iconst_4
 imul
 istore 4
 
-if_1_out:
+if_17_out:
 
 iload 4
 istore_3
@@ -71,5 +71,10 @@ istore_0
 
 iload_0
 invokestatic io/println(I)V
+return
+.end method
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
 return
 .end method
