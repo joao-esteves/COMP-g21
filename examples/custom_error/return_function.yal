@@ -1,9 +1,0 @@
-module prog {
-    function d(1a) {
-        d=2;
-    }
-    function a = f(1a) {
-        c=1a;
-        e=3;
-    }
-}
