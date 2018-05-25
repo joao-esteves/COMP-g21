@@ -8,6 +8,8 @@ import java.util.HashSet;
 public
 class ASTCall extends SimpleNode {
 	protected String method;
+	private SymbolTable table;
+	
 	public ASTCall(int id) {
 		super(id);
 	}
@@ -31,6 +33,7 @@ class ASTCall extends SimpleNode {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		table = parent;
 		HashSet<String> res = new HashSet<String>();
 		this.func = parent.get(this.name, true);
 		if (this.method == null) {
@@ -62,29 +65,39 @@ class ASTCall extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		for( int i = 0; i < children.length; i++) {//TODO: see order;
-	
+		for (int i = 0; i < children.length; i++) {//TODO: see order;
 			children[i].createJasminFile(file);
 		}
 		file.append("invokestatic ");
-		if(this.method != null) {
+		if (this.method != null) {
 			file.append(this.name+"/"+this.method);
 		} else {
 			file.append(Variable.moduleName + "/" + this.name);
 		}
 		file.append("(");
-		for( int i = 0; i < children.length; i++) {
-			if(children[i].isArray)
+		for (int i = 0; i < children.length; i++) {
+			Variable arg = table.get(children[i].name, false);
+			if (arg == null) {
+				try {
+					arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable
+				} catch (NumberFormatException e) {
+					// argument isn't scalar, it's an unknown variable or String
+					if (children[i].name.charAt(0)=='"') {
+						file.append("Ljava/lang/String;");
+					}
+					continue;
+				}
+			}
+			if (arg.isArray) {
 				file.append("[");
-			if(children[i].name.charAt(0)=='"') {
-				file.append("Ljava/lang/String;");
-			} else {
+			}
 			file.append("I");
-		}}
+		}
 		file.append(")");
 		file.append(getReturnJasmin());
 		file.append("\r\n");
 	}
+	
 	private String getReturnJasmin() {
 		if (func == null || func.isArray == null) {
 			return "V";

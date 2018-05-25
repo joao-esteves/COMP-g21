@@ -4,7 +4,7 @@
 .field static data [I
 .field static mx I
 .field static mn I
-.method public static det(I)V
+.method public static det([I)V
 .limit stack 10
 .limit locals 10
 
@@ -12,7 +12,7 @@ iconst_0
 istore_3
 
 
-aload 0
+aload_0
 arraylength
 iconst_1
 isub
@@ -60,7 +60,7 @@ return
 .limit stack 10
 .limit locals 10
 getstatic programa1/data [I
-invokestatic programa1/det(I)V
+invokestatic programa1/det([I)V
 ldc "max: "
 getstatic programa1/mx I
 invokestatic io/println(Ljava/lang/String;I)V

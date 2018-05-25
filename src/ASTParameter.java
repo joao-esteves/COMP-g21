@@ -7,12 +7,15 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTParameter extends SimpleNode {
- public ASTParameter(int id) {
-  super(id);
- }
- public ASTParameter(Yal2jvm p, int id) {
-  super(p, id);
- }
+	
+	private SymbolTable table;
+	
+	 public ASTParameter(int id) {
+	  super(id);
+	 }
+	 public ASTParameter(Yal2jvm p, int id) {
+	  super(p, id);
+	 }
 
 	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
@@ -21,6 +24,7 @@ class ASTParameter extends SimpleNode {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		table = parent;
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
 			if(parent.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
@@ -35,8 +39,12 @@ class ASTParameter extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		for(int i = 0; i < children.length; i++) {
-//			TODO: array
-			file.append("I");
+			Variable param = table.get(children[i].name, false);
+			if (param.isArray) {
+				file.append("[I");
+			} else {
+				file.append("I");
+			}
 		}
 	}
 

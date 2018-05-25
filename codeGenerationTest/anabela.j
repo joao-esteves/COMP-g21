@@ -10,7 +10,7 @@ newarray int
 astore_0
 
 
-aload 0
+aload_0
 arraylength
 istore_1
 

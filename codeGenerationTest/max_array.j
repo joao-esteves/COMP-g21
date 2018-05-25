@@ -1,7 +1,7 @@
 .class public max_array
 .super java/lang/Object
 
-.method public static maxarray(I)I
+.method public static maxarray([I)I
 .limit stack 10
 .limit locals 10
 
@@ -16,7 +16,7 @@ istore_2
 
 while_24_begin:
 iload_2
-aload 0
+aload_0
 arraylength
 if_icmpge while_24_out
 iload_1
@@ -97,7 +97,7 @@ goto while_25_begin
 while_25_out:
 
 iload_0
-invokestatic max_array/maxarray(I)I
+invokestatic max_array/maxarray([I)I
 istore_1
 
 return

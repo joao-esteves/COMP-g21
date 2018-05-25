@@ -1,7 +1,7 @@
 .class public programa2
 .super java/lang/Object
 
-.method public static f1(I)[I
+.method public static f1([I)[I
 .limit stack 10
 .limit locals 10
 
@@ -9,7 +9,7 @@ iconst_0
 istore_2
 
 
-aload 0
+aload_0
 arraylength
 istore_3
 
@@ -20,7 +20,7 @@ astore_1
 
 while_10_begin:
 iload_2
-aload 0
+aload_0
 arraylength
 if_icmpge while_10_out
 
@@ -147,7 +147,7 @@ while_14_out:
 
 
 iload_1
-invokestatic programa2/f1(I)[I
+invokestatic programa2/f1([I)[I
 istore 8
 iconst_0
 istore 9

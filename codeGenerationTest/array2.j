@@ -1,7 +1,7 @@
 .class public array2
 .super java/lang/Object
 
-.method public static sum_array(I)I
+.method public static sum_array([I)I
 .limit stack 10
 .limit locals 10
 
@@ -14,7 +14,7 @@ istore_2
 
 while_3_begin:
 iload_1
-aload 0
+aload_0
 arraylength
 if_icmpge while_3_out
 
@@ -89,7 +89,7 @@ goto while_4_begin
 while_4_out:
 
 iload_0
-invokestatic array2/sum_array(I)I
+invokestatic array2/sum_array([I)I
 istore_2
 
 ldc "sum of array elements = "
