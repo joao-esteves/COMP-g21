@@ -93,5 +93,9 @@ class ASTLeftSide extends SimpleNode {
 		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
 		file.append("I\n");
 	}
+	
+	public void fillArrayJasmin(StringBuilder file) {
+		
+	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

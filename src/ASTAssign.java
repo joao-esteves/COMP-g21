@@ -100,7 +100,11 @@ class ASTAssign extends SimpleNode {
 			leftNode.createJasminFile(file);
 		}
 		rightNode.createJasminFile(file);
-		leftNode.assignJasminFile(file);
+		if (true) {
+			leftNode.assignJasminFile(file);
+		} else {
+			leftNode.fillArrayJasmin(file);
+		}
 		file.append("\r\n");
 	}
 }
