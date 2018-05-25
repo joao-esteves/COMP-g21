@@ -1,0 +1,8 @@
+module anabela {
+
+	function main() {
+		a = [10];
+		b = a.size;
+		io.println(b);
+	}
+}

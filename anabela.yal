@@ -1,9 +1,0 @@
-module anabela {
-
-	a=0;
-	b=0;
-	c=2;
-	function main() {
-       a=[0];
-	}
-}

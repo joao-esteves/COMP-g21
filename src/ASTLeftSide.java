@@ -36,6 +36,12 @@ class ASTLeftSide extends SimpleNode {
 		if(this.isArray && this.value == null && this.parent.getClass()==ASTAssign.class) {
 			errorList.add(Utils.getErrorMsg("The field array.size cannot be assigned.", this.tokenPosition));
 		}
+		if(this.parent.getClass()!= ASTAssign.class) {
+			Variable var = parent.get(name, false);
+			if (!var.isInitialized) {
+				errorList.add(Utils.getErrorMsg(name + " is unitialized", tokenPosition));
+			}
+		}
 		for( int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent, errorList);
 		}

@@ -35,7 +35,7 @@ class ASTIf extends SimpleNode {
 			}
 		}
 		HashSet<String> ifBody = null;
-		HashSet<String> elseBody = null;
+		HashSet<String> elseBody = new HashSet<String>();
 		if(children.length >= 2) {
 			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
 				ifStmt = (ASTBody) children[1];
@@ -44,8 +44,10 @@ class ASTIf extends SimpleNode {
 //				TODO: erro
 			}
 		}
+		ifBody.forEach((k)->{parent.get(k, false).isInitialized=false;
+		parent.get(k, false).mayBeUninitialized=true;});
+		
 		if(children.length >= 3) {
-			ifBody.forEach((k)->{parent.get(k, false).isInitialized=false;});
 			
 //			SymbolTable elseSymbol = parent.clone();
 			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
@@ -55,15 +57,17 @@ class ASTIf extends SimpleNode {
 //				TODO: erro
 			}
 		} else {
-			return ifBody;
+//			return ifBody;
 		}
-		
 		if(ifBody.equals(elseBody)) {
 			return ifBody;
 		} else {
 			elseBody.forEach((k)->{parent.get(k, false).isInitialized=false; parent.get(k, false).mayBeUninitialized=true;});
+			
 			ifBody.retainAll(elseBody);
+			
 			ifBody.forEach((k)->{parent.get(k, false).isInitialized=true;parent.get(k, false).mayBeUninitialized=false;});
+			
 		}
 		
 		return ifBody;
