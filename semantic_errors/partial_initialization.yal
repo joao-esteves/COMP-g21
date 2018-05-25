@@ -1,8 +1,12 @@
 module partial_inicialization {
 	function main() {
-		if(i > 0) {
+		if(i > 0) { //semantic error
 			b=10;
+		}else{
+			if(i>0){ //semantic error
+				b=10;
+			}
 		}
-		io.println(b);
+		io.println(b); //semantic warning
 	}
 }

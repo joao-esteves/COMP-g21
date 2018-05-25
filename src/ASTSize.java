@@ -7,15 +7,17 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTSize extends SimpleNode {
- public ASTSize(int id) {
-  super(id);
- }
-
- public ASTSize(Yal2jvm p, int id) {
-  super(p, id);
- }
-
- public Variable getSymbolInfo(SymbolTable parent) {
+	private SymbolTable table;
+	
+	public ASTSize(int id) {
+	  super(id);
+	}
+	
+	public ASTSize(Yal2jvm p, int id) {
+	  super(p, id);
+	}
+	
+	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.name = this.name;
 		res.isArray = this.isArray;
@@ -24,7 +26,9 @@ class ASTSize extends SimpleNode {
 		res.type = Variable.JJTSIZE;
 		return res;
 	}
+	
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		this.table = parent;
 		HashSet<String> res = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
 			if(parent.put(children[i].name, children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
@@ -39,8 +43,9 @@ class ASTSize extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		
-		
+		Variable arrayVar = table.get(this.name, false);
+		file.append("aload" + (arrayVar.register > 3 ? "_" : " ") + arrayVar.register + "\r\n");
+		file.append("arraylength\r\n");
 	}
 
 }
