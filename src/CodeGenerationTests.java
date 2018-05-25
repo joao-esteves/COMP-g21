@@ -89,7 +89,21 @@ class CodeGenerationTests {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-	}@Test
+	}
+	@Test
+	void anabela() {
+		int i = getErrorsInGeneratingCode("anabela");
+		assertEquals(1,i,"Errors running Jasmin");
+			try {
+				assertEquals(10,runGeneratedCode("anabela","main"),"Code is running wrong");
+			} catch (MalformedURLException | ClassNotFoundException | NoSuchMethodException | SecurityException
+					| IllegalAccessException | IllegalArgumentException | InvocationTargetException
+					| InstantiationException e) {
+				e.printStackTrace();
+			}
+	}
+	
+	@Test
 	void aval2() {
 		int i = getErrorsInGeneratingCode("aval2");
 		assertEquals(1,i,"Errors running Jasmin");

@@ -1,0 +1,8 @@
+module partial_inicialization {
+	function main() {
+		if(i > 0) {
+			b=10;
+		}
+		io.println(b);
+	}
+}

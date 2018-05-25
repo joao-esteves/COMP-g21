@@ -26,6 +26,7 @@ class ASTAssign extends SimpleNode {
 		return res;
 	}
 	
+
 	/**
 	 * 
 	 * @param parent
@@ -70,6 +71,7 @@ class ASTAssign extends SimpleNode {
 				leftVar.isArray = rightIsArray;
 		} else {
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
+			res.add(left.name);
 		}
 		
 		res.addAll(left.checkSymbolsTable(parent, errorList));

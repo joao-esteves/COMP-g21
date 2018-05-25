@@ -52,7 +52,13 @@ class SemanticTests {
 		}
 	}
 
-
+	@Test
+	void partial_inicialization() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_inicialization.yal");
+		assertEquals(2,semanticErrors.size(),"Expected one semantic error");
+		String expectedErrorMsg = Utils.getErrorMsg(7);
+		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
+	}
 	@Test
 	void variableDefinedOnlyInsideIf() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error0.yal");
