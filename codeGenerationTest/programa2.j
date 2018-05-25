@@ -9,8 +9,6 @@ iconst_0
 istore_2
 
 
-aload 0
-arraylength
 istore_3
 
 
@@ -20,8 +18,6 @@ astore_1
 
 while_10_begin:
 iload_2
-aload 0
-arraylength
 if_icmpge while_10_out
 
 aload_1

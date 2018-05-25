@@ -12,8 +12,6 @@ iconst_0
 istore_3
 
 
-aload 0
-arraylength
 iconst_1
 isub
 istore 4

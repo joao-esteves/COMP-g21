@@ -273,7 +273,7 @@ class SemanticTests {
 	
 	@Test
 	void static1() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("static1.yal");
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("static1_b.yal");
 		assertEquals(0, semanticErrors.size());
 	}
 }

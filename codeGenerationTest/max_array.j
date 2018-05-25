@@ -16,8 +16,6 @@ istore_2
 
 while_24_begin:
 iload_2
-aload 0
-arraylength
 if_icmpge while_24_out
 iload_1
 aload_0

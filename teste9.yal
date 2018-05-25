@@ -1,6 +1,0 @@
-module sumArrayElem {
-	function teste() {
-		a = [20];
-		c = 3 + a[0];
-	}
-}

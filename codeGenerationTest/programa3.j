@@ -15,8 +15,6 @@ astore_1
 
 while_17_begin:
 iload_2
-aload 0
-arraylength
 if_icmpge while_17_out
 
 aload_1

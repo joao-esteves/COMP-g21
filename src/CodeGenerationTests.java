@@ -295,7 +295,7 @@ class CodeGenerationTests {
 
 	@Test
 	void static1() throws MalformedURLException, ClassNotFoundException {
-		int i = getErrorsInGeneratingCode("static1");
+		int i = getErrorsInGeneratingCode("static1_a");
 		assertEquals(1, i, "Errors running Jasmin");
 	}
 	@Test
