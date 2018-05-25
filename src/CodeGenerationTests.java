@@ -29,15 +29,6 @@ import jasmin.Main;
 
 class CodeGenerationTests {
 
-	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
-		SimpleNode root = getRootNodeFromFile(filename);
-		if (root != null) {
-			ArrayList<String> semanticErrors = new ArrayList<String>();
-			root.checkSymbolsTable(null, semanticErrors);
-			return semanticErrors;
-		}
-		return null;
-	}
 
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
@@ -56,6 +47,7 @@ class CodeGenerationTests {
 		return null;
 	}
 
+
 	@BeforeAll
 	static void setUpBeforeClass() throws Exception {
 	}
@@ -66,189 +58,43 @@ class CodeGenerationTests {
 		}
 	}
 
-	@Test
-	void array1() {
-		int i = getErrorsInGeneratingCode("array1");
-		assertEquals(1, i, "Errors running Jasmin");
-
-	}
-
-	@Test
-	void array2() {
-		int i = getErrorsInGeneratingCode("array2");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void arrayFill1() {
-		int i = getErrorsInGeneratingCode("arrayFill1");
-		assertEquals(1, i, "Errors running Jasmin");
-		int codeRes = 0;
-		try {
-			codeRes = runGeneratedCode("arrayFill1", "main");
-		} catch (MalformedURLException | ClassNotFoundException | NoSuchMethodException | SecurityException
-				| IllegalAccessException | IllegalArgumentException | InvocationTargetException
-				| InstantiationException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		assertEquals(1, codeRes, "Code is running wrong");
-	}
-
-	@Test
-	void aval1() {
-		int i = getErrorsInGeneratingCode("aval1");
-		assertEquals(1, i, "Errors running Jasmin");
-		try {
-			assertEquals(6,runGeneratedCode("aval1","main"),"Code is running wrong");
-		} catch (MalformedURLException | ClassNotFoundException |
-				NoSuchMethodException | SecurityException
-				| IllegalAccessException | IllegalArgumentException |
-				InvocationTargetException
-				| InstantiationException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
-
-	@Test
-	void anabela() {
-		int i = getErrorsInGeneratingCode("anabela");
-		assertEquals(1, i, "Errors running Jasmin");
-		try {
-			assertEquals(10, runGeneratedCode("anabela", "main"), "Code is running wrong");
-		} catch (MalformedURLException | ClassNotFoundException | NoSuchMethodException | SecurityException
-				| IllegalAccessException | IllegalArgumentException | InvocationTargetException
-				| InstantiationException e) {
-			e.printStackTrace();
-		}
-	}
-
-	@Test
-	void aval2() {
-		int i = getErrorsInGeneratingCode("aval2");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void aval3() {
-		int i = getErrorsInGeneratingCode("aval3");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void aval4() {
-		int i = getErrorsInGeneratingCode("aval4");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void aval5() {
-		int i = getErrorsInGeneratingCode("aval5");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void aval6() {
-		int i = getErrorsInGeneratingCode("aval6");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void aval7() {
-		int i = getErrorsInGeneratingCode("aval7");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void aval8() {
-		int i = getErrorsInGeneratingCode("aval8");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void library1() {
-		int i = getErrorsInGeneratingCode("library1");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void max_array() {
-		int i = getErrorsInGeneratingCode("max_array");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void max() {
-		int i = getErrorsInGeneratingCode("max");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void max1() {
-		int i = getErrorsInGeneratingCode("max1");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void maxmin() {
-		int i = getErrorsInGeneratingCode("maxmin");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void programa1() {
-		int i = getErrorsInGeneratingCode("programa1");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void programa2() {
-		int i = getErrorsInGeneratingCode("programa2");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void programa3() {
-		int i = getErrorsInGeneratingCode("programa3");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void sqrt() {
-		int i = getErrorsInGeneratingCode("sqrt");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void call1() {
-		int i = getErrorsInGeneratingCode("call1");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	@Test
-	void static1() {
-		int i = getErrorsInGeneratingCode("static1");
-		assertEquals(1, i, "Errors running Jasmin");
-	}
-
-	private int runGeneratedCode(String filename, String method)
-			throws MalformedURLException, ClassNotFoundException, NoSuchMethodException, SecurityException,
-			IllegalAccessException, IllegalArgumentException, InvocationTargetException, InstantiationException {
-		File file = new File(filename + ".class");
+	
+	private String runGeneratedCode(String filename, String method, Object[] ob) throws MalformedURLException, ClassNotFoundException {
+		File file = new File("codeGenerationTest/");//"+filename+".class");
 
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
 		Class<?> helloClass = classLoader.loadClass(filename);
 
+		Class<?>[] args =  new Class[ob.length];
+		for(int i = 0; i < ob.length; i++) {
+			args[i] = ob[i].getClass();
+			System.out.println("*"+args[i]+"*");
+		}
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);
 
 		PrintStream console = System.out;
 		System.setOut(ps);
 
-		Method helloMethod = helloClass.getDeclaredMethod(method, String[].class);
-		helloMethod.invoke(null, new Object[] { new String[0] });
+		Method helloMethod = null;
+		try {
+			helloMethod = helloClass.getDeclaredMethod(method, args);
+		} catch (NoSuchMethodException e) {
+			e.printStackTrace();
+		} catch (SecurityException e) {
+			e.printStackTrace();
+		}
+		try {
+			helloMethod.invoke(null, ob);
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			e.printStackTrace();
+		} catch (InvocationTargetException e) {
+			e.printStackTrace();
+		}
+
 
 		System.setOut(console);
 		ps.close();
@@ -257,8 +103,9 @@ class CodeGenerationTests {
 		s = s.replaceAll("\r", "");
 		s = s.replaceAll("\n", "");
 		s.trim();
+		s = s.replaceAll("\n","");
 
-		return Integer.valueOf(s);
+		return s;
 	}
 
 	private Integer getErrorsInGeneratingCode(String filename) {
@@ -284,7 +131,8 @@ class CodeGenerationTests {
 		PrintStream console = System.err;
 		System.setErr(ps);
 
-		Main.main(new String[] { "codeGenerationTest/" + filename + ".j" });
+		Main.main(new String[] {"-d", "./codeGenerationTest/", "codeGenerationTest/"+filename+".j"});
+
 
 		System.setErr(console);
 		ps.close();
@@ -293,4 +141,173 @@ class CodeGenerationTests {
 		System.err.println(s);
 		return s.split("\n").length;
 	}
+	@Test
+	void arrayFill1() {
+		int i = getErrorsInGeneratingCode("arrayFill1");
+		assertEquals(1, i, "Errors running Jasmin");
+		String codeRes = null;
+			try {
+				codeRes = runGeneratedCode("arrayFill1", "main", new Object[] {new String[0]});
+			} catch (MalformedURLException | ClassNotFoundException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		assertEquals("1", codeRes, "Code is running wrong");
+	}
+
+
+
+	@Test
+	void array1() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("array1");
+		assertEquals(1,i,"Errors running Jasmin");
+
+		String s = runGeneratedCode("array1","main", new Object[] {new String[0]});
+		assertEquals("a: 0a: 1a: 2a: 3a: 4a: 5a: 6a: 7a: 8a: 9",s,"Code is running wrong");
+
+
+	}
+	@Test
+	void array2() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("array2");
+		assertEquals(1,i,"Errors running Jasmin");
+
+		String s = runGeneratedCode("array2","main", new Object[] {new String[0]});
+		assertEquals("sum of array elements = 16",s,"Code is running wrong");
+
+	}
+	@Test
+	void aval1() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("aval1");
+		assertEquals(1,i,"Errors running Jasmin");
+
+		String s = runGeneratedCode("aval1","main", new Object[] {new String[0]});
+		assertEquals("6",s,"Code is running wrong");
+
+	}
+
+	@Test
+	void aval2() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("aval2");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("aval2","main", new Object[] {new String[0]});
+		assertEquals("223",s,"Code is running wrong");
+
+	}@Test
+	void aval3() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("aval3");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("aval3","main", new Object[] {new String[0]});
+		assertEquals("42",s,"Code is running wrong");
+
+	}@Test
+	void aval4() {
+		int i = getErrorsInGeneratingCode("aval4");
+		assertEquals(1,i,"Errors running Jasmin");
+		//		TODO: necessita de read
+
+	}@Test
+	void aval5() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("aval5");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("aval5","main", new Object[] {new String[0]});
+		assertEquals("920",s,"Code is running wrong");
+
+	}@Test
+	void aval6() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("aval6");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("aval6","main", new Object[] {new String[0]});
+		assertEquals("4",s,"Code is running wrong");
+
+	}@Test
+	void aval7() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("aval7");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("aval7","main", new Object[] {new String[0]});
+		assertEquals("2",s,"Code is running wrong");
+
+	}@Test
+	void aval8() {
+		int i = getErrorsInGeneratingCode("aval8");
+		assertEquals(1,i,"Errors running Jasmin");
+		//TODO: read
+	}
+
+	@Test
+	void library1() {
+		int i = getErrorsInGeneratingCode("library1");
+		assertEquals(1,i,"Errors running Jasmin");
+
+
+	}
+	@Test
+	void max_array() {
+		int i = getErrorsInGeneratingCode("max_array");
+		assertEquals(1,i,"Errors running Jasmin");
+	}
+	@Test
+	void max() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("max");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("max","main", new Object[] {new String[0]});
+		assertEquals("46",s,"Code is running wrong");
+	}
+	@Test
+	void max1() {
+		int i = getErrorsInGeneratingCode("max1");
+		assertEquals(1,i,"Errors running Jasmin");
+	}
+	@Test
+	void maxmin() {
+		int i = getErrorsInGeneratingCode("maxmin");
+		assertEquals(1,i,"Errors running Jasmin");
+
+
+	}
+	@Test
+	void programa1() {
+		int i = getErrorsInGeneratingCode("programa1");
+		assertEquals(1,i,"Errors running Jasmin");
+	}
+	@Test
+	void programa2() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("programa2");
+		assertEquals(1,i,"Errors running Jasmin");
+		String s = runGeneratedCode("programa2","main", new Object[] {new String[0]});
+		assertEquals("first: 1last: 2first: 1last: 1",s,"Code is running wrong");
+
+	}
+	@Test
+	void programa3() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("programa3");
+		assertEquals(1,i,"Errors running Jasmin");
+	}
+	@Test
+	void sqrt() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("sqrt");
+		assertEquals(1,i,"Errors running Jasmin");
+	}
+
+	@Test
+	void call1() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("call1");
+		assertEquals(1, i, "Errors running Jasmin");
+	}
+
+	@Test
+	void static1() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("static1");
+		assertEquals(1, i, "Errors running Jasmin");
+	}
+	@Test
+	void anabela() throws MalformedURLException, ClassNotFoundException {
+		int i = getErrorsInGeneratingCode("anabela");
+		assertEquals(1,i,"Errors running Jasmin");
+
+		String s = runGeneratedCode("anabela","main", new Object[] {new String[0]});
+		assertEquals("10",s,"Code is running wrong");
+
+	}
+
 }
