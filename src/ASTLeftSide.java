@@ -39,7 +39,7 @@ class ASTLeftSide extends SimpleNode {
 		if(this.parent.getClass()!= ASTAssign.class) {
 			Variable var = parent.get(name, false);
 			if (!var.isInitialized) {
-				errorList.add(Utils.getErrorMsg(name + " is unitialized", tokenPosition));
+				errorList.add(Utils.getErrorMsg(name + " is uninitialized", tokenPosition));
 			}
 		}
 		for( int i = 0; i < children.length; i++) {
