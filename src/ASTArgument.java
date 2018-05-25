@@ -44,7 +44,7 @@ class ASTArgument extends SimpleNode {
 				return res;
 			}
 		}
-		else if(!parent.get(this.name, false).isInitialized) {
+		else if(parent.get(this.name, false).mayBeUninitialized) {
 			errorList.add(Utils.getErrorMsg(this.name + " may not be initialized!"));
 		}
 		return res;

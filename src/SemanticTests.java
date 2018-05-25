@@ -53,11 +53,10 @@ class SemanticTests {
 	}
 
 	@Test
-	void partial_inicialization() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_inicialization.yal");
+	void partial_initialization() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_initialization.yal");
+		printArrayList(semanticErrors);
 		assertEquals(2,semanticErrors.size(),"Expected one semantic error");
-		String expectedErrorMsg = Utils.getErrorMsg(7);
-		assertTrue(semanticErrors.get(0).startsWith(expectedErrorMsg));
 	}
 	@Test
 	void variableDefinedOnlyInsideIf() {
@@ -89,8 +88,8 @@ class SemanticTests {
 	@Test
 	void variableTypeIsUndefined() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error4.yal");
+		printArrayList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
-		System.out.println(semanticErrors.get(0));
 	}
 
 	@Test
@@ -211,12 +210,6 @@ class SemanticTests {
 		assertEquals(0, semanticErrors.size());
 	}
 	@Test
-	void teste6() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste6.yal");
-		assertEquals(1, semanticErrors.size());
-		printArrayList(semanticErrors);
-	}
-	@Test
 	void teste7() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste7.yal");
 		printArrayList(semanticErrors);
@@ -255,6 +248,7 @@ class SemanticTests {
 	@Test
 	void test_cond1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("cond1.yal");
+		printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 	

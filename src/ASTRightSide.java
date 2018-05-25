@@ -47,14 +47,6 @@ class ASTRightSide extends SimpleNode {
 				// is not array size
 			}
 		}
-//		} else if (this.op != null) {
-//			for (SimpleNode sn: children) {
-//				if (sn.children.length == 0 && !sn.isArray && parent.get(sn.name, false) != null && parent.get(sn.name, false).isArray) {
-//					errorList.add(Utils.getErrorMsg(sn.name + " is an array. Arithmetic operations with arrays are impossible.", sn.tokenPosition));
-//				}
-//			}
-//		} 
-//		else {
 		for (int i = 0; i < children.length; i++) {
 			Variable termVar = parent.get(children[i].name, false);
 			Variable termFunc = parent.get(children[i].name, true);
@@ -66,7 +58,6 @@ class ASTRightSide extends SimpleNode {
 			
 			res.addAll(children[i].checkSymbolsTable(parent, errorList));
 		}
-//		}
 		return res;
 		
 	}

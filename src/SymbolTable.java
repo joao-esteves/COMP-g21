@@ -22,10 +22,13 @@ public class SymbolTable {
 	}
 
 	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList,TokenPosition position) {
+		if (key == null) return false;
 		if (isFunction) {
 			key = functify(key);
 		}
-		if (this.get(key, isFunction) == null) { // key isn't in table
+		System.out.println("SymbolTable put:" + key);
+		Variable previousVar = this.get(key, isFunction);
+		if (previousVar == null) { // key isn't in table
 			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
 					|| value.type == Variable.JJTLEFTSIDE || value.type == Variable.JJTDECLARATION
 					|| value.type == Variable.JJTRETURN) {
@@ -34,21 +37,21 @@ public class SymbolTable {
 			}
 			return false;
 		} else { // key is in table
-			Variable var = this.get(key, isFunction);
-			if (var.isArray != value.isArray) { // if already exists in table with different type
+			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
+				System.out.println("SymbolTable:Put: Different types detected");
 				if (value.type != Variable.JJTCALL
-						&& !(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not specific case of filling array with a scalar value
+						&& !(!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized)) { // if not specific case of filling array with a scalar value
 					semanticErrorList
-							.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array.",position));
+							.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
 					System.err.println(value);
-					System.err.println(var);
+					System.err.println(previousVar);
 				}
 			}
 			if (value.type == Variable.JJTDECLARATION) {
-				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been redeclared.",position));
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",position));
 			}
 			if (value.isInitialized) {
-				var.isInitialized = true;
+				previousVar.isInitialized = true;
 				return true;
 			}
 			return false;
