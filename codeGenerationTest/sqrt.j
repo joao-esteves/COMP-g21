@@ -3,7 +3,7 @@
 
 .method public static sqrt()I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 invokestatic io/read()V
 istore 7
@@ -132,7 +132,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 invokestatic sqrt/sqrt()I
 istore_0

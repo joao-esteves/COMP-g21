@@ -29,6 +29,15 @@ import jasmin.Main;
 
 class CodeGenerationTests {
 
+	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
+		SimpleNode root = getRootNodeFromFile(filename);
+		if (root != null) {
+			ArrayList<String> semanticErrors = new ArrayList<String>();
+			root.checkSymbolsTable(null, semanticErrors);
+			return semanticErrors;
+		}
+		return null;
+	}
 
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
@@ -213,6 +222,10 @@ class CodeGenerationTests {
 
 	}@Test
 	void aval6() throws MalformedURLException, ClassNotFoundException {
+		ArrayList<String> a = getSemanticErrorsFromFile("codeGenerationTest/aval6.yal");
+		printArrayList(a);
+		assertEquals(0, a.size(), "SEMANTICA");
+		
 		int i = getErrorsInGeneratingCode("aval6");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval6","main", new Object[] {new String[0]});

@@ -3,7 +3,7 @@
 
 .method public static Count(I)I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_0
 istore_2
@@ -13,10 +13,10 @@ iconst_1
 ineg
 istore_3
 
-while_15_begin:
+while_14_begin:
 iload_3
 bipush 32
-if_icmpge while_15_out
+if_icmpge while_14_out
 
 iload_0
 iconst_1
@@ -25,17 +25,17 @@ istore_1
 
 iload_1
 iconst_1
-if_icmpne if_15_else
+if_icmpne if_14_else
 
 iload_2
 iconst_1
 iadd
 istore_2
 
-goto if_15_out
-if_15_else:
+goto if_14_out
+if_14_else:
 
-if_15_out:
+if_14_out:
 
 iload_0
 iconst_1
@@ -48,14 +48,14 @@ iconst_1
 iadd
 istore_3
 
-goto while_15_begin
-while_15_out:
+goto while_14_begin
+while_14_out:
 iload_2
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_3
 invokestatic aval7/Count(I)I

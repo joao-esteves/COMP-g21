@@ -3,7 +3,7 @@
 
 .method public static f(II)I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 bipush 10
 istore_2
@@ -44,7 +44,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_4
 iconst_5

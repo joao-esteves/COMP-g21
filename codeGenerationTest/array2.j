@@ -3,7 +3,7 @@
 
 .method public static sum_array([I)I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_0
 istore_1
@@ -38,7 +38,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 bipush 16
 istore_3

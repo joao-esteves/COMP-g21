@@ -3,7 +3,7 @@
 
 .method public static f(II)I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 iload_0
 iload_1
 if_icmplt if_12_else
@@ -24,7 +24,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_2
 istore_0
