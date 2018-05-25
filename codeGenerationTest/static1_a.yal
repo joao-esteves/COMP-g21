@@ -1,0 +1,9 @@
+// no error
+module static1 {
+	a = 1;
+	
+	function main() {
+		a = 2;
+		io.println("a=", a);
+	}
+}

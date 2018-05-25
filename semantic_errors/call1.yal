@@ -5,7 +5,7 @@ module call1 {
 	}
 	
 	function main() {
-		a = 2;
+		a = 0;
 		a = arrayReturn(); // semantic error: assigning array return to scalar
 	}
 }

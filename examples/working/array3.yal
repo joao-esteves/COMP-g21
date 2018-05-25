@@ -1,5 +1,0 @@
-module array3 {
-	function main() {
-		a = [5];
-	}
-}

@@ -14,7 +14,7 @@ module program1 {
 		}
 	}
 	function main() {
-		det(data);
+		det(data,mx);
 		io.println("max: ",mx);
 		io.println("min: ",mn);
 	}
