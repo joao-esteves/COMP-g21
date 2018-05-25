@@ -14,6 +14,8 @@ istore_2
 
 while_3_begin:
 iload_1
+aload 0
+arraylength
 if_icmpge while_3_out
 
 iload_2
