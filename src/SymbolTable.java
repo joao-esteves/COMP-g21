@@ -26,7 +26,6 @@ public class SymbolTable {
 		if (isFunction) {
 			key = functify(key);
 		}
-		System.out.println("SymbolTable put:" + key);
 		Variable previousVar = this.get(key, isFunction);
 		if (previousVar == null) { // key isn't in table
 			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
@@ -39,10 +38,11 @@ public class SymbolTable {
 		} else { // key is in table
 			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
 				System.out.println("SymbolTable:Put: Different types detected");
-				if (value.type != Variable.JJTCALL
-						&& !(!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized)) { // if not specific case of filling array with a scalar value
-					semanticErrorList
-							.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
+				
+				boolean x = (!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
+				System.out.println(x);
+				if (value.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar value
+					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
 					System.err.println(value);
 					System.err.println(previousVar);
 				}

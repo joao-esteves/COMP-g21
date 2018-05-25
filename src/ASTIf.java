@@ -62,8 +62,7 @@ class ASTIf extends SimpleNode {
 				var.mayBeUninitialized = true;
 			}
 		}
-		ifBody.addAll(elseBody);
-		ifBody.forEach(k->System.out.println(k));
+		//ifBody.addAll(elseBody);
 		return ifBody;
 	}
 
