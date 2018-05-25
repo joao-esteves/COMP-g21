@@ -44,7 +44,7 @@ class ASTSize extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		Variable arrayVar = table.get(this.name, false);
-		file.append("aload" + (arrayVar.register > 3 ? "_" : " ") + arrayVar.register + "\r\n");
+		file.append("aload" + (arrayVar.register > 3 ? " " : "_") + arrayVar.register + "\r\n");
 		file.append("arraylength\r\n");
 	}
 

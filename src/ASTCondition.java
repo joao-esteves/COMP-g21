@@ -8,20 +8,20 @@ import java.util.HashSet;
 public
 class ASTCondition extends SimpleNode {
 	public String op;
- public ASTCondition(int id) {
-  super(id);
- }
-
- public ASTCondition(Yal2jvm p, int id) {
-  super(p, id);
- }
-
- public String toString() { 
-	 String res = super.toString();
-  if (this.op != null) res += "(" + this.op + ")";
-  return res;
- }
- public Variable getSymbolInfo(SymbolTable parent) {
+	public ASTCondition(int id) {
+	  super(id);
+	}
+	
+	public ASTCondition(Yal2jvm p, int id) {
+	  super(p, id);
+	}
+	
+	public String toString() { 
+		 String res = super.toString();
+		 if (this.op != null) res += "(" + this.op + ")";
+		 return res;
+	}
+	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.type = Variable.JJTCONDITION;
 		return res;
