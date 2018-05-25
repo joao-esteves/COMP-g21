@@ -16,10 +16,10 @@ iconst_1
 isub
 istore 4
 
-while_6_begin:
+while_9_begin:
 iload_3
 iload 4
-if_icmpge while_6_out
+if_icmpge while_9_out
 
 aload_0
 iload_3
@@ -50,8 +50,8 @@ iload_2
 invokestatic library1/min(II)V
 putstatic programa1/mn I
 
-goto while_6_begin
-while_6_out:
+goto while_9_begin
+while_9_out:
 return
 .end method
 .method public static main([Ljava/lang/String;)V

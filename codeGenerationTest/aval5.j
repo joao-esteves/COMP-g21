@@ -11,18 +11,18 @@ istore_2
 iload_0
 iload_1
 if_icmpne if_13_else
-while_13_begin:
+while_29_begin:
 iload_0
 iload_2
-if_icmpge while_13_out
+if_icmpge while_29_out
 
 iload_0
 iconst_1
 iadd
 istore_0
 
-goto while_13_begin
-while_13_out:
+goto while_29_begin
+while_29_out:
 
 iload_0
 iconst_2

@@ -21,7 +21,24 @@ if_icmpge while_0_out
 aload_1
 iload_3
 iload_3
+istore 4
+iconst_0
+istore 5
+while_1_begin:
+iload 5
+aload_1
+arraylength
+if_icmpge while_1_out
+aload_1
+iload 5
+iload 4
 iastore
+iload 5
+iconst_1
+iadd
+istore 5
+goto while_1_begin
+while_1_out:
 
 
 iload_3
@@ -35,10 +52,10 @@ while_0_out:
 iconst_0
 istore_3
 
-while_1_begin:
+while_2_begin:
 iload_3
 iload_0
-if_icmpge while_1_out
+if_icmpge while_2_out
 
 aload_1
 iload_3
@@ -54,8 +71,8 @@ iconst_1
 iadd
 istore_3
 
-goto while_1_begin
-while_1_out:
+goto while_2_begin
+while_2_out:
 return
 .end method
 .method public static main([Ljava/lang/String;)V

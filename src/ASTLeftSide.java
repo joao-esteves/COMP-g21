@@ -8,8 +8,8 @@ import java.util.HashSet;
 public
 class ASTLeftSide extends SimpleNode {
 
-	SymbolTable s;
-	//public boolean assignedArray = false;
+	private SymbolTable s;
+	private Variable var;
 	
 	public ASTLeftSide(int id) {
 		super(id);
@@ -50,7 +50,7 @@ class ASTLeftSide extends SimpleNode {
 	
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		Variable var = s.get(this.name, false);
+		var = s.get(this.name, false);
 		if (var.type != Variable.JJTDECLARATION && this.isArray && this.value == null) { // if not global and local array declaration
 			return; // local array declaration, first created on right node
 		}
@@ -81,10 +81,8 @@ class ASTLeftSide extends SimpleNode {
 		}
 	}
 	public void assignJasminFile(StringBuilder file) {
-		Variable var = s.get(this.name, false);
-//		if (assignedArray) {
-//			var.isArray = true;
-//		}
+		var = s.get(this.name, false);
+
 		if(var.register != -1 && (this.value == null || this.value.equals("not index"))) {
 			String storeOp = var.isArray ? "astore" : "istore";
 			String store = var.register > 3 ? String.format("%s %d\r\n", storeOp, var.register) : String.format("%s_%d\r\n", storeOp, var.register);
@@ -100,8 +98,57 @@ class ASTLeftSide extends SimpleNode {
 		file.append("I\n");
 	}
 	
+	/**
+	 * Fills array by using a while loop with condition i < array.size.
+	 * Start: i = 0
+	 * @param file
+	 */
 	public void fillArrayJasmin(StringBuilder file) {
+		int whileLabel = Utils.getNewWhileLabelNum();
+		int valueVar = s.lowestFreeVar;
+		s.lowestFreeVar++;
+		int indexVar = s.lowestFreeVar;
+		s.lowestFreeVar++;
+				
+		file.append("istore" + (valueVar > 3 ? " " : "_") + valueVar + "\r\n");
+		file.append("iconst_0\r\n");
+		file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); // i = 0
 		
+		file.append("while_" + whileLabel + "_begin:\r\n");
+		// condition
+		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+		file.append("aload" + (var.register > 3 ? " " : "_") + var.register + "\r\n");
+		file.append("arraylength\r\n"); // load array.size
+		file.append("if_icmpge while_" + whileLabel + "_out\r\n"); // exit 'while' if i >= array.size
+
+		// array[i] = value
+		file.append("aload" + (var.register > 3 ? " " : "_") + var.register + "\r\n"); // load arrayref
+		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+		file.append("iload" + (valueVar > 3 ? " ": "_") + valueVar + "\r\n"); // load value
+		file.append("iastore\r\n");
+
+		// i++
+		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n");
+		file.append("iconst_1\r\n");
+		file.append("iadd\r\n");
+		file.append("istore" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n");
+		
+		// next iteration
+		file.append("goto while_" + whileLabel + "_begin\r\n");
+		
+		// loop exit
+		file.append("while_" + whileLabel + "_out:\r\n");
+	}
+
+	/**
+	 * Checks if left variable is an array without accessing one of its elements by index (e.g. not 'a[i] = ...', but 'a = ...').
+	 * @return
+	 */
+	public boolean isArrayWithoutIndex() {
+		if (var == null) {
+			var = s.get(this.name, false);
+		}
+		return var.isArray && var.value == null;
 	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

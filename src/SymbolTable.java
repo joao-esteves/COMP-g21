@@ -16,6 +16,7 @@ public class SymbolTable {
 
 	HashMap<String, Variable> mine = new HashMap<String, Variable>();
 	SymbolTable parent;
+	int lowestFreeVar = 0;
 
 	public SymbolTable(SymbolTable parent) {
 		this.parent = parent;
@@ -91,7 +92,7 @@ public class SymbolTable {
 			}
 			// TODO: see Why? it.remove(); // avoids a ConcurrentModificationException
 		}
-
+		lowestFreeVar = numberOfParameters;
 	}
 
 	private static String functify(String name) {
