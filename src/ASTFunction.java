@@ -100,7 +100,7 @@ class ASTFunction extends SimpleNode {
 		file.append("\r\n");
 //		TODO: optimizacao 
 		file.append(".limit stack 10\r\n");
-		file.append(".limit locals 10\r\n");
+		file.append(".limit locals 20\r\n");
 		bodyNode.createJasminFile(file);
 		//TODO: Array
 		if(returnNode!=null) {

@@ -3,7 +3,7 @@
 
 .method public static max(IIIII)I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iload_0
 istore 5
@@ -57,7 +57,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_1
 iconst_2

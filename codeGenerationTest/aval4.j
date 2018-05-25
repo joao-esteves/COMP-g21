@@ -3,7 +3,7 @@
 
 .method public static f(II)I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 while_12_begin:
 iload_0
 iload_1
@@ -29,7 +29,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_5
 bipush 6

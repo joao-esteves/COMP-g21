@@ -2,7 +2,7 @@ module aval6
 {
 
 function a=sqrt(vsqn) {
-	vsq=vsqn;
+		vsq=vsqn;
      	asq=0; 
      	a=0; 
      	tvsq=0;

@@ -3,7 +3,7 @@
 
 .method public static max()I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 invokestatic io/read()V
 istore_0
@@ -80,7 +80,7 @@ ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 invokestatic max1/max()I
 istore_0

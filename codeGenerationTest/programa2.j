@@ -3,7 +3,7 @@
 
 .method public static f1([I)[I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iconst_0
 istore_2
@@ -44,7 +44,7 @@ areturn
 .end method
 .method public static f2(I)[I
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 iload_0
 newarray int
@@ -59,7 +59,7 @@ areturn
 .end method
 .method public static main([Ljava/lang/String;)V
 .limit stack 10
-.limit locals 10
+.limit locals 20
 
 bipush 100
 newarray int
