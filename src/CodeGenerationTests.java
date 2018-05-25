@@ -209,7 +209,7 @@ class CodeGenerationTests {
 		int i = getErrorsInGeneratingCode("aval5");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval5","main", new Object[] {new String[0]});
-		assertEquals("920",s,"Code is running wrong");
+		assertEquals("940",s,"Code is running wrong");
 
 	}@Test
 	void aval6() throws MalformedURLException, ClassNotFoundException {
