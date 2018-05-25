@@ -19,6 +19,8 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Reader;
 import java.io.Writer;
+import java.io.PipedOutputStream;
+import java.io.PipedInputStream;
 
 /** Token Manager. */
 public class Yal2jvmTokenManager implements Yal2jvmConstants
