@@ -29,6 +29,7 @@ import jasmin.Main;
 
 class CodeGenerationTests {
 
+
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
 		try {
@@ -46,20 +47,30 @@ class CodeGenerationTests {
 		return null;
 	}
 
+
+	@BeforeAll
+	static void setUpBeforeClass() throws Exception {
+	}
+
+	void printArrayList(ArrayList<String> a) {
+		for (int i = 0; i < a.size(); i++) {
+			System.out.println(a.get(i));
+		}
+	}
+
+	
 	private String runGeneratedCode(String filename, String method, Object[] ob) throws MalformedURLException, ClassNotFoundException {
 		File file = new File("codeGenerationTest/");//"+filename+".class");
-		// load the compiled class
-		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] {file.toURI().toURL()});
-		System.err.println(file.toURI().toURL());
-		Class<?> helloClass = classLoader.loadClass(filename);
 
+		// load the compiled class
+		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
+		Class<?> helloClass = classLoader.loadClass(filename);
 
 		Class<?>[] args =  new Class[ob.length];
 		for(int i = 0; i < ob.length; i++) {
 			args[i] = ob[i].getClass();
 			System.out.println("*"+args[i]+"*");
 		}
-
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);
 
@@ -84,18 +95,22 @@ class CodeGenerationTests {
 			e.printStackTrace();
 		}
 
+
 		System.setOut(console);
 		ps.close();
 		byte[] result = out.toByteArray();
 		String s = new String(result);
+		s = s.replaceAll("\r", "");
+		s = s.replaceAll("\n", "");
 		s.trim();
 		s = s.replaceAll("\n","");
 
 		return s;
 	}
+
 	private Integer getErrorsInGeneratingCode(String filename) {
-		SimpleNode root = getRootNodeFromFile("codeGenerationTest/"+filename+".yal");
-		if (root == null) { 
+		SimpleNode root = getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
+		if (root == null) {
 			return null;
 		}
 		ArrayList<String> semanticErrors = new ArrayList<String>();
@@ -103,7 +118,7 @@ class CodeGenerationTests {
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file);
 		byte data[] = file.toString().getBytes();
-		Path p = Paths.get("codeGenerationTest/"+filename+".j");
+		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
 		try {
 			Files.write(p, data);
 		} catch (IOException e) {
@@ -118,6 +133,7 @@ class CodeGenerationTests {
 
 		Main.main(new String[] {"-d", "./codeGenerationTest/", "codeGenerationTest/"+filename+".j"});
 
+
 		System.setErr(console);
 		ps.close();
 		byte[] errors = out.toByteArray();
@@ -125,15 +141,21 @@ class CodeGenerationTests {
 		System.err.println(s);
 		return s.split("\n").length;
 	}
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
+	@Test
+	void arrayFill1() {
+		int i = getErrorsInGeneratingCode("arrayFill1");
+		assertEquals(1, i, "Errors running Jasmin");
+		String codeRes = null;
+			try {
+				codeRes = runGeneratedCode("arrayFill1", "main", new Object[] {new String[0]});
+			} catch (MalformedURLException | ClassNotFoundException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		assertEquals("1", codeRes, "Code is running wrong");
 	}
 
-	void printArrayList(ArrayList<String> a) {
-		for (int i = 0; i < a.size(); i++) {
-			System.out.println(a.get(i));
-		}
-	}
+
 
 	@Test
 	void array1() throws MalformedURLException, ClassNotFoundException {

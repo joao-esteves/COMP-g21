@@ -81,31 +81,16 @@ class ASTAssign extends SimpleNode {
 	
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		ASTLeftSide leftNode = null;
-		ASTRightSide rightNode = null;
-		for( int i = 0; i < children.length; i++) {
-			if(children[i].id == Yal2jvmTreeConstants.JJTLEFTSIDE) {
-				if(leftNode != null) {
-					Utils.errorMessage("Error in the creation of the function!");
-				}
-				leftNode = (ASTLeftSide) children[i];
-			}
-			if(children[i].id == Yal2jvmTreeConstants.JJTRIGHTSIDE) {
-				if(rightNode != null) {
-					Utils.errorMessage("Error in the creation of the function!");
-				}
-				rightNode = (ASTRightSide) children[i];
-			}
-		}
 		file.append("\r\n");
-		if(leftNode.isArray) {
-			leftNode.createJasminFile(file);
+		if(left.isArray) {
+			left.createJasminFile(file);
 		}
-		rightNode.createJasminFile(file);
-		if (true) {
-			leftNode.assignJasminFile(file);
+		right.createJasminFile(file);
+		if (!right.isArray() && left.isArrayWithoutIndex()) { // if assigning scalar to array without index access
+			System.err.println("entered fill");
+			left.fillArrayJasmin(file);
 		} else {
-			leftNode.fillArrayJasmin(file);
+			left.assignJasminFile(file);
 		}
 		file.append("\r\n");
 	}

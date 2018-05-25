@@ -37,11 +37,12 @@ public class ASTTerm extends SimpleNode {
 		s = parent;
 		if (children.length == 0) {
 			if (this.value == null) {
-				if (parent.get(this.name, false) == null) {
+				Variable var = parent.get(this.name, false);
+				if (var == null) {
 					errorList.add(Utils.getErrorMsg(this.name + " is undefined", this.tokenPosition));
-				} else if (parent.get(this.name, false).mayBeUninitialized) {
+				} else if (var.mayBeUninitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " may not be initialized", this.tokenPosition));
-				} else if (!parent.get(this.name, false).isInitialized) {
+				} else if (!var.isInitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " is uninitialized", this.tokenPosition));
 				}
 			}

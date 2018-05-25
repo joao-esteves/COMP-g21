@@ -16,16 +16,19 @@ public class SymbolTable {
 
 	HashMap<String, Variable> mine = new HashMap<String, Variable>();
 	SymbolTable parent;
+	int lowestFreeVar = 0;
 
 	public SymbolTable(SymbolTable parent) {
 		this.parent = parent;
 	}
 
 	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList,TokenPosition position) {
+		if (key == null) return false;
 		if (isFunction) {
 			key = functify(key);
 		}
-		if (this.get(key, isFunction) == null) { // key isn't in table
+		Variable previousVar = this.get(key, isFunction);
+		if (previousVar == null) { // key isn't in table
 			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
 					|| value.type == Variable.JJTLEFTSIDE || value.type == Variable.JJTDECLARATION
 					|| value.type == Variable.JJTRETURN) {
@@ -34,21 +37,22 @@ public class SymbolTable {
 			}
 			return false;
 		} else { // key is in table
-			Variable var = this.get(key, isFunction);
-			if (var.isArray != value.isArray) { // if already exists in table with different type
-				if (value.type != Variable.JJTCALL
-						&& !(!value.isArray && value.type == Variable.JJTLEFTSIDE && var.isInitialized)) { // if not specific case of filling array with a scalar value
-					semanticErrorList
-							.add(Utils.getErrorMsg("Error: " + var.name + " can be either a scalar or an array.",position));
+			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
+				System.out.println("SymbolTable:Put: Different types detected");
+				
+				boolean x = (!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
+				System.out.println(x);
+				if (value.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar value
+					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
 					System.err.println(value);
-					System.err.println(var);
+					System.err.println(previousVar);
 				}
 			}
 			if (value.type == Variable.JJTDECLARATION) {
-				semanticErrorList.add(Utils.getErrorMsg("Error: " + var.name + " has been redeclared.",position));
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",position));
 			}
 			if (value.isInitialized) {
-				var.isInitialized = true;
+				previousVar.isInitialized = true;
 				return true;
 			}
 			return false;
@@ -91,7 +95,7 @@ public class SymbolTable {
 			}
 			// TODO: see Why? it.remove(); // avoids a ConcurrentModificationException
 		}
-
+		lowestFreeVar = numberOfParameters;
 	}
 
 	private static String functify(String name) {
