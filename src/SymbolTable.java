@@ -27,7 +27,7 @@ public class SymbolTable {
 		if (key == null) return false;
 		if (isFunction) {
 			key = functify(key);
-			System.out.println("SymbolTable: Adding function: " + key);
+			//System.out.println("SymbolTable: Adding function: " + key);
 		}
 		Variable previousVar = this.get(input, isFunction);
 		if (previousVar == null) { // key isn't in table
@@ -39,7 +39,7 @@ public class SymbolTable {
 			}
 			return false;
 		} else { // key is in table
-			System.out.println("Key " + key + " is already in table");
+			//System.out.println("Key " + key + " is already in table");
 			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
 				
 				boolean x = (!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);

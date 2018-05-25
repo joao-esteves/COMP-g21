@@ -62,7 +62,8 @@ PARSER_BEGIN(Yal2jvm)
 		Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
 		fileLowercaser.start();
 		
-		Yal2jvm parser = new Yal2jvm(inputStream);
+		FileInputStream input_file = new FileInputStream(args[0]+".yal");
+		Yal2jvm parser = new Yal2jvm(input_file);
 		SimpleNode root  = parser.Module();
 		root.dump("");
 

@@ -68,8 +68,11 @@ class CodeGenerationTests {
 	}
 
 	
-	private String runGeneratedCode(String filename, String method, Object[] ob) throws MalformedURLException, ClassNotFoundException {
-		File file = new File("codeGenerationTest/");//"+filename+".class");
+	private String runGeneratedCode(String filename, String method, Object[] ob) throws ClassNotFoundException, IOException {
+		File file = new File("codeGenerationTest/"+filename+".class");
+		if (!file.exists()) {
+			file.createNewFile();
+		}
 
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
@@ -155,8 +158,7 @@ class CodeGenerationTests {
 		String codeRes = null;
 			try {
 				codeRes = runGeneratedCode("arrayFill1", "main", new Object[] {new String[0]});
-			} catch (MalformedURLException | ClassNotFoundException e) {
-				// TODO Auto-generated catch block
+			} catch (ClassNotFoundException | IOException e) {
 				e.printStackTrace();
 			}
 		assertEquals("1", codeRes, "Code is running wrong");
@@ -165,7 +167,7 @@ class CodeGenerationTests {
 
 
 	@Test
-	void array1() throws MalformedURLException, ClassNotFoundException {
+	void array1() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("array1");
 		assertEquals(1,i,"Errors running Jasmin");
 
@@ -175,7 +177,7 @@ class CodeGenerationTests {
 
 	}
 	@Test
-	void array2() throws MalformedURLException, ClassNotFoundException {
+	void array2() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("array2");
 		assertEquals(1,i,"Errors running Jasmin");
 
@@ -184,7 +186,7 @@ class CodeGenerationTests {
 
 	}
 	@Test
-	void aval1() throws MalformedURLException, ClassNotFoundException {
+	void aval1() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval1");
 		assertEquals(1,i,"Errors running Jasmin");
 
@@ -194,14 +196,14 @@ class CodeGenerationTests {
 	}
 
 	@Test
-	void aval2() throws MalformedURLException, ClassNotFoundException {
+	void aval2() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval2");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval2","main", new Object[] {new String[0]});
 		assertEquals("223",s,"Code is running wrong");
 
 	}@Test
-	void aval3() throws MalformedURLException, ClassNotFoundException {
+	void aval3() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval3");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval3","main", new Object[] {new String[0]});
@@ -214,14 +216,14 @@ class CodeGenerationTests {
 		//		TODO: necessita de read
 
 	}@Test
-	void aval5() throws MalformedURLException, ClassNotFoundException {
+	void aval5() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval5");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval5","main", new Object[] {new String[0]});
 		assertEquals("940",s,"Code is running wrong");
 
 	}@Test
-	void aval6() throws MalformedURLException, ClassNotFoundException {
+	void aval6() throws ClassNotFoundException, IOException {
 		ArrayList<String> a = getSemanticErrorsFromFile("codeGenerationTest/aval6.yal");
 		printArrayList(a);
 		assertEquals(0, a.size(), "SEMANTICA");
@@ -232,7 +234,7 @@ class CodeGenerationTests {
 		assertEquals("4",s,"Code is running wrong");
 
 	}@Test
-	void aval7() throws MalformedURLException, ClassNotFoundException {
+	void aval7() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval7");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval7","main", new Object[] {new String[0]});
@@ -258,7 +260,7 @@ class CodeGenerationTests {
 		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
-	void max() throws MalformedURLException, ClassNotFoundException {
+	void max() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("max");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("max","main", new Object[] {new String[0]});
@@ -282,7 +284,7 @@ class CodeGenerationTests {
 		assertEquals(1,i,"Errors running Jasmin");
 	}
 	@Test
-	void programa2() throws MalformedURLException, ClassNotFoundException {
+	void programa2() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("programa2");
 		assertEquals(1,i,"Errors running Jasmin");
 		String s = runGeneratedCode("programa2","main", new Object[] {new String[0]});
@@ -312,7 +314,7 @@ class CodeGenerationTests {
 		assertEquals(1, i, "Errors running Jasmin");
 	}
 	@Test
-	void anabela() throws MalformedURLException, ClassNotFoundException {
+	void anabela() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("anabela");
 		assertEquals(1,i,"Errors running Jasmin");
 
