@@ -23,12 +23,13 @@ public class SymbolTable {
 	}
 
 	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList,TokenPosition position) {
+		String input = key;
 		if (key == null) return false;
 		if (isFunction) {
 			key = functify(key);
 			System.out.println("SymbolTable: Adding function: " + key);
 		}
-		Variable previousVar = this.get(key, isFunction);
+		Variable previousVar = this.get(input, isFunction);
 		if (previousVar == null) { // key isn't in table
 			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
 					|| value.type == Variable.JJTLEFTSIDE || value.type == Variable.JJTDECLARATION
@@ -53,6 +54,11 @@ public class SymbolTable {
 			if (value.type == Variable.JJTDECLARATION) {
 				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",position));
 			}
+			if (value.type == Variable.JJTFUNCTION) {
+				semanticErrorList.add(Utils.getErrorMsg(previousVar.name + " already exists.",position));
+			}
+	
+			
 			if (value.isInitialized) {
 				previousVar.isInitialized = true;
 				return true;

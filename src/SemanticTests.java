@@ -191,7 +191,8 @@ class SemanticTests {
 	@Test
 	void teste1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste1.yal");
-		assertEquals(0, semanticErrors.size());
+		this.printArrayList(semanticErrors);
+		assertEquals(1, semanticErrors.size());
 	}
 	@Test
 	void teste2() {
