@@ -100,10 +100,8 @@ class CodeGenerationTests {
 		ps.close();
 		byte[] result = out.toByteArray();
 		String s = new String(result);
-		s = s.replaceAll("\r", "");
-		s = s.replaceAll("\n", "");
+		s = s.replaceAll("\r", "").replaceAll("\n", "");
 		s.trim();
-		s = s.replaceAll("\n","");
 
 		return s;
 	}
