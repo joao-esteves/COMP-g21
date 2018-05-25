@@ -63,8 +63,9 @@ class ASTArgument extends SimpleNode {
 		} catch(NumberFormatException e) {
 			Variable var=s.get(this.name, false);
 			if (var.register != -1) {
-				String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
-				file.append(iload);
+				String loadOp = (var.isArray ? "aload" : "iload");
+				String load = loadOp + (var.register > 3 ? " " : "_") + var.register + "\r\n";
+				file.append(load);
 			} else {
 				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 				if (var.isArray) {

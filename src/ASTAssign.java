@@ -87,7 +87,6 @@ class ASTAssign extends SimpleNode {
 		}
 		right.createJasminFile(file);
 		if (!right.isArray() && left.isArrayWithoutIndex()) { // if assigning scalar to array without index access
-			System.err.println("entered fill");
 			left.fillArrayJasmin(file);
 		} else {
 			left.assignJasminFile(file);

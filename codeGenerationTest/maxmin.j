@@ -11,33 +11,33 @@ istore_0
 iload_0
 iconst_0
 if_icmpge if_0_else
-while_7_begin:
+while_4_begin:
 iload_0
 iconst_0
-if_icmpge while_7_out
+if_icmpge while_4_out
 
 iload_0
 iconst_1
 iadd
 istore_0
 
-goto while_7_begin
-while_7_out:
+goto while_4_begin
+while_4_out:
 goto if_0_out
 if_0_else:
 
-while_8_begin:
+while_5_begin:
 iload_0
 iconst_0
-if_icmple while_8_out
+if_icmple while_5_out
 
 iload_0
 iconst_1
 isub
 istore_0
 
-goto while_8_begin
-while_8_out:
+goto while_5_begin
+while_5_out:
 if_0_out:
 ldc "a"
 iload_0

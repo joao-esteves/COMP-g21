@@ -73,56 +73,58 @@ class ASTRightSide extends SimpleNode {
 			return;
 		}
 		
-		stackPushIsScalar = true;
 		
-		for(int i = 0; i < children.length; i++) {
+		
+		for (int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
-		if(this.op!=null)
-		switch(this.op) {
-		case "+": {
-			file.append("iadd\r\n");
-			break;
-		}
-		case "*": {
-			file.append("imul\r\n");
-			break;
-		}
-		case "-": {
-			file.append("isub\r\n");
-			break;
-		}
-		case "/": {
-			file.append("idiv\r\n");
-			break;
-		}
-		case "|": {
-			file.append("ior\r\n");
-			break;
-		}
-		case "&": {
-			file.append("iand\r\n");
-			break;
-		}
-		case "^": {
-			file.append("ixor\r\n");
-			break;
-		}
-		case "<<": {
-			file.append("ishl\r\n");
-			break;
-		}
-		case ">>": {
-			file.append("ishr\r\n");
-			break;
-		}
-		case ">>>": {
-			file.append("iushr\r\n");
-			break;
-		}
-		default: {
-			Utils.errorMessage("Unexpected OP: " + this.op);
-		}
+		if(this.op!=null) {
+			stackPushIsScalar = true;
+			switch(this.op) {
+			case "+": {
+				file.append("iadd\r\n");
+				break;
+			}
+			case "*": {
+				file.append("imul\r\n");
+				break;
+			}
+			case "-": {
+				file.append("isub\r\n");
+				break;
+			}
+			case "/": {
+				file.append("idiv\r\n");
+				break;
+			}
+			case "|": {
+				file.append("ior\r\n");
+				break;
+			}
+			case "&": {
+				file.append("iand\r\n");
+				break;
+			}
+			case "^": {
+				file.append("ixor\r\n");
+				break;
+			}
+			case "<<": {
+				file.append("ishl\r\n");
+				break;
+			}
+			case ">>": {
+				file.append("ishr\r\n");
+				break;
+			}
+			case ">>>": {
+				file.append("iushr\r\n");
+				break;
+			}
+			default: {
+				Utils.errorMessage("Unexpected OP: " + this.op);
+			}
+			}
 		}
 	}
 
