@@ -26,6 +26,7 @@ public class SymbolTable {
 		if (key == null) return false;
 		if (isFunction) {
 			key = functify(key);
+			System.out.println("SymbolTable: Adding function: " + key);
 		}
 		Variable previousVar = this.get(key, isFunction);
 		if (previousVar == null) { // key isn't in table
@@ -37,8 +38,8 @@ public class SymbolTable {
 			}
 			return false;
 		} else { // key is in table
+			System.out.println("Key " + key + " is already in table");
 			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
-				System.out.println("SymbolTable:Put: Different types detected");
 				
 				boolean x = (!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
 				System.out.println(x);
@@ -48,6 +49,7 @@ public class SymbolTable {
 					System.err.println(previousVar);
 				}
 			}
+			
 			if (value.type == Variable.JJTDECLARATION) {
 				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",position));
 			}

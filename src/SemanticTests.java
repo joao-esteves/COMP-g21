@@ -53,10 +53,17 @@ class SemanticTests {
 	}
 
 	@Test
+	void functionsWithSameSignature() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("functions_with_same_signature.yal");
+		printArrayList(semanticErrors);
+		assertEquals(1,semanticErrors.size(),"Expected one semantic error");
+	}
+	
+	@Test
 	void partial_initialization() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_initialization.yal");
 		printArrayList(semanticErrors);
-		assertEquals(3,semanticErrors.size(),"Expected three semantic error");
+		assertEquals(3,semanticErrors.size(),"Expected three semantic errors");
 	}
 	@Test
 	void variableDefinedOnlyInsideIf() {
