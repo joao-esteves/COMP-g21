@@ -1,0 +1,8 @@
+module arrayFill1 {
+	function main() {
+		a = [3];
+		a = 1;
+		b = a[1];
+		io.println(b);
+	}
+}

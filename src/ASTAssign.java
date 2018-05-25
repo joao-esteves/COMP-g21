@@ -80,19 +80,19 @@ class ASTAssign extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		ASTLeftSide leftNode = null;
-		SimpleNode rightNode = null;
+		ASTRightSide rightNode = null;
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTLEFTSIDE) {
 				if(leftNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
-				leftNode = (ASTLeftSide)children[i];
+				leftNode = (ASTLeftSide) children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTRIGHTSIDE) {
 				if(rightNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
-				rightNode = children[i];
+				rightNode = (ASTRightSide) children[i];
 			}
 		}
 		file.append("\r\n");
