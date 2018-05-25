@@ -8,7 +8,8 @@ import java.util.HashSet;
 public
 class ASTRightSide extends SimpleNode {
 	String op;
-	SymbolTable parentTable;
+	private SymbolTable parentTable;
+	private boolean stackPushIsScalar;
 	 
 	public ASTRightSide(int id) {
 	  super(id);
@@ -47,6 +48,7 @@ class ASTRightSide extends SimpleNode {
 				// is not array size
 			}
 		}
+
 		for (int i = 0; i < children.length; i++) {
 			Variable termVar = parent.get(children[i].name, false);
 			Variable termFunc = parent.get(children[i].name, true);
@@ -67,8 +69,11 @@ class ASTRightSide extends SimpleNode {
 		if (this.isArray) {
 			file.append(Utils.getArraySizeJasmin(this.op, this.parentTable));
 			file.append("newarray int\r\n");
+			stackPushIsScalar = false;
 			return;
 		}
+		
+		stackPushIsScalar = true;
 		
 		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
@@ -119,6 +124,14 @@ class ASTRightSide extends SimpleNode {
 			Utils.errorMessage("Unexpected OP: " + this.op);
 		}
 		}
+	}
+
+	/**
+	 * Can only be called after calling createJasminFile().
+	 * @return
+	 */
+	public boolean isArray() {
+		return !stackPushIsScalar;
 	}
 
 

@@ -11,7 +11,24 @@ astore_0
 
 
 iconst_1
-astore_0
+istore_2
+iconst_0
+istore_3
+while_6_begin:
+iload_3
+aload_0
+arraylength
+if_icmpge while_6_out
+aload_0
+iload_3
+iload_2
+iastore
+iload_3
+iconst_1
+iadd
+istore_3
+goto while_6_begin
+while_6_out:
 
 
 aload_0
