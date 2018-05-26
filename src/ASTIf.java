@@ -42,7 +42,7 @@ class ASTIf extends SimpleNode {
 			}
 		}
 		ifBody.forEach((k)->{
-			Variable var = parent.get(k,false);
+			Variable var = parent.get(k);
 			var.mayBeUninitialized=true;
 		});
 		if(children.length >= 3) {
@@ -53,7 +53,7 @@ class ASTIf extends SimpleNode {
 			Iterator<String> it = elseBody.iterator();
 			while(it.hasNext()) {
 				String k = it.next();
-				Variable var = parent.get(k, false);
+				Variable var = parent.get(k);
 				if (ifBody.contains(k)) {
 					var.mayBeUninitialized = false;
 				}else {
@@ -63,7 +63,7 @@ class ASTIf extends SimpleNode {
 			ifBody.addAll(elseBody);
 		}
 		ifBody.removeIf(k -> {
-			return parent.get(k, false).mayBeUninitialized;
+			return parent.get(k).mayBeUninitialized;
 		});
 		return ifBody;
 	}

@@ -31,7 +31,7 @@ class ASTParameter extends SimpleNode {
 				res.add(children[i].name);
 			}
 //			TODO: see order
-			parent.get(children[i].name, false).register = i;
+			parent.get(children[i].name).register = i;
 		}
 		return res;
 	}
@@ -39,7 +39,7 @@ class ASTParameter extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file) {
 		for(int i = 0; i < children.length; i++) {
-			Variable param = table.get(children[i].name, false);
+			Variable param = table.get(children[i].name);
 			if (param.isArray) {
 				file.append("[I");
 			} else {

@@ -37,10 +37,11 @@ class ASTAssign extends SimpleNode {
 		if (right.children.length == 0 || !(right.children[0].children.length > 0 && right.children[0].children[0] instanceof ASTCall)) { // if not call
 			return false;
 		}
-		Variable varFunc = parent.get(right.children[0].name, true);
+		ASTCall call = (ASTCall) right.children[0].children[0];
+		Variable varFunc = parent.getFunction(right.children[0].name, call);
 		boolean callIsArray = varFunc != null && varFunc.isArray;
 			
-		Variable leftVar = parent.get(left.name, false);
+		Variable leftVar = parent.get(left.name);
 		
 		if (leftVar != null && leftVar.isArray != callIsArray) {
 			errorList.add(Utils.getErrorMsg("Left and right side of assign are of incompatible types.", left.tokenPosition));	
@@ -64,10 +65,10 @@ class ASTAssign extends SimpleNode {
 		res.addAll(right.checkSymbolsTable(parent, errorList));
 		boolean rightIsArray = right.isArray || checkCallRet(parent, errorList);
 		
-		if (parent.get(left.name, false) == null) { // if not already in table
+		if (parent.get(left.name) == null) { // if not already in table
 				parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
 				res.add(left.name);
-				Variable leftVar = parent.get(left.name, false);
+				Variable leftVar = parent.get(left.name);
 				leftVar.isArray = rightIsArray;
 		} else {
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);

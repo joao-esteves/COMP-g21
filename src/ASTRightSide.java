@@ -41,7 +41,7 @@ class ASTRightSide extends SimpleNode {
 		
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {//este nó é o size de um array
-				if(parent.get(this.value.toString(), false)==null) {
+				if(parent.get(this.value.toString())==null) {
 					errorList.add(Utils.getErrorMsg("Variable not Initialized!"));
 				}
 			} else if (this.children.length == 0) {
@@ -50,8 +50,11 @@ class ASTRightSide extends SimpleNode {
 		}
 
 		for (int i = 0; i < children.length; i++) {
-			Variable termVar = parent.get(children[i].name, false);
-			Variable termFunc = parent.get(children[i].name, true);
+			Variable termVar = parent.get(children[i].name);
+			Variable termFunc = null;
+			if (children[i] instanceof ASTCall) {
+				termFunc = parent.getFunction(children[i].name, (ASTCall)children[i]);
+			}
 			if ((termVar != null && termVar.isArray && children[i].children.length == 0 && !isArrayAccess(children[i])) || (termFunc != null && termFunc.isArray)) {
 				if (children.length > 1) {
 					errorList.add(Utils.getErrorMsg(children[i].name + " is an array. Arithmetic operations with arrays are impossible.", children[i].tokenPosition));

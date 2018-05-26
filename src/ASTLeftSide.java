@@ -37,7 +37,7 @@ class ASTLeftSide extends SimpleNode {
 			errorList.add(Utils.getErrorMsg("The field array.size cannot be assigned.", this.tokenPosition));
 		}
 		if(this.parent.getClass()!= ASTAssign.class) {
-			Variable var = parent.get(name, false);
+			Variable var = parent.get(name);
 			if (!var.isInitialized) {
 				errorList.add(Utils.getErrorMsg(name + " is uninitialized", tokenPosition));
 			}
@@ -50,7 +50,7 @@ class ASTLeftSide extends SimpleNode {
 	
 	@Override
 	public void createJasminFile(StringBuilder file) {
-		var = s.get(this.name, false);
+		var = s.get(this.name);
 		if (var.type != Variable.JJTDECLARATION && this.isArray && this.value == null) { // if not global and local array declaration
 			return; // local array declaration, first created on right node
 		}
@@ -81,7 +81,7 @@ class ASTLeftSide extends SimpleNode {
 		}
 	}
 	public void assignJasminFile(StringBuilder file) {
-		var = s.get(this.name, false);
+		var = s.get(this.name);
 
 		if(var.register != -1 && (this.value == null || this.value.equals("not index"))) {
 			String storeOp = var.isArray ? "astore" : "istore";
@@ -146,7 +146,7 @@ class ASTLeftSide extends SimpleNode {
 	 */
 	public boolean isArrayWithoutIndex() {
 		if (var == null) {
-			var = s.get(this.name, false);
+			var = s.get(this.name);
 		}
 		return var.isArray && var.value == null;
 	}

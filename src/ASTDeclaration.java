@@ -32,7 +32,7 @@ class ASTDeclaration extends SimpleNode {
 		this.value = Integer.valueOf((String) this.value);}
 		catch(Exception e) {}
 		if(this.value != null && this.value.getClass() == String.class) {
-			Variable var = parent.get(this.value.toString(), false);
+			Variable var = parent.get(this.value.toString());
 			if(var == null) {
 				errorList.add(Utils.getErrorMsg(this.name +" variable not initialized.",this.tokenPosition));
 			} else {
