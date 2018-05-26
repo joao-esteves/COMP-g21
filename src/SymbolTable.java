@@ -14,7 +14,8 @@ import java.util.Map.Entry;
  */
 public class SymbolTable {
 
-	HashMap<String, Variable> mine = new HashMap<String, Variable>();
+	HashMap<String, Variable> varTable = new HashMap<String, Variable>();
+	HashMap<String, Variable> funcTable = new HashMap<String, Variable>();
 	SymbolTable parent;
 	int lowestFreeVar = 0;
 
@@ -23,31 +24,23 @@ public class SymbolTable {
 	}
 
 	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList,TokenPosition position) {
-		String input = key;
 		if (key == null) return false;
-		if (isFunction) {
-			key = functify(key);
-			//System.out.println("SymbolTable: Adding function: " + key);
-		}
-		Variable previousVar = this.get(input, isFunction);
+		HashMap<String, Variable> table = isFunction ? funcTable : varTable;
+		Variable previousVar = this.get(key, isFunction);
 		if (previousVar == null) { // key isn't in table
 			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
 					|| value.type == Variable.JJTLEFTSIDE || value.type == Variable.JJTDECLARATION
 					|| value.type == Variable.JJTRETURN) {
-				mine.put(key, value);
+				table.put(key, value);
 				return value.isInitialized;
 			}
 			return false;
 		} else { // key is in table
-			//System.out.println("Key " + key + " is already in table");
 			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
-				
 				boolean x = (!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
 				System.out.println(x);
 				if (value.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar value
 					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
-//					System.err.println(value);
-//					System.err.println(previousVar);
 				}
 			}
 			
@@ -68,13 +61,8 @@ public class SymbolTable {
 	}
 
 	public Variable get(String value, boolean isFunction) {
-		String funcValue;
-		if (isFunction) {
-			funcValue = functify(value);
-		} else {
-			funcValue = value;
-		}
-		Variable res = mine.get(funcValue);
+		HashMap<String, Variable> table = isFunction ? funcTable : varTable;
+		Variable res = table.get(value);
 		if (res != null) {
 			res.name = value;
 			return res;
@@ -86,15 +74,19 @@ public class SymbolTable {
 
 	public void print() {
 		System.out.println();
-		mine.forEach((k, v) -> System.out.println("A chave " + k + " tem o valor " + v));
+		System.out.println("Variable table:");
+		varTable.forEach((k, v) -> System.out.println("Key " + k + " has value " + v));
+		System.out.println("Function table:");
+		funcTable.forEach((k, v) -> System.out.println("Key " + k + " has value " + v));
 		if (parent != null) {
 			parent.print();
 		}
 		System.out.println();
 	}
 
+	//TODO: needs to iterate funcTable too? was iterating all before
 	public void defineRegisters(int numberOfParameters) {
-		Iterator<Entry<String, Variable>> it = mine.entrySet().iterator();
+		Iterator<Entry<String, Variable>> it = varTable.entrySet().iterator();
 		while (it.hasNext()) {
 			HashMap.Entry<String, Variable> pair = it.next();
 			if (pair.getValue().register == null) {
@@ -106,14 +98,16 @@ public class SymbolTable {
 		lowestFreeVar = numberOfParameters;
 	}
 
-	private static String functify(String name) {
-		return "func_" + name;
-	}
+//	private static String functify(String name) {
+//		return "func_" + name;
+//	}
 
+	@SuppressWarnings("unchecked")
 	@Override
 	public SymbolTable clone() {
 		SymbolTable res = new SymbolTable(null);
-		res.mine = (HashMap<String, Variable>) this.mine.clone();
+		res.varTable = (HashMap<String, Variable>) this.varTable.clone();
+		res.funcTable = (HashMap<String, Variable>) this.funcTable.clone();
 		res.parent = parent.clone();
 		return res;
 	}
