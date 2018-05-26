@@ -148,7 +148,7 @@ class ASTLeftSide extends SimpleNode {
 		if (var == null) {
 			var = s.get(this.name, false);
 		}
-		return var.isArray && var.value == null;
+		return var.isArray && this.value == null;
 	}
 }
 /* JavaCC - OriginalChecksum=7991a754feab826a78eca1aeaeac858b (do not edit this line) */

@@ -4,10 +4,10 @@
 .method public static f(II)I
 .limit stack 10
 .limit locals 20
-while_12_begin:
+while_15_begin:
 iload_0
 iload_1
-if_icmpge while_12_out
+if_icmpge while_15_out
 
 invokestatic io/read()V
 istore_2
@@ -22,8 +22,8 @@ iload_2
 iadd
 istore_0
 
-goto while_12_begin
-while_12_out:
+goto while_15_begin
+while_15_out:
 iload_2
 ireturn
 .end method
