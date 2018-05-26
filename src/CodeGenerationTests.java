@@ -74,7 +74,6 @@ class CodeGenerationTests {
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
 		Class<?> helloClass = classLoader.loadClass(filename);
-		System.err.println("ye");		
 		
 		Class<?>[] args =  new Class[ob.length];
 		for(int i = 0; i < ob.length; i++) {
@@ -140,7 +139,6 @@ class CodeGenerationTests {
 		System.setErr(ps);
 
 		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
-
 
 		System.setErr(console);
 		ps.close();
