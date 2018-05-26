@@ -35,9 +35,10 @@ class ASTCall extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		table = parent;
 		HashSet<String> res = new HashSet<String>();
-		this.func = parent.getFunction(this.name, this);
+		this.func = table.getFunction(this.name, this);
 		if (this.method == null) {
 			if (func == null) {
+				table.print();
 				errorList.add(Utils.getErrorMsg("The function named " + this.name + " does not exist", this.tokenPosition));
 			}
 			if (func != null && !func.checkArgumentsList(children.length, errorList)) {

@@ -96,8 +96,8 @@ iastore
 
 
 aload_1
-invokestatic programa2/f1([I)V
-istore_0
+invokestatic programa2/f1([I)[I
+astore_0
 
 
 aload_0
@@ -120,7 +120,7 @@ invokestatic io/println(Ljava/lang/String;I)V
 
 bipush 100
 invokestatic programa2/f2(I)[I
-istore_0
+astore_0
 
 
 aload_0

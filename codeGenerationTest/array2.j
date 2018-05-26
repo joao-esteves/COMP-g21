@@ -72,7 +72,7 @@ goto while_3_begin
 while_3_out:
 
 aload_0
-invokestatic array2/sum_array([I)V
+invokestatic array2/sum_array([I)I
 istore_2
 
 ldc "sum of array elements = "

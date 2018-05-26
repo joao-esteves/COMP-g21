@@ -92,15 +92,20 @@ public class SymbolTable {
 	
 	public Variable getFunction(String funcName, ASTCall parameters) {
 		String funcKey = functify(funcName, parameters);
+		System.err.println(funcKey);
+		return getFunction(funcKey);
+	}
+	
+	private Variable getFunction(String funcKey) {
 		Variable funcVar = funcTable.get(funcKey);
 		if (funcVar != null) return funcVar;
 		if (parent != null) {
-			return parent.getFunction(funcName, parameters);
+			return parent.getFunction(funcKey);
 		}
 		return null;
 	}
 	
-	private static String functify(String name, ASTParameter astParameter) {
+	private String functify(String name, ASTParameter astParameter) {
 		String funcKey = "func_" + name + "_";
 		if(astParameter != null) {
 			funcKey += parametersToString(astParameter.children);
@@ -108,7 +113,7 @@ public class SymbolTable {
 		return funcKey;
 	}
 	
-	private static String functify(String name, ASTCall call) {
+	private String functify(String name, ASTCall call) {
 		String funcKey = "func_" + name + "_";
 		if(call != null) {
 			funcKey += parametersToString(call.children);
@@ -116,11 +121,14 @@ public class SymbolTable {
 		return funcKey;
 	}
 	
-	private static String parametersToString(SimpleNode[] parameters) {
+	private String parametersToString(SimpleNode[] parameters) {
 		StringBuilder acc = new StringBuilder();
 		if (parameters != null) {
-			for(SimpleNode p : parameters) {
-				acc.append(p.isArray ? "a" : "s");
+			for (SimpleNode p : parameters) {
+				boolean isArray;
+				Variable var = get(p.name);
+				isArray = var != null ? var.isArray : p.isArray;
+				acc.append(isArray ? "a" : "s");
 			}
 		}
 		return acc.toString();

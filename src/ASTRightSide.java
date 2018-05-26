@@ -140,8 +140,6 @@ class ASTRightSide extends SimpleNode {
 				if (children[0] instanceof ASTCall) {
 					func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
 				}
-				System.err.println(var);
-				System.err.println(func);
 			}
 			
 		}
