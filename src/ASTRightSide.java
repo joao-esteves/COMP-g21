@@ -52,8 +52,8 @@ class ASTRightSide extends SimpleNode {
 		for (int i = 0; i < children.length; i++) {
 			Variable termVar = parent.get(children[i].name);
 			Variable termFunc = null;
-			if (children[i] instanceof ASTCall) {
-				termFunc = parent.getFunction(children[i].name, (ASTCall)children[i]);
+			if (children[i].children.length > 0 && children[i].children[0] instanceof ASTCall) {
+				termFunc = parent.getFunction(children[i].children[0].name, (ASTCall)children[i].children[0]);
 			}
 			if ((termVar != null && termVar.isArray && children[i].children.length == 0 && !isArrayAccess(children[i])) || (termFunc != null && termFunc.isArray)) {
 				if (children.length > 1) {

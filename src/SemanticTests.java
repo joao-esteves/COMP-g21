@@ -401,8 +401,8 @@ class SemanticTests {
 	
 
 	@Test
-	void partial_inicialization_double() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_inicialization_double.yal");
+	void partial_initialization_double() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_initialization_double.yal");
 		assertEquals(1, semanticErrors.size());
 	}
 	

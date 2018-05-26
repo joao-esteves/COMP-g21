@@ -80,7 +80,7 @@ public class SymbolTable {
 		return parent.get(value);
 	}
 	
-	public Variable getFunction(String funcName, ASTParameter parameters) {
+	private Variable getFunction(String funcName, ASTParameter parameters) {
 		String funcKey = functify(funcName, parameters);
 		Variable funcVar = funcTable.get(funcKey);
 		if (funcVar != null) return funcVar;
@@ -92,7 +92,6 @@ public class SymbolTable {
 	
 	public Variable getFunction(String funcName, ASTCall parameters) {
 		String funcKey = functify(funcName, parameters);
-		System.err.println(funcKey);
 		return getFunction(funcKey);
 	}
 	
@@ -166,7 +165,7 @@ public class SymbolTable {
 		SymbolTable res = new SymbolTable(null);
 		res.varTable = (HashMap<String, Variable>) this.varTable.clone();
 		res.funcTable = (HashMap<String, Variable>) this.funcTable.clone();
-		res.parent = parent.clone();
+		res.parent = (parent != null ? parent.clone() : null);
 		return res;
 	}
 }

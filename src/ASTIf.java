@@ -34,11 +34,18 @@ class ASTIf extends SimpleNode {
 		HashSet<String> ifBody = null;
 		HashSet<String> elseBody = null;
 
+		SymbolTable tableBeforeIf = parent.clone();
+		tableBeforeIf.clone();
+		
 		ifStmt = (ASTBody) children[1];
 		ifBody = ifStmt.checkSymbolsTable(parent, errorList);
 		ifBody.forEach((k)->{
+			Variable varBeforeIf = tableBeforeIf.get(k);
 			Variable var = parent.get(k);
-			var.mayBeUninitialized=true;
+			System.err.println(var);
+			if (varBeforeIf == null) { // declared in if
+				var.mayBeUninitialized=true;
+			}
 		});
 		
 		if (children.length >= 3) {
@@ -48,10 +55,11 @@ class ASTIf extends SimpleNode {
 			Iterator<String> it = elseBody.iterator();
 			while(it.hasNext()) {
 				String k = it.next();
+				Variable varBeforeIf = tableBeforeIf.get(k);
 				Variable var = parent.get(k);
 				if (ifBody.contains(k)) {
 					var.mayBeUninitialized = false;
-				}else {
+				} else if (varBeforeIf == null) { // declared in if
 					var.mayBeUninitialized = true;
 				}
 			}
