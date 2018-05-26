@@ -135,8 +135,11 @@ class ASTRightSide extends SimpleNode {
 			if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
 				stackPushIsScalar = true;
 			} else {
-				Variable var = parentTable.get(children[0].name, false);
-				Variable func = parentTable.get(children[0].name, true);
+				Variable var = parentTable.get(children[0].name);
+				Variable func = null;
+				if (children[0] instanceof ASTCall) {
+					func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
+				}
 				System.err.println(var);
 				System.err.println(func);
 			}
