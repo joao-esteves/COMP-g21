@@ -25,51 +25,105 @@ public class SymbolTable {
 
 	public boolean put(String key, Variable value, boolean isFunction, ArrayList<String> semanticErrorList,TokenPosition position) {
 		if (key == null) return false;
-		HashMap<String, Variable> table = isFunction ? funcTable : varTable;
-		Variable previousVar = this.get(key, isFunction);
+		return (isFunction ? putFunction(key,value, semanticErrorList, position) : putVar(key, value, semanticErrorList, position));
+	}
+	
+	private boolean putVar(String key, Variable var, ArrayList<String> semanticErrorList, TokenPosition pos) {
+		if (key == null || var == null || semanticErrorList == null) return false;
+		Variable previousVar = this.get(key);
 		if (previousVar == null) { // key isn't in table
-			if (value.type == Variable.JJTFUNCTION || value.type == Variable.JJTARGUMENT
-					|| value.type == Variable.JJTLEFTSIDE || value.type == Variable.JJTDECLARATION
-					|| value.type == Variable.JJTRETURN) {
-				table.put(key, value);
-				return value.isInitialized;
+			if (var.type == Variable.JJTARGUMENT || var.type == Variable.JJTLEFTSIDE 
+				|| var.type == Variable.JJTDECLARATION || var.type == Variable.JJTRETURN) {
+				varTable.put(key, var);
+				return var.isInitialized;
 			}
 			return false;
 		} else { // key is in table
-			if (previousVar.isArray != value.isArray) { // if already exists in table with different type
-				boolean x = (!value.isArray && value.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
-				System.out.println(x);
-				if (value.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar value
-					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
+			if (previousVar.isArray != var.isArray) { // if already exists in table with different type
+				boolean x = (!var.isArray && var.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
+				if (var.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar var
+					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",pos));
 				}
 			}
-			
-			if (value.type == Variable.JJTDECLARATION) {
-				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",position));
+			if (var.type == Variable.JJTDECLARATION) {
+				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",pos));
 			}
-			if (value.type == Variable.JJTFUNCTION) {
-				semanticErrorList.add(Utils.getErrorMsg(previousVar.name + " already exists.",position));
-			}
-	
-			
-			if (value.isInitialized) {
+			if (var.isInitialized) {
 				previousVar.isInitialized = true;
 				return true;
 			}
-			return false;
 		}
+		return false;
 	}
 
-	public Variable get(String value, boolean isFunction) {
-		HashMap<String, Variable> table = isFunction ? funcTable : varTable;
-		Variable res = table.get(value);
+	private boolean putFunction(String key, Variable var, ArrayList<String> semanticErrorList, TokenPosition pos){
+		if (key == null || var == null || semanticErrorList == null) return false;
+		if (var.type != Variable.JJTFUNCTION) return false;
+		Variable prevFunction = this.getFunction(key,var.parameters);
+		if (prevFunction == null) {
+			key = functify(key, var.parameters);
+			funcTable.put(key ,var);
+			return true;
+		}
+		semanticErrorList.add(Utils.getErrorMsg(prevFunction.name + " already exists.", pos));
+		return false;
+	}
+
+	public Variable get(String value) {
+		Variable res = varTable.get(value);
 		if (res != null) {
 			res.name = value;
 			return res;
 		}
 		if (parent == null)
 			return null;
-		return parent.get(value, isFunction);
+		return parent.get(value);
+	}
+	
+	public Variable getFunction(String funcName, ASTParameter parameters) {
+		String funcKey = functify(funcName, parameters);
+		Variable funcVar = funcTable.get(funcKey);
+		if (funcVar != null) return funcVar;
+		if (parent != null) {
+			return parent.getFunction(funcName, parameters);
+		}
+		return null;
+	}
+	
+	public Variable getFunction(String funcName, ASTCall parameters) {
+		String funcKey = functify(funcName, parameters);
+		Variable funcVar = funcTable.get(funcKey);
+		if (funcVar != null) return funcVar;
+		if (parent != null) {
+			return parent.getFunction(funcName, parameters);
+		}
+		return null;
+	}
+	
+	private static String functify(String name, ASTParameter astParameter) {
+		String funcKey = "func_" + name + "_";
+		if(astParameter != null) {
+			funcKey += parametersToString(astParameter.children);
+		}
+		return funcKey;
+	}
+	
+	private static String functify(String name, ASTCall call) {
+		String funcKey = "func_" + name + "_";
+		if(call != null) {
+			funcKey += parametersToString(call.children);
+		}
+		return funcKey;
+	}
+	
+	private static String parametersToString(SimpleNode[] parameters) {
+		StringBuilder acc = new StringBuilder();
+		if (parameters != null) {
+			for(SimpleNode p : parameters) {
+				acc.append(p.isArray ? "a" : "s");
+			}
+		}
+		return acc.toString();
 	}
 
 	public void print() {
@@ -97,10 +151,6 @@ public class SymbolTable {
 		}
 		lowestFreeVar = numberOfParameters;
 	}
-
-//	private static String functify(String name) {
-//		return "func_" + name;
-//	}
 
 	@SuppressWarnings("unchecked")
 	@Override

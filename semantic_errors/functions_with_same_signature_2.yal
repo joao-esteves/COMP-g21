@@ -2,7 +2,7 @@ module functions_with_same_signature{
 	function f1(a,b){
 	
 	}
-	function f1(a){
+	function f1(a[],b){ //no error
 	
 	}
 }

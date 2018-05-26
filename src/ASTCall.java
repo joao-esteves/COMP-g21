@@ -9,11 +9,12 @@ public
 class ASTCall extends SimpleNode {
 	protected String method;
 	private SymbolTable table;
+	Variable func;
 	
 	public ASTCall(int id) {
 		super(id);
 	}
-	Variable func;
+	
 	public ASTCall(Yal2jvm p, int id) {
 		super(p, id);
 	}
@@ -26,7 +27,6 @@ class ASTCall extends SimpleNode {
 	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.name = this.name;
-		res.isArray = this.isArray;
 		res.value = this.value;
 		res.type = Variable.JJTCALL;
 		res.isArray = null;
@@ -35,7 +35,7 @@ class ASTCall extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		table = parent;
 		HashSet<String> res = new HashSet<String>();
-		this.func = parent.get(this.name, true);
+		this.func = parent.getFunction(this.name, this);
 		if (this.method == null) {
 			if (func == null) {
 				errorList.add(Utils.getErrorMsg("The function named " + this.name + " does not exist", this.tokenPosition));
@@ -46,7 +46,7 @@ class ASTCall extends SimpleNode {
 		}
 		for (int i = 0; i < children.length; i++) {
 			children[i].checkSymbolsTable(parent, errorList);
-			Variable arg = parent.get(children[i].name, false);
+			Variable arg = parent.get(children[i].name);
 			if (arg == null) {
 				try {
 					arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable
@@ -76,7 +76,7 @@ class ASTCall extends SimpleNode {
 		}
 		file.append("(");
 		for (int i = 0; i < children.length; i++) {
-			Variable arg = table.get(children[i].name, false);
+			Variable arg = table.get(children[i].name);
 			if (arg == null) {
 				try {
 					arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable
