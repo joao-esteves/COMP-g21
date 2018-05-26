@@ -1,7 +1,7 @@
 .class public aval7
 .super java/lang/Object
 
-.method public static Count(I)I
+.method public static count(I)I
 .limit stack 10
 .limit locals 20
 
@@ -58,7 +58,7 @@ ireturn
 .limit locals 20
 
 iconst_3
-invokestatic aval7/Count(I)I
+invokestatic aval7/count(I)I
 istore_0
 
 iload_0

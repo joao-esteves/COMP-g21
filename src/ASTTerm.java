@@ -7,6 +7,7 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public class ASTTerm extends SimpleNode {
 	public Boolean isPositive = true;
+	public Boolean isInRightside = parent instanceof ASTRightSide;
 
 	public ASTTerm(int id) {
 		super(id);
@@ -40,7 +41,7 @@ public class ASTTerm extends SimpleNode {
 				Variable var = parent.get(this.name, false);
 				if (var == null) {
 					errorList.add(Utils.getErrorMsg(this.name + " is undefined", this.tokenPosition));
-				} else if (var.mayBeUninitialized) {
+				} else if (var.mayBeUninitialized && !isInRightside) {
 					errorList.add(Utils.getErrorMsg(this.name + " may not be initialized", this.tokenPosition));
 				} else if (!var.isInitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " is uninitialized", this.tokenPosition));

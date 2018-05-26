@@ -11,6 +11,8 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.PipedInputStream;
+import java.io.PipedOutputStream;
 import java.io.PrintStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -40,14 +42,19 @@ class CodeGenerationTests {
 	}
 
 	private SimpleNode getRootNodeFromFile(String filename) {
-		FileInputStream input_file = null;
+		PipedOutputStream outputStream = new PipedOutputStream();
+		PipedInputStream inputStream = null;
 		try {
-			input_file = new FileInputStream(filename);
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-			return null;
+			inputStream = new PipedInputStream(outputStream);
+		} catch (IOException e1) {
+			e1.printStackTrace();
 		}
-		Yal2jvm parser = new Yal2jvm(input_file);
+		File file = new File(filename);
+		
+		Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
+		fileLowercaser.start();
+		
+		Yal2jvm parser = new Yal2jvm(inputStream);
 		try {
 			return parser.Module();
 		} catch (ParseException e) {
@@ -73,7 +80,7 @@ class CodeGenerationTests {
 
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
-		Class<?> helloClass = classLoader.loadClass(filename);
+		Class<?> helloClass = classLoader.loadClass(filename.toLowerCase());
 		
 		Class<?>[] args =  new Class[ob.length];
 		for(int i = 0; i < ob.length; i++) {
@@ -218,7 +225,8 @@ class CodeGenerationTests {
 		String s = runGeneratedCode("aval5","main", new Object[] {new String[0]});
 		assertEquals("940",s,"Code is running wrong");
 
-	}@Test
+	}
+	@Test
 	void aval6() throws ClassNotFoundException, IOException {
 		ArrayList<String> a = getSemanticErrorsFromFile("codeGenerationTest/aval6.yal");
 		printArrayList(a);

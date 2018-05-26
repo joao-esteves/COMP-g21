@@ -1,4 +1,4 @@
-.class public arrayFill1
+.class public arrayfill1
 .super java/lang/Object
 
 .method public static main([Ljava/lang/String;)V

@@ -6,18 +6,18 @@
 .limit locals 20
 
 invokestatic io/read()V
-istore 7
+istore 6
 
 ldc "vsqn: "
-iload 7
+iload 6
 invokestatic io/println(Ljava/lang/String;I)V
 
-iload 7
-istore 9
+iload 6
+istore 8
 
 
 iconst_0
-istore 13
+istore 12
 
 
 iconst_0
@@ -25,30 +25,30 @@ istore_0
 
 
 iconst_0
-istore 10
+istore 9
 
 
 iconst_0
 istore_2
 
 while_14_begin:
-iload_3
+iload_2
 bipush 6
 if_icmpge while_14_out
 
-iload 13
+iload 12
 iload_0
 iadd
-istore 12
-
-
-iload 12
-iconst_2
-ishl
 istore 11
 
 
 iload 11
+iconst_2
+ishl
+istore 10
+
+
+iload 10
 iconst_1
 ior
 istore_1
@@ -57,63 +57,63 @@ istore_1
 iload_0
 iconst_1
 ishl
-istore 8
-
-
-iload 10
-iconst_2
-ishl
-istore 6
+istore 7
 
 
 iload 9
-bipush 10
-ishr
+iconst_2
+ishl
 istore 5
 
 
-iload 5
-iconst_3
-iand
+iload 8
+bipush 10
+ishr
 istore 4
 
 
-iload 6
 iload 4
+iconst_3
+iand
+istore_3
+
+
+iload 5
+iload_3
 ior
-istore 10
-
-
-iload 9
-iconst_2
-ishl
 istore 9
 
-iload_1
-iload 10
-if_icmpgt if_10_else
 
 iload 8
+iconst_2
+ishl
+istore 8
+
+iload_1
+iload 9
+if_icmpgt if_10_else
+
+iload 7
 iconst_1
 ior
 istore_0
 
 
 iload_1
-istore 13
+istore 12
 
 goto if_10_out
 if_10_else:
 
 
-iload 8
+iload 7
 istore_0
 
 
-iload 13
+iload 12
 iconst_2
 ishl
-istore 13
+istore 12
 
 if_10_out:
 
