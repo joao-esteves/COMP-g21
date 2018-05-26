@@ -410,7 +410,8 @@ class SemanticTests {
 	@Test
 	void return_function() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("return_function.yal");
-		assertEquals(0, semanticErrors.size());
+		printArrayList(semanticErrors);
+		assertEquals(3, semanticErrors.size());
 	}
 	
 

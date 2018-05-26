@@ -1,9 +1,18 @@
 module prog {
-    function d(1a) {
-        d=2;
+    function func1(a) {
+        e=a;
     }
-    function a = f(1a) {
-        c=1a;
-        e=3;
+    function r=func2(){
+    	r=1;
+    }
+    function r[]=func3(){
+    	r = [10];
+    }
+    function main() {
+        c=func1(5); //error because func1 returns void.
+        arr=[5];
+        arr=func2(); //error, changing arr type to scalar
+        sc = 5;
+        sc = func3(); // error, changing sc type to array
     }
 }

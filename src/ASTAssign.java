@@ -37,14 +37,17 @@ class ASTAssign extends SimpleNode {
 		if (right.children.length == 0 || !(right.children[0].children.length > 0 && right.children[0].children[0] instanceof ASTCall)) { // if not call
 			return false;
 		}
+		boolean callIsArray = false;
 		ASTCall call = (ASTCall) right.children[0].children[0];
 		Variable varFunc = parent.getFunction(right.children[0].name, call);
-		boolean callIsArray = varFunc != null && varFunc.isArray;
-			
 		Variable leftVar = parent.get(left.name);
-		
-		if (leftVar != null && leftVar.isArray != callIsArray) {
-			errorList.add(Utils.getErrorMsg("Left and right side of assign are of incompatible types.", left.tokenPosition));	
+		if (varFunc.isArray == null) {
+			errorList.add(Utils.getErrorMsg("Trying to assign void.", left.tokenPosition));
+		} else {
+			callIsArray = varFunc != null && varFunc.isArray;
+			if (leftVar != null && leftVar.isArray != callIsArray) {
+				errorList.add(Utils.getErrorMsg("Left and right side of assign are of incompatible types.", left.tokenPosition));	
+			}
 		}
 		
 		return callIsArray;
