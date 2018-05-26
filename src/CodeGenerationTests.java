@@ -318,5 +318,30 @@ class CodeGenerationTests {
 		assertEquals("10",s,"Code is running wrong");
 
 	}
-
+	@Test
+	void array3() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array3.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	@Test
+	void array4() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array4.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	@Test
+	void array5() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array5.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	
+	@Test
+	void all_checkpoint_2() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("all.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	
 }

@@ -1,0 +1,6 @@
+module size1 {
+	function main() {
+		a = [5];
+		b = a.size;
+	}
+}

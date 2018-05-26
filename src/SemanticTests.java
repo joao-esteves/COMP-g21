@@ -291,4 +291,137 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("static1_b.yal");
 		assertEquals(0, semanticErrors.size());
 	}
+	
+	@Test
+	void array_or_scalar_test() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_or_scalar_test.yal");
+		assertEquals(1, semanticErrors.size());
+	}
+	
+	@Test
+	void array_ref() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_ref.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	@Test
+	void arrayRet1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("arrayRet1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	@Test
+	void array_size_test1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_size_test1.yal");
+		assertEquals(0, semanticErrors.size());
+	}@Test
+	void assume_scalar_return_test() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("assume_scalar_return_test.yal");
+		assertEquals(0, semanticErrors.size());
+	}@Test
+	void aval1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("aval1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+
+	@Test
+	void aval5() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("aval5.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+	
+
+	@Test
+	void call2() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("call2.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void call_sum1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("call_sum1.yal");
+		assertEquals(4, semanticErrors.size());
+	}
+	
+
+	@Test
+	void err1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("err1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void example() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("example.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void globals_test1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("globals_test1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void if_else_test1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("if_else_test1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void loop1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("loop1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void loop2() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("loop2.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void partial_inicialization_double() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_inicialization_double.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void return_function() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("return_function.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void size1() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("size1.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void sumArrays() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("sumArrays.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	
+
+	@Test
+	void teste1_erro() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste1_erro.yal");
+		assertEquals(0, semanticErrors.size());
+	}
+	@Test
+	void teste6() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste6.yal");
+		assertEquals(1, semanticErrors.size());
+	}
 }

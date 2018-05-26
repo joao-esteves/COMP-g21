@@ -1,0 +1,6 @@
+module abc {
+	function main() {
+		a = [10];
+		b = a;
+	}	
+}

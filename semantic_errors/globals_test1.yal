@@ -1,0 +1,10 @@
+module program1 {
+	mx=2; // attribute mx
+	mn; // attribute mn
+	
+	function main() {
+		mx = mn;
+		io.println("max: ",mx);
+		io.println("min: ",mn);
+	}
+}

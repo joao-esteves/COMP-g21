@@ -1,0 +1,13 @@
+module call_sum1 {
+
+	function ret[] = arrRet() {
+		ret = [5];
+	}
+	
+	function main() {
+		c = [2];
+		d = c + 1;
+		a = arrRet() + 1;
+		b = arrRet() + arrRet();
+	}
+}
