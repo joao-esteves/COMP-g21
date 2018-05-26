@@ -48,6 +48,85 @@
 //		out.close();
 
 //		FileInputStream input_file = new FileInputStream("aux.txt");
+<<<<<<< HEAD
+
+                PipedOutputStream outputStream = new PipedOutputStream();
+                PipedInputStream inputStream = new PipedInputStream(outputStream);
+                File file = new File(args[0] + ".yal");
+
+                Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
+                fileLowercaser.start();
+
+                //FileInputStream input_file = new FileInputStream(args[0]+".yal");
+                Yal2jvm parser = new Yal2jvm(inputStream);
+                SimpleNode root  = parser.Module();
+                root.dump("");
+
+                System.out.println();
+                System.out.println("Starting semantic analysis");
+                System.out.println();
+
+                ArrayList<String> semanticErrorList = new ArrayList<String>();
+                root.checkSymbolsTable(null, semanticErrorList);
+
+                for (int i = 0; i < semanticErrorList.size(); i++) {
+                        System.out.println(semanticErrorList.get(i));
+                }
+
+                System.out.println();
+
+                if (!semanticErrorList.isEmpty()) {
+                        System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
+                        return;
+                }
+                root.printSymbolTable();
+                System.out.println("Generating bytecode");
+                System.out.println();
+
+                StringBuilder stringBuilder = new StringBuilder();
+                root.createJasminFile(stringBuilder);
+                byte data[] = stringBuilder.toString().getBytes();
+                Path p = Paths.get(args[0]+".j");
+                try {
+                        Files.write(p, data);
+                } catch (IOException e) {
+                        e.printStackTrace();
+                }
+                Main.main(new String[] {args[0]+".j"});
+        }
+        public void skip_to(int kind){
+                Token t;
+                do {
+                        t=getNextToken();
+                } while(t.kind!=kind);
+        }
+        public static void printErrorLocation(ParseException e) {
+                System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
+        }
+        public static void printExpectingTokens(ParseException e) {
+                String s = "\u005ctEncountered '"+ e.currentToken.next.image + "'(token type = "+tokenImage[e.currentToken.next.kind]+") ";
+                StringBuffer expected = new StringBuffer();
+                int maxSize = 0;
+                for (int i = 0; i < e.expectedTokenSequences.length; i++) {
+                      if (maxSize < e.expectedTokenSequences[i].length) {
+                        maxSize = e.expectedTokenSequences[i].length;
+                      }
+                      for (int j = 0; j < e.expectedTokenSequences[i].length; j++) {
+                        expected.append(e.tokenImage[e.expectedTokenSequences[i][j]]);
+                      }
+                      if(i != e.expectedTokenSequences.length - 1) {
+                          expected.append(", ");
+                      }
+                    }
+                if (e.expectedTokenSequences.length == 1) {
+                      s += "and was expecting " + expected;
+                    } else {
+                      s += "and was expecting one of: " + expected;
+                    }
+                System.out.println(s);
+        }
+
+=======
 
                 PipedOutputStream outputStream = new PipedOutputStream();
                 PipedInputStream inputStream = new PipedInputStream(outputStream);
@@ -125,6 +204,7 @@
                 System.out.println(s);
         }
 
+>>>>>>> branch 'master' of https://Joao611@bitbucket.org/FEUP_COMP1718/g21.git
 // Error: Skip to LCHAVETA if misspelled "module" or bad identifier.
   final public ASTModule Module() throws ParseException {
                      /*@bgen(jjtree) Module */

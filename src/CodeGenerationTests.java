@@ -8,6 +8,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.PipedInputStream;
+import java.io.PipedOutputStream;
 import java.io.PrintStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -24,25 +27,32 @@ import org.junit.jupiter.api.Test;
 
 import jasmin.Main;
 
-
-
-import java.io.Console;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-
 class CodeGenerationTests {
 
-	
+	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
+		SimpleNode root = getRootNodeFromFile(filename);
+		if (root != null) {
+			ArrayList<String> semanticErrors = new ArrayList<String>();
+			root.checkSymbolsTable(null, semanticErrors);
+			return semanticErrors;
+		}
+		return null;
+	}
 
 	private SimpleNode getRootNodeFromFile(String filename) {
-		FileInputStream input_file = null;
+		PipedOutputStream outputStream = new PipedOutputStream();
+		PipedInputStream inputStream = null;
 		try {
-			input_file = new FileInputStream(filename);
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-			return null;
+			inputStream = new PipedInputStream(outputStream);
+		} catch (IOException e1) {
+			e1.printStackTrace();
 		}
-		Yal2jvm parser = new Yal2jvm(input_file);
+		File file = new File(filename);
+		
+		Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
+		fileLowercaser.start();
+		
+		Yal2jvm parser = new Yal2jvm(inputStream);
 		try {
 			return parser.Module();
 		} catch (ParseException e) {
@@ -62,45 +72,13 @@ class CodeGenerationTests {
 		}
 	}
 
-	private Integer getErrorsInGeneratingCode(String filename) {
-		SimpleNode root = getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
-		if (root == null) {
-			return null;
-		}
-		ArrayList<String> semanticErrors = new ArrayList<String>();
-		root.checkSymbolsTable(null, semanticErrors);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
-		byte data[] = file.toString().getBytes();
-		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
-		try {
-			Files.write(p, data);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		PrintStream ps = new PrintStream(out);
-
-		PrintStream console = System.err;
-		System.setErr(ps);
-
-		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
-
-		System.setErr(console);
-		ps.close();
-		byte[] errors = out.toByteArray();
-		String s = new String(errors);
-		System.err.println(s);
-		return s.split("\n").length;
-	}
 	
 	private String runGeneratedCode(String filename, String method, Object[] ob) throws ClassNotFoundException, IOException {
 		File file = new File(filename+".class");
 
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
-		Class<?> helloClass = classLoader.loadClass(filename);
+		Class<?> helloClass = classLoader.loadClass(filename.toLowerCase());
 		
 		Class<?>[] args =  new Class[ob.length];
 		for(int i = 0; i < ob.length; i++) {
@@ -142,43 +120,38 @@ class CodeGenerationTests {
 		return s;
 	}
 
-	@Test
-	void array3() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array3.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	@Test
-	void array4() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array4.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	@Test
-	void array5() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array5.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	
-	@Test
-	void all_checkpoint_2() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("all.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	
-	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
-		SimpleNode root = getRootNodeFromFile(filename);
-		if (root != null) {
-			ArrayList<String> semanticErrors = new ArrayList<String>();
-			root.checkSymbolsTable(null, semanticErrors);
-			return semanticErrors;
+	private Integer getErrorsInGeneratingCode(String filename) {
+		SimpleNode root = getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
+		if (root == null) {
+			return null;
 		}
-		return null;
-	}
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		StringBuilder file = new StringBuilder();
+		root.createJasminFile(file);
+		byte data[] = file.toString().getBytes();
+		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
+		try {
+			Files.write(p, data);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 
-	
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		PrintStream ps = new PrintStream(out);
+
+		PrintStream console = System.err;
+		System.setErr(ps);
+
+		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
+
+		System.setErr(console);
+		ps.close();
+		byte[] errors = out.toByteArray();
+		String s = new String(errors);
+		System.err.println(s);
+		return s.split("\n").length;
+	}
 	@Test
 	void arrayFill1() {
 		int i = getErrorsInGeneratingCode("arrayFill1");
@@ -250,7 +223,8 @@ class CodeGenerationTests {
 		String s = runGeneratedCode("aval5","main", new Object[] {new String[0]});
 		assertEquals("940",s,"Code is running wrong");
 
-	}@Test
+	}
+	@Test
 	void aval6() throws ClassNotFoundException, IOException {
 		ArrayList<String> a = getSemanticErrorsFromFile("codeGenerationTest/aval6.yal");
 		printArrayList(a);

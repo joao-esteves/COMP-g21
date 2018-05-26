@@ -27,29 +27,24 @@ class ASTIf extends SimpleNode {
 		ASTCondition condition = null;
 		ASTBody ifStmt = null;
 		ASTBody elseStmt = null;
-		if(children.length >= 1) {
-			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
-				condition = (ASTCondition) children[0];
-				condition.checkSymbolsTable(parent, errorList);
-			}
-		}
+	
+		condition = (ASTCondition) children[0];
+		condition.checkSymbolsTable(parent, errorList);
+		
 		HashSet<String> ifBody = null;
 		HashSet<String> elseBody = null;
-		if(children.length >= 2) {
-			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
-				ifStmt = (ASTBody) children[1];
-				ifBody = ifStmt.checkSymbolsTable(parent, errorList);
-			}
-		}
+
+		ifStmt = (ASTBody) children[1];
+		ifBody = ifStmt.checkSymbolsTable(parent, errorList);
 		ifBody.forEach((k)->{
 			Variable var = parent.get(k);
 			var.mayBeUninitialized=true;
 		});
-		if(children.length >= 3) {
-			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
-				elseStmt = (ASTBody) children[2];
-				elseBody = elseStmt.checkSymbolsTable(parent, errorList);
-			}
+		
+		if (children.length >= 3) {
+			elseStmt = (ASTBody) children[2];
+			elseBody = elseStmt.checkSymbolsTable(parent, errorList);
+			
 			Iterator<String> it = elseBody.iterator();
 			while(it.hasNext()) {
 				String k = it.next();

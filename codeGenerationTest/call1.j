@@ -1,7 +1,7 @@
 .class public call1
 .super java/lang/Object
 
-.method public static arrayReturn()[I
+.method public static arrayreturn()[I
 .limit stack 10
 .limit locals 20
 
@@ -20,7 +20,7 @@ iconst_0
 istore_0
 
 
-invokestatic call1/arrayReturn()[I
+invokestatic call1/arrayreturn()[I
 istore_0
 
 return
