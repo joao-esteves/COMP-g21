@@ -22,10 +22,10 @@ class ASTModule extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		Variable.moduleName = this.name;
-
+		boolean isFunction;
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			boolean isFunction = children[i].id == Yal2jvmTreeConstants.JJTFUNCTION;
+			isFunction = children[i].id == Yal2jvmTreeConstants.JJTFUNCTION;
 			table.put(children[i].name, children[i].getSymbolInfo(parent), isFunction, errorList,this.tokenPosition);
 		}
 		for( int i = 0; i < children.length; i++) {

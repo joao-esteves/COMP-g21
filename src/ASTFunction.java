@@ -29,12 +29,13 @@ class ASTFunction extends SimpleNode {
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
 				res.parameters = (ASTParameter) this.children[i];
 			}
-			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+			else if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
 				res.isArray = this.children[i].isArray;
 			}
 		}
 		return res;
 	}
+	
 	//TODO: erro mas funcoes com returnos
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
