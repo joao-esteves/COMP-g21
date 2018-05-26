@@ -123,4 +123,13 @@ public class Utils {
 		}
 		return "iload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
 	}
+	
+	public static boolean isNumeric(String str) {  
+	  try {  
+	    double d = Double.parseDouble(str);  
+	  } catch (NumberFormatException nfe) {  
+	    return false;  
+	  }
+	  return true;  
+	}
 }

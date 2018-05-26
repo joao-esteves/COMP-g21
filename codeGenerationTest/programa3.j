@@ -13,11 +13,11 @@ iload_0
 newarray int
 astore_1
 
-while_8_begin:
+while_10_begin:
 iload_2
 aload_0
 arraylength
-if_icmpge while_8_out
+if_icmpge while_10_out
 
 aload_1
 iload_2
@@ -32,8 +32,8 @@ iconst_1
 iadd
 istore_2
 
-goto while_8_begin
-while_8_out:
+goto while_10_begin
+while_10_out:
 aload_1
 areturn
 .end method
@@ -47,7 +47,24 @@ astore_1
 
 
 iconst_1
-astore_1
+istore_2
+iconst_0
+istore_3
+while_11_begin:
+iload_3
+aload_1
+arraylength
+if_icmpge while_11_out
+aload_1
+iload_3
+iload_2
+iastore
+iload_3
+iconst_1
+iadd
+istore_3
+goto while_11_begin
+while_11_out:
 
 aload_1
 areturn

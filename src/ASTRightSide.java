@@ -75,15 +75,18 @@ class ASTRightSide extends SimpleNode {
 			stackPushIsScalar = false;
 			return;
 		}
-		
-		
+		if (children.length == 0) {
+			stackPushIsScalar = false;
+			return;
+		}
 		
 		for (int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file);
 		}
-		if(this.op!=null) {
+		
+		if (this.op != null) {
 			stackPushIsScalar = true;
-			switch(this.op) {
+			switch (this.op) {
 			case "+": {
 				file.append("iadd\r\n");
 				break;
@@ -128,6 +131,16 @@ class ASTRightSide extends SimpleNode {
 				Utils.errorMessage("Unexpected OP: " + this.op);
 			}
 			}
+		} else { // no arithmetic operations
+			if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
+				stackPushIsScalar = true;
+			} else {
+				Variable var = parentTable.get(children[0].name, false);
+				Variable func = parentTable.get(children[0].name, true);
+				System.err.println(var);
+				System.err.println(func);
+			}
+			
 		}
 	}
 
