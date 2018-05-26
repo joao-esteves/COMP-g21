@@ -4,13 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
-import java.io.Console;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.io.PrintStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -27,17 +24,15 @@ import org.junit.jupiter.api.Test;
 
 import jasmin.Main;
 
+
+
+import java.io.Console;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+
 class CodeGenerationTests {
 
-	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
-		SimpleNode root = getRootNodeFromFile(filename);
-		if (root != null) {
-			ArrayList<String> semanticErrors = new ArrayList<String>();
-			root.checkSymbolsTable(null, semanticErrors);
-			return semanticErrors;
-		}
-		return null;
-	}
+	
 
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
@@ -67,6 +62,38 @@ class CodeGenerationTests {
 		}
 	}
 
+	private Integer getErrorsInGeneratingCode(String filename) {
+		SimpleNode root = getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
+		if (root == null) {
+			return null;
+		}
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		StringBuilder file = new StringBuilder();
+		root.createJasminFile(file);
+		byte data[] = file.toString().getBytes();
+		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
+		try {
+			Files.write(p, data);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		PrintStream ps = new PrintStream(out);
+
+		PrintStream console = System.err;
+		System.setErr(ps);
+
+		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
+
+		System.setErr(console);
+		ps.close();
+		byte[] errors = out.toByteArray();
+		String s = new String(errors);
+		System.err.println(s);
+		return s.split("\n").length;
+	}
 	
 	private String runGeneratedCode(String filename, String method, Object[] ob) throws ClassNotFoundException, IOException {
 		File file = new File(filename+".class");
@@ -115,38 +142,43 @@ class CodeGenerationTests {
 		return s;
 	}
 
-	private Integer getErrorsInGeneratingCode(String filename) {
-		SimpleNode root = getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
-		if (root == null) {
-			return null;
-		}
-		ArrayList<String> semanticErrors = new ArrayList<String>();
-		root.checkSymbolsTable(null, semanticErrors);
-		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
-		byte data[] = file.toString().getBytes();
-		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
-		try {
-			Files.write(p, data);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		PrintStream ps = new PrintStream(out);
-
-		PrintStream console = System.err;
-		System.setErr(ps);
-
-		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
-
-		System.setErr(console);
-		ps.close();
-		byte[] errors = out.toByteArray();
-		String s = new String(errors);
-		System.err.println(s);
-		return s.split("\n").length;
+	@Test
+	void array3() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array3.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
 	}
+	@Test
+	void array4() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array4.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	@Test
+	void array5() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array5.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	
+	@Test
+	void all_checkpoint_2() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("all.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	
+	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
+		SimpleNode root = getRootNodeFromFile(filename);
+		if (root != null) {
+			ArrayList<String> semanticErrors = new ArrayList<String>();
+			root.checkSymbolsTable(null, semanticErrors);
+			return semanticErrors;
+		}
+		return null;
+	}
+
+	
 	@Test
 	void arrayFill1() {
 		int i = getErrorsInGeneratingCode("arrayFill1");
@@ -318,30 +350,5 @@ class CodeGenerationTests {
 		assertEquals("10",s,"Code is running wrong");
 
 	}
-	@Test
-	void array3() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array3.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	@Test
-	void array4() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array4.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	@Test
-	void array5() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array5.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	
-	@Test
-	void all_checkpoint_2() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("all.yal");
-		printArrayList(semanticErrors);
-		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
-	}
-	
+
 }

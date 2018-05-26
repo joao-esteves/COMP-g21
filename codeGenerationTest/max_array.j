@@ -80,7 +80,7 @@ goto while_13_begin
 while_13_out:
 
 aload_0
-invokestatic max_array/maxarray([I)I
+invokestatic max_array/maxarray([I)V
 istore_1
 
 return

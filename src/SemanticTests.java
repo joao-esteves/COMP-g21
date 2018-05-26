@@ -67,6 +67,13 @@ class SemanticTests {
 	}
 	
 	@Test
+	void functionsWithSameSignature_3() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("functions_with_same_signature_3.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
+	}
+	
+	@Test
 	void partial_initialization_1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("partial_initialization_1.yal");
 		//printArrayList(semanticErrors);
@@ -141,12 +148,13 @@ class SemanticTests {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error1.yal");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
-		assertEquals(false, root.table.get("a", false).isArray);
+		assertEquals(false, root.table.get("a").isArray);
 	}
 
 	@Test
 	void checkYouCanCallOtherFunctions() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error2.yal");
+		printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 
@@ -155,7 +163,7 @@ class SemanticTests {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error3.yal");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
-		assertEquals(false, ((ASTFunction)root.children[0]).table.get("a", false).isArray);
+		assertEquals(false, ((ASTFunction)root.children[0]).table.get("a").isArray);
 	}
 
 	@Test
@@ -163,7 +171,7 @@ class SemanticTests {
 		ASTModule root = (ASTModule) getRootNodeFromFile("no_error4.yal");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
-		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a", false).isArray);
+		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
 	}
 
 	@Test
@@ -185,7 +193,7 @@ class SemanticTests {
 		root.dump("");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
-		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a", false).isArray);
+		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
 		printArrayList(semanticErrors);
 		assertEquals(0,semanticErrors.size());
 	}

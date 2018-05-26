@@ -2,7 +2,7 @@ module functions_with_same_signature{
 	function f1(a,b){
 	
 	}
-	function f1(a,b){
+	function f1(c,d){ //error duplicated signature
 	
 	}
 }
