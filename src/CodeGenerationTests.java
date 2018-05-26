@@ -69,15 +69,13 @@ class CodeGenerationTests {
 
 	
 	private String runGeneratedCode(String filename, String method, Object[] ob) throws ClassNotFoundException, IOException {
-		File file = new File("codeGenerationTest/"+filename+".class");
-		if (!file.exists()) {
-			file.createNewFile();
-		}
+		File file = new File(filename+".class");
 
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
 		Class<?> helloClass = classLoader.loadClass(filename);
-
+		System.err.println("ye");		
+		
 		Class<?>[] args =  new Class[ob.length];
 		for(int i = 0; i < ob.length; i++) {
 			args[i] = ob[i].getClass();
@@ -141,7 +139,7 @@ class CodeGenerationTests {
 		PrintStream console = System.err;
 		System.setErr(ps);
 
-		Main.main(new String[] {"-d", "./codeGenerationTest/", "codeGenerationTest/"+filename+".j"});
+		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
 
 
 		System.setErr(console);
@@ -158,7 +156,7 @@ class CodeGenerationTests {
 		String codeRes = null;
 			try {
 				codeRes = runGeneratedCode("arrayFill1", "main", new Object[] {new String[0]});
-			} catch (ClassNotFoundException | IOException e) {
+			} catch (Exception e) {
 				e.printStackTrace();
 			}
 		assertEquals("1", codeRes, "Code is running wrong");

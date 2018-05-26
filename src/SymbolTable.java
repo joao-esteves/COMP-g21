@@ -46,8 +46,8 @@ public class SymbolTable {
 				System.out.println(x);
 				if (value.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar value
 					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",position));
-					System.err.println(value);
-					System.err.println(previousVar);
+//					System.err.println(value);
+//					System.err.println(previousVar);
 				}
 			}
 			
