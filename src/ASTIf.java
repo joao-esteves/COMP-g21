@@ -42,7 +42,6 @@ class ASTIf extends SimpleNode {
 		ifBody.forEach((k)->{
 			Variable varBeforeIf = tableBeforeIf.get(k);
 			Variable var = parent.get(k);
-			System.err.println(var);
 			if (varBeforeIf == null) { // declared in if
 				var.mayBeUninitialized=true;
 			}

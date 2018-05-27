@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static main([Ljava/lang/String;)V
-.limit stack 10
-.limit locals 20
+.limit stack 1024
+.limit locals 1024
 
 iconst_3
 newarray int

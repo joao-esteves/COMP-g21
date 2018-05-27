@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static f1([I)[I
-.limit stack 10
-.limit locals 20
+.limit stack 256
+.limit locals 256
 
 iconst_0
 istore_2
@@ -43,8 +43,8 @@ aload_1
 areturn
 .end method
 .method public static f2(I)[I
-.limit stack 10
-.limit locals 20
+.limit stack 256
+.limit locals 256
 
 iload_0
 newarray int
@@ -75,8 +75,8 @@ aload_1
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 10
-.limit locals 20
+.limit stack 256
+.limit locals 256
 
 bipush 100
 newarray int
