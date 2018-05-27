@@ -40,6 +40,9 @@ class ASTAssign extends SimpleNode {
 		boolean callIsArray = false;
 		ASTCall call = (ASTCall) right.children[0].children[0];
 		Variable varFunc = parent.getFunction(right.children[0].name, call);
+		if(varFunc == null) {//function in other module, assuming integer
+			return false;
+		}
 		Variable leftVar = parent.get(left.name);
 		if (varFunc.isArray == null) {
 			errorList.add(Utils.getErrorMsg("Trying to assign void.", left.tokenPosition));

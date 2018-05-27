@@ -10,7 +10,7 @@ istore_2
 
 iload_0
 iload_1
-if_icmpne if_13_else
+if_icmpne if_12_else
 while_16_begin:
 iload_0
 iload_2
@@ -29,8 +29,8 @@ iconst_2
 ishl
 istore_1
 
-goto if_13_out
-if_13_else:
+goto if_12_out
+if_12_else:
 
 
 iload_1
@@ -38,7 +38,7 @@ iload_0
 iadd
 istore_1
 
-if_13_out:
+if_12_out:
 iload_1
 ireturn
 .end method
