@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static arrayreturn()[I
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 
 iconst_5
 newarray int
@@ -13,8 +13,8 @@ aload_0
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 
 iconst_0
 istore_0

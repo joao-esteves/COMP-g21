@@ -55,7 +55,6 @@ class ASTRightSide extends SimpleNode {
 			if (children[i].children.length > 0 && children[i].children[0] instanceof ASTCall) {
 				termFunc = parent.getFunction(children[i].children[0].name, (ASTCall)children[i].children[0]);
 				if (termFunc != null) {
-					System.out.println(termFunc.isArray);
 					if (termFunc.isArray != null && termFunc.isArray && children.length > 1) {
 						errorList.add(Utils.getErrorMsg(children[i].name + " is an array. Arithmetic operations with arrays are impossible.", children[i].tokenPosition));
 					}	

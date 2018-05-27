@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static sqrt()I
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 
 invokestatic io/read()V
 istore 6
@@ -131,8 +131,8 @@ iload_0
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 
 invokestatic sqrt/sqrt()I
 istore_0

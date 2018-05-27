@@ -83,7 +83,7 @@ class CodeGenerationTests {
 		Class<?>[] args =  new Class[ob.length];
 		for(int i = 0; i < ob.length; i++) {
 			args[i] = ob[i].getClass();
-			System.out.println("*"+args[i]+"*");
+			//System.out.println("*"+args[i]+"*");
 		}
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);

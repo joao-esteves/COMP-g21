@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static count(I)I
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 
 iconst_0
 istore_2
@@ -54,8 +54,8 @@ iload_2
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 
 iconst_3
 invokestatic aval7/count(I)I

@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static max(II)I
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 iload_0
 iload_1
 if_icmple if_17_else
@@ -23,8 +23,8 @@ iload_2
 ireturn
 .end method
 .method public static min(II)I
-.limit stack 256
-.limit locals 256
+.limit stack 1024
+.limit locals 1024
 iload_0
 iload_1
 if_icmple if_18_else
