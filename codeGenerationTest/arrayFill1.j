@@ -23,10 +23,7 @@ aload_0
 iload_3
 iload_2
 iastore
-iload_3
-iconst_1
-iadd
-istore_3
+iinc 3 1
 goto while_4_begin
 while_4_out:
 

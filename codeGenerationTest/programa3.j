@@ -59,10 +59,7 @@ aload_1
 iload_3
 iload_2
 iastore
-iload_3
-iconst_1
-iadd
-istore_3
+iinc 3 1
 goto while_11_begin
 while_11_out:
 

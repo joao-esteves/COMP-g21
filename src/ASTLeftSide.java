@@ -128,10 +128,7 @@ class ASTLeftSide extends SimpleNode {
 		file.append("iastore\r\n");
 
 		// i++
-		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n");
-		file.append("iconst_1\r\n");
-		file.append("iadd\r\n");
-		file.append("istore" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n");
+		file.append("iinc " + indexVar + " 1\r\n"); // store index+1
 		
 		// next iteration
 		file.append("goto while_" + whileLabel + "_begin\r\n");
