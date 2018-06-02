@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static f(II)I
-.limit stack 1
-.limit locals 0
+.limit stack 2
+.limit locals 3
 iload_0
 iload_1
 if_icmplt if_11_else
@@ -23,8 +23,8 @@ iload_2
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 8
-.limit locals 0
+.limit stack 4
+.limit locals 3
 
 iconst_2
 istore_0

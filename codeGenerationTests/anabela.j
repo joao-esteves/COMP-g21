@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static main([Ljava/lang/String;)V
-.limit stack 2
-.limit locals 0
+.limit stack 1
+.limit locals 2
 
 bipush 10
 newarray int

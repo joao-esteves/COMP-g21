@@ -3,7 +3,7 @@
 
 .method public static arrayreturn()[I
 .limit stack 1
-.limit locals 0
+.limit locals 1
 
 iconst_5
 newarray int
@@ -13,8 +13,8 @@ aload_0
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 3
-.limit locals 0
+.limit stack 2
+.limit locals 1
 
 iconst_0
 istore_0

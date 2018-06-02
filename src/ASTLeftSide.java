@@ -130,6 +130,7 @@ class ASTLeftSide extends SimpleNode {
 		
 		file.append("iconst_0\r\n");
 		InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
+		if (maxVarNum.val <= 0) maxVarNum.val = 1;
 		
 		file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); // i = 0
 		InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);

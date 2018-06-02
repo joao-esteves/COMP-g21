@@ -128,6 +128,7 @@ public class Utils {
 		if (sizeVar == null) {
 			return jasminLoadConstant(Integer.parseInt(size), currStackDepth, maxStackDepth);
 		}
+		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
 		return "iload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
 	}
 	

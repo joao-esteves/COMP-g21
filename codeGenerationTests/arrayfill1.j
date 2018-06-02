@@ -3,7 +3,7 @@
 
 .method public static main([Ljava/lang/String;)V
 .limit stack 3
-.limit locals 0
+.limit locals 4
 
 iconst_3
 newarray int

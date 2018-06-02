@@ -89,7 +89,7 @@ public class ASTTerm extends SimpleNode {
 				if (var.register != -1) {
 					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
 					InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
-					if(maxVarNum.val <= var.register) maxVarNum.val++;
+					if(maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
 					file.append(iload);
 				} else {
 					file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");

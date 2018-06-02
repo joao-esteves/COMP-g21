@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static maxarray([I)I
-.limit stack 2
-.limit locals 0
+.limit stack 1
+.limit locals 3
 
 aload_0
 bipush 0
@@ -49,8 +49,8 @@ iload_1
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 6
-.limit locals 0
+.limit stack 1
+.limit locals 3
 
 bipush 10
 newarray int

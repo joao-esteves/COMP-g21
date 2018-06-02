@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static maxmin()I
-.limit stack 5
-.limit locals 0
+.limit stack 2
+.limit locals 1
 
 invokestatic io/read()V
 istore_0
@@ -46,8 +46,8 @@ iload_0
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 7
-.limit locals 0
+.limit stack 4
+.limit locals 1
 
 invokestatic maxmin/maxmin()I
 istore_0

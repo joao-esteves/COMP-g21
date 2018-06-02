@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static sqrt(I)I
-.limit stack 13
-.limit locals 0
+.limit stack 2
+.limit locals 13
 
 iload_0
 istore 8
@@ -121,8 +121,8 @@ iload_1
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 15
-.limit locals 0
+.limit stack 2
+.limit locals 13
 
 bipush 17
 invokestatic aval6/sqrt(I)I
