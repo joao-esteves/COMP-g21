@@ -60,14 +60,20 @@ class ASTLeftSide extends SimpleNode {
 				String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
 				file.append(aload);
 				file.append(Utils.getIndexJasmin(this.value.toString(), s));
+				
+				maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+				currStackDepth.val += InstructionCost.get("aload");
+				maxStackDepth.val = currStackDepth.val > maxStackDepth.val ? currStackDepth.val : maxStackDepth.val;
 			}
 			return;
 		}
 		
 		if(var.register != -1) {
 			String loadOp = var.isArray ? "aload" : "iload";
+			IntructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
 			file.append(load);
+			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
 			return;
 		}
 		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
