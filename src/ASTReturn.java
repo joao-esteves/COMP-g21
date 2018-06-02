@@ -23,9 +23,13 @@ class ASTReturn extends SimpleNode {
 			String loadOp = this.isArray ? "aload" : "iload";
 			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
 			file.append(load);
+			InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
+			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+			
 			return;	
 		}
 		file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");
+		InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
 		if(var.isArray) {
 			file.append("[");
 		}
