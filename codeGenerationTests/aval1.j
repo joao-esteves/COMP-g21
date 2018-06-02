@@ -14,7 +14,7 @@ iload_2
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 2
 .limit locals 0
 
 iconst_2

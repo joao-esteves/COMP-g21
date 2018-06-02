@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static print_array(I)[I
-.limit stack 0
+.limit stack 4
 .limit locals 0
 
 iload_0
@@ -60,7 +60,7 @@ aload_1
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 6
 .limit locals 0
 
 iconst_3

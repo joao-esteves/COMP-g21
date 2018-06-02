@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static arrayreturn()[I
-.limit stack 0
+.limit stack 1
 .limit locals 0
 
 iconst_5
@@ -13,7 +13,7 @@ aload_0
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 3
 .limit locals 0
 
 iconst_0

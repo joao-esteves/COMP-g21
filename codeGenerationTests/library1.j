@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static max(II)I
-.limit stack 0
+.limit stack 1
 .limit locals 0
 iload_0
 iload_1
@@ -23,7 +23,7 @@ iload_2
 ireturn
 .end method
 .method public static min(II)I
-.limit stack 0
+.limit stack 1
 .limit locals 0
 iload_0
 iload_1

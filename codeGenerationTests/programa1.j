@@ -5,7 +5,7 @@
 .field static mx I
 .field static mn I
 .method public static det([I)V
-.limit stack 0
+.limit stack 5
 .limit locals 0
 
 iconst_0
@@ -57,7 +57,7 @@ while_7_out:
 return
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 8
 .limit locals 0
 getstatic programa1/data [I
 invokestatic programa1/det([I)V

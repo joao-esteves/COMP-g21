@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static sqrt(I)I
-.limit stack 0
+.limit stack 13
 .limit locals 0
 
 iload_0
@@ -121,7 +121,7 @@ iload_1
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 15
 .limit locals 0
 
 bipush 17
