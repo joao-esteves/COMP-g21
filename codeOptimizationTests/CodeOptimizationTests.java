@@ -143,28 +143,31 @@ class CodeOptimizationTests {
 	}
 	
 	@Test
-	void testiinc_positive() {
-		String fileToTest = "iinc_positive";
+	void increment_positive() {
+		String fileToTest = "increment_positive";
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
-		createAndRun(code,fileToTest);
+		ArrayList<String> output = createAndRun(code,fileToTest);
+		assertEquals(output.get(0),2);
 	}
 	
 	@Test
-	void testiinc_negative() {
-		String fileToTest = "iinc_negative";
+	void increment_negative() {
+		String fileToTest = "increment_negative";
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
-		createAndRun(code,fileToTest);
+		ArrayList<String> output = createAndRun(code,fileToTest);
+		assertEquals(output.get(0),0);
 	}
 	
 	@Test
-	void testiinc_zero() {
-		String fileToTest = "iinc_zero";
+	void increment_zero() {
+		String fileToTest = "increment_zero";
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc") == -1,"iinc detected in code");
 		assertTrue(code.indexOf("iload_0\niconst_0\niadd\nistore_0") == -1,"inc by 0 should generate no instructions");
-		createAndRun(code,fileToTest);
+		ArrayList<String> output = createAndRun(code,fileToTest);
+		assertEquals(output.get(0),1);
 	}
 	
 	@Test

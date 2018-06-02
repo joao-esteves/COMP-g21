@@ -1,4 +1,4 @@
-module arrayFill1 {
+module arrayfill1 {
 	function main() {
 		a = [3];
 		a = 1;
