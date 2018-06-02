@@ -23,6 +23,7 @@ import src.ASTModule;
 import src.FileLowercaser;
 import src.ParseException;
 import src.SimpleNode;
+import src.Utils;
 import src.Yal2jvm;
 
 class CodeOptimizationTests {
@@ -62,6 +63,7 @@ class CodeOptimizationTests {
 		if (root == null) {
 			return null;
 		}
+		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		StringBuilder file = new StringBuilder();
@@ -121,16 +123,27 @@ class CodeOptimizationTests {
 		}
 		return errArray.size();
 	}
+	/**
+	 * 
+	 * @param code
+	 * @param filename
+	 * @return Output of code when run
+	 */
+	private ArrayList<String> createAndRun(String code, String filename) {
+		int numOfErrors = generateClassFile(code,filename);
+		assertEquals(0, numOfErrors,"Error generating class file");
+		ArrayList<String> output = new ArrayList<String>();
+		numOfErrors = runCode(filename,output);
+		assertEquals(0,numOfErrors);
+		return output;
+	}
 	
 	@Test
 	void testiinc_positive() {
 		String fileToTest = "iinc_positive";
 		String code = getGeneratedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
-		int numOfErrors = generateClassFile(code,fileToTest);
-		assertEquals(0, numOfErrors,"Error generating class file");
-		numOfErrors = runCode(fileToTest,null);
-		assertEquals(0,numOfErrors);
+		createAndRun(code,fileToTest);
 	}
 	
 	@Test
@@ -138,10 +151,7 @@ class CodeOptimizationTests {
 		String fileToTest = "iinc_negative";
 		String code = getGeneratedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
-		int numOfErrors = generateClassFile(code,fileToTest);
-		assertEquals(0,numOfErrors,"error generating class file");
-		numOfErrors = runCode(fileToTest,null);
-		assertEquals(0,numOfErrors);
+		createAndRun(code,fileToTest);
 	}
 	
 	@Test
@@ -150,10 +160,7 @@ class CodeOptimizationTests {
 		String code = getGeneratedCode(fileToTest);
 		assertTrue(code.indexOf("iinc") == -1,"iinc detected in code");
 		assertTrue(code.indexOf("iload_0\niconst_0\niadd\nistore_0") == -1,"inc by 0 should generate no instructions");
-		int numOfErrors = generateClassFile(code,fileToTest);
-		assertEquals(0,numOfErrors,"error generating class file");
-		numOfErrors = runCode(fileToTest,null);
-		assertEquals(0,numOfErrors);
+		createAndRun(code,fileToTest);
 	}
 	
 	@Test
@@ -167,7 +174,52 @@ class CodeOptimizationTests {
 		ArrayList<String> output = new ArrayList<String>();
 		numErrors = runCode(filename,output);
 		assertEquals(0,numErrors, "Errors running class file");
-		assertEquals(output.get(0),"1","Unexpected output");
+		assertTrue(output.get(0).equals("1"),"Unexpected output");
+	}
+
+	@Test
+	void constPropagation1() {
+		String filename = "constant_prop_1";
+		String code = getGeneratedCode(filename);
+		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
+		int numErrors = generateClassFile(code, filename);
+		assertEquals(0,numErrors);
+		ArrayList<String> output = new ArrayList<String>();
+		numErrors = runCode(filename, output);
+		assertEquals(0,numErrors);
+		assertTrue(output.get(0).equals("6"));
+	}
+	
+	/**
+	 * expected code:
+	 * iconst_1
+	 * istore_0
+	 * iload_0
+	 * bipush 10
+	 * if_icmpge while_0_out
+	 * while_0_begin: iinc 0 1
+	 * iload_0
+	 * bipush 10
+	 * if_icmpge if_0_out
+	 * goto while_0_begin
+	 * if_0_out:
+	 * while_0_out:
+	 * 
+	 * ...etc
+	 */
+	@Test
+	void loopInversion1() {
+		String filename = "loop_inversion_1";
+		String code = getGeneratedCode(filename);
+		int whileIfIndex = code.indexOf("if_icmpge while_0_out");
+		int whileBeginIndex = code.indexOf("while_0_begin:");
+		int internalIfIndex = code.indexOf("if_icmpge if_0_out");
+		int gotoIndex = code.indexOf("goto while_0_begin");
+		assertTrue(whileIfIndex < whileBeginIndex);
+		assertTrue(whileBeginIndex < internalIfIndex);
+		assertTrue(internalIfIndex < gotoIndex);
+		ArrayList<String> output = createAndRun(code,filename);
+		assertTrue(output.get(0).equals("10"));
 	}
 
 }
