@@ -72,7 +72,7 @@ class ASTCall extends SimpleNode {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		file.append("invokestatic ");
-		maxStackDepth.val += InstructionCost.getInvokeCost(numArgs);
+		InstructionCost.updateStackDepth_invoke(numArgs, currStackDepth, maxStackDepth);
 		if (this.method != null) {
 			file.append(this.name+"/"+this.method);
 		} else {
