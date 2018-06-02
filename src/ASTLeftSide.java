@@ -76,7 +76,7 @@ class ASTLeftSide extends SimpleNode {
 			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
 			return;
 		}
-		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
+		file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");
 		if(var.isArray) {
 			file.append("[");
 		}
@@ -100,7 +100,7 @@ class ASTLeftSide extends SimpleNode {
 			return;
 		}
 		
-		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
+		file.append("putstatic "+Variable.moduleName+"/"+var.name+" ");
 		file.append("I\n");
 	}
 	

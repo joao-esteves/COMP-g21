@@ -7,7 +7,6 @@
 
 PARSER_BEGIN(Yal2jvm)
 	package src;
-	import java.io.FileInputStream;
 	import java.io.FileNotFoundException;
 	import java.nio.file.Files;
 	import java.nio.file.Path;
@@ -16,16 +15,6 @@ PARSER_BEGIN(Yal2jvm)
 	import java.io.File;
 	import java.util.ArrayList;
 	import jasmin.Main;
-	import java.io.BufferedReader;
-	import java.io.File;
-	import java.io.FileInputStream;
-	import java.io.FileNotFoundException;
-	import java.io.FileReader;
-	import java.io.FileWriter;
-	import java.io.IOException;
-	import java.io.PrintWriter;
-	import java.io.Reader;
-	import java.io.Writer;
 
 	import java.io.PipedOutputStream;
 	import java.io.PipedInputStream;
@@ -271,7 +260,7 @@ void Function():
   boolean jjtc000 = true;
   jjtree.openNodeScope(jjtn000);
 /*@egen*/
-  Token t = null,v;
+  Token t = null;
 	ASTReturn sn = new ASTReturn(JJTRETURN);
 }
 {/*@bgen(jjtree) Function */
@@ -535,7 +524,6 @@ Token ArraySize()       : {Token t;} {
 }
 
 ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
-	int sign = 1;
 	Token sign_t, t, v;} {
  
   (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?/*@bgen(jjtree) #Term( false) */

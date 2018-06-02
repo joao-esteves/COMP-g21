@@ -25,7 +25,7 @@ class ASTReturn extends SimpleNode {
 			file.append(load);
 			return;	
 		}
-		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
+		file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");
 		if(var.isArray) {
 			file.append("[");
 		}
