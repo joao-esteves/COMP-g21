@@ -45,7 +45,12 @@ class ASTSize extends SimpleNode {
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable arrayVar = table.get(this.name);
 		file.append("aload" + (arrayVar.register > 3 ? " " : "_") + arrayVar.register + "\r\n");
+		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == arrayVar.register ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("arraylength\r\n");
+		InstructionCost.updateStackDepth("arraylength", currStackDepth, maxStackDepth);
+		
 	}
 
 }
