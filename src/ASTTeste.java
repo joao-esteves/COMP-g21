@@ -18,7 +18,7 @@ class ASTTeste extends SimpleNode {
 
 
 @Override
-public void createJasminFile(StringBuilder file) {
+public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
 	
 }
 

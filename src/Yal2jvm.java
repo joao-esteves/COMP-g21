@@ -30,25 +30,6 @@
                         return;
                   }
 
-//		File file1 = new File(args[0]+".yal");
-//		File file2 = new File("aux.txt"); 
-//		char CharCounter = 0;       
-//		BufferedReader in = (new BufferedReader(new FileReader(file1)));
-//		PrintWriter out = (new PrintWriter(new FileWriter(file2)));
-//		int ch;
-//		while ((ch = in.read()) != -1)
-//		{
-//		   if (Character.isUpperCase(ch))
-//		   {
-//		        ch=Character.toLowerCase(ch);// convert assign variable
-//		   }
-//		out.write(ch);
-//		}
-//		in.close();
-//		out.close();
-
-//		FileInputStream input_file = new FileInputStream("aux.txt");
-
                 PipedOutputStream outputStream = new PipedOutputStream();
                 PipedInputStream inputStream = new PipedInputStream(outputStream);
                 File file = new File(args[0] + ".yal");
@@ -56,9 +37,8 @@
                 Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
                 fileLowercaser.start();
 
-                //FileInputStream input_file = new FileInputStream(args[0]+".yal");
                 Yal2jvm parser = new Yal2jvm(inputStream);
-                SimpleNode root  = parser.Module();
+                ASTModule root = parser.Module();
                 root.dump("");
 
                 System.out.println();
@@ -83,7 +63,7 @@
                 System.out.println();
 
                 StringBuilder stringBuilder = new StringBuilder();
-                root.createJasminFile(stringBuilder);
+                root.createJasminFile(stringBuilder, 0, 0);
                 byte data[] = stringBuilder.toString().getBytes();
                 Path p = Paths.get(args[0]+".j");
                 try {

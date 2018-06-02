@@ -3,8 +3,8 @@
 
 .field static a I = 1
 .method public static main([Ljava/lang/String;)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iconst_2
 putstatic static1/a I

@@ -19,10 +19,10 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import jasmin.Main;
+import src.ASTModule;
 import src.FileLowercaser;
 import src.ParseException;
 import src.SimpleNode;
@@ -123,14 +123,14 @@ class CodeGenerationTests {
 	}
 
 	private Integer getErrorsInGeneratingCode(String filename) {
-		SimpleNode root = getRootNodeFromFile("codeGenerationTests/" + filename + ".yal");
+		ASTModule root = (ASTModule) getRootNodeFromFile("codeGenerationTests/" + filename + ".yal");
 		if (root == null) {
 			return null;
 		}
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
+		root.createJasminFile(file, 0, 0);
 		byte data[] = file.toString().getBytes();
 		Path p = Paths.get("codeGenerationTests/" + filename + ".j");
 		try {

@@ -5,8 +5,8 @@
 .field static mx I
 .field static mn I
 .method public static det([I)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iconst_0
 istore_3
@@ -57,8 +57,8 @@ while_7_out:
 return
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 getstatic programa1/data [I
 invokestatic programa1/det([I)V
 ldc "max: "

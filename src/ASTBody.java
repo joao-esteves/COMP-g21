@@ -34,9 +34,9 @@ class ASTBody extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder file) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
 		for( int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file);
+			children[i].createJasminFile(file, maxVarNum, maxStackDepth);
 		}
 	}
 }

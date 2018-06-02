@@ -267,7 +267,7 @@ class SemanticTests {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(0, semanticErrors.size());
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
+		root.createJasminFile(file, 0, 0);
 		byte data[] = file.toString().getBytes();
 		Path p = Paths.get("test_array_1.j");
 		try {

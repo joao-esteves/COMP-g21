@@ -11,6 +11,9 @@ class ASTFunction extends SimpleNode {
 	protected String name_func = null;
 	public SymbolTable table;
 
+	ASTReturn returnNode = null;
+	ASTParameter parameterNode = null;
+	ASTBody bodyNode = null;
 
 	public ASTFunction(int id) {
 		super(id);
@@ -57,63 +60,92 @@ class ASTFunction extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder file) {
-		SimpleNode returnNode = null;
-		SimpleNode parameterNode = null;
-		SimpleNode bodyNode = null;
-		for( int i = 0; i < children.length; i++) {
+	public void createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef maxStackDepth) {
+		for (int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
 				if(returnNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
-				returnNode = children[i];
+				returnNode = (ASTReturn) children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
 				if(parameterNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
-				parameterNode = children[i];
+				parameterNode = (ASTParameter) children[i];
 			}
 			if(children[i].id == Yal2jvmTreeConstants.JJTBODY) {
 				if(bodyNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
-				bodyNode = children[i];
+				bodyNode = (ASTBody) children[i];
 			}
 		}
-		file.append(".method public static " + this.name +"(");
-		
-		if(this.name.equals("main")) {
-			file.append("[Ljava/lang/String;");
+
+		StringBuilder header = new StringBuilder();
+		StringBuilder body = new StringBuilder();
+		buildString(header, body, maxVarNum, maxStackDepth);
+		writeAll(function, header, body, maxVarNum, maxStackDepth);
+	}
+
+	/**
+	 * Builds strings with all header and body instructions, gets max used vars and stack depth.
+	 * @param header
+	 * @param body
+	 * @param maxVarNum
+	 * @param maxStackDepth
+	 */
+	private void buildString(StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef maxStackDepth) {
+		buildHeader(header);
+		bodyNode.createJasminFile(body, maxVarNum, maxStackDepth);
+	}
+	
+	private void buildHeader(StringBuilder header) {
+		header.append(".method public static " + this.name +"(");
+		if (this.name.equals("main")) {
+			header.append("[Ljava/lang/String;");
 		}
 		if(parameterNode != null) {
-			parameterNode.createJasminFile(file);
+			parameterNode.createJasminFile(header, new IntRef(-1), new IntRef(-1));
 		}
-		file.append(")");
-		if(returnNode==null) {
-			file.append("V");
+		header.append(")");
+		if(returnNode == null) {
+			header.append("V");
 		} else {
-			//TODO: no nó??
 			if(returnNode.isArray) {
-				file.append("[");
-			} file.append("I");
+				header.append("[");
+			} header.append("I");
 		}
-		file.append("\r\n");
-//		TODO: optimizacao 
-		file.append(".limit stack " + 1024 + "\r\n");
-		file.append(".limit locals " + 1024 + "\r\n");
-		bodyNode.createJasminFile(file);
-		//TODO: Array
+		header.append("\r\n");
+	}
+
+	/**
+	 * Writes all of this function's contents to a string builder.
+	 * @param function
+	 * @param header
+	 * @param body
+	 * @param maxVarNum
+	 * @param maxStackDepth
+	 */
+	private void writeAll(StringBuilder function, StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef maxStackDepth) {
+		function.append(header);
+		function.append(".limit stack " + maxStackDepth + "\r\n");
+		function.append(".limit locals " + maxVarNum + "\r\n");
+		function.append(body);
+		writeReturn(function, maxVarNum, maxStackDepth);
+	}
+	
+	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef maxStackDepth) {
 		if(returnNode!=null) {
-			returnNode.createJasminFile(file);
+			returnNode.createJasminFile(function, maxVarNum, maxStackDepth);
 			if (returnNode.isArray) {
-				file.append("a");
+				function.append("a");
 			} else {
-				file.append("i");
+				function.append("i");
 			}
 		}
-		file.append("return\r\n");
-		file.append(".end method\r\n");
+		function.append("return\r\n");
+		function.append(".end method\r\n");
 	}
 
 	@Override

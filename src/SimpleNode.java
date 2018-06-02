@@ -97,7 +97,7 @@ class SimpleNode implements Node {
 	 */
 	abstract public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList);
 	abstract public Variable getSymbolInfo(SymbolTable parent);
-	abstract public void createJasminFile(StringBuilder file);
+	abstract public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth);
 
 	public void printSymbolTable() {
 		
