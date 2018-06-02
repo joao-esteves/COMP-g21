@@ -69,12 +69,12 @@ class ASTArgument extends SimpleNode {
 				file.append(load);
 				InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 			} else {
+				InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
 				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 				if (var.isArray) {
 					file.append("[");
 				}
 				file.append("I\r\n");
-				InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
 			}
 			return;
 		}

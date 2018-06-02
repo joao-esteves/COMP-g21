@@ -3,7 +3,7 @@
 
 .field static a I = 1
 .method public static main([Ljava/lang/String;)V
-.limit stack 3
+.limit stack 2
 .limit locals 0
 
 iconst_2
