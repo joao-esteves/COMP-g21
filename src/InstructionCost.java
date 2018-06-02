@@ -38,11 +38,27 @@ public class InstructionCost {
 		instructionCost.put("if", -2); // compare two values
 	}
 	
+	@Deprecated
 	public static Integer get(String instruction) {
 		return instructionCost.get(instruction);
 	}
 	
+	@Deprecated
 	public static Integer getInvokeCost(int numArgs) {
 		return -numArgs + 1;
+	}
+	
+	public static void updateStackDepth(String instruction, IntRef currStackDepth, IntRef maxStackDepth) {
+		currStackDepth.val += instructionCost.get(instruction);
+		if (currStackDepth.val > maxStackDepth.val) {
+			maxStackDepth.val = currStackDepth.val;
+		}
+	}
+	
+	public static void updateStackDepth_invoke(int numArgs, IntRef currStackDepth, IntRef maxStackDepth) {
+		currStackDepth.val += -numArgs + 1;
+		if (currStackDepth.val > maxStackDepth.val) {
+			maxStackDepth.val = currStackDepth.val;
+		}
 	}
 }
