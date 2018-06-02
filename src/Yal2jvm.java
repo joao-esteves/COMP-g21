@@ -43,6 +43,10 @@
                         System.out.println("\u005ctOptions: -o, -r=<n>\u005cn");
                 }
 
+                public static int getMaxVars() {
+                        return maxVars;
+                }
+
                 public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
                         if(args.length < 1) {
                                 printUsage();

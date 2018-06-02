@@ -48,6 +48,10 @@ PARSER_BEGIN(Yal2jvm)
 		  	System.out.println("Usage: java Yal2jvm <input_file>\n");
 			System.out.println("\tOptions: -o, -r=<n>\n");
 		}
+
+		public static int getMaxVars() {
+			return maxVars;
+		}
 	  
 		public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
 			if(args.length < 1) {

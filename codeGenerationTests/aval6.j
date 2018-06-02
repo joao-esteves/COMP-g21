@@ -24,10 +24,10 @@ istore 9
 iconst_0
 istore_3
 
-while_17_begin:
+while_16_begin:
 iload_3
 bipush 6
-if_icmpge while_17_out
+if_icmpge while_16_out
 
 iload 12
 iload_1
@@ -115,8 +115,8 @@ iconst_1
 iadd
 istore_3
 
-goto while_17_begin
-while_17_out:
+goto while_16_begin
+while_16_out:
 iload_1
 ireturn
 .end method

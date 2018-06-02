@@ -14,11 +14,11 @@ istore_1
 iconst_1
 istore_2
 
-while_12_begin:
+while_11_begin:
 iload_2
 aload_0
 arraylength
-if_icmpge while_12_out
+if_icmpge while_11_out
 iload_1
 aload_0
 iload_2
@@ -40,8 +40,8 @@ iconst_1
 iadd
 istore_2
 
-goto while_12_begin
-while_12_out:
+goto while_11_begin
+while_11_out:
 ldc "max: "
 iload_1
 invokestatic io/print(Ljava/lang/String;I)V
@@ -60,10 +60,10 @@ astore_0
 iconst_0
 istore_2
 
-while_13_begin:
+while_12_begin:
 iload_2
 bipush 10
-if_icmpge while_13_out
+if_icmpge while_12_out
 
 aload_0
 iload_2
@@ -76,8 +76,8 @@ iconst_1
 iadd
 istore_2
 
-goto while_13_begin
-while_13_out:
+goto while_12_begin
+while_12_out:
 
 aload_0
 invokestatic max_array/maxarray([I)I
