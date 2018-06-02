@@ -2,6 +2,12 @@ package src;
 
 import java.util.HashMap;
 
+/**
+ * Maps instructions to their respective stack cost.
+ * For example, a cost of "1" means the stack grows one item when the respective instruction is executed.
+ * @author joaof
+ *
+ */
 public class InstructionCost {
 	
 	private static final HashMap<String, Integer> instructionCost = new HashMap<String, Integer>();
@@ -24,6 +30,7 @@ public class InstructionCost {
 		instructionCost.put("ishl", -1); // shift left
 		instructionCost.put("iushr", -1); // logical shift right
 		instructionCost.put("ishr", -1); // arithmetic shift right
+		instructionCost.put("iinc", 0); // sum const to variable
 		instructionCost.put("newarray", 0); // length -> arrayref
 		instructionCost.put("arraylength", 0); // arrayref -> array length
 		instructionCost.put("getstatic", 1); // push global var
@@ -33,5 +40,9 @@ public class InstructionCost {
 	
 	public static Integer get(String instruction) {
 		return instructionCost.get(instruction);
+	}
+	
+	public static Integer getInvokeCost(int numArgs) {
+		return -numArgs + 1;
 	}
 }
