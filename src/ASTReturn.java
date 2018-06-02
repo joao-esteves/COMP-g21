@@ -17,7 +17,7 @@ class ASTReturn extends SimpleNode {
 
 	SymbolTable s;
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
 			String loadOp = this.isArray ? "aload" : "iload";

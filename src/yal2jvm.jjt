@@ -69,7 +69,7 @@ PARSER_BEGIN(Yal2jvm)
 		System.out.println();
 		
 		StringBuilder stringBuilder = new StringBuilder();
-		root.createJasminFile(stringBuilder, 0, 0);
+		root.createJasminFile(stringBuilder, 0, 0, 0);
 		byte data[] = stringBuilder.toString().getBytes();
 		Path p = Paths.get(args[0]+".j");
 		try {
@@ -465,5 +465,3 @@ void IdArguments(Token v) #void : {Token t;
 	ASTCall call = new ASTCall(JJTCALL);} {
   t=<ID> { call.name=v.image; call.method=t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); jjtree.pushNode(call);} ArgumentList(call)
 }
-
-void Teste():{}{<ID>}

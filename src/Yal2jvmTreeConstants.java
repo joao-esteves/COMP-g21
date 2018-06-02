@@ -20,7 +20,6 @@ public interface Yal2jvmTreeConstants
   public int JJTCALL = 14;
   public int JJTARGUMENT = 15;
   public int JJTASSIGN = 16;
-  public int JJTTESTE = 17;
 
 
   public String[] jjtNodeName = {
@@ -41,7 +40,6 @@ public interface Yal2jvmTreeConstants
     "Call",
     "Argument",
     "Assign",
-    "Teste",
   };
 }
-/* JavaCC - OriginalChecksum=520415553ffafb5aec1c562f827af69d (do not edit this line) */
+/* JavaCC - OriginalChecksum=d1787ba10f34f19b11cee304a9afcb43 (do not edit this line) */

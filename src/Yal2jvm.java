@@ -63,7 +63,7 @@
                 System.out.println();
 
                 StringBuilder stringBuilder = new StringBuilder();
-                root.createJasminFile(stringBuilder, 0, 0);
+                root.createJasminFile(stringBuilder, 0, 0, 0);
                 byte data[] = stringBuilder.toString().getBytes();
                 Path p = Paths.get(args[0]+".j");
                 try {
@@ -1128,20 +1128,6 @@
     t = jj_consume_token(ID);
            call.name=v.image; call.method=t.image; call.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); jjtree.pushNode(call);
     ArgumentList(call);
-  }
-
-  final public void Teste() throws ParseException {
-              /*@bgen(jjtree) Teste */
-  ASTTeste jjtn000 = new ASTTeste(JJTTESTE);
-  boolean jjtc000 = true;
-  jjtree.openNodeScope(jjtn000);
-    try {
-      jj_consume_token(ID);
-    } finally {
-                  if (jjtc000) {
-                    jjtree.closeNodeScope(jjtn000, true);
-                  }
-    }
   }
 
   /** Generated Token Manager. */

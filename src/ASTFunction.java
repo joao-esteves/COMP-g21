@@ -60,7 +60,7 @@ class ASTFunction extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		for (int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
 				if(returnNode != null) {
@@ -84,8 +84,8 @@ class ASTFunction extends SimpleNode {
 
 		StringBuilder header = new StringBuilder();
 		StringBuilder body = new StringBuilder();
-		buildString(header, body, maxVarNum, maxStackDepth);
-		writeAll(function, header, body, maxVarNum, maxStackDepth);
+		buildString(header, body, maxVarNum, currStackDepth, maxStackDepth);
+		writeAll(function, header, body, maxVarNum, currStackDepth, maxStackDepth);
 	}
 
 	/**
@@ -95,9 +95,9 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVarNum
 	 * @param maxStackDepth
 	 */
-	private void buildString(StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef maxStackDepth) {
+	private void buildString(StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		buildHeader(header);
-		bodyNode.createJasminFile(body, maxVarNum, maxStackDepth);
+		bodyNode.createJasminFile(body, maxVarNum, currStackDepth, maxStackDepth);
 	}
 	
 	private void buildHeader(StringBuilder header) {
@@ -106,7 +106,7 @@ class ASTFunction extends SimpleNode {
 			header.append("[Ljava/lang/String;");
 		}
 		if(parameterNode != null) {
-			parameterNode.createJasminFile(header, new IntRef(-1), new IntRef(-1));
+			parameterNode.createJasminFile(header, new IntRef(-1), new IntRef(-1), new IntRef(-1));
 		}
 		header.append(")");
 		if(returnNode == null) {
@@ -127,17 +127,17 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVarNum
 	 * @param maxStackDepth
 	 */
-	private void writeAll(StringBuilder function, StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef maxStackDepth) {
+	private void writeAll(StringBuilder function, StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		function.append(header);
 		function.append(".limit stack " + maxStackDepth + "\r\n");
 		function.append(".limit locals " + maxVarNum + "\r\n");
 		function.append(body);
-		writeReturn(function, maxVarNum, maxStackDepth);
+		writeReturn(function, maxVarNum, currStackDepth, maxStackDepth);
 	}
 	
-	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef maxStackDepth) {
+	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(returnNode!=null) {
-			returnNode.createJasminFile(function, maxVarNum, maxStackDepth);
+			returnNode.createJasminFile(function, maxVarNum, currStackDepth, maxStackDepth);
 			if (returnNode.isArray) {
 				function.append("a");
 			} else {

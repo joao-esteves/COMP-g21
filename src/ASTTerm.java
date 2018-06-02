@@ -55,7 +55,7 @@ public class ASTTerm extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if (this.isArray) {
 			Variable array = s.get(this.name);
 			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
@@ -95,7 +95,7 @@ public class ASTTerm extends SimpleNode {
 		}
 		
 		for (int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, maxStackDepth);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		if (!this.isPositive) {
 			file.append("ineg\n");

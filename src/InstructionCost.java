@@ -28,6 +28,7 @@ public class InstructionCost {
 		instructionCost.put("arraylength", 0); // arrayref -> array length
 		instructionCost.put("getstatic", 1); // push global var
 		instructionCost.put("putstatic", -1); // store global var
+		instructionCost.put("if", -2); // compare two values
 	}
 	
 	public static Integer get(String instruction) {

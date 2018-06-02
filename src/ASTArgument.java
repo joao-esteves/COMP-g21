@@ -52,7 +52,7 @@ class ASTArgument extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(this.name.charAt(0)=='"') {
 			file.append("ldc "+ this.name+"\r\n");
 			return;
