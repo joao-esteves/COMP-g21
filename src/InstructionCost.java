@@ -13,6 +13,7 @@ public class InstructionCost {
 	private static final HashMap<String, Integer> instructionCost = new HashMap<String, Integer>();
 	static {
 		instructionCost.put("iconst", 1); //push int in [-1, 5]
+		instructionCost.put("ldc", 1);
 		instructionCost.put("iload", 1); //push scalar var
 		instructionCost.put("aload", 1); //push arrayref var
 		instructionCost.put("istore", -1); //pop scalar to var

@@ -55,6 +55,7 @@ class ASTArgument extends SimpleNode {
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(this.name.charAt(0)=='"') {
 			file.append("ldc "+ this.name+"\r\n");
+			InstructionCost.updateStackDepth("ldc", currStackDepth, maxStackDepth);
 			return;
 		}
 		int k;
