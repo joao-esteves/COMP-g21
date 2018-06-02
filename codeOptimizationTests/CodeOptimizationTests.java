@@ -65,7 +65,7 @@ class CodeOptimizationTests {
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file, 0, 0, 0);
+		root.createJasminFile(file, false);
 		return file.toString().replaceAll("\r", "");
 	}
 	/**

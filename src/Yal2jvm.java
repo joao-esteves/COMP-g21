@@ -13,86 +13,118 @@
         import java.io.PipedInputStream;
 
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
-  protected JJTYal2jvmState jjtree = new JJTYal2jvmState();public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
-                  if(args.length != 1) {
-                        System.out.println("Usage: java Yal2jvm <input_file>");
-                        return;
-                  }
+  protected JJTYal2jvmState jjtree = new JJTYal2jvmState();
+                private static String filename;
+                private static boolean optimized = false;
+                private static int maxVars = 0; // 0 means JVM maximum
 
-                PipedOutputStream outputStream = new PipedOutputStream();
-                PipedInputStream inputStream = new PipedInputStream(outputStream);
-                File file = new File(args[0] + ".yal");
-
-                Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
-                fileLowercaser.start();
-
-                Yal2jvm parser = new Yal2jvm(inputStream);
-                ASTModule root = parser.Module();
-                root.dump("");
-
-                System.out.println();
-                System.out.println("Starting semantic analysis");
-                System.out.println();
-
-                ArrayList<String> semanticErrorList = new ArrayList<String>();
-                root.checkSymbolsTable(null, semanticErrorList);
-
-                for (int i = 0; i < semanticErrorList.size(); i++) {
-                        System.out.println(semanticErrorList.get(i));
+                private static void parseArgs(String args[]) {
+                        filename = args[0] + ".yal";
+                        for (int i = 1; i < args.length; i++) {
+                                String arg = args[i];
+                                if (arg.equals("-o")) {
+                                        optimized = true;
+                                } else if (arg.startsWith("-r=")) {
+                                        try {
+                                                maxVars = Integer.parseInt(arg.substring(3));
+                                        } catch (NumberFormatException e) {
+                                                System.out.println("Invalid variable number for -r option\u005cn");
+                                                printUsage();
+                                        }
+                                } else {
+                                        System.out.println("Undefined option");
+                                        printUsage();
+                                }
+                        }
                 }
 
-                System.out.println();
-
-                if (!semanticErrorList.isEmpty()) {
-                        System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
-                        return;
+                private static void printUsage() {
+                        System.out.println("Usage: java Yal2jvm <input_file>\u005cn");
+                        System.out.println("\u005ctOptions: -o, -r=<n>\u005cn");
                 }
-                root.printSymbolTable();
-                System.out.println("Generating bytecode");
-                System.out.println();
 
-                StringBuilder stringBuilder = new StringBuilder();
-                root.createJasminFile(stringBuilder, 0, 0, 0);
-                byte data[] = stringBuilder.toString().getBytes();
-                Path p = Paths.get(args[0]+".j");
-                try {
-                        Files.write(p, data);
-                } catch (IOException e) {
-                        e.printStackTrace();
+                public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
+                        if(args.length < 1) {
+                                printUsage();
+                                return;
+                        }
+                        parseArgs(args);
+
+                        PipedOutputStream outputStream = new PipedOutputStream();
+                        PipedInputStream inputStream = new PipedInputStream(outputStream);
+                        File file = new File(filename);
+
+                        Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
+                        fileLowercaser.start();
+
+                        Yal2jvm parser = new Yal2jvm(inputStream);
+                        ASTModule root = parser.Module();
+                        root.dump("");
+
+                        System.out.println();
+                        System.out.println("Starting semantic analysis");
+                        System.out.println();
+
+                        ArrayList<String> semanticErrorList = new ArrayList<String>();
+                        root.checkSymbolsTable(null, semanticErrorList);
+
+                        for (int i = 0; i < semanticErrorList.size(); i++) {
+                                System.out.println(semanticErrorList.get(i));
+                        }
+
+                        System.out.println();
+
+                        if (!semanticErrorList.isEmpty()) {
+                                System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
+                                return;
+                        }
+                        root.printSymbolTable();
+                        System.out.println("Generating bytecode");
+                        System.out.println();
+
+                        StringBuilder stringBuilder = new StringBuilder();
+                        root.createJasminFile(stringBuilder, false);
+                        byte data[] = stringBuilder.toString().getBytes();
+                        Path p = Paths.get(args[0]+".j");
+                        try {
+                                Files.write(p, data);
+                        } catch (IOException e) {
+                                e.printStackTrace();
+                        }
+                        Main.main(new String[] {args[0]+".j"});
                 }
-                Main.main(new String[] {args[0]+".j"});
-        }
-        public void skip_to(int kind){
-                Token t;
-                do {
-                        t=getNextToken();
-                } while(t.kind!=kind);
-        }
-        public static void printErrorLocation(ParseException e) {
-                System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
-        }
-        public static void printExpectingTokens(ParseException e) {
-                String s = "\u005ctEncountered '"+ e.currentToken.next.image + "'(token type = "+tokenImage[e.currentToken.next.kind]+") ";
-                StringBuffer expected = new StringBuffer();
-                int maxSize = 0;
-                for (int i = 0; i < e.expectedTokenSequences.length; i++) {
-                      if (maxSize < e.expectedTokenSequences[i].length) {
-                        maxSize = e.expectedTokenSequences[i].length;
-                      }
-                      for (int j = 0; j < e.expectedTokenSequences[i].length; j++) {
-                        expected.append(e.tokenImage[e.expectedTokenSequences[i][j]]);
-                      }
-                      if(i != e.expectedTokenSequences.length - 1) {
-                          expected.append(", ");
-                      }
-                    }
-                if (e.expectedTokenSequences.length == 1) {
-                      s += "and was expecting " + expected;
-                    } else {
-                      s += "and was expecting one of: " + expected;
-                    }
-                System.out.println(s);
-        }
+
+                public void skip_to(int kind){
+                        Token t;
+                        do {
+                                t=getNextToken();
+                        } while(t.kind!=kind);
+                }
+                public static void printErrorLocation(ParseException e) {
+                        System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
+                }
+                public static void printExpectingTokens(ParseException e) {
+                        String s = "\u005ctEncountered '"+ e.currentToken.next.image + "'(token type = "+tokenImage[e.currentToken.next.kind]+") ";
+                        StringBuffer expected = new StringBuffer();
+                        int maxSize = 0;
+                        for (int i = 0; i < e.expectedTokenSequences.length; i++) {
+                              if (maxSize < e.expectedTokenSequences[i].length) {
+                                maxSize = e.expectedTokenSequences[i].length;
+                              }
+                              for (int j = 0; j < e.expectedTokenSequences[i].length; j++) {
+                                expected.append(e.tokenImage[e.expectedTokenSequences[i][j]]);
+                              }
+                              if(i != e.expectedTokenSequences.length - 1) {
+                                  expected.append(", ");
+                              }
+                            }
+                        if (e.expectedTokenSequences.length == 1) {
+                              s += "and was expecting " + expected;
+                            } else {
+                              s += "and was expecting one of: " + expected;
+                            }
+                        System.out.println(s);
+                }
 
 // Error: Skip to LCHAVETA if misspelled "module" or bad identifier.
   final public ASTModule Module() throws ParseException {
@@ -1297,4 +1329,4 @@
   final public void disable_tracing() {
   }
 
-}
+        }

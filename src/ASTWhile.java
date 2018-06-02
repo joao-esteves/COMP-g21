@@ -34,15 +34,15 @@ class ASTWhile extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		ASTCondition condition = (ASTCondition) children[0];
 		ASTBody body = (ASTBody) children[1];
 
 		int whileLabel = Utils.getNewWhileLabelNum();
 		file.append(String.format("while_%d_begin:", whileLabel) + "\r\n");
-		condition.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+		condition.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
 		file.append(String.format("while_%d_out", whileLabel) + "\r\n");
-		body.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+		body.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
 		file.append(String.format("goto while_%d_begin", whileLabel) + "\r\n");
 		file.append(String.format("while_%d_out:", whileLabel) + "\r\n");
 	}

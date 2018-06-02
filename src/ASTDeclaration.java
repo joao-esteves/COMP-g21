@@ -47,7 +47,7 @@ class ASTDeclaration extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		file.append(".field static "+this.name+" ");
 		if(this.isArray) {
 			file.append("[");

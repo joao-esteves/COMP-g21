@@ -60,7 +60,7 @@ class ASTFunction extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		for (int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
 				if(returnNode != null) {
@@ -84,8 +84,8 @@ class ASTFunction extends SimpleNode {
 
 		StringBuilder header = new StringBuilder();
 		StringBuilder body = new StringBuilder();
-		buildString(header, body, maxVarNum, currStackDepth, maxStackDepth);
-		writeAll(function, header, body, maxVarNum, currStackDepth, maxStackDepth);
+		buildString(header, body, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		writeAll(function, header, body, maxVarNum, currStackDepth, maxStackDepth, optimized);
 	}
 
 	/**
@@ -95,18 +95,18 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVarNum
 	 * @param maxStackDepth
 	 */
-	private void buildString(StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
-		buildHeader(header);
-		bodyNode.createJasminFile(body, maxVarNum, currStackDepth, maxStackDepth);
+	private void buildString(StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+		buildHeader(header, optimized);
+		bodyNode.createJasminFile(body, maxVarNum, currStackDepth, maxStackDepth, optimized);
 	}
 	
-	private void buildHeader(StringBuilder header) {
+	private void buildHeader(StringBuilder header, boolean optimized) {
 		header.append(".method public static " + this.name +"(");
 		if (this.name.equals("main")) {
 			header.append("[Ljava/lang/String;");
 		}
 		if(parameterNode != null) {
-			parameterNode.createJasminFile(header, new IntRef(-1), new IntRef(-1), new IntRef(-1));
+			parameterNode.createJasminFile(header, new IntRef(-1), new IntRef(-1), new IntRef(-1), optimized);
 		}
 		header.append(")");
 		if(returnNode == null) {
@@ -127,17 +127,17 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVarNum
 	 * @param maxStackDepth
 	 */
-	private void writeAll(StringBuilder function, StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	private void writeAll(StringBuilder function, StringBuilder header, StringBuilder body, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		function.append(header);
 		function.append(".limit stack " + maxStackDepth + "\r\n");
 		function.append(".limit locals " + maxVarNum + "\r\n");
 		function.append(body);
-		writeReturn(function, maxVarNum, currStackDepth, maxStackDepth);
+		writeReturn(function, maxVarNum, currStackDepth, maxStackDepth, optimized);
 	}
 	
-	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		if(returnNode!=null) {
-			returnNode.createJasminFile(function, maxVarNum, currStackDepth, maxStackDepth);
+			returnNode.createJasminFile(function, maxVarNum, currStackDepth, maxStackDepth, optimized);
 			if (returnNode.isArray) {
 				function.append("a");
 			} else {
