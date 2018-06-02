@@ -51,18 +51,6 @@ public class Utils {
 	public static void errorMessage(String message) {
 		System.out.println(message);
 	}
-
-	@Deprecated
-	public static void jasminLoadConstant(StringBuilder file, String valueStr, IntRef currStackDepth, IntRef maxStackDepth) {
-		int value = Integer.parseInt(valueStr);
-		if(value <= 5) {
-			file.append("iconst_"+ value + "\r\n");
-			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
-		} else {
-			file.append("bipush "+ value + "\r\n");
-			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
-		}
-	}
 	
 	public static void jasminLoadConstant(StringBuilder file, int value, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(value <= 5) {
@@ -112,19 +100,21 @@ public class Utils {
 	 * @param s Current symbol table.
 	 * @return Generated code.
 	 */
-	public static String getIndexJasmin(String index, SymbolTable s) {
+	public static String getIndexJasmin(String index, SymbolTable s, IntRef currStackDepth, IntRef maxStackDepth) {
 		if (index.equals("not index")) {
 			return "";
 		}
 		try{
 			Integer value = Integer.parseInt(index);
-			return jasminLoadConstant(value);
+			return jasminLoadConstant(value, currStackDepth, maxStackDepth);
 		}catch(Exception e) {
 		}
 		Variable indexVar = s.get(index);
 		if (indexVar == null) {
+			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
 			return "bipush " + index + "\r\n";
 		}
+		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
 		return indexVar.register > 3 ? "iload " + indexVar.register + "\r\n" : "iload_" + indexVar.register + "\r\n";
 	}
 

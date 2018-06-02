@@ -59,7 +59,7 @@ class ASTLeftSide extends SimpleNode {
 			if (!this.value.equals("not index")) {
 				String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
 				file.append(aload);
-				file.append(Utils.getIndexJasmin(this.value.toString(), s));
+				file.append(Utils.getIndexJasmin(this.value.toString(), s, currStackDepth, maxStackDepth));
 				
 				InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 				if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;

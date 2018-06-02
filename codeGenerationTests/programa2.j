@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static f1([I)[I
-.limit stack 1
+.limit stack 4
 .limit locals 4
 
 iconst_0
@@ -43,7 +43,7 @@ aload_1
 areturn
 .end method
 .method public static f2(I)[I
-.limit stack 1
+.limit stack 4
 .limit locals 4
 
 iload_0
@@ -72,7 +72,7 @@ aload_1
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 1
+.limit stack 7
 .limit locals 4
 
 bipush 100
@@ -81,7 +81,7 @@ astore_1
 
 
 aload_1
-bipush 0
+iconst_0
 iconst_1
 iastore
 
@@ -98,7 +98,7 @@ astore_0
 
 
 aload_0
-bipush 0
+iconst_0
 iaload
 istore_3
 
@@ -121,7 +121,7 @@ astore_0
 
 
 aload_0
-bipush 0
+iconst_0
 iaload
 istore_3
 

@@ -211,13 +211,13 @@ class CodeGenerationTests {
 	}@Test
 	void aval4() {
 		int i = getErrorsInGeneratingCode("aval4");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		//		TODO: necessita de read
 
 	}@Test
 	void aval5() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval5");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval5","main", new Object[] {new String[0]});
 		assertEquals("940",s,"Code is running wrong");
 

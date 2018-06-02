@@ -57,7 +57,7 @@ while_7_out:
 return
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 2
+.limit stack 4
 .limit locals 5
 getstatic programa1/data [I
 invokestatic programa1/det([I)V
