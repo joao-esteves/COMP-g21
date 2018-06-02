@@ -1,0 +1,44 @@
+.class public arrayfill1
+.super java/lang/Object
+
+.method public static main([Ljava/lang/String;)V
+.limit stack 3
+.limit locals 4
+
+iconst_3
+newarray int
+astore_0
+
+
+iconst_1
+istore_2
+iconst_0
+istore_3
+while_0_begin:
+iload_3
+aload_0
+arraylength
+if_icmpge while_0_out
+aload_0
+iload_3
+iload_2
+iastore
+iinc 3 1
+goto while_0_begin
+while_0_out:
+
+
+aload_0
+iconst_1
+iaload
+istore_1
+
+iload_1
+invokestatic io/println(I)V
+return
+.end method
+.method public static <clinit>()V
+.limit stack 10
+.limit locals 10
+return
+.end method

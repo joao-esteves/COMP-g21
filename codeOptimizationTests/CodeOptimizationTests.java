@@ -2,18 +2,20 @@ package codeOptimizationTests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PipedInputStream;
 import java.io.PipedOutputStream;
 import java.io.PrintStream;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
 import jasmin.Main;
@@ -26,6 +28,12 @@ import src.Yal2jvm;
 class CodeOptimizationTests {
 	
 	private static ArrayList<File> filesGenerated = new ArrayList<File>();
+	
+	@AfterAll
+	static void tearDownAfterClass() throws Exception {
+		filesGenerated.forEach(f -> f.delete());
+		System.out.println("Directory cleaned");
+	}
 
 	private SimpleNode getRootNodeFromFile(String filename) {
 		PipedOutputStream outputStream = new PipedOutputStream();
@@ -92,6 +100,28 @@ class CodeOptimizationTests {
 		return s.split("\n").length;
 	}
 	
+	private int runCode(String filename, ArrayList<String> output) {
+		ArrayList<String> errArray = new ArrayList<String>();
+		String line;
+		try {
+			Process p = Runtime.getRuntime().exec("java " + filename);
+			BufferedReader ir = new BufferedReader( new InputStreamReader(p.getInputStream()));
+			BufferedReader er = new BufferedReader( new InputStreamReader(p.getErrorStream()));
+			while((line=ir.readLine())!=null) {
+				if (output != null) {
+					output.add(line);	
+				}
+			}
+			while((line=er.readLine())!=null) {
+				errArray.add(line);
+				System.err.println(line);
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		return errArray.size();
+	}
+	
 	@Test
 	void testiinc_positive() {
 		String fileToTest = "iinc_positive";
@@ -99,6 +129,8 @@ class CodeOptimizationTests {
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
 		int numOfErrors = generateClassFile(code,fileToTest);
 		assertEquals(0, numOfErrors,"Error generating class file");
+		numOfErrors = runCode(fileToTest,null);
+		assertEquals(0,numOfErrors);
 	}
 	
 	@Test
@@ -108,6 +140,8 @@ class CodeOptimizationTests {
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
 		int numOfErrors = generateClassFile(code,fileToTest);
 		assertEquals(0,numOfErrors,"error generating class file");
+		numOfErrors = runCode(fileToTest,null);
+		assertEquals(0,numOfErrors);
 	}
 	
 	@Test
@@ -118,6 +152,22 @@ class CodeOptimizationTests {
 		assertTrue(code.indexOf("iload_0\niconst_0\niadd\nistore_0") == -1,"inc by 0 should generate no instructions");
 		int numOfErrors = generateClassFile(code,fileToTest);
 		assertEquals(0,numOfErrors,"error generating class file");
+		numOfErrors = runCode(fileToTest,null);
+		assertEquals(0,numOfErrors);
+	}
+	
+	@Test
+	void arrayFill1() {
+		String filename = "arrayfill1";
+		String code = getGeneratedCode(filename);
+		//System.out.println(code);
+		assertTrue(code.indexOf("iinc") != -1, "iinc not found");
+		int numErrors = generateClassFile(code,filename);
+		assertEquals(0, numErrors, "Errors generating class file");
+		ArrayList<String> output = new ArrayList<String>();
+		numErrors = runCode(filename,output);
+		assertEquals(0,numErrors, "Errors running class file");
+		assertEquals(output.get(0),"1","Unexpected output");
 	}
 
 }

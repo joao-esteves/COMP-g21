@@ -156,19 +156,6 @@ class CodeGenerationTests {
 		if (s.isEmpty()) return 0;
 		return s.split("\n").length;
 	}
-	
-	@Test
-	void arrayFill1() {
-		int i = getErrorsInGeneratingCode("arrayfill1");
-		assertEquals(0, i, "Errors running Jasmin");
-		String codeRes = null;
-			try {
-				codeRes = runGeneratedCode("arrayFill1", "main", new Object[] {new String[0]});
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		assertEquals("1", codeRes, "Code is running wrong");
-	}
 
 
 
