@@ -61,8 +61,7 @@ class ASTLeftSide extends SimpleNode {
 				file.append(aload);
 				file.append(Utils.getIndexJasmin(this.value.toString(), s));
 				
-				maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
-				currStackDepth.val += InstructionCost.get("aload");
+				InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 				maxStackDepth.val = currStackDepth.val > maxStackDepth.val ? currStackDepth.val : maxStackDepth.val;
 			}
 			return;
@@ -76,6 +75,8 @@ class ASTLeftSide extends SimpleNode {
 			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
 			return;
 		}
+		
+		InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
 		file.append("getstatic "+var.moduleName+"/"+var.name+" ");
 		if(var.isArray) {
 			file.append("[");
@@ -86,21 +87,27 @@ class ASTLeftSide extends SimpleNode {
 			Utils.jasminLoadConstant(file, (int) value);
 		}
 	}
-	public void assignJasminFile(StringBuilder file) {
+	public void assignJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		var = s.get(this.name);
 
 		if(var.register != -1 && (this.value == null || this.value.equals("not index"))) {
 			String storeOp = var.isArray ? "astore" : "istore";
+			InstructionCost.updateStackDepth(storeOp, currStackDepth, maxStackDepth);
+			
 			String store = var.register > 3 ? String.format("%s %d\r\n", storeOp, var.register) : String.format("%s_%d\r\n", storeOp, var.register);
+			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+			
 			file.append(store);
 			return;
 		}
 		if(isArray) {
+			InstructionCost.updateStackDepth("iastore", currStackDepth, maxStackDepth);
 			file.append("iastore\r\n");
 			return;
 		}
 		
 		file.append("putstatic "+var.moduleName+"/"+var.name+" ");
+		InstructionCost.updateStackDepth("putstatic", currStackDepth, maxStackDepth);
 		file.append("I\n");
 	}
 	
@@ -109,7 +116,7 @@ class ASTLeftSide extends SimpleNode {
 	 * Start: i = 0
 	 * @param file
 	 */
-	public void fillArrayJasmin(StringBuilder file) {
+	public void fillArrayJasmin(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		int whileLabel = Utils.getNewWhileLabelNum();
 		int valueVar = s.lowestFreeVar;
 		s.lowestFreeVar++;
@@ -117,24 +124,52 @@ class ASTLeftSide extends SimpleNode {
 		s.lowestFreeVar++;
 				
 		file.append("istore" + (valueVar > 3 ? " " : "_") + valueVar + "\r\n");
+		InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == valueVar ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("iconst_0\r\n");
+		InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
+		
 		file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); // i = 0
+		InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == indexVar ? maxVarNum.val++ : maxVarNum.val;
 		
 		file.append("while_" + whileLabel + "_begin:\r\n");
 		// condition
 		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == indexVar ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("aload" + (var.register > 3 ? " " : "_") + var.register + "\r\n");
+		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("arraylength\r\n"); // load array.size
+		InstructionCost.updateStackDepth("arraylength", currStackDepth, maxStackDepth);
+		
 		file.append("if_icmpge while_" + whileLabel + "_out\r\n"); // exit 'while' if i >= array.size
-
+		InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
+		
 		// array[i] = value
 		file.append("aload" + (var.register > 3 ? " " : "_") + var.register + "\r\n"); // load arrayref
+		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == indexVar ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("iload" + (valueVar > 3 ? " ": "_") + valueVar + "\r\n"); // load value
+		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		maxVarNum.val = maxVarNum.val == valueVar ? maxVarNum.val++ : maxVarNum.val;
+		
 		file.append("iastore\r\n");
-
+		InstructionCost.updateStackDepth("iastore", currStackDepth, maxStackDepth);
+		
 		// i++
 		file.append("iinc " + indexVar + " 1\r\n"); // store index+1
+		InstructionCost.updateStackDepth("iinc", currStackDepth, maxStackDepth);
+		maxVarNum.val = indexVar == valueVar ? maxVarNum.val++ : maxVarNum.val;
 		
 		// next iteration
 		file.append("goto while_" + whileLabel + "_begin\r\n");

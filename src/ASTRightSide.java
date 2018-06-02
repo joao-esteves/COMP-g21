@@ -94,42 +94,62 @@ class ASTRightSide extends SimpleNode {
 			switch (this.op) {
 			case "+": {
 				file.append("iadd\r\n");
+				InstructionCost.updateStackDepth("iadd", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "*": {
 				file.append("imul\r\n");
+				InstructionCost.updateStackDepth("imul", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "-": {
 				file.append("isub\r\n");
+				InstructionCost.updateStackDepth("isub", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "/": {
 				file.append("idiv\r\n");
+				InstructionCost.updateStackDepth("idiv", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "|": {
 				file.append("ior\r\n");
+				InstructionCost.updateStackDepth("ior", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "&": {
 				file.append("iand\r\n");
+				InstructionCost.updateStackDepth("iand", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "^": {
 				file.append("ixor\r\n");
+				InstructionCost.updateStackDepth("ixor", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "<<": {
 				file.append("ishl\r\n");
+				InstructionCost.updateStackDepth("ishl", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case ">>": {
 				file.append("ishr\r\n");
+				InstructionCost.updateStackDepth("ishr", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case ">>>": {
 				file.append("iushr\r\n");
+				InstructionCost.updateStackDepth("iushr", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			default: {
