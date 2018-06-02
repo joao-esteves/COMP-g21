@@ -12,6 +12,11 @@ public class Utils {
 	private static int ifLabelNum = 0;
 	private static int whileLabelNum = 0;
 	
+	public static void resetLabels() {
+		ifLabelNum = 0;
+		whileLabelNum = 0;
+	}
+	
 	public static String getErrorMsg(String message, TokenPosition errorPos) {
 		return "Error at line " + 
 	errorPos.getLine() + ", col "
