@@ -34,30 +34,30 @@ class ASTModule extends SimpleNode {
 		return res;
 	}
 
-	public void createJasminFile(StringBuilder file, int maxVarNum, int maxStackDepth) {
-		createJasminFile(file, new IntRef(maxVarNum), new IntRef(maxStackDepth));
+	public void createJasminFile(StringBuilder file, int maxVarNum, int currStackDepth, int maxStackDepth) {
+		createJasminFile(file, new IntRef(maxVarNum), new IntRef(currStackDepth), new IntRef(maxStackDepth));
 	}
 	
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		file.append(".class public " + this.name + "\r\n");
 		file.append(".super java/lang/Object\r\n");
 		file.append("\r\n");
 		for( int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, maxStackDepth);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 
-		initializeArrays(file);
+		initializeArrays(file, currStackDepth, maxStackDepth);
 	}
 
-	private void initializeArrays(StringBuilder file) {
+	private void initializeArrays(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {
 		file.append(".method public static <clinit>()V\r\n");
 		//		TODO: optimizacao 
 		file.append(".limit stack 10\r\n");
 		file.append(".limit locals 10\r\n");
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTDECLARATION) {
-				((ASTDeclaration) children[i]).initializeArrays(file);
+				((ASTDeclaration) children[i]).initializeArrays(file, currStackDepth, maxStackDepth);
 			}
 		}
 

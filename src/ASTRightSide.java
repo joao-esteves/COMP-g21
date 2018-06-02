@@ -73,9 +73,9 @@ class ASTRightSide extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if (this.isArray) {
-			file.append(Utils.getArraySizeJasmin(this.op, this.parentTable));
+			file.append(Utils.getArraySizeJasmin(this.op, this.parentTable, currStackDepth, maxStackDepth));
 			file.append("newarray int\r\n");
 			stackPushIsScalar = false;
 			return;
@@ -86,7 +86,7 @@ class ASTRightSide extends SimpleNode {
 		}
 		
 		for (int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, maxStackDepth);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		
 		if (this.op != null) {
@@ -94,42 +94,62 @@ class ASTRightSide extends SimpleNode {
 			switch (this.op) {
 			case "+": {
 				file.append("iadd\r\n");
+				InstructionCost.updateStackDepth("iadd", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "*": {
 				file.append("imul\r\n");
+				InstructionCost.updateStackDepth("imul", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "-": {
 				file.append("isub\r\n");
+				InstructionCost.updateStackDepth("isub", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "/": {
 				file.append("idiv\r\n");
+				InstructionCost.updateStackDepth("idiv", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "|": {
 				file.append("ior\r\n");
+				InstructionCost.updateStackDepth("ior", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "&": {
 				file.append("iand\r\n");
+				InstructionCost.updateStackDepth("iand", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "^": {
 				file.append("ixor\r\n");
+				InstructionCost.updateStackDepth("ixor", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case "<<": {
 				file.append("ishl\r\n");
+				InstructionCost.updateStackDepth("ishl", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case ">>": {
 				file.append("ishr\r\n");
+				InstructionCost.updateStackDepth("ishr", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			case ">>>": {
 				file.append("iushr\r\n");
+				InstructionCost.updateStackDepth("iushr", currStackDepth, maxStackDepth);
+				
 				break;
 			}
 			default: {

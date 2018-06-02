@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static max()I
-.limit stack 0
+.limit stack 6
 .limit locals 0
 
 invokestatic io/read()V
@@ -79,7 +79,7 @@ iload 4
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 6
 .limit locals 0
 
 invokestatic max1/max()I

@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static f(II)I
-.limit stack 0
+.limit stack 2
 .limit locals 0
 
 bipush 10
@@ -43,7 +43,7 @@ iload_1
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 5
 .limit locals 0
 
 iconst_4

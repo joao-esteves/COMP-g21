@@ -3,7 +3,6 @@ package src;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.io.IOException;
 import java.io.PipedOutputStream;
 
 public class FileLowercaser implements Runnable {
@@ -17,8 +16,7 @@ public class FileLowercaser implements Runnable {
 
 	@Override
 	public void run() {
-		try {
-			BufferedReader in = new BufferedReader(new FileReader(file));
+		try (FileReader f = new FileReader(file); BufferedReader in = new BufferedReader(f)) {
 			int ch;
 			while ((ch = in.read()) != -1) {
 			  if (Character.isUpperCase(ch)) {

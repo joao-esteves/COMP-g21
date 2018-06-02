@@ -52,27 +52,34 @@ public class Utils {
 		System.out.println(message);
 	}
 
-	public static void jasminLoadConstant(StringBuilder file, String valueStr) {
+	@Deprecated
+	public static void jasminLoadConstant(StringBuilder file, String valueStr, IntRef currStackDepth, IntRef maxStackDepth) {
 		int value = Integer.parseInt(valueStr);
 		if(value <= 5) {
 			file.append("iconst_"+ value + "\r\n");
+			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 		} else {
 			file.append("bipush "+ value + "\r\n");
+			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
 		}
 	}
 	
-	public static void jasminLoadConstant(StringBuilder file, int value) {
+	public static void jasminLoadConstant(StringBuilder file, int value, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(value <= 5) {
 			file.append("iconst_"+ value + "\r\n");
+			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 		} else {
 			file.append("bipush "+ value + "\r\n");
+			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
 		}
 	}
 	
-	public static String jasminLoadConstant(int value) {
+	public static String jasminLoadConstant(int value, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(value <= 5) {
+			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 			return "iconst_"+ value + "\r\n";
 		} else {
+			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
 			return "bipush "+ value + "\r\n";
 		}
 	}
@@ -121,17 +128,17 @@ public class Utils {
 		return indexVar.register > 3 ? "iload " + indexVar.register + "\r\n" : "iload_" + indexVar.register + "\r\n";
 	}
 
-	public static String getArraySizeJasmin(String size, SymbolTable parentTable) {
+	public static String getArraySizeJasmin(String size, SymbolTable parentTable, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable sizeVar = parentTable.get(size);
 		if (sizeVar == null) {
-			return jasminLoadConstant(Integer.parseInt(size));
+			return jasminLoadConstant(Integer.parseInt(size), currStackDepth, maxStackDepth);
 		}
 		return "iload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
 	}
 	
 	public static boolean isNumeric(String str) {  
 	  try {  
-	    double d = Double.parseDouble(str);  
+	    Double.parseDouble(str);  
 	  } catch (NumberFormatException nfe) {  
 	    return false;  
 	  }

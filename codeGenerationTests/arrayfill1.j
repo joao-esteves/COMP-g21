@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 3
 .limit locals 0
 
 iconst_3

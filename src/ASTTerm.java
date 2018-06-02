@@ -55,13 +55,18 @@ public class ASTTerm extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if (this.isArray) {
 			Variable array = s.get(this.name);
 			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
 			file.append(aload);
+			InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
+			if(maxVarNum.val <= array.register) maxVarNum.val++;
+			
 			file.append(Utils.getIndexJasmin(this.value.toString(), s));
 			file.append("iaload\r\n");
+			InstructionCost.updateStackDepth("iaload", currStackDepth, maxStackDepth);
+			
 		} else {
 			if (this.value != null) {
 				int value;
@@ -70,7 +75,7 @@ public class ASTTerm extends SimpleNode {
 				} else {
 					value = (Integer) this.value;
 				}
-				Utils.jasminLoadConstant(file, value);
+				Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);
 			}
 			if (this.name != null && this.children.length == 0) { // no children, isn't function call
 				Variable var = s.get(this.name);
@@ -83,9 +88,12 @@ public class ASTTerm extends SimpleNode {
 				}
 				if (var.register != -1) {
 					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
+					InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+					if(maxVarNum.val <= var.register) maxVarNum.val++;
 					file.append(iload);
 				} else {
 					file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
+					InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
 					if (var.isArray) {
 						file.append("[");
 					}
@@ -95,7 +103,7 @@ public class ASTTerm extends SimpleNode {
 		}
 		
 		for (int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, maxStackDepth);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		if (!this.isPositive) {
 			file.append("ineg\n");

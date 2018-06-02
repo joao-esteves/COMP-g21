@@ -2,7 +2,7 @@
 .super java/lang/Object
 
 .method public static sum_array([I)I
-.limit stack 0
+.limit stack 1
 .limit locals 0
 
 iconst_0
@@ -37,7 +37,7 @@ iload_2
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 0
+.limit stack 1
 .limit locals 0
 
 bipush 16
