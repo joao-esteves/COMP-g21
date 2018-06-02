@@ -83,7 +83,7 @@
                         System.out.println();
 
                         StringBuilder stringBuilder = new StringBuilder();
-                        root.createJasminFile(stringBuilder, false);
+                        root.createJasminFile(stringBuilder, optimized);
                         byte data[] = stringBuilder.toString().getBytes();
                         Path p = Paths.get(args[0]+".j");
                         try {

@@ -1,4 +1,4 @@
-module m{
+module loop_inversion_1 {
 
 	function main(){
 		a=1;

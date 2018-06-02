@@ -58,7 +58,11 @@ class CodeOptimizationTests {
 		return null;
 	}
 	
-	private String getGeneratedCode(String filename) {
+	private String getOptimizedCode(String filename) {
+		return getGeneratedCode(filename, true);
+	}
+	
+	private String getGeneratedCode(String filename, boolean optimized) {
 		ASTModule root = (ASTModule) getRootNodeFromFile("codeOptimizationTests/" + filename + ".yal");
 		if (root == null) {
 			return null;
@@ -67,7 +71,7 @@ class CodeOptimizationTests {
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file, false);
+		root.createJasminFile(file, optimized);
 		return file.toString().replaceAll("\r", "");
 	}
 	/**
@@ -141,7 +145,7 @@ class CodeOptimizationTests {
 	@Test
 	void testiinc_positive() {
 		String fileToTest = "iinc_positive";
-		String code = getGeneratedCode(fileToTest);
+		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
 		createAndRun(code,fileToTest);
 	}
@@ -149,7 +153,7 @@ class CodeOptimizationTests {
 	@Test
 	void testiinc_negative() {
 		String fileToTest = "iinc_negative";
-		String code = getGeneratedCode(fileToTest);
+		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
 		createAndRun(code,fileToTest);
 	}
@@ -157,7 +161,7 @@ class CodeOptimizationTests {
 	@Test
 	void testiinc_zero() {
 		String fileToTest = "iinc_zero";
-		String code = getGeneratedCode(fileToTest);
+		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc") == -1,"iinc detected in code");
 		assertTrue(code.indexOf("iload_0\niconst_0\niadd\nistore_0") == -1,"inc by 0 should generate no instructions");
 		createAndRun(code,fileToTest);
@@ -166,7 +170,7 @@ class CodeOptimizationTests {
 	@Test
 	void arrayFill1() {
 		String filename = "arrayfill1";
-		String code = getGeneratedCode(filename);
+		String code = getOptimizedCode(filename);
 		//System.out.println(code);
 		assertTrue(code.indexOf("iinc") != -1, "iinc not found");
 		int numErrors = generateClassFile(code,filename);
@@ -180,7 +184,7 @@ class CodeOptimizationTests {
 	@Test
 	void constPropagation1() {
 		String filename = "constant_prop_1";
-		String code = getGeneratedCode(filename);
+		String code = getOptimizedCode(filename);
 		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
 		int numErrors = generateClassFile(code, filename);
 		assertEquals(0,numErrors);
@@ -210,14 +214,15 @@ class CodeOptimizationTests {
 	@Test
 	void loopInversion1() {
 		String filename = "loop_inversion_1";
-		String code = getGeneratedCode(filename);
+		String code = getOptimizedCode(filename);
 		int whileIfIndex = code.indexOf("if_icmpge while_0_out");
 		int whileBeginIndex = code.indexOf("while_0_begin:");
-		int internalIfIndex = code.indexOf("if_icmpge if_0_out");
-		int gotoIndex = code.indexOf("goto while_0_begin");
+//		int internalIfIndex = code.indexOf("if_icmpge if_0_out");
+		int finalIfIndex = code.indexOf("if_icmplt while_0_begin");
 		assertTrue(whileIfIndex < whileBeginIndex);
-		assertTrue(whileBeginIndex < internalIfIndex);
-		assertTrue(internalIfIndex < gotoIndex);
+//		assertTrue(whileBeginIndex < internalIfIndex);
+//		assertTrue(internalIfIndex < gotoIndex);
+		assertTrue(whileBeginIndex < finalIfIndex);
 		ArrayList<String> output = createAndRun(code,filename);
 		assertTrue(output.get(0).equals("10"));
 	}

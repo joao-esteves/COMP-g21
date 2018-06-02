@@ -39,40 +39,78 @@ class ASTCondition extends SimpleNode {
 
 
 
-	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
-		for( int i = 0; i < children.length; i++) {
+	/**
+	 * Jumps somewhere if condition is one of true or false.
+	 * @param file Stream to which code is written.
+	 * @param maxVarNum
+	 * @param currStackDepth
+	 * @param maxStackDepth
+	 * @param optimized
+	 * @param jumpIfTrue If true, jumps when condition is true. Otherwise, jumps when condition is false.
+	 */
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized, boolean jumpIfTrue) {
+		if (jumpIfTrue) {
+			createJasminJumpTrue(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		} else {
+			createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		}
+	}
+	
+	/**
+	 * Jumps when condition is true.
+	 * @param file
+	 * @param maxVarNum
+	 * @param currStackDepth
+	 * @param maxStackDepth
+	 * @param optimized
+	 */
+	private void createJasminJumpTrue(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth,
+			boolean optimized) {
+		for(int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
 		}
-		if(operatorJump(file) == 0) {
+		if(operatorJump(file, true) == 0) {
 			InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
 		}
 	}
 
-	private int operatorJump(StringBuilder file) {
+	/**
+	 * Jumps when condition is false.
+	 */
+	@Override
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+		for(int i = 0; i < children.length; i++) {
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		}
+		if(operatorJump(file, false) == 0) {
+			InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
+		}
+	}
+
+	private int operatorJump(StringBuilder file, boolean jumpIfTrue) {
 		switch(op) {
 			case "==":{
-				file.append("if_icmpne ");
+				file.append(jumpIfTrue ? "if_icmpeq " : "if_icmpne ");
 				return 0;
 			}
 			case "!=":{
-				file.append("if_icmpeq ");
+				file.append(jumpIfTrue ? "if_icmpne " : "if_icmpeq ");
 				return 0;
 			}
 			case "<":{
-				file.append("if_icmpge ");
+				file.append(jumpIfTrue ? "if_icmplt " : "if_icmpge ");
 				return 0;
 			}
 			case ">":{
-				file.append("if_icmple ");
+				file.append(jumpIfTrue ? "if_icmpgt " : "if_icmple ");
 				return 0;
 			}
 			case "<=":{
-				file.append("if_icmpgt ");
+				file.append(jumpIfTrue ? "if_icmple " : "if_icmpgt ");
 				return 0;
 			}
 			case ">=":{
-				file.append("if_icmplt ");
+				file.append(jumpIfTrue ? "if_icmpge " : "if_icmplt ");
 				return 0;
 			}
 			default: {
