@@ -45,7 +45,7 @@ class ASTCondition extends SimpleNode {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		if(operatorJump(file) == 0) {
-			IntructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
+			InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
 		}
 	}
 

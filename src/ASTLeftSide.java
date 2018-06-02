@@ -70,7 +70,7 @@ class ASTLeftSide extends SimpleNode {
 		
 		if(var.register != -1) {
 			String loadOp = var.isArray ? "aload" : "iload";
-			IntructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
+			InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
 			file.append(load);
 			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
