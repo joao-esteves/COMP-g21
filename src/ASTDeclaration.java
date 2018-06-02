@@ -60,9 +60,9 @@ class ASTDeclaration extends SimpleNode {
 		file.append("\n");
 	}
 
-	public void initializeArrays(StringBuilder file) {
+	public void initializeArrays(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {
 		if(this.isArray) {
-			Utils.jasminLoadConstant(file, (int) value);
+			Utils.jasminLoadConstant(file, (int) value, currStackDepth, maxStackDepth);
 			file.append("newarray int\r\n");
 			file.append("putstatic "+Variable.moduleName+"/"+name+" [I\r\n");
 		}

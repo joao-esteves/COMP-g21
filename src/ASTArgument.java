@@ -67,16 +67,18 @@ class ASTArgument extends SimpleNode {
 				String loadOp = (var.isArray ? "aload" : "iload");
 				String load = loadOp + (var.register > 3 ? " " : "_") + var.register + "\r\n";
 				file.append(load);
+				InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 			} else {
 				file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 				if (var.isArray) {
 					file.append("[");
 				}
 				file.append("I\r\n");
+				InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
 			}
 			return;
 		}
-		Utils.jasminLoadConstant(file, k);
+		Utils.jasminLoadConstant(file, k, currStackDepth, maxStackDepth);
 	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */

@@ -47,17 +47,17 @@ class ASTModule extends SimpleNode {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 
-		initializeArrays(file);
+		initializeArrays(file, currStackDepth, maxStackDepth);
 	}
 
-	private void initializeArrays(StringBuilder file) {
+	private void initializeArrays(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {
 		file.append(".method public static <clinit>()V\r\n");
 		//		TODO: optimizacao 
 		file.append(".limit stack 10\r\n");
 		file.append(".limit locals 10\r\n");
 		for( int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTDECLARATION) {
-				((ASTDeclaration) children[i]).initializeArrays(file);
+				((ASTDeclaration) children[i]).initializeArrays(file, currStackDepth, maxStackDepth);
 			}
 		}
 

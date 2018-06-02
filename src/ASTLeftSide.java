@@ -83,7 +83,7 @@ class ASTLeftSide extends SimpleNode {
 		file.append("I\n");
 		if(var.isArray) {
 			//TODO token.image
-			Utils.jasminLoadConstant(file, (int) value);
+			Utils.jasminLoadConstant(file, (int) value, currStackDepth, maxStackDepth);
 		}
 	}
 	public void assignJasminFile(StringBuilder file) {

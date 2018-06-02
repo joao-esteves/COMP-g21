@@ -70,7 +70,7 @@ public class ASTTerm extends SimpleNode {
 				} else {
 					value = (Integer) this.value;
 				}
-				Utils.jasminLoadConstant(file, value);
+				Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);
 			}
 			if (this.name != null && this.children.length == 0) { // no children, isn't function call
 				Variable var = s.get(this.name);
