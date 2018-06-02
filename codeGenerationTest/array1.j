@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static print_array(I)[I
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iload_0
 newarray int
@@ -60,8 +60,8 @@ aload_1
 areturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iconst_3
 newarray int

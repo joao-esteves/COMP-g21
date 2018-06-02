@@ -1,0 +1,29 @@
+iconst: +1
+
+load: +1
+Xload
+
+store: -1
+Xstore
+
+iaload: -1
+
+iastore: -3
+
+bipush: +1
+
+arithmetic: -1
+iadd, isub, imul, idiv, iand, ior, ixor, iushr, etc.
+
+return: empties
+Xreturn
+
+newarray: 0
+
+arraylength: 0
+
+invokestatic: num args
+
+getstatic: +1
+
+putstatic: -1

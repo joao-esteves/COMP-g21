@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static f(II)I
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 while_15_begin:
 iload_0
 iload_1
@@ -28,8 +28,8 @@ iload_2
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iconst_5
 bipush 6

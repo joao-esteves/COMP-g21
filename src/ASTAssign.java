@@ -87,12 +87,12 @@ class ASTAssign extends SimpleNode {
 	}
 	
 	@Override
-	public void createJasminFile(StringBuilder file) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef maxStackDepth) {
 		file.append("\r\n");
 		if(left.isArray) {
-			left.createJasminFile(file);
+			left.createJasminFile(file, maxVarNum, maxStackDepth);
 		}
-		right.createJasminFile(file);
+		right.createJasminFile(file, maxVarNum, maxStackDepth);
 		if (!right.isArray() && left.isArrayWithoutIndex()) { // if assigning scalar to array without index access
 			left.fillArrayJasmin(file);
 		} else {

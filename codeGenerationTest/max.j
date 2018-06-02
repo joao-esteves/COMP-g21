@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static max(IIIII)I
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iload_0
 istore 5
@@ -56,8 +56,8 @@ iload 5
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 iconst_1
 iconst_2

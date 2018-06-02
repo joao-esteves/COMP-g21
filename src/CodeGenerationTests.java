@@ -121,14 +121,14 @@ class CodeGenerationTests {
 	}
 
 	private Integer getErrorsInGeneratingCode(String filename) {
-		SimpleNode root = getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
+		ASTModule root = (ASTModule) getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
 		if (root == null) {
 			return null;
 		}
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file);
+		root.createJasminFile(file, 0, 0);
 		byte data[] = file.toString().getBytes();
 		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
 		try {

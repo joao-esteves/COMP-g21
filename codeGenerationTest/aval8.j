@@ -2,8 +2,8 @@
 .super java/lang/Object
 
 .method public static max1()I
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 invokestatic io/read()V
 istore_0
@@ -63,8 +63,8 @@ iload_3
 ireturn
 .end method
 .method public static main([Ljava/lang/String;)V
-.limit stack 1024
-.limit locals 1024
+.limit stack 0
+.limit locals 0
 
 invokestatic aval8/max1()I
 istore_0
