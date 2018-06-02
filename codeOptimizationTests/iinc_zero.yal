@@ -1,0 +1,7 @@
+module m {
+
+	function teste(){
+		a=1;
+		a=a+0;
+	}
+}

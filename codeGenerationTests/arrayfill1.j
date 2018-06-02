@@ -14,22 +14,22 @@ iconst_1
 istore_2
 iconst_0
 istore_3
-while_4_begin:
+while_0_begin:
 iload_3
 aload_0
 arraylength
-if_icmpge while_4_out
+if_icmpge while_0_out
 aload_0
 iload_3
 iload_2
 iastore
 iinc 3 1
-goto while_4_begin
-while_4_out:
+goto while_0_begin
+while_0_out:
 
 
 aload_0
-bipush 1
+iconst_1
 iaload
 istore_1
 
