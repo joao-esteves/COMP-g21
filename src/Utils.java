@@ -109,6 +109,11 @@ public class Utils {
 		if (index.equals("not index")) {
 			return "";
 		}
+		try{
+			Integer value = Integer.parseInt(index);
+			return jasminLoadConstant(value);
+		}catch(Exception e) {
+		}
 		Variable indexVar = s.get(index);
 		if (indexVar == null) {
 			return "bipush " + index + "\r\n";

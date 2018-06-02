@@ -127,6 +127,7 @@ class CodeGenerationTests {
 		if (root == null) {
 			return null;
 		}
+		root.dump("");
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		StringBuilder file = new StringBuilder();
@@ -151,14 +152,15 @@ class CodeGenerationTests {
 		System.setErr(console);
 		ps.close();
 		byte[] errors = out.toByteArray();
-		String s = new String(errors);
-		System.err.println(s);
+		String s = new String(errors).replace("\r", "").trim();
+		if (s.isEmpty()) return 0;
 		return s.split("\n").length;
 	}
+	
 	@Test
 	void arrayFill1() {
 		int i = getErrorsInGeneratingCode("arrayfill1");
-		assertEquals(1, i, "Errors running Jasmin");
+		assertEquals(0, i, "Errors running Jasmin");
 		String codeRes = null;
 			try {
 				codeRes = runGeneratedCode("arrayFill1", "main", new Object[] {new String[0]});
@@ -173,7 +175,7 @@ class CodeGenerationTests {
 	@Test
 	void array1() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("array1");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 
 		String s = runGeneratedCode("array1","main", new Object[] {new String[0]});
 		assertEquals("a: 0a: 1a: 2a: 3a: 4a: 5a: 6a: 7a: 8a: 9",s,"Code is running wrong");
@@ -183,7 +185,7 @@ class CodeGenerationTests {
 	@Test
 	void array2() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("array2");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 
 		String s = runGeneratedCode("array2","main", new Object[] {new String[0]});
 		assertEquals("sum of array elements = 16",s,"Code is running wrong");
@@ -192,7 +194,7 @@ class CodeGenerationTests {
 	@Test
 	void aval1() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval1");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 
 		String s = runGeneratedCode("aval1","main", new Object[] {new String[0]});
 		assertEquals("6",s,"Code is running wrong");
@@ -202,7 +204,7 @@ class CodeGenerationTests {
 	@Test
 	void aval3() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval3");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval3","main", new Object[] {new String[0]});
 		assertEquals("42",s,"Code is running wrong");
 
@@ -227,64 +229,64 @@ class CodeGenerationTests {
 		assertEquals(0, a.size(), "SEMANTICA");
 		
 		int i = getErrorsInGeneratingCode("aval6");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval6","main", new Object[] {new String[0]});
 		assertEquals("4",s,"Code is running wrong");
 
 	}@Test
 	void aval7() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("aval7");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		String s = runGeneratedCode("aval7","main", new Object[] {new String[0]});
 		assertEquals("2",s,"Code is running wrong");
 
 	}@Test
 	void aval8() {
 		int i = getErrorsInGeneratingCode("aval8");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		//TODO: read
 	}
 
 	@Test
 	void library1() {
 		int i = getErrorsInGeneratingCode("library1");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 
 
 	}
 	@Test
 	void max_array() {
 		int i = getErrorsInGeneratingCode("max_array");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 	}
 	@Test
 	void max() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("max");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		String s = runGeneratedCode("max","main", new Object[] {new String[0]});
 		assertEquals("46",s,"Code is running wrong");
 	}
 	@Test
 	void max1() {
 		int i = getErrorsInGeneratingCode("max1");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 	}
 	@Test
 	void maxmin() {
 		int i = getErrorsInGeneratingCode("maxmin");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 
 
 	}
 	@Test
 	void programa1() {
 		int i = getErrorsInGeneratingCode("programa1");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 	}
 	@Test
 	void programa2() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("programa2");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 		String s = runGeneratedCode("programa2","main", new Object[] {new String[0]});
 		assertEquals("first: 1last: 2first: 1last: 1",s,"Code is running wrong");
 
@@ -292,29 +294,29 @@ class CodeGenerationTests {
 	@Test
 	void programa3() throws MalformedURLException, ClassNotFoundException {
 		int i = getErrorsInGeneratingCode("programa3");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 	}
 	@Test
 	void sqrt() throws MalformedURLException, ClassNotFoundException {
 		int i = getErrorsInGeneratingCode("sqrt");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 	}
 
 	@Test
 	void call1() throws MalformedURLException, ClassNotFoundException {
 		int i = getErrorsInGeneratingCode("call1");
-		assertEquals(1, i, "Errors running Jasmin");
+		assertEquals(0, i, "Errors running Jasmin");
 	}
 
 	@Test
 	void static1() throws MalformedURLException, ClassNotFoundException {
 		int i = getErrorsInGeneratingCode("static1");
-		assertEquals(1, i, "Errors running Jasmin");
+		assertEquals(0, i, "Errors running Jasmin");
 	}
 	@Test
 	void anabela() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("anabela");
-		assertEquals(1,i,"Errors running Jasmin");
+		assertEquals(0,i,"Errors running Jasmin");
 
 		String s = runGeneratedCode("anabela","main", new Object[] {new String[0]});
 		assertEquals("10",s,"Code is running wrong");
