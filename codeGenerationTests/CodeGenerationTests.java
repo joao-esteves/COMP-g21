@@ -1,14 +1,10 @@
-package src;
+package codeGenerationTests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.io.PipedInputStream;
 import java.io.PipedOutputStream;
 import java.io.PrintStream;
@@ -22,12 +18,25 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
 import jasmin.Main;
+import src.ASTModule;
+import src.FileLowercaser;
+import src.ParseException;
+import src.SimpleNode;
+import src.Yal2jvm;
 
 class CodeGenerationTests {
+	
+	private static ArrayList<File> filesGenerated = new ArrayList<File>();
+	
+	@AfterAll
+	static void tearDownAfterClass() throws Exception {
+		filesGenerated.forEach(f -> f.delete());
+		System.out.println("Directory cleaned");
+	}
 
 	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename);
@@ -61,11 +70,6 @@ class CodeGenerationTests {
 		return null;
 	}
 
-
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
-	}
-
 	void printArrayList(ArrayList<String> a) {
 		for (int i = 0; i < a.size(); i++) {
 			System.out.println(a.get(i));
@@ -74,8 +78,7 @@ class CodeGenerationTests {
 
 	
 	private String runGeneratedCode(String filename, String method, Object[] ob) throws ClassNotFoundException, IOException {
-		File file = new File(filename+".class");
-
+		File file = new File(filename + ".class");
 		// load the compiled class
 		URLClassLoader classLoader = URLClassLoader.newInstance(new URL[] { file.toURI().toURL() });
 		Class<?> helloClass = classLoader.loadClass(filename.toLowerCase());
@@ -116,12 +119,11 @@ class CodeGenerationTests {
 		String s = new String(result);
 		s = s.replaceAll("\r", "").replaceAll("\n", "");
 		s.trim();
-
 		return s;
 	}
 
 	private Integer getErrorsInGeneratingCode(String filename) {
-		ASTModule root = (ASTModule) getRootNodeFromFile("codeGenerationTest/" + filename + ".yal");
+		ASTModule root = (ASTModule) getRootNodeFromFile("codeGenerationTests/" + filename + ".yal");
 		if (root == null) {
 			return null;
 		}
@@ -130,7 +132,7 @@ class CodeGenerationTests {
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file, 0, 0);
 		byte data[] = file.toString().getBytes();
-		Path p = Paths.get("codeGenerationTest/" + filename + ".j");
+		Path p = Paths.get("codeGenerationTests/" + filename + ".j");
 		try {
 			Files.write(p, data);
 		} catch (IOException e) {
@@ -143,7 +145,8 @@ class CodeGenerationTests {
 		PrintStream console = System.err;
 		System.setErr(ps);
 
-		Main.main(new String[] {"codeGenerationTest/"+filename+".j"});
+		Main.main(new String[] {"codeGenerationTests/"+filename+".j"});
+		filesGenerated.add(new File(filename+".class"));
 
 		System.setErr(console);
 		ps.close();
@@ -154,7 +157,7 @@ class CodeGenerationTests {
 	}
 	@Test
 	void arrayFill1() {
-		int i = getErrorsInGeneratingCode("arrayFill1");
+		int i = getErrorsInGeneratingCode("arrayfill1");
 		assertEquals(1, i, "Errors running Jasmin");
 		String codeRes = null;
 			try {
@@ -219,7 +222,7 @@ class CodeGenerationTests {
 	}
 	@Test
 	void aval6() throws ClassNotFoundException, IOException {
-		ArrayList<String> a = getSemanticErrorsFromFile("codeGenerationTest/aval6.yal");
+		ArrayList<String> a = getSemanticErrorsFromFile("codeGenerationTests/aval6.yal");
 		printArrayList(a);
 		assertEquals(0, a.size(), "SEMANTICA");
 		
@@ -305,7 +308,7 @@ class CodeGenerationTests {
 
 	@Test
 	void static1() throws MalformedURLException, ClassNotFoundException {
-		int i = getErrorsInGeneratingCode("static1_a");
+		int i = getErrorsInGeneratingCode("static1");
 		assertEquals(1, i, "Errors running Jasmin");
 	}
 	@Test

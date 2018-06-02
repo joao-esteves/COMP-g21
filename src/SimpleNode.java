@@ -9,7 +9,7 @@ public abstract
 class SimpleNode implements Node {
 
 	protected SimpleNode parent;
-	protected SimpleNode[] children = new SimpleNode[0];
+	public SimpleNode[] children = new SimpleNode[0];
 	protected int id;
 	protected Object value;
 	protected Yal2jvm parser;
