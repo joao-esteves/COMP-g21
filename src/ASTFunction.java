@@ -39,7 +39,7 @@ class ASTFunction extends SimpleNode {
 		}
 		return res;
 	}
-	
+
 	//TODO: erro mas funcoes com returnos
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
@@ -103,13 +103,14 @@ class ASTFunction extends SimpleNode {
 		int maxVars = Yal2jvm.getMaxVars();
 		if (maxVars >= 1) {
 			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
+			
 		} else {
 			char[] a = unoptimizedBody.toString().toCharArray();
 			body.delete(0, body.length());
 			body.insert(0, a);
 		}
 	}
-	
+
 	/**
 	 * Takes a function's body (excluding .limit's) as input,
 	 * and outputs a new one after applying Graph Coloring for variable allocation.
@@ -119,13 +120,14 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVars Maximum vars.
 	 * @param numVarsUsed Number of vars used in the result.
 	 */
-	private void variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars,
-			IntRef numVarsUsed) {
+	private void variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars, IntRef numVarsUsed) {
 
 		boolean success = false;
+
 		for (int currVars = maxVars; currVars < numVarsUsed.val; currVars++) {
+
 			success = variableAllocationK(newBody, oldBody, numVarsUsed.val);
-			
+
 			if (success) {
 				break;
 			}
@@ -133,7 +135,7 @@ class ASTFunction extends SimpleNode {
 			oldBody.delete(0, oldBody.length());
 			oldBody.insert(0, a);
 		}
-		
+
 		if (!success) {
 			char[] a = oldBody.toString().toCharArray();
 			newBody.delete(0, newBody.length());
@@ -152,15 +154,55 @@ class ASTFunction extends SimpleNode {
 		BitSet[] in = new BitSet[bodyLines.length];
 		BitSet[] out = new BitSet[bodyLines.length];
 		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
-		for(int i = 0; i < succ.size(); i++) {
-			succ.set(i, new ArrayList<Integer>());
-		}
+		init_Succ_in_and_out(bodyLines, succ, in,out, inputNumVars);
 		livenessAnalysis(uses, defs, out, in, succ);
-		
+
 		char[] a = oldBody.toString().toCharArray();
 		newBody.delete(0, newBody.length());
 		newBody.insert(0, a);
 		return true;
+	}
+
+
+
+	private void init_Succ_in_and_out(String[] bodyLines, ArrayList<ArrayList<Integer>> succ, BitSet[] in,
+			BitSet[] out, int inputNumVars) {
+		System.out.println("SUCESSORES");
+		for (int i = 0; i < bodyLines.length; i++) {
+			in[i] = new BitSet(inputNumVars);
+			out[i] = new BitSet(inputNumVars);
+			ArrayList<Integer> succ_i = new ArrayList<Integer>();
+
+			System.err.println("i = " + i);
+			String line = bodyLines[i].trim();
+			System.err.println("line = " + line);
+			if(line.length()<4) {
+				if(i<bodyLines.length-1)
+					succ_i.add(i+1);
+			}else {
+				if(line.substring(0, 2).equals("if")) {
+					succ_i.add(findSucc(line.split(" ")[1],bodyLines));
+					succ_i.add(i+1);
+				} else if(line.substring(0, 4).equals("goto")) {
+					succ_i.add(findSucc(line.split(" ")[1],bodyLines));
+				} else {
+					if(i<bodyLines.length-1)
+						succ_i.add(i+1);
+				}
+			}
+			succ.add(succ_i);
+		}
+
+	}
+
+	private Integer findSucc(String string, String[] bodyLines) {
+		string = string + ":";
+		for(int i = 0; i < bodyLines.length; i++) {
+			if(bodyLines[i].contains(string)) {
+				return i;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -180,7 +222,7 @@ class ASTFunction extends SimpleNode {
 			String[] lineElems = line.split(" ");
 			String op = lineElems[0];
 			int var;
-			
+
 			if (op.equals("iinc")) {
 				var = Integer.parseInt(lineElems[1]);
 				uses[i].set(var);
@@ -198,7 +240,6 @@ class ASTFunction extends SimpleNode {
 		}
 	}
 	private void livenessAnalysis(BitSet[] uses, BitSet[] defs, BitSet[] live_out, BitSet[] live_in, ArrayList<ArrayList<Integer>> succ) {
-		// TODO Auto-generated method stub
 		boolean flag = true;
 		while(flag) {
 			flag = false;
@@ -208,24 +249,28 @@ class ASTFunction extends SimpleNode {
 					int k = succ.get(i).get(j);
 					BitSet in_clone = (BitSet) live_in[k].clone();
 					BitSet out_clone = (BitSet) live_out[i].clone();
-					out_clone.and(in_clone);
+					out_clone.or(in_clone);
 					if(!out_clone.equals(live_out[i])) {
 						flag = true;
 					}
+					live_out[i] = out_clone;
 				}
-				
+
 				//in
 				BitSet defs_clone = (BitSet) defs[i].clone();
-				defs_clone.flip(0, defs_clone.length());
 				BitSet out_clone = (BitSet) live_out[i].clone();
-				out_clone.and(defs_clone);
 				BitSet uses_clone = (BitSet) uses[i].clone();
+				defs_clone.flip(0, defs_clone.size());
+				
+				out_clone.and(defs_clone);
 				uses_clone.or(out_clone);
 				BitSet in_clone = (BitSet) live_in[i].clone();
 				in_clone = uses_clone;
+				
 				if(!in_clone.equals(live_in[i])) {
 					flag = true;
 				}
+				live_in[i] = in_clone;
 			}
 			System.out.println("LIVENESS ANALYSIS");
 			for (int i = 0; i < defs.length; i++) {
@@ -267,7 +312,7 @@ class ASTFunction extends SimpleNode {
 		function.append(body);
 		writeReturn(function, maxVarNum, currStackDepth, maxStackDepth, optimized);
 	}
-	
+
 	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		if(returnNode!=null) {
 			returnNode.createJasminFile(function, maxVarNum, currStackDepth, maxStackDepth, optimized);

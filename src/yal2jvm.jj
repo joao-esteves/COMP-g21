@@ -562,7 +562,7 @@ Token ArraySize()       : {Token t;} {
 ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
 	Token sign_t, t, v;} {
  
-  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?/*@bgen(jjtree) #Term( false) */
+  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false; })?/*@bgen(jjtree) #Term( false) */
   {
     ASTTerm jjtn001 = new ASTTerm(JJTTERM);
     boolean jjtc001 = true;

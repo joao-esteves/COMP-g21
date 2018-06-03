@@ -1,0 +1,6 @@
+module successor {
+	function t() {
+		a=0;
+		b=a;
+	}
+}
