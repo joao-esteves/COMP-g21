@@ -149,7 +149,7 @@ class CodeOptimizationTests {
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
 		ArrayList<String> output = createAndRun(code,fileToTest);
-		assertEquals(output.get(0),2);
+		assertTrue(output.get(0).equals("2"));
 	}
 	
 	@Test
@@ -158,7 +158,7 @@ class CodeOptimizationTests {
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
 		ArrayList<String> output = createAndRun(code,fileToTest);
-		assertEquals(output.get(0),0);
+		assertTrue(output.get(0).equals("0"));
 	}
 	
 	@Test
@@ -168,7 +168,7 @@ class CodeOptimizationTests {
 		assertTrue(code.indexOf("iinc") == -1,"iinc detected in code");
 		assertTrue(code.indexOf("iload_0\niconst_0\niadd\nistore_0") == -1,"inc by 0 should generate no instructions");
 		ArrayList<String> output = createAndRun(code,fileToTest);
-		assertEquals(output.get(0),1);
+		assertTrue(output.get(0).equals("1"));
 	}
 	
 	@Test
