@@ -96,7 +96,7 @@ class CodeOptimizationTests {
 	
 	@Test
 	void constPropagation3() {
-		String fileToTest = "increment_negative";
+		String fileToTest = "constant_prop_3";
 		String code = Common.getGeneratedCode(fileToTest, false, folder);
 		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
