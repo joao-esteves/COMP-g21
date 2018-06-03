@@ -1,4 +1,4 @@
-module anabela {
+module array_size {
 
 	function main() {
 		a = [10];
