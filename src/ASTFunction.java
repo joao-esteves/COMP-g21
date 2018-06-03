@@ -104,7 +104,9 @@ class ASTFunction extends SimpleNode {
 		if (maxVars >= 1) {
 			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
 		} else {
-			body = unoptimizedBody;
+			char[] a = unoptimizedBody.toString().toCharArray();
+			body.delete(0, body.length());
+			body.insert(0, a);
 		}
 	}
 	
