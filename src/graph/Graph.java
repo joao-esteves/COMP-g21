@@ -1,4 +1,4 @@
-package src;
+package src.graph;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -8,15 +8,15 @@ import java.util.HashMap;
  */
 public class Graph {
 	
-	private HashMap<Integer, ArrayList<Integer>> map = new HashMap<Integer, ArrayList<Integer>>();
+	private HashMap<Integer, VertexAttr> map = new HashMap<Integer, VertexAttr>();
 	
 	/**
-	 * 
+	 * Builds Graph with a certain number of nodes with ID's in [0, numNodes-1].
 	 * @param numNodes
 	 */
 	public Graph(int numNodes) {
 		for (int i = 0; i < numNodes; i++) {
-			map.put(i, new ArrayList<Integer>());
+			map.put(i, new VertexAttr());
 		}
 	}
 	
@@ -26,8 +26,8 @@ public class Graph {
 	 * @param node2
 	 */
 	public void connect(int node1, int node2) {
-		map.get(node1).add(node2);
-		map.get(node2).add(node1);
+		map.get(node1).connect(node2);
+		map.get(node2).connect(node1);
 	}
 	
 	/**
