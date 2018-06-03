@@ -67,10 +67,11 @@ class CodeOptimizationTests {
 		if (root == null) {
 			return null;
 		}
-		//root.dump("");
+		root.dump("");
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
+		//root.printSymbolTable();
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file, optimized);
 		return file.toString().replaceAll("\r", "");
@@ -206,6 +207,19 @@ class CodeOptimizationTests {
 		numErrors = runCode(filename, output);
 		assertEquals(0,numErrors);
 		assertTrue(output.get(0).equals("6"));
+	}
+	
+	@Test
+	void constPropagation2() {
+		String filename = "constant_prop_2";
+		String code = getOptimizedCode(filename);
+		assertTrue(code.indexOf("bipush -1\niconst_5\niadd") > 0);
+		int numErrors = generateClassFile(code, filename);
+		assertEquals(0,numErrors);
+		ArrayList<String> output = new ArrayList<String>();
+		numErrors = runCode(filename, output);
+		assertEquals(0,numErrors);
+		assertTrue(output.get(0).equals("4"));
 	}
 	
 	@Test

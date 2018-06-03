@@ -176,7 +176,7 @@ class ASTLeftSide extends SimpleNode {
 		file.append("while_" + whileLabel + "_out:\r\n");
 	}
 	
-	public void incrementJasmin(Integer incValue, StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	public void incrementJasmin(Integer incValue, StringBuilder file) {
 		if (incValue != 0) {
 			if (var == null) {
 				var = s.get(this.name);
