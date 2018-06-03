@@ -80,14 +80,20 @@ class ASTAssign extends SimpleNode {
 				leftVar.isArray = rightIsArray;
 				
 				Integer initializationValue = null;
+				boolean positive = true;
 				if(right.children.length == 1) {
-					if(right.children[0].value != null) {//constant
+					positive = ((ASTTerm)right.children[0]).isPositive;
+					if(right.children[0].value != null && !right.children[0].isArray) {//constant
 						initializationValue = Integer.parseInt(right.children[0].value.toString());
 					} else {//variable
 						initializationValue = (Integer) parent.get(right.children[0].name).value;
 					}
+
+					if (initializationValue != null) {
+						leftVar.value = positive ? initializationValue : -initializationValue;
+					}
 				}
-				leftVar.value = initializationValue;
+				
 				
 		} else {
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);

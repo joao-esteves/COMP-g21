@@ -75,6 +75,7 @@ public class ASTTerm extends SimpleNode {
 				} else {
 					value = (Integer) this.value;
 				}
+				if(!this.isPositive) value = -value;
 				Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);
 			}
 			if (this.name != null && this.children.length == 0) { // no children, isn't function call
@@ -88,7 +89,9 @@ public class ASTTerm extends SimpleNode {
 				}
 				
 				if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
-					Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+					int value = (Integer)var.value;
+					if(!this.isPositive) value = -value;
+					Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);
 					return;
 				}
 				
@@ -110,9 +113,6 @@ public class ASTTerm extends SimpleNode {
 		
 		for (int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
-		}
-		if (!this.isPositive) {
-			file.append("ineg\n");
 		}
 	}
 }

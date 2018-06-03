@@ -86,7 +86,7 @@ class CodeOptimizationTests {
 		String filename = "constant_prop_2";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
-		assertTrue(code.indexOf("bipush -1\niconst_5\niadd") > 0);
+		assertTrue(code.indexOf("iconst_m1\niconst_5\niadd") > 0);
 		assertEquals(0,numErrors);
 		ArrayList<String> output = new ArrayList<String>();
 		numErrors = Common.runCode(filename, output);

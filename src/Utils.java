@@ -58,7 +58,10 @@ public class Utils {
 	}
 	
 	public static void jasminLoadConstant(StringBuilder file, int value, IntRef currStackDepth, IntRef maxStackDepth) {
-		if(value <= 5) {
+		if(value == -1) {
+			file.append("iconst_m1\r\n");
+			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
+		} else if(value <= 5 && value >= 0) {
 			file.append("iconst_"+ value + "\r\n");
 			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 		} else {
