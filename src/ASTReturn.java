@@ -20,12 +20,15 @@ class ASTReturn extends SimpleNode {
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
-			String loadOp = this.isArray ? "aload" : "iload";
-			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
-			file.append(load);
-			InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
-			maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
-			
+			if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+				Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+			} else {
+				String loadOp = this.isArray ? "aload" : "iload";
+				String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
+				file.append(load);
+				InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
+				maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+			}
 			return;	
 		}
 		file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");

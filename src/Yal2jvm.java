@@ -47,6 +47,10 @@
                         return maxVars;
                 }
 
+                public static boolean isOptimized() {
+                        return optimized;
+                }
+
                 public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
                         if(args.length < 1) {
                                 printUsage();

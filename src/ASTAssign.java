@@ -10,6 +10,7 @@ class ASTAssign extends SimpleNode {
 	
 	ASTLeftSide left;
 	ASTRightSide right;
+	SymbolTable table;
 	
 	public ASTAssign(int id) {
 		super(id);
@@ -34,6 +35,7 @@ class ASTAssign extends SimpleNode {
 	 * @return Returns whether the call's return type is array.
 	 */
 	public boolean checkCallRet(SymbolTable parent, ArrayList<String> errorList) {
+		table = parent;
 		if (right.children.length == 0 || !(right.children[0].children.length > 0 && right.children[0].children[0] instanceof ASTCall)) { // if not call
 			return false;
 		}
@@ -64,6 +66,7 @@ class ASTAssign extends SimpleNode {
 		
 		left = (ASTLeftSide) children[0];
 		right = (ASTRightSide) children[1];
+		
 		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList, this.tokenPosition)) {
 			res.add(right.name);
 		}
@@ -75,9 +78,22 @@ class ASTAssign extends SimpleNode {
 				res.add(left.name);
 				Variable leftVar = parent.get(left.name);
 				leftVar.isArray = rightIsArray;
+				
+				Integer initializationValue = null;
+				if(right.children.length == 1) {
+					if(right.children[0].value != null) {//constant
+						initializationValue = Integer.parseInt(right.children[0].value.toString());
+					} else {//variable
+						initializationValue = (Integer) parent.get(right.children[0].name).value;
+					}
+				}
+				leftVar.value = initializationValue;
+				
 		} else {
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
 			res.add(left.name);
+			Variable leftVar = parent.get(left.name);
+			leftVar.valueChanged = true;
 		}
 		
 		res.addAll(left.checkSymbolsTable(parent, errorList));
@@ -87,6 +103,10 @@ class ASTAssign extends SimpleNode {
 	
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+		Variable leftVar = table.get(left.name);
+		if(!leftVar.valueChanged && leftVar.value != null) {
+			return;
+		}
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
 		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {

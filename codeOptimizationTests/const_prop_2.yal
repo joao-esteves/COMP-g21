@@ -1,0 +1,10 @@
+module const_prop_2{
+
+	function main(){
+		a=[2];
+		a=1;
+		b=a[0];
+		io.println(b);
+	}
+
+}
