@@ -5,13 +5,6 @@
 .method public static main([Ljava/lang/String;)V
 .limit stack 2
 .limit locals 0
-
-iconst_2
-putstatic static1/a I
-
-ldc "a="
-getstatic static1/a I
-invokestatic io/println(Ljava/lang/String;I)V
 return
 .end method
 .method public static <clinit>()V

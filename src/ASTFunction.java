@@ -1,6 +1,5 @@
 package src;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashSet;
@@ -105,7 +104,9 @@ class ASTFunction extends SimpleNode {
 		if (maxVars >= 1) {
 			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
 		} else {
-			body = unoptimizedBody;
+			char[] a = unoptimizedBody.toString().toCharArray();
+			body.delete(0, body.length());
+			body.insert(0, a);
 		}
 	}
 	
@@ -118,28 +119,99 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVars Maximum vars.
 	 * @param numVarsUsed Number of vars used in the result.
 	 */
-	private void variableAllocation(StringBuilder body, StringBuilder unoptimizedBody, int maxVars,
+	private void variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars,
 			IntRef numVarsUsed) {
-		String[] bodyLines = unoptimizedBody.toString().replace("\r", "").trim().split("\n");
-		BitSet[] defs = new BitSet[bodyLines.length];
-		BitSet[] uses = new BitSet[bodyLines.length];
-		initDefsUses(bodyLines, defs, uses);
-		BitSet[] live_in = new BitSet[bodyLines.length];
-		BitSet[] live_out = new BitSet[bodyLines.length];
-		BitSet[] succ = new BitSet[bodyLines.length];
-		livenessAnalysis(uses, defs, live_out, live_in, succ);
+
+		boolean success = false;
+		for (int currVars = maxVars; currVars < numVarsUsed.val; currVars++) {
+			success = variableAllocationK(newBody, oldBody, numVarsUsed.val);
+			
+			if (success) {
+				break;
+			}
+			char[] a = newBody.toString().toCharArray();
+			oldBody.delete(0, oldBody.length());
+			oldBody.insert(0, a);
+		}
+		
+		if (!success) {
+			char[] a = oldBody.toString().toCharArray();
+			newBody.delete(0, newBody.length());
+			newBody.insert(0, a);
+		}
 	}
 
-	private void livenessAnalysis(BitSet[] uses, BitSet[] defs, BitSet[] live_out, BitSet[] live_in, Array[] succ) {
+	private boolean variableAllocationK(StringBuilder newBody, StringBuilder oldBody, int inputNumVars) {
+		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
+		BitSet[] defs = new BitSet[bodyLines.length];
+		BitSet[] uses = new BitSet[bodyLines.length];
+		initDefsUses(bodyLines, defs, uses, inputNumVars);
+		for (int i = 0; i < defs.length; i++) {
+			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
+		}
+		BitSet[] in = new BitSet[bodyLines.length];
+		BitSet[] out = new BitSet[bodyLines.length];
+		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
+		for(int i = 0; i < succ.size(); i++) {
+			succ.set(i, new ArrayList<Integer>());
+		}
+		livenessAnalysis(uses, defs, out, in, succ);
+		
+		char[] a = oldBody.toString().toCharArray();
+		newBody.delete(0, newBody.length());
+		newBody.insert(0, a);
+		return true;
+	}
+
+	/**
+	 * Initializes the 'defs' and 'uses' sets based on a function's body.
+	 * @param bodyLines
+	 * @param variableNames
+	 * @param defs
+	 * @param uses
+	 */
+	private void initDefsUses(String[] bodyLines, BitSet[] defs, BitSet[] uses, int numVars) {
+		for (int i = 0; i < bodyLines.length; i++) {
+			defs[i] = new BitSet(numVars);
+			uses[i] = new BitSet(numVars);
+			System.err.println("i = " + i);
+			String line = bodyLines[i].trim();
+			System.err.println("line = " + line);
+			String[] lineElems = line.split(" ");
+			String op = lineElems[0];
+			int var;
+			
+			if (op.equals("iinc")) {
+				var = Integer.parseInt(lineElems[1]);
+				uses[i].set(var);
+				defs[i].set(var);
+			} else if (op.equals("iastore")) {
+				var = Integer.parseInt(bodyLines[i - 3].trim().split("[\\s_]")[1]);
+				defs[i].set(var);
+			} else if (op.matches("^.load.*")) {
+				var = Integer.parseInt(line.split("[\\s_]")[1]);
+				uses[i].set(var);
+			} else if (op.matches("^.store.*")) {
+				var = Integer.parseInt(line.split("[\\s_]")[1]);
+				defs[i].set(var);
+			}
+		}
+	}
+	private void livenessAnalysis(BitSet[] uses, BitSet[] defs, BitSet[] live_out, BitSet[] live_in, ArrayList<ArrayList<Integer>> succ) {
 		// TODO Auto-generated method stub
 		boolean flag = true;
 		while(flag) {
 			flag = false;
 			for(int i = uses.length - 1; i >=0; i--) {
 				//out
-				for(int j = 0; j < succ[i].length(); j++) {
-					BitSet in_clone = (BitSet) live_in[j].clone();
-					live_out[i].and(in_clone);
+				for(int j = 0; j < succ.get(i).size(); j++) {
+					int k = succ.get(i).get(j);
+					BitSet in_clone = (BitSet) live_in[k].clone();
+					BitSet out_clone = (BitSet) live_out[i].clone();
+					out_clone.and(in_clone);
+					if(!out_clone.equals(live_out[i])) {
+						flag = true;
+					}
 				}
 				
 				//in
@@ -149,24 +221,18 @@ class ASTFunction extends SimpleNode {
 				out_clone.and(defs_clone);
 				BitSet uses_clone = (BitSet) uses[i].clone();
 				uses_clone.or(out_clone);
-				live_in[i] = uses_clone;
+				BitSet in_clone = (BitSet) live_in[i].clone();
+				in_clone = uses_clone;
+				if(!in_clone.equals(live_in[i])) {
+					flag = true;
+				}
 			}
-			
+			System.out.println("LIVENESS ANALYSIS");
+			for (int i = 0; i < defs.length; i++) {
+				System.out.println(i + ": " + defs[i] + " | " + uses[i] + " | " +live_in[i] + " | " + live_out[i]);
+			}
 		}
 	}
-
-	/**
-	 * Initializes the 'defs' and 'uses' sets based on a function's body.
-	 * @param bodyLines
-	 * @param defs
-	 * @param uses
-	 */
-	private void initDefsUses(String[] bodyLines, BitSet[] defs, BitSet[] uses) {
-		for (final String line : bodyLines) {
-			// TODO
-		}
-	}
-
 	private void buildHeader(StringBuilder header, boolean optimized) {
 		header.append(".method public static " + this.name +"(");
 		if (this.name.equals("main")) {
