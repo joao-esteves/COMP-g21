@@ -116,4 +116,27 @@ class CodeOptimizationTests {
 		assertTrue(output.get(0).equals("10"));
 	}
 
+	@Test
+	void loopInversion2() {
+		String filename = "loop_inversion_2";
+		String code = Common.getOptimizedCode(filename, folder);
+		int whileIfIndex = code.indexOf("if_icmpge while_0_out");
+		int whileBeginIndex = code.indexOf("while_0_begin:");
+		int whileInnerIfIndex = code.indexOf("if_icmpge while_1_out");
+		int whileInnerBeginIndex = code.indexOf("while_1_begin:");
+		int finalInnerIfIndex = code.indexOf("if_icmplt while_1_begin");
+		int whileInnerOutLabel = code.indexOf("while_1_out:");
+		int finalIfIndex = code.indexOf("if_icmplt while_0_begin");
+		int whileOutLabel = code.indexOf("while_0_out:");
+		assertTrue(whileIfIndex < whileBeginIndex);
+		assertTrue(whileBeginIndex < whileInnerIfIndex);
+		assertTrue(whileInnerIfIndex < whileInnerBeginIndex);
+		assertTrue(whileInnerBeginIndex < finalInnerIfIndex);
+		assertTrue(finalInnerIfIndex < whileInnerOutLabel);
+		assertTrue(whileInnerOutLabel < finalIfIndex);
+		assertTrue(finalIfIndex < whileOutLabel);
+		ArrayList<String> output = Common.createAndRun(code,filename, folder);
+		assertTrue(output.get(0).equals("10"));
+		assertTrue(output.get(1).equals("5"));
+	}
 }

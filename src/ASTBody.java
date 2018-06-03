@@ -7,14 +7,15 @@ import java.util.HashSet;
 /* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=false,TRACK_TOKENS=false,NODE_PREFIX=AST,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_CLASS_VISIBILITY_PUBLIC=true */
 public
 class ASTBody extends SimpleNode {
- public ASTBody(int id) {
- super(id);
- }
-
- public ASTBody(Yal2jvm p, int id) {
- super(p, id);
- }
- public Variable getSymbolInfo(SymbolTable parent) {
+	 public ASTBody(int id) {
+		 super(id);
+	 }
+	
+	 public ASTBody(Yal2jvm p, int id) {
+		 super(p, id);
+	 }
+	 
+	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
 		res.name = this.name;
 		res.value = this.value;
