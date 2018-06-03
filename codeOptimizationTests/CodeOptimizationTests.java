@@ -67,6 +67,7 @@ class CodeOptimizationTests {
 		if (root == null) {
 			return null;
 		}
+		//root.dump("");
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
@@ -148,7 +149,7 @@ class CodeOptimizationTests {
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
 		ArrayList<String> output = createAndRun(code,fileToTest);
-		assertEquals(output.get(0),2);
+		assertTrue(output.get(0).equals("2"));
 	}
 	
 	@Test
@@ -157,7 +158,7 @@ class CodeOptimizationTests {
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
 		ArrayList<String> output = createAndRun(code,fileToTest);
-		assertEquals(output.get(0),0);
+		assertTrue(output.get(0).equals("0"));
 	}
 	
 	@Test
@@ -167,7 +168,7 @@ class CodeOptimizationTests {
 		assertTrue(code.indexOf("iinc") == -1,"iinc detected in code");
 		assertTrue(code.indexOf("iload_0\niconst_0\niadd\nistore_0") == -1,"inc by 0 should generate no instructions");
 		ArrayList<String> output = createAndRun(code,fileToTest);
-		assertEquals(output.get(0),1);
+		assertTrue(output.get(0).equals("1"));
 	}
 	
 	@Test
@@ -220,11 +221,8 @@ class CodeOptimizationTests {
 		String code = getOptimizedCode(filename);
 		int whileIfIndex = code.indexOf("if_icmpge while_0_out");
 		int whileBeginIndex = code.indexOf("while_0_begin:");
-//		int internalIfIndex = code.indexOf("if_icmpge if_0_out");
 		int finalIfIndex = code.indexOf("if_icmplt while_0_begin");
 		assertTrue(whileIfIndex < whileBeginIndex);
-//		assertTrue(whileBeginIndex < internalIfIndex);
-//		assertTrue(internalIfIndex < gotoIndex);
 		assertTrue(whileBeginIndex < finalIfIndex);
 		ArrayList<String> output = createAndRun(code,filename);
 		assertTrue(output.get(0).equals("10"));

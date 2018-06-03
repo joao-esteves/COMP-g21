@@ -34,6 +34,28 @@ class ASTRightSide extends SimpleNode {
 	private boolean isArrayAccess(SimpleNode term) {
 		return term.value != null;
 	}
+	public boolean isIncrement(String leftName,IntRef incValue) {
+		if (this.op != null) {
+			if (this.op.equals("+") || this.op.equals("-")) {
+				if (children.length == 2) {
+					ASTTerm term1 = (ASTTerm) children[0];
+					ASTTerm term2 = (ASTTerm) children[1];
+					if (term1.name != null && term1.name.equals(leftName) && term2.value != null) {
+						try {
+							incValue.val = Integer.parseInt(term2.value.toString());
+							return true;
+						}catch(Exception e) {}
+					}else if (term1.value != null && term2.name != null && term2.name.equals(leftName)) {
+						try {
+							incValue.val = Integer.parseInt(term1.value.toString());
+							return true;
+						}catch(Exception e) {}
+					}
+				}
+			}
+		}
+		return false;
+	}
  
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		this.parentTable = parent;
@@ -48,7 +70,6 @@ class ASTRightSide extends SimpleNode {
 				// is not array size
 			}
 		}
-
 		for (int i = 0; i < children.length; i++) {
 			Variable termVar = parent.get(children[i].name);
 			Variable termFunc = null;

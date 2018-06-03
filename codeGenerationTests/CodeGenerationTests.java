@@ -166,9 +166,8 @@ class CodeGenerationTests {
 
 		String s = runGeneratedCode("array1","main", new Object[] {new String[0]});
 		assertEquals("a: 0a: 1a: 2a: 3a: 4a: 5a: 6a: 7a: 8a: 9",s,"Code is running wrong");
-
-
 	}
+	
 	@Test
 	void array2() throws ClassNotFoundException, IOException {
 		int i = getErrorsInGeneratingCode("array2");

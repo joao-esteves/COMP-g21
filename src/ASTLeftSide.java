@@ -175,6 +175,14 @@ class ASTLeftSide extends SimpleNode {
 		// loop exit
 		file.append("while_" + whileLabel + "_out:\r\n");
 	}
+	
+	public void incrementJasmin(Integer incValue, StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+		if (var == null) {
+			var = s.get(this.name);
+		}
+		file.append("iinc " + var.register + " " + incValue);
+	}
+	
 
 	/**
 	 * Checks if left variable is an array without accessing one of its elements by index (e.g. not 'a[i] = ...', but 'a = ...').

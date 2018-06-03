@@ -57,7 +57,6 @@ class ASTAssign extends SimpleNode {
 	}
 	
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
-//		TODO: check variable type
 		HashSet<String> res = new HashSet<String>();
 		if(children.length != 2) {
 			System.err.println("ASTAssign should not have a number of childs != 2.");
@@ -89,14 +88,20 @@ class ASTAssign extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		file.append("\r\n");
-		if(left.isArray) {
-			left.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
-		}
-		right.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
-		if (!right.isArray() && left.isArrayWithoutIndex()) { // if assigning scalar to array without index access
-			left.fillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth);
-		} else {
-			left.assignJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+		IntRef incrementValue = new IntRef(0);
+		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {
+			System.out.println("ASTAssign: incValue=" + incrementValue.val);
+			left.incrementJasmin(incrementValue.val, file, maxVarNum, currStackDepth, maxStackDepth);
+		}else {
+			if(left.isArray) {
+				left.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			}
+			right.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			if (!right.isArray() && left.isArrayWithoutIndex()) { // if assigning scalar to array without index access
+				left.fillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth);
+			} else {
+				left.assignJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+			}
 		}
 		file.append("\r\n");
 	}
