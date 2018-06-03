@@ -8,19 +8,17 @@
 iconst_1
 istore_0
 
+while_0_begin:
 iload_0
 bipush 10
 if_icmpge while_0_out
-while_0_begin:
 
 iload_0
 iconst_1
 iadd
 istore_0
 
-iload_0
-bipush 10
-if_icmplt while_0_begin
+goto while_0_begin
 while_0_out:
 iload_0
 invokestatic io/println(I)V

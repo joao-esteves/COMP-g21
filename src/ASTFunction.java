@@ -117,23 +117,74 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVars Maximum vars.
 	 * @param numVarsUsed Number of vars used in the result.
 	 */
-	private void variableAllocation(StringBuilder body, StringBuilder unoptimizedBody, int maxVars,
+	private void variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars,
 			IntRef numVarsUsed) {
-		String[] bodyLines = unoptimizedBody.toString().replace("\r", "").trim().split("\n");
+
+		boolean success = false;
+		for (int currVars = maxVars; currVars < numVarsUsed.val; currVars++) {
+			success = variableAllocationK(newBody, oldBody, numVarsUsed.val);
+			
+			if (success) {
+				break;
+			}
+			char[] a = newBody.toString().toCharArray();
+			oldBody.delete(0, oldBody.length());
+			oldBody.insert(0, a);
+		}
+		
+		if (!success) {
+			char[] a = oldBody.toString().toCharArray();
+			newBody.delete(0, newBody.length());
+			newBody.insert(0, a);
+		}
+	}
+
+	private boolean variableAllocationK(StringBuilder newBody, StringBuilder oldBody, int inputNumVars) {
+		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
-		initDefsUses(bodyLines, defs, uses);
+		initDefsUses(bodyLines, defs, uses, inputNumVars);
+		for (int i = 0; i < defs.length; i++) {
+			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
+		}
+		char[] a = oldBody.toString().toCharArray();
+		newBody.delete(0, newBody.length());
+		newBody.insert(0, a);
+		return true;
 	}
 
 	/**
 	 * Initializes the 'defs' and 'uses' sets based on a function's body.
 	 * @param bodyLines
+	 * @param variableNames
 	 * @param defs
 	 * @param uses
 	 */
-	private void initDefsUses(String[] bodyLines, BitSet[] defs, BitSet[] uses) {
-		for (final String line : bodyLines) {
-			// TODO
+	private void initDefsUses(String[] bodyLines, BitSet[] defs, BitSet[] uses, int numVars) {
+		for (int i = 0; i < bodyLines.length; i++) {
+			defs[i] = new BitSet(numVars);
+			uses[i] = new BitSet(numVars);
+			System.err.println("i = " + i);
+			String line = bodyLines[i].trim();
+			System.err.println("line = " + line);
+			String[] lineElems = line.split(" ");
+			String op = lineElems[0];
+			int var;
+			
+			if (op.equals("iinc")) {
+				var = Integer.parseInt(lineElems[1]);
+				uses[i].set(var);
+				defs[i].set(var);
+			} else if (op.equals("iastore")) {
+				var = Integer.parseInt(bodyLines[i - 3].trim().split("[\\s_]")[1]);
+				defs[i].set(var);
+			} else if (op.matches("^.load.*")) {
+				var = Integer.parseInt(line.split("[\\s_]")[1]);
+				uses[i].set(var);
+			} else if (op.matches("^.store.*")) {
+				var = Integer.parseInt(line.split("[\\s_]")[1]);
+				defs[i].set(var);
+			}
 		}
 	}
 

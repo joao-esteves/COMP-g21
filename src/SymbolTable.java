@@ -168,4 +168,8 @@ public class SymbolTable {
 		res.parent = (parent != null ? parent.clone() : null);
 		return res;
 	}
+
+	public final HashMap<String, Variable> getData() {
+		return varTable;
+	}
 }
