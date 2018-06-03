@@ -1,5 +1,6 @@
 package src;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashSet;
@@ -123,6 +124,35 @@ class ASTFunction extends SimpleNode {
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
 		initDefsUses(bodyLines, defs, uses);
+		BitSet[] live_in = new BitSet[bodyLines.length];
+		BitSet[] live_out = new BitSet[bodyLines.length];
+		BitSet[] succ = new BitSet[bodyLines.length];
+		livenessAnalysis(uses, defs, live_out, live_in, succ);
+	}
+
+	private void livenessAnalysis(BitSet[] uses, BitSet[] defs, BitSet[] live_out, BitSet[] live_in, Array[] succ) {
+		// TODO Auto-generated method stub
+		boolean flag = true;
+		while(flag) {
+			flag = false;
+			for(int i = uses.length - 1; i >=0; i--) {
+				//out
+				for(int j = 0; j < succ[i].length(); j++) {
+					BitSet in_clone = (BitSet) live_in[j].clone();
+					live_out[i].and(in_clone);
+				}
+				
+				//in
+				BitSet defs_clone = (BitSet) defs[i].clone();
+				defs_clone.flip(0, defs_clone.length());
+				BitSet out_clone = (BitSet) live_out[i].clone();
+				out_clone.and(defs_clone);
+				BitSet uses_clone = (BitSet) uses[i].clone();
+				uses_clone.or(out_clone);
+				live_in[i] = uses_clone;
+			}
+			
+		}
 	}
 
 	/**
