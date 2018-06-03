@@ -72,29 +72,27 @@ class ASTAssign extends SimpleNode {
 		}
 		res.addAll(right.checkSymbolsTable(parent, errorList));
 		boolean rightIsArray = right.isArray || checkCallRet(parent, errorList);
-		
-		if (parent.get(left.name) == null) { // if not already in table
-				parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
-				res.add(left.name);
-				Variable leftVar = parent.get(left.name);
-				leftVar.isArray = rightIsArray;
-				
-				Integer initializationValue = null;
-				boolean positive = true;
-				if(right.children.length == 1) {
-					positive = ((ASTTerm)right.children[0]).isPositive;
-					if(right.children[0].value != null && !right.children[0].isArray) {//constant
-						initializationValue = Integer.parseInt(right.children[0].value.toString());
-					} else {//variable
-						initializationValue = (Integer) parent.get(right.children[0].name).value;
-					}
 
-					if (initializationValue != null) {
-						leftVar.value = positive ? initializationValue : -initializationValue;
-					}
+		if (parent.get(left.name) == null) { // if not already in table
+			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
+			res.add(left.name);
+			Variable leftVar = parent.get(left.name);
+			leftVar.isArray = rightIsArray;
+
+			Integer initializationValue = null;
+			boolean positive = true;
+			if(right.children.length == 1 && !rightsideIsCall()) {
+				positive = ((ASTTerm)right.children[0]).isPositive;
+				if(right.children[0].value != null && !right.children[0].isArray) {//constant
+					initializationValue = Integer.parseInt(right.children[0].value.toString());
+				} else {//variable
+					initializationValue = (Integer) parent.get(right.children[0].name).value;
 				}
-				
-				
+
+				if (initializationValue != null) {
+					leftVar.value = positive ? initializationValue : -initializationValue;
+				}
+			}				
 		} else {
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
 			res.add(left.name);
@@ -107,6 +105,11 @@ class ASTAssign extends SimpleNode {
 		return res;
 	}
 	
+	private boolean rightsideIsCall() {
+		return right.children[0].children.length == 1 && right.children[0].children[0] instanceof ASTCall;
+	}
+
+
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable leftVar = table.get(left.name);
