@@ -144,8 +144,17 @@ class CodeOptimizationTests {
 	}
 	
 	@Test
-	void increment_positive() {
-		String fileToTest = "increment_positive";
+	void increment_positive_1() {
+		String fileToTest = "increment_positive_1";
+		String code = getOptimizedCode(fileToTest);
+		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
+		ArrayList<String> output = createAndRun(code,fileToTest);
+		assertTrue(output.get(0).equals("2"));
+	}
+	
+	@Test
+	void increment_positive_2() {
+		String fileToTest = "increment_positive_2";
 		String code = getOptimizedCode(fileToTest);
 		assertTrue(code.indexOf("iinc 0 1") > 0,"iinc not detected in code");
 		ArrayList<String> output = createAndRun(code,fileToTest);
@@ -156,6 +165,7 @@ class CodeOptimizationTests {
 	void increment_negative() {
 		String fileToTest = "increment_negative";
 		String code = getOptimizedCode(fileToTest);
+		//System.out.println(code);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
 		ArrayList<String> output = createAndRun(code,fileToTest);
 		assertTrue(output.get(0).equals("0"));
@@ -198,23 +208,6 @@ class CodeOptimizationTests {
 		assertTrue(output.get(0).equals("6"));
 	}
 	
-	/**
-	 * expected code:
-	 * iconst_1
-	 * istore_0
-	 * iload_0
-	 * bipush 10
-	 * if_icmpge while_0_out
-	 * while_0_begin: iinc 0 1
-	 * iload_0
-	 * bipush 10
-	 * if_icmpge if_0_out
-	 * goto while_0_begin
-	 * if_0_out:
-	 * while_0_out:
-	 * 
-	 * ...etc
-	 */
 	@Test
 	void loopInversion1() {
 		String filename = "loop_inversion_1";

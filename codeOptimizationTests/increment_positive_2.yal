@@ -1,8 +1,8 @@
-module increment_positive {
+module increment_positive_2 {
 
 	function main(){
 		a=1;
-		a=a+1;
+		a=1+a;
 		io.println(a);
 	}
 }

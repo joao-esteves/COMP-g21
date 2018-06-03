@@ -177,10 +177,12 @@ class ASTLeftSide extends SimpleNode {
 	}
 	
 	public void incrementJasmin(Integer incValue, StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
-		if (var == null) {
-			var = s.get(this.name);
+		if (incValue != 0) {
+			if (var == null) {
+				var = s.get(this.name);
+			}
+			file.append("iinc " + var.register + " " + incValue);
 		}
-		file.append("iinc " + var.register + " " + incValue);
 	}
 	
 
