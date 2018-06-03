@@ -5,7 +5,7 @@ module array1
 
   function a[]=print_array(N)
   {
-
+	a;
    a=[N];
 
 

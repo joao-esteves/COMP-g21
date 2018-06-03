@@ -149,18 +149,39 @@ class ASTFunction extends SimpleNode {
 		for (int i = 0; i < defs.length; i++) {
 			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
 		}
-		BitSet[] in = new BitSet[bodyLines.length];
-		BitSet[] out = new BitSet[bodyLines.length];
+		BitSet[] live_ins = new BitSet[bodyLines.length];
+		BitSet[] live_outs = new BitSet[bodyLines.length];
 		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
 		for(int i = 0; i < succ.size(); i++) {
 			succ.set(i, new ArrayList<Integer>());
 		}
-		livenessAnalysis(uses, defs, out, in, succ);
+		livenessAnalysis(uses, defs, live_outs, live_ins, succ);
+		
+		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
+		
 		
 		char[] a = oldBody.toString().toCharArray();
 		newBody.delete(0, newBody.length());
 		newBody.insert(0, a);
 		return true;
+	}
+
+	/**
+	 * Builds register-inference graph. Assumes live_ins and live_outs have the same length.
+	 * @param inputNumVars Number of input variables.
+	 * @param live_outs 
+	 * @param live_ins 
+	 * @return Graph.
+	 */
+	private Graph buildGraph(int inputNumVars, BitSet[] live_ins, BitSet[] live_outs) {
+		Graph graph = new Graph(inputNumVars);
+		for (int i = 0; i < live_ins.length; i++) {
+			ArrayList<Integer> interferingInVars = Utils.getSetBits(live_ins[i]);
+			ArrayList<Integer> interferingOutVars = Utils.getSetBits(live_outs[i]);
+			graph.connectNodes(interferingInVars);
+			graph.connectNodes(interferingOutVars);
+		}
+		return graph;
 	}
 
 	/**

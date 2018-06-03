@@ -3,6 +3,9 @@
  */
 package src;
 
+import java.util.ArrayList;
+import java.util.BitSet;
+
 /**
  * @author AnabelaSilva
  *
@@ -139,5 +142,13 @@ public class Utils {
 	    return false;  
 	  }
 	  return true;  
+	}
+
+	public static ArrayList<Integer> getSetBits(BitSet set) {
+		ArrayList<Integer> indexes = new ArrayList<Integer>();
+		for (int i = set.nextSetBit(0); i != -1; i = set.nextSetBit(i + 1)) {
+		    indexes.add(i);
+		}
+		return indexes;
 	}
 }
