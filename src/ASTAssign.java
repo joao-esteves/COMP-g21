@@ -35,7 +35,6 @@ class ASTAssign extends SimpleNode {
 	 * @return Returns whether the call's return type is array.
 	 */
 	public boolean checkCallRet(SymbolTable parent, ArrayList<String> errorList) {
-		table = parent;
 		if (right.children.length == 0 || !(right.children[0].children.length > 0 && right.children[0].children[0] instanceof ASTCall)) { // if not call
 			return false;
 		}
@@ -59,6 +58,7 @@ class ASTAssign extends SimpleNode {
 	}
 	
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		table = parent;
 		HashSet<String> res = new HashSet<String>();
 		if(children.length != 2) {
 			System.err.println("ASTAssign should not have a number of childs != 2.");
@@ -104,7 +104,7 @@ class ASTAssign extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable leftVar = table.get(left.name);
-		if(!leftVar.valueChanged && leftVar.value != null) {
+		if(Yal2jvm.isOptimized() && !leftVar.valueChanged && leftVar.value != null) {
 			return;
 		}
 		file.append("\r\n");

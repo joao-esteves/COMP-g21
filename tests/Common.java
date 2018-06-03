@@ -32,7 +32,7 @@ public class Common {
 		filesGenerated.clear();
 	}
 	
-	public static SimpleNode getRootNodeFromFile(String filename) {
+	public static SimpleNode getRootNodeFromFile(String filename, boolean optimized) {
 		PipedOutputStream outputStream = new PipedOutputStream();
 		PipedInputStream inputStream = null;
 		try {
@@ -46,6 +46,9 @@ public class Common {
 		fileLowercaser.start();
 		
 		Yal2jvm parser = new Yal2jvm(inputStream);
+		if (optimized) {
+			Yal2jvm.setOptimized();
+		}
 		try {
 			return parser.Module();
 		} catch (ParseException e) {
@@ -59,7 +62,7 @@ public class Common {
 	}
 	
 	public static String getGeneratedCode(String filename, boolean optimized, String folder) {
-		ASTModule root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal");
+		ASTModule root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal", optimized);
 		if (root == null) {
 			return null;
 		}

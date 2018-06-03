@@ -151,7 +151,7 @@ public class SymbolTable {
 		while (it.hasNext()) {
 			HashMap.Entry<String, Variable> pair = it.next();
 			Variable var = pair.getValue();
-			if (var.register == null && !(var.value != null && !var.valueChanged)) {
+			if (var.register == null && !(Yal2jvm.isOptimized() && var.value != null && !var.valueChanged)) {
 				pair.getValue().register = numberOfParameters;
 				numberOfParameters++;
 			}

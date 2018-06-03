@@ -108,6 +108,11 @@
                                 t=getNextToken();
                         } while(t.kind!=kind);
                 }
+
+                public static void setOptimized() {
+                        optimized = true;
+                }
+
                 public static void printErrorLocation(ParseException e) {
                         System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
                 }

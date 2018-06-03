@@ -86,15 +86,17 @@ public class ASTTerm extends SimpleNode {
 						System.err.println("ASTTerm createJasminFile(): Shouldn't arrive here.");
 					}
 				}
+				
+				if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+					Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+					return;
+				}
+				
 				if (var.register != -1) {
-					if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
-						Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
-					} else {
-						String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
-						InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
-						if(maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
-						file.append(iload);
-					}
+					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
+					InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+					if(maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
+					file.append(iload);
 				} else {
 					file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 					InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
