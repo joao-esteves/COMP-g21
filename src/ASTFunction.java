@@ -149,6 +149,14 @@ class ASTFunction extends SimpleNode {
 		for (int i = 0; i < defs.length; i++) {
 			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
 		}
+		BitSet[] in = new BitSet[bodyLines.length];
+		BitSet[] out = new BitSet[bodyLines.length];
+		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
+		for(int i = 0; i < succ.size(); i++) {
+			succ.set(i, new ArrayList<Integer>());
+		}
+		livenessAnalysis(uses, defs, out, in, succ);
+		
 		char[] a = oldBody.toString().toCharArray();
 		newBody.delete(0, newBody.length());
 		newBody.insert(0, a);
@@ -189,7 +197,42 @@ class ASTFunction extends SimpleNode {
 			}
 		}
 	}
-
+	private void livenessAnalysis(BitSet[] uses, BitSet[] defs, BitSet[] live_out, BitSet[] live_in, ArrayList<ArrayList<Integer>> succ) {
+		// TODO Auto-generated method stub
+		boolean flag = true;
+		while(flag) {
+			flag = false;
+			for(int i = uses.length - 1; i >=0; i--) {
+				//out
+				for(int j = 0; j < succ.get(i).size(); j++) {
+					int k = succ.get(i).get(j);
+					BitSet in_clone = (BitSet) live_in[k].clone();
+					BitSet out_clone = (BitSet) live_out[i].clone();
+					out_clone.and(in_clone);
+					if(!out_clone.equals(live_out[i])) {
+						flag = true;
+					}
+				}
+				
+				//in
+				BitSet defs_clone = (BitSet) defs[i].clone();
+				defs_clone.flip(0, defs_clone.length());
+				BitSet out_clone = (BitSet) live_out[i].clone();
+				out_clone.and(defs_clone);
+				BitSet uses_clone = (BitSet) uses[i].clone();
+				uses_clone.or(out_clone);
+				BitSet in_clone = (BitSet) live_in[i].clone();
+				in_clone = uses_clone;
+				if(!in_clone.equals(live_in[i])) {
+					flag = true;
+				}
+			}
+			System.out.println("LIVENESS ANALYSIS");
+			for (int i = 0; i < defs.length; i++) {
+				System.out.println(i + ": " + defs[i] + " | " + uses[i] + " | " +live_in[i] + " | " + live_out[i]);
+			}
+		}
+	}
 	private void buildHeader(StringBuilder header, boolean optimized) {
 		header.append(".method public static " + this.name +"(");
 		if (this.name.equals("main")) {
