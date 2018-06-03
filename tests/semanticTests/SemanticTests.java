@@ -1,4 +1,4 @@
-package semanticTests;
+package tests.semanticTests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,6 +18,8 @@ import src.*;
 
 class SemanticTests {
 
+	private final String folder = "tests/semanticTests/";
+	
 	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename);
 		if (root != null) {
@@ -30,7 +32,7 @@ class SemanticTests {
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
 		try {
-			input_file = new FileInputStream("semanticTests/"+filename);
+			input_file = new FileInputStream(folder+filename);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}

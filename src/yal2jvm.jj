@@ -56,6 +56,10 @@ PARSER_BEGIN(Yal2jvm)
 		public static int getMaxVars() {
 			return maxVars;
 		}
+
+		public static boolean isOptimized() {
+			return optimized;
+		}
 	  
 		public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
 			if(args.length < 1) {
@@ -114,6 +118,11 @@ PARSER_BEGIN(Yal2jvm)
 				t=getNextToken();
 			} while(t.kind!=kind);
 		}
+
+		public static void setOptimized() {
+			optimized = true;
+		}
+		
 		public static void printErrorLocation(ParseException e) {
 			System.out.format("Error at line %d, column %d:\n", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
 		}
@@ -562,7 +571,7 @@ Token ArraySize()       : {Token t;} {
 ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
 	Token sign_t, t, v;} {
  
-  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?/*@bgen(jjtree) #Term( false) */
+  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false; })?/*@bgen(jjtree) #Term( false) */
   {
     ASTTerm jjtn001 = new ASTTerm(JJTTERM);
     boolean jjtc001 = true;
@@ -855,7 +864,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00f3;
+/*@egen*/ //Returnar n\u00c3\u00b3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;

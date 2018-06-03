@@ -47,6 +47,10 @@
                         return maxVars;
                 }
 
+                public static boolean isOptimized() {
+                        return optimized;
+                }
+
                 public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
                         if(args.length < 1) {
                                 printUsage();
@@ -104,6 +108,11 @@
                                 t=getNextToken();
                         } while(t.kind!=kind);
                 }
+
+                public static void setOptimized() {
+                        optimized = true;
+                }
+
                 public static void printErrorLocation(ParseException e) {
                         System.out.format("Error at line %d, column %d:\u005cn", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
                 }

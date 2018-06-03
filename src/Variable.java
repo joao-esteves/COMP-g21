@@ -32,6 +32,8 @@ public class Variable {
 	public Boolean isInitialized = false;
 	public Boolean mayBeUninitialized = false;
 	public Integer register = null;
+	
+	public Boolean valueChanged = false;
 
 
 	public ASTParameter parameters;

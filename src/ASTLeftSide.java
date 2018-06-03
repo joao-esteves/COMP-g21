@@ -66,14 +66,14 @@ class ASTLeftSide extends SimpleNode {
 			}
 			return;
 		}
-		
+
 		if(var.register != -1) {
 			String loadOp = var.isArray ? "aload" : "iload";
 			InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
 			file.append(load);
 			if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
-			
+
 			return;
 		}
 
@@ -132,14 +132,23 @@ class ASTLeftSide extends SimpleNode {
 		InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 		if (maxVarNum.val <= 0) maxVarNum.val = 1;
 		
-		file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); // i = 0
-		InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
-		if (maxVarNum.val <= indexVar) maxVarNum.val = indexVar + 1;
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); // i = 0
+			InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
+			if (maxVarNum.val <= indexVar) maxVarNum.val = indexVar + 1;
+		}
 		
 		file.append("while_" + whileLabel + "_begin:\r\n");
 		// condition
-		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
-		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+			InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+			if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
+		}
 		
 		file.append("aload" + (var.register > 3 ? " " : "_") + var.register + "\r\n");
 		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
@@ -156,11 +165,19 @@ class ASTLeftSide extends SimpleNode {
 		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 		if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
 		
-		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
-		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+			InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		}
 		
-		file.append("iload" + (valueVar > 3 ? " ": "_") + valueVar + "\r\n"); // load value
-		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("iload" + (valueVar > 3 ? " ": "_") + valueVar + "\r\n"); // load value
+			InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+		}
 		
 		file.append("iastore\r\n");
 		InstructionCost.updateStackDepth("iastore", currStackDepth, maxStackDepth);
@@ -176,7 +193,7 @@ class ASTLeftSide extends SimpleNode {
 		file.append("while_" + whileLabel + "_out:\r\n");
 	}
 	
-	public void incrementJasmin(Integer incValue, StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
+	public void incrementJasmin(Integer incValue, StringBuilder file) {
 		if (incValue != 0) {
 			if (var == null) {
 				var = s.get(this.name);

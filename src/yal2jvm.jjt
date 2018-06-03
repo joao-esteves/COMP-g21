@@ -52,6 +52,10 @@ PARSER_BEGIN(Yal2jvm)
 		public static int getMaxVars() {
 			return maxVars;
 		}
+
+		public static boolean isOptimized() {
+			return optimized;
+		}
 	  
 		public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
 			if(args.length < 1) {
@@ -110,6 +114,11 @@ PARSER_BEGIN(Yal2jvm)
 				t=getNextToken();
 			} while(t.kind!=kind);
 		}
+
+		public static void setOptimized() {
+			optimized = true;
+		}
+		
 		public static void printErrorLocation(ParseException e) {
 			System.out.format("Error at line %d, column %d:\n", e.currentToken.next.beginLine, e.currentToken.next.beginColumn);
 		}
@@ -346,7 +355,7 @@ Token ArraySize() #void : {Token t;} {
 ASTTerm Term() #void: {ASTTerm sn = new ASTTerm(JJTTERM);
 	Token sign_t, t, v;} {
  
-  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;)?
+  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false; })?
   (t=<INTEGER> { sn.value = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
   | t=<ID> { sn.name = t.image; sn.tokenPosition = new TokenPosition(t.beginLine, t.beginColumn);}
   		(

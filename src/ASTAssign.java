@@ -10,6 +10,7 @@ class ASTAssign extends SimpleNode {
 	
 	ASTLeftSide left;
 	ASTRightSide right;
+	SymbolTable table;
 	
 	public ASTAssign(int id) {
 		super(id);
@@ -57,6 +58,7 @@ class ASTAssign extends SimpleNode {
 	}
 	
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		table = parent;
 		HashSet<String> res = new HashSet<String>();
 		if(children.length != 2) {
 			System.err.println("ASTAssign should not have a number of childs != 2.");
@@ -64,6 +66,7 @@ class ASTAssign extends SimpleNode {
 		
 		left = (ASTLeftSide) children[0];
 		right = (ASTRightSide) children[1];
+		
 		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList, this.tokenPosition)) {
 			res.add(right.name);
 		}
@@ -75,9 +78,28 @@ class ASTAssign extends SimpleNode {
 				res.add(left.name);
 				Variable leftVar = parent.get(left.name);
 				leftVar.isArray = rightIsArray;
+				
+				Integer initializationValue = null;
+				boolean positive = true;
+				if(right.children.length == 1) {
+					positive = ((ASTTerm)right.children[0]).isPositive;
+					if(right.children[0].value != null && !right.children[0].isArray) {//constant
+						initializationValue = Integer.parseInt(right.children[0].value.toString());
+					} else {//variable
+						initializationValue = (Integer) parent.get(right.children[0].name).value;
+					}
+
+					if (initializationValue != null) {
+						leftVar.value = positive ? initializationValue : -initializationValue;
+					}
+				}
+				
+				
 		} else {
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
 			res.add(left.name);
+			Variable leftVar = parent.get(left.name);
+			leftVar.valueChanged = true;
 		}
 		
 		res.addAll(left.checkSymbolsTable(parent, errorList));
@@ -87,11 +109,15 @@ class ASTAssign extends SimpleNode {
 	
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+		Variable leftVar = table.get(left.name);
+		if(Yal2jvm.isOptimized() && !leftVar.valueChanged && leftVar.value != null) {
+			return;
+		}
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
 		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {
 			//if is increment
-			left.incrementJasmin(incrementValue.val, file, maxVarNum, currStackDepth, maxStackDepth);
+			left.incrementJasmin(incrementValue.val, file);
 		}else {
 			if(left.isArray) {
 				left.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
