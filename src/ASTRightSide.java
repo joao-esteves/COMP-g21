@@ -40,16 +40,21 @@ class ASTRightSide extends SimpleNode {
 				if (children.length == 2) {
 					ASTTerm term1 = (ASTTerm) children[0];
 					ASTTerm term2 = (ASTTerm) children[1];
-					if (term1.name != null && term1.name.equals(leftName) && term2.value != null) {
-						try {
-							incValue.val = Integer.parseInt(term2.value.toString());
+					try {
+						String name = term1.name != null ? term1.name : term2.name;
+						ASTTerm valueTerm = term1.value != null ? term1 : term2;
+						if (name != null && name.equals(leftName) && valueTerm.value != null) {
+							incValue.val = Integer.parseInt(valueTerm.value.toString());
+							if (this.op.equals("-")) {
+								incValue.val = -incValue.val;
+							}
+							if (!valueTerm.isPositive) {
+								incValue.val = -incValue.val;
+							}
 							return true;
-						}catch(Exception e) {}
-					}else if (term1.value != null && term2.name != null && term2.name.equals(leftName)) {
-						try {
-							incValue.val = Integer.parseInt(term1.value.toString());
-							return true;
-						}catch(Exception e) {}
+						}
+					}catch(Exception e) {
+						
 					}
 				}
 			}

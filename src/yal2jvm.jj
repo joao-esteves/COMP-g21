@@ -566,6 +566,7 @@ Token ArraySize()       : {Token t;} {
 ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
 	Token sign_t, t, v;} {
  
+<<<<<<< HEAD
   (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false;})?/*@bgen(jjtree) #Term( false) */
   {
     ASTTerm jjtn001 = new ASTTerm(JJTTERM);
@@ -573,6 +574,15 @@ ASTTerm Term()      : {ASTTerm sn = new ASTTerm(JJTTERM);
     jjtree.openNodeScope(jjtn001);
   }
   try {
+=======
+  (sign_t=<ADDSUB_OP> {if(sign_t.image.equals("-")) sn.isPositive=false; })?/*@bgen(jjtree) #Term( false) */
+  {
+    ASTTerm jjtn001 = new ASTTerm(JJTTERM);
+    boolean jjtc001 = true;
+    jjtree.openNodeScope(jjtn001);
+  }
+  try {
+>>>>>>> branch 'master' of https://BeatrizBaldaia@bitbucket.org/FEUP_COMP1718/g21.git
 /*@egen*/
   (t=<INTEGER>/*@bgen(jjtree)*/
                {

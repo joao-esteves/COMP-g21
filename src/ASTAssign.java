@@ -110,8 +110,8 @@ class ASTAssign extends SimpleNode {
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
 		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {
-			System.out.println("ASTAssign: incValue=" + incrementValue.val);
-			left.incrementJasmin(incrementValue.val, file, maxVarNum, currStackDepth, maxStackDepth);
+			//if is increment
+			left.incrementJasmin(incrementValue.val, file);
 		}else {
 			if(left.isArray) {
 				left.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);

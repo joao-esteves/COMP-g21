@@ -3,8 +3,7 @@ module aval8
 
 function max=max1() {
     a=io.read();
-    b=io.read();
-
+    b=2;
     max = b;
     if(a > b) {
 		 max = a;

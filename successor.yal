@@ -1,0 +1,14 @@
+module successor {
+	function sum = t() {
+		a = [10];
+		a = 2;
+		sum = 0;
+		i = 0;
+		while(i>=80){
+		t1=A[i];
+		sum = sum +t1;
+		i= i+1;
+		}
+		
+	}
+}
