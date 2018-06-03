@@ -67,6 +67,7 @@ class CodeOptimizationTests {
 		if (root == null) {
 			return null;
 		}
+		//root.dump("");
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
@@ -220,11 +221,8 @@ class CodeOptimizationTests {
 		String code = getOptimizedCode(filename);
 		int whileIfIndex = code.indexOf("if_icmpge while_0_out");
 		int whileBeginIndex = code.indexOf("while_0_begin:");
-//		int internalIfIndex = code.indexOf("if_icmpge if_0_out");
 		int finalIfIndex = code.indexOf("if_icmplt while_0_begin");
 		assertTrue(whileIfIndex < whileBeginIndex);
-//		assertTrue(whileBeginIndex < internalIfIndex);
-//		assertTrue(internalIfIndex < gotoIndex);
 		assertTrue(whileBeginIndex < finalIfIndex);
 		ArrayList<String> output = createAndRun(code,filename);
 		assertTrue(output.get(0).equals("10"));
