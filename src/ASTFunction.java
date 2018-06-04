@@ -104,6 +104,7 @@ class ASTFunction extends SimpleNode {
 		StringBuilder unoptimizedBody = new StringBuilder();
 		buildHeader(header, optimized);
 		bodyNode.createJasminFile(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
+		writeReturn(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
 		int maxVars = Yal2jvm.getMaxVars();
 		if (maxVars >= 1) {
 			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
@@ -385,7 +386,6 @@ class ASTFunction extends SimpleNode {
 		function.append(".limit stack " + maxStackDepth + "\r\n");
 		function.append(".limit locals " + maxVarNum + "\r\n");
 		function.append(body);
-		writeReturn(function, maxVarNum, currStackDepth, maxStackDepth, optimized);
 	}
 
 	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
