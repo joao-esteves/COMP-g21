@@ -63,8 +63,6 @@ class CodeGenerationTests {
 	void aval4() {
 		String filename = "aval4";
 		Common.getGeneratedCode(filename, false, folder);
-		//TODO: necessita de read
-
 	}
 	
 	@Test
@@ -94,7 +92,6 @@ class CodeGenerationTests {
 	void aval8() {
 		String filename = "aval8";
 		Common.getGeneratedCode(filename, false, folder);
-		//TODO: read
 	}
 
 	@Test
@@ -119,7 +116,6 @@ class CodeGenerationTests {
 	void max1() {
 		String filename = "max1";
 		Common.getGeneratedCode(filename, false, folder);
-		//TODO: uses reads
 	}
 	
 	@Test

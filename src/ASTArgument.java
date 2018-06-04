@@ -52,11 +52,11 @@ class ASTArgument extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		if(this.name.charAt(0)=='"') {
 			file.append("ldc "+ this.name+"\r\n");
 			InstructionCost.updateStackDepth("ldc", currStackDepth, maxStackDepth);
-			return;
+			return true;
 		}
 		int k;
 		try {
@@ -65,7 +65,7 @@ class ASTArgument extends SimpleNode {
 			Variable var=s.get(this.name);
 			if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
 				Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
-				return;
+				return true;
 			}
 			if (var.register != -1) {
 				String loadOp = (var.isArray ? "aload" : "iload");
@@ -81,9 +81,10 @@ class ASTArgument extends SimpleNode {
 				}
 				file.append("I\r\n");
 			}
-			return;
+			return true;
 		}
 		Utils.jasminLoadConstant(file, k, currStackDepth, maxStackDepth);
+		return true;
 	}
 }
 /* JavaCC - OriginalChecksum=98a18b0704f2de4906e04bc666f6312f (do not edit this line) */

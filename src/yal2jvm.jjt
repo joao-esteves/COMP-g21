@@ -53,6 +53,10 @@ PARSER_BEGIN(Yal2jvm)
 			return maxVars;
 		}
 
+		public static void setMaxVars(int v) {
+			maxVars = v;
+		}
+
 		public static boolean isOptimized() {
 			return optimized;
 		}
@@ -293,7 +297,6 @@ void Stmtlst() #Body: {} {
   (Stmt())*
 }
 
-// Error: 
 void Stmt() #void:
 {
   Token t = new Token();

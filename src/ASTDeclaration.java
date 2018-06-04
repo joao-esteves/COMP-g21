@@ -52,7 +52,7 @@ class ASTDeclaration extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable var = table.get(this.name);
 		if (!var.isPropagated()) {
 			file.append(".field static "+this.name+" ");
@@ -66,6 +66,7 @@ class ASTDeclaration extends SimpleNode {
 			}
 			file.append("\n");
 		}
+		return true;
 	}
 
 	public void initializeArrays(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {

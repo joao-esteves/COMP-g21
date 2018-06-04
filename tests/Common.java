@@ -57,6 +57,7 @@ public class Common {
 		return null;
 	}
 	
+	
 	public static String getOptimizedCode(String filename, String folder) {
 		return getGeneratedCode(filename, true, folder);
 	}
@@ -74,6 +75,23 @@ public class Common {
 		root.createJasminFile(file, optimized);
 		return file.toString().replaceAll("\r", "");
 	}
+	
+	public static String getOptimizedCode(String filename, String folder, Boolean expectedToWork) {
+		ASTModule root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal", true);
+		if (root == null) {
+			return null;
+		}
+		Utils.resetLabels();
+		ArrayList<String> semanticErrors = new ArrayList<String>();
+		root.checkSymbolsTable(null, semanticErrors);
+		assertEquals(0, semanticErrors.size());
+		StringBuilder file = new StringBuilder();
+		boolean worked = root.createJasminFile(file, true);
+		assertEquals(expectedToWork, worked);
+		return file.toString().replaceAll("\r", "");
+	}
+	
+	
 	/**
 	 * 
 	 * @param code

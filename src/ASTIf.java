@@ -70,7 +70,7 @@ class ASTIf extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		ASTCondition condition = null;
 		ASTBody thenBlock = null;
 		ASTBody elseBlock = null;
@@ -101,7 +101,7 @@ class ASTIf extends SimpleNode {
 			elseBlock.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
 		}
 		file.append(String.format("if_%d_out:", ifLabel) + "\r\n");
-
+		return true;
 	}
 }
 /* JavaCC - OriginalChecksum=c6ca761c4a56e980460a8e2aff021442 (do not edit this line) */

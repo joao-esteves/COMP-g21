@@ -57,6 +57,10 @@ PARSER_BEGIN(Yal2jvm)
 			return maxVars;
 		}
 
+		public static void setMaxVars(int v) {
+			maxVars = v;
+		}
+
 		public static boolean isOptimized() {
 			return optimized;
 		}
@@ -864,7 +868,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;

@@ -1,0 +1,10 @@
+module register_allocation_1 {
+
+	function main(){
+		a=0;
+		b=1;
+		c=a+b;
+		io.println(c);
+	}
+
+}
