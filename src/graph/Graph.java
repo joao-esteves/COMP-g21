@@ -11,7 +11,7 @@ import java.util.Stack;
 public class Graph {
 
 	private HashMap<Integer, VertexAttr> map = new HashMap<Integer, VertexAttr>();
-	private HashMap<Integer, VertexAttr> mapCopy_used_to_create_map_again = new HashMap<Integer, VertexAttr>();
+	public HashMap<Integer, VertexAttr> mapCopy_used_to_create_map_again = new HashMap<Integer, VertexAttr>();
 
 	/**
 	 * Builds Graph with a certain number of nodes with ID's in [0, numNodes-1].
@@ -76,15 +76,11 @@ public class Graph {
 	}
 
 	private void disconnect(Integer node) {
-		for(Integer entry : map.get(node).connectedNodes) {
-			disconnect(node, entry);
-		}
-	}
 
-	private void disconnect(int node, Integer integer) {
-		map.get(node).disconnect(integer);
-		map.get(integer).disconnect(node);
-
+		map.get(node).connectedNodes.forEach((value)->{
+			map.get(value).disconnect(node);
+		});
+		map.get(node).connectedNodes.clear();
 	}
 
 	private Integer getNodeK(int k) {
