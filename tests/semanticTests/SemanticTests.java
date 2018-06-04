@@ -29,6 +29,7 @@ class SemanticTests {
 		}
 		return null;
 	}
+	
 	private SimpleNode getRootNodeFromFile(String filename) {
 		FileInputStream input_file = null;
 		try {
@@ -314,6 +315,7 @@ class SemanticTests {
 	@Test
 	void array_or_scalar_test() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_or_scalar_test.yal");
+		printArrayList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
 	
