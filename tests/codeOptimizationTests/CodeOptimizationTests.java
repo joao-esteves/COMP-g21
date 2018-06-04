@@ -124,6 +124,26 @@ class CodeOptimizationTests {
 	}
 	
 	@Test
+	void constFolding2() {
+		String fileToTest = "const_folding_2";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		String firstStore = "iconst_2\nistore";
+		String finalStore = "iconst_1\nistore";
+		assertTrue(code.indexOf(firstStore) != -1);
+		assertTrue(code.indexOf(finalStore) != -1);
+		int firstStoreIndex = code.indexOf(firstStore);
+		int finalStoreIndex = code.indexOf(finalStore);
+		assertTrue(firstStoreIndex < finalStoreIndex);
+		
+		// output tests
+		assertEquals("2", output.get(0));
+		assertEquals("1", output.get(1));
+	}
+	
+	@Test
 	void loopInversion1() {
 		String filename = "loop_inversion_1";
 		String code = Common.getOptimizedCode(filename, folder);
