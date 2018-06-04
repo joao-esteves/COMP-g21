@@ -233,5 +233,13 @@ class CodeGenerationTests {
 		assertEquals( "1", output.get(1));
 		assertEquals( "1", output.get(2));
 	}
+	
+	@Test
+	void sumNegative() {
+		String filename = "sum_negative";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals(output.get(0),"3");
+	}
 
 }

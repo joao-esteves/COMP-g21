@@ -3,8 +3,10 @@ package tests.codeOptimizationTests;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import src.Utils;
 import src.Yal2jvm;
 import tests.Common;
 
@@ -17,6 +19,12 @@ class CodeOptimizationTests {
 	static void tearDownAfterClass() throws Exception {
 		Common.clearFilesGenerated();
 	}
+	
+	@BeforeEach
+	static void beforeEach() throws Exception {
+		Utils.resetLabels();
+	}
+	
 	
 	@Test
 	void increment_positive_1() {

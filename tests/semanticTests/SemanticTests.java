@@ -461,4 +461,10 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("call_other_modules.yal");
 		assertEquals(0, semanticErrors.size());
 	}
+	
+	@Test
+	void sumANegative() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("sum_negative.yal");
+		assertEquals(0, semanticErrors.size());
+	}
 }
