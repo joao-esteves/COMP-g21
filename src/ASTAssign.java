@@ -93,6 +93,7 @@ class ASTAssign extends SimpleNode {
 				}
 			}				
 		} else {
+			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
 			Variable leftVar = parent.get(left.name);
 			leftVar.valueChanged = true;
 		}

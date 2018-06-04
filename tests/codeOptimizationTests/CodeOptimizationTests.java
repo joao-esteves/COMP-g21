@@ -21,7 +21,7 @@ class CodeOptimizationTests {
 	}
 	
 	@BeforeEach
-	static void beforeEach() throws Exception {
+	void beforeEach() throws Exception {
 		Utils.resetLabels();
 	}
 	
