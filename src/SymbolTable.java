@@ -155,7 +155,6 @@ public class SymbolTable {
 				pair.getValue().register = numberOfParameters;
 				numberOfParameters++;
 			}
-			// TODO: see Why? it.remove(); // avoids a ConcurrentModificationException
 		}
 		lowestFreeVar = numberOfParameters;
 	}

@@ -106,4 +106,13 @@ public class Variable {
 		return a;
 	}
 
+	/**
+	 * Only propagated when compiler is in optimized mode
+	 * and variable is a scalar whose value isn't changed after declaration.
+	 * @return True if variable is propagated, false otherwise.
+	 */
+	public boolean isPropagated() {
+		return Yal2jvm.isOptimized() && !isArray && !valueChanged && value != null;
+	}
+
 }

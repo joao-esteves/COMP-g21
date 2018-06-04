@@ -70,7 +70,7 @@ class CodeOptimizationTests {
 
 	@Test
 	void constPropagation1() {
-		String filename = "constant_prop_1";
+		String filename = "const_propagation_1";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
 		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
@@ -83,7 +83,7 @@ class CodeOptimizationTests {
 	
 	@Test
 	void constPropagation2() {
-		String filename = "constant_prop_2";
+		String filename = "const_propagation_2";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
 		assertTrue(code.indexOf("iconst_m1\niconst_5\niadd") > 0);
@@ -96,10 +96,41 @@ class CodeOptimizationTests {
 	
 	@Test
 	void constPropagation3() {
-		String fileToTest = "constant_prop_3";
+		String fileToTest = "const_propagation_3";
 		String code = Common.getOptimizedCode(fileToTest, folder);
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		assertEquals("6",output.get(0));
+	}
+	
+	@Test
+	void constPropagation4() {
+		String fileToTest = "const_propagation_4";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		String globalDeclaration = ".field static";
+		assertEquals(code.indexOf(globalDeclaration), -1, "Propagated global shouldn't be declared");
+		String store = "iconst_1\n" + "iconst_1\n" + "iadd\n" + "istore";
+		assertTrue(code.indexOf(store) > 0);
+		
+		// output tests
+		assertEquals("1",output.get(0));
+		assertEquals("1",output.get(1));
+		assertEquals("2",output.get(2));
+	}
+	
+	@Test
+	void constPropagation5() {
+		String fileToTest = "const_propagation_5";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		
+		// output tests
+		assertEquals("-1",output.get(0));
+		assertEquals("1",output.get(1));
 	}
 	
 	@Test

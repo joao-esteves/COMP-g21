@@ -8,12 +8,16 @@ import java.util.HashSet;
 public
 class ASTDeclaration extends SimpleNode {
 
+	private SymbolTable table;
+	
 	public ASTDeclaration(int id) {
 		super(id);
+		value = 0;
 	}
 
 	public ASTDeclaration(Yal2jvm p, int id) {
 		super(p, id);
+		value = 0;
 	}
 	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
@@ -27,6 +31,7 @@ class ASTDeclaration extends SimpleNode {
 		return res;
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		table = parent;
 		HashSet<String> res = new HashSet<String>();
 		try {
 		this.value = Integer.valueOf((String) this.value);}
@@ -48,16 +53,19 @@ class ASTDeclaration extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
-		file.append(".field static "+this.name+" ");
-		if(this.isArray) {
-			file.append("[");
+		Variable var = table.get(this.name);
+		if (!var.isPropagated()) {
+			file.append(".field static "+this.name+" ");
+			if(this.isArray) {
+				file.append("[");
+			}
+			
+			file.append("I");
+			if (this.value != null && !isArray) {	
+				file.append(" = " + this.value);
+			}
+			file.append("\n");
 		}
-		
-		file.append("I");
-		if (this.value != null && !isArray) {	
-			file.append(" = " + this.value);
-		}
-		file.append("\n");
 	}
 
 	public void initializeArrays(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {

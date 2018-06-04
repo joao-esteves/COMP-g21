@@ -10,27 +10,27 @@ class ASTRightSide extends SimpleNode {
 	String op;
 	private SymbolTable parentTable;
 	private boolean stackPushIsScalar;
-	 
+
 	public ASTRightSide(int id) {
-	  super(id);
+		super(id);
 	}
-	
+
 	public ASTRightSide(Yal2jvm p, int id) {
-	  super(p, id);
+		super(p, id);
 	}
-	
+
 	public String toString() {
-		 String res = super.toString();
-		 if (this.op != null) res += "("+this.op + ")";
-		 return res;
+		String res = super.toString();
+		if (this.op != null) res += "("+this.op + ")";
+		return res;
 	}
 	public Variable getSymbolInfo(SymbolTable parent) {
-			Variable res = new Variable();
-			res.isArray = this.isArray;
-			res.type = Variable.JJTRIGHTSIDE;
-			return res;
+		Variable res = new Variable();
+		res.isArray = this.isArray;
+		res.type = Variable.JJTRIGHTSIDE;
+		return res;
 	}
- 
+
 	private boolean isArrayAccess(SimpleNode term) {
 		return term.value != null;
 	}
@@ -54,18 +54,18 @@ class ASTRightSide extends SimpleNode {
 							return true;
 						}
 					}catch(Exception e) {
-						
+
 					}
 				}
 			}
 		}
 		return false;
 	}
- 
+
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		this.parentTable = parent;
 		HashSet<String> res = new HashSet<String>();
-		
+
 		if(this.isArray && (this.value != null)) {
 			if(this.value.getClass() == String.class) {//este nó é o size de um array
 				if(parent.get(this.value.toString())==null) {
@@ -91,11 +91,11 @@ class ASTRightSide extends SimpleNode {
 					errorList.add(Utils.getErrorMsg(children[i].name + " is an array. Arithmetic operations with arrays are impossible.", children[i].tokenPosition));
 				}
 			}
-			
+
 			res.addAll(children[i].checkSymbolsTable(parent, errorList));
 		}
 		return res;
-		
+
 	}
 
 	@Override
@@ -110,90 +110,177 @@ class ASTRightSide extends SimpleNode {
 			stackPushIsScalar = false;
 			return;
 		}
-		
-		for (int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
-		}
-		
-		if (this.op != null) {
-			stackPushIsScalar = true;
-			switch (this.op) {
-			case "+": {
-				file.append("iadd\r\n");
-				InstructionCost.updateStackDepth("iadd", currStackDepth, maxStackDepth);
-				
-				break;
+
+		boolean flag = true;
+		if(optimized) {
+			if(children.length<2) {
+				flag = false;
 			}
-			case "*": {
-				file.append("imul\r\n");
-				InstructionCost.updateStackDepth("imul", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case "-": {
-				file.append("isub\r\n");
-				InstructionCost.updateStackDepth("isub", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case "/": {
-				file.append("idiv\r\n");
-				InstructionCost.updateStackDepth("idiv", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case "|": {
-				file.append("ior\r\n");
-				InstructionCost.updateStackDepth("ior", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case "&": {
-				file.append("iand\r\n");
-				InstructionCost.updateStackDepth("iand", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case "^": {
-				file.append("ixor\r\n");
-				InstructionCost.updateStackDepth("ixor", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case "<<": {
-				file.append("ishl\r\n");
-				InstructionCost.updateStackDepth("ishl", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case ">>": {
-				file.append("ishr\r\n");
-				InstructionCost.updateStackDepth("ishr", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			case ">>>": {
-				file.append("iushr\r\n");
-				InstructionCost.updateStackDepth("iushr", currStackDepth, maxStackDepth);
-				
-				break;
-			}
-			default: {
-				Utils.errorMessage("Unexpected OP: " + this.op);
-			}
-			}
-		} else { // no arithmetic operations
-			if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
-				stackPushIsScalar = true;
-			} else {
-				Variable var = parentTable.get(children[0].name);
-				Variable func = null;
-				if (children[0] instanceof ASTCall) {
-					func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
+			for (int i = 0; i < children.length; i++) {
+				ASTTerm t=(ASTTerm) children[i];
+				if(t.value == null || t.isArray) {
+					flag = false;
+					break;
+				}
+				if (t.name != null && t.children.length == 0) { // no children, isn't function call
+					Variable var = t.s.get(t.name);
+					if (var == null) {
+						try {
+							var = Variable.getInt(t.name);
+						} catch (NumberFormatException e) {
+							System.err.println("ASTTerm createJasminFile(): Shouldn't arrive here.");
+						}
+					}
+
+					if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+
+					}
+					else{
+						flag=false;
+						break;
+					}
+				} else{
+					flag=false;
+					break;
 				}
 			}
-			
-		}
+
+			if(flag) {
+				int v1 = (((ASTTerm)children[0]).isPositive)?Integer.parseInt(children[0].value.toString()):-Integer.parseInt(children[0].value.toString());
+				int v2 = (((ASTTerm)children[1]).isPositive)?Integer.parseInt(children[1].value.toString()):-Integer.parseInt(children[1].value.toString());
+				if (this.op != null) {
+					switch (this.op) {
+					case "+": {
+						Utils.jasminLoadConstant(file, v1+v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "*": {
+						Utils.jasminLoadConstant(file, v1*v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "-": {
+						Utils.jasminLoadConstant(file, v1-v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "/": {
+						Utils.jasminLoadConstant(file, v1/v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "|": {
+						Utils.jasminLoadConstant(file, v1|v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "&": {
+						Utils.jasminLoadConstant(file, v1&v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "^": {
+						Utils.jasminLoadConstant(file, v1^v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case "<<": {
+						Utils.jasminLoadConstant(file, v1<<v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case ">>": {
+						Utils.jasminLoadConstant(file, v1>>v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					case ">>>": {
+						Utils.jasminLoadConstant(file, v1>>>v2,currStackDepth, maxStackDepth);
+						break;
+					}
+					default: {
+						Utils.errorMessage("Unexpected OP: " + this.op);
+					}
+					}
+				}
+			}
+		} 
+		if(!optimized || (optimized && !flag)){
+			for (int i = 0; i < children.length; i++) {
+				children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			}
+
+			if (this.op != null) {
+				stackPushIsScalar = true;
+				switch (this.op) {
+				case "+": {
+					file.append("iadd\r\n");
+					InstructionCost.updateStackDepth("iadd", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "*": {
+					file.append("imul\r\n");
+					InstructionCost.updateStackDepth("imul", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "-": {
+					file.append("isub\r\n");
+					InstructionCost.updateStackDepth("isub", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "/": {
+					file.append("idiv\r\n");
+					InstructionCost.updateStackDepth("idiv", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "|": {
+					file.append("ior\r\n");
+					InstructionCost.updateStackDepth("ior", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "&": {
+					file.append("iand\r\n");
+					InstructionCost.updateStackDepth("iand", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "^": {
+					file.append("ixor\r\n");
+					InstructionCost.updateStackDepth("ixor", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "<<": {
+					file.append("ishl\r\n");
+					InstructionCost.updateStackDepth("ishl", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case ">>": {
+					file.append("ishr\r\n");
+					InstructionCost.updateStackDepth("ishr", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case ">>>": {
+					file.append("iushr\r\n");
+					InstructionCost.updateStackDepth("iushr", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				default: {
+					Utils.errorMessage("Unexpected OP: " + this.op);
+				}
+				}
+			} else { // no arithmetic operations
+				if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
+					stackPushIsScalar = true;
+				} else {
+					Variable var = parentTable.get(children[0].name);
+					Variable func = null;
+					if (children[0] instanceof ASTCall) {
+						func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
+					}
+				}
+
+			}}
 	}
 
 	/**
