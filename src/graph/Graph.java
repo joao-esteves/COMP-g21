@@ -46,7 +46,7 @@ public class Graph {
 	}
 
 	public boolean coloring(int k) {
-		mapCopy_used_to_create_map_again = new HashMap<Integer,VertexAttr>(map);
+		mapCopy_used_to_create_map_again = copy(map);
 		System.out.println(map);
 		Stack<Integer> stack = new Stack<Integer>();
 		while(map.size()!=0) {
@@ -59,12 +59,21 @@ public class Graph {
 			map.remove(node);
 		}
 		System.err.println("STACK"+ stack);
-		int i = 0;
 		while(!stack.isEmpty()) {
 			int node = stack.pop();
-			//JUNTAR AO MAPA
+			mapCopy_used_to_create_map_again.get(node).color(mapCopy_used_to_create_map_again, k);
 		}
+		System.out.println(mapCopy_used_to_create_map_again);
 		return true;
+	}
+
+	private HashMap<Integer, VertexAttr> copy(HashMap<Integer, VertexAttr> map2) {
+		HashMap<Integer, VertexAttr> res = new HashMap<Integer, VertexAttr>();
+		
+		for(Entry<Integer, VertexAttr> entry: map2.entrySet()) {
+			res.put(entry.getKey().intValue(), new VertexAttr(entry.getValue()));
+		}
+		return res;
 	}
 
 	private void disconnect(Integer node) {
@@ -87,5 +96,9 @@ public class Graph {
 			}
 		}
 		return null;
+	}
+
+	public int getColor(int var) {
+		return this.mapCopy_used_to_create_map_again.get(var).color;
 	}
 }
