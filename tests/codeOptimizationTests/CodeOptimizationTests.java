@@ -98,9 +98,49 @@ class CodeOptimizationTests {
 	void constPropagation3() {
 		String fileToTest = "constant_prop_3";
 		String code = Common.getOptimizedCode(fileToTest, folder);
-		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		assertEquals("6",output.get(0));
+	}
+	
+	@Test
+	void constFolding1() {
+		String fileToTest = "const_folding_1";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		String firstStore = "iconst_3\nistore";
+		String finalStore = "bipush 6\nistore";
+		assertTrue(code.indexOf(firstStore) != -1);
+		assertTrue(code.indexOf(finalStore) != -1);
+		int firstStoreIndex = code.indexOf(firstStore);
+		int finalStoreIndex = code.indexOf(finalStore);
+		assertTrue(firstStoreIndex < finalStoreIndex);
+		
+		// output tests
+		assertEquals("3", output.get(0));
+		assertEquals("2", output.get(1));
+		assertEquals("6", output.get(2));
+	}
+	
+	@Test
+	void constFolding2() {
+		String fileToTest = "const_folding_2";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		String firstStore = "iconst_2\nistore";
+		String finalStore = "iconst_1\nistore";
+		assertTrue(code.indexOf(firstStore) != -1);
+		assertTrue(code.indexOf(finalStore) != -1);
+		int firstStoreIndex = code.indexOf(firstStore);
+		int finalStoreIndex = code.indexOf(finalStore);
+		assertTrue(firstStoreIndex < finalStoreIndex);
+		
+		// output tests
+		assertEquals("2", output.get(0));
+		assertEquals("1", output.get(1));
 	}
 	
 	@Test
