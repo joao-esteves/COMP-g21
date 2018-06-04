@@ -136,12 +136,13 @@ class ASTFunction extends SimpleNode {
 			if (success) {
 				break;
 			}
-			char[] a = newBody.toString().toCharArray();
-			oldBody.delete(0, oldBody.length());
-			oldBody.insert(0, a);
+//			char[] a = newBody.toString().toCharArray();
+//			oldBody.delete(0, oldBody.length());
+//			oldBody.insert(0, a);
 		}
 
 		if (!success) {
+			System.err.println("Error: number of locals insufficient!");
 			char[] a = oldBody.toString().toCharArray();
 			newBody.delete(0, newBody.length());
 			newBody.insert(0, a);
@@ -172,13 +173,10 @@ class ASTFunction extends SimpleNode {
 		livenessAnalysis(uses, defs, live_outs, live_ins, succ);
 
 		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
-		inferenceGraph.coloring(targetNumVars);
-		
+		if(!inferenceGraph.coloring(targetNumVars)) return false;
+		System.out.println(inferenceGraph.mapCopy_used_to_create_map_again);
 		newBody.insert(0, buildNewBody(oldBody,inferenceGraph,defs,live_outs));
-//
-//		char[] a = oldBody.toString().toCharArray();
-//		newBody.delete(0, newBody.length());
-//		newBody.insert(0, a);
+
 		return true;
 	}
 
