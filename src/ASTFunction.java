@@ -62,7 +62,7 @@ class ASTFunction extends SimpleNode {
 	}
 
 	@Override
-	public void createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		for (int i = 0; i < children.length; i++) {
 			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
 				if(returnNode != null) {
@@ -86,8 +86,9 @@ class ASTFunction extends SimpleNode {
 
 		StringBuilder header = new StringBuilder();
 		StringBuilder body = new StringBuilder();
-		buildString(header, body, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		Boolean retVal = buildString(header, body, maxVarNum, currStackDepth, maxStackDepth, optimized);
 		writeAll(function, header, body, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		return retVal;
 	}
 
 	/**
@@ -97,7 +98,7 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVarNum
 	 * @param maxStackDepth
 	 */
-	private void buildString(StringBuilder header, StringBuilder body, IntRef numVarsUsed, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	private boolean buildString(StringBuilder header, StringBuilder body, IntRef numVarsUsed, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		StringBuilder unoptimizedBody = new StringBuilder();
 		buildHeader(header, optimized);
 		bodyNode.createJasminFile(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
@@ -107,13 +108,16 @@ class ASTFunction extends SimpleNode {
 		}
 		int maxVars = Yal2jvm.getMaxVars();
 		if (maxVars >= 1) {
-			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
+			if (!variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed)) {
+				return false;
+			}
 			
 		} else {
 			char[] a = unoptimizedBody.toString().toCharArray();
 			body.delete(0, body.length());
 			body.insert(0, a);
 		}
+		return true;
 	}
 
 	/**
@@ -125,28 +129,26 @@ class ASTFunction extends SimpleNode {
 	 * @param maxVars Maximum vars.
 	 * @param numVarsUsed Number of vars used in the result.
 	 */
-	private void variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars, IntRef numVarsUsed) {
+	private boolean variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars, IntRef numVarsUsed) {
 
-		boolean success = false;
-		System.err.println("AQJHHJHQJHVD"+ maxVars+numVarsUsed.val);
+		boolean success = true;
 		
 		for (int currVars = maxVars; currVars < numVarsUsed.val; currVars++) {
-
 			success = variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val);
 			if (success) {
 				break;
 			}
-//			char[] a = newBody.toString().toCharArray();
-//			oldBody.delete(0, oldBody.length());
-//			oldBody.insert(0, a);
+			char[] a = newBody.toString().toCharArray();
+			oldBody.delete(0, oldBody.length());
+			oldBody.insert(0, a);
 		}
-
+		char[] a = oldBody.toString().toCharArray();
+		newBody.delete(0, newBody.length());
+		newBody.insert(0, a);
 		if (!success) {
 			System.err.println("Error: number of locals insufficient!");
-			char[] a = oldBody.toString().toCharArray();
-			newBody.delete(0, newBody.length());
-			newBody.insert(0, a);
 		}
+		return success;
 	}
 
 	/**
@@ -224,10 +226,7 @@ class ASTFunction extends SimpleNode {
 			in[i] = new BitSet(inputNumVars);
 			out[i] = new BitSet(inputNumVars);
 			ArrayList<Integer> succ_i = new ArrayList<Integer>();
-
-			System.err.println("i = " + i);
 			String line = bodyLines[i].trim();
-			System.err.println("line = " + line);
 			if(line.length()<4) {
 				if(i<bodyLines.length-1)
 					succ_i.add(i+1);
@@ -290,9 +289,7 @@ class ASTFunction extends SimpleNode {
 		for (int i = 0; i < bodyLines.length; i++) {
 			defs[i] = new BitSet(numVars);
 			uses[i] = new BitSet(numVars);
-			System.err.println("i = " + i);
 			String line = bodyLines[i].trim();
-			System.err.println("line = " + line);
 			String[] lineElems = line.split(" ");
 			String op = lineElems[0];
 			int var;

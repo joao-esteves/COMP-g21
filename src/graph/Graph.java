@@ -57,7 +57,6 @@ public class Graph {
 			map.remove(node);
 		}
 		System.out.println(mapCopy_used_to_create_map_again);
-		System.err.println("STACK"+ stack);
 		while(!stack.isEmpty()) {
 			int node = stack.pop();
 			mapCopy_used_to_create_map_again.get(node).color(mapCopy_used_to_create_map_again, k);

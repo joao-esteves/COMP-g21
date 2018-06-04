@@ -49,10 +49,10 @@ class ASTLeftSide extends SimpleNode {
 	}
 	
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		var = s.get(this.name);
 		if (var.type != Variable.JJTDECLARATION && this.isArray && this.value == null) { // if not global and local array declaration
-			return; // local array declaration, first created on right node
+			return true; // local array declaration, first created on right node
 		}
 		
 		if (this.value != null) { // assigning array element
@@ -64,7 +64,7 @@ class ASTLeftSide extends SimpleNode {
 				InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 				if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
 			}
-			return;
+			return true;
 		}
 
 		if(var.register != -1) {
@@ -74,7 +74,7 @@ class ASTLeftSide extends SimpleNode {
 			file.append(load);
 			if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
 
-			return;
+			return true;
 		}
 
 		InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
@@ -84,9 +84,9 @@ class ASTLeftSide extends SimpleNode {
 		}
 		file.append("I\n");
 		if(var.isArray) {
-			//TODO token.image
 			Utils.jasminLoadConstant(file, (int) value, currStackDepth, maxStackDepth);
 		}
+		return true;
 	}
 	public void assignJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		var = s.get(this.name);
@@ -135,7 +135,8 @@ class ASTLeftSide extends SimpleNode {
 		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
 			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
 		} else {
-			file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); // i = 0
+			// i = 0
+			file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); 
 			InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
 			if (maxVarNum.val <= indexVar) maxVarNum.val = indexVar + 1;
 		}
@@ -160,7 +161,6 @@ class ASTLeftSide extends SimpleNode {
 		file.append("if_icmpge while_" + whileLabel + "_out\r\n"); // exit 'while' if i >= array.size
 		InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
 		
-		// array[i] = value
 		file.append("aload" + (var.register > 3 ? " " : "_") + var.register + "\r\n"); // load arrayref
 		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 		if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;

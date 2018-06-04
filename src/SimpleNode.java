@@ -97,7 +97,16 @@ class SimpleNode implements Node {
 	 */
 	abstract public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList);
 	abstract public Variable getSymbolInfo(SymbolTable parent);
-	abstract public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized);
+	/**
+	 * Generates code
+	 * @param file
+	 * @param maxVarNum
+	 * @param currStackDepth
+	 * @param maxStackDepth
+	 * @param optimized
+	 * @return False if register allocation fails, True otherwise.
+	 */
+	abstract public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized);
 
 	public void printSymbolTable() {
 		

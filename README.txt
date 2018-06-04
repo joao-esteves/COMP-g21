@@ -6,6 +6,6 @@ Group 21:
 
 =============================
 
-Checkpoint 3 - 27/05/2018
+Entrega final - 05/06/2018
 
-We have completed all tasks, being: code generation for conditional expressions and arrays.
+Realizamos a "register alocation", em consequencia apagamos algumas secções de "dead code".

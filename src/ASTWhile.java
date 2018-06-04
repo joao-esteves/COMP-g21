@@ -34,7 +34,7 @@ class ASTWhile extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		ASTCondition condition = (ASTCondition) children[0];
 		ASTBody body = (ASTBody) children[1];
 
@@ -44,8 +44,7 @@ class ASTWhile extends SimpleNode {
 		} else {
 			createJasminUnoptimized(file, maxVarNum, currStackDepth, maxStackDepth, optimized, condition, body, whileLabel);
 		}
-		
-		
+		return true;
 	}
 
 	private void createJasminOptimized(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth,
