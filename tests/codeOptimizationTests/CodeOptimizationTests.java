@@ -26,6 +26,14 @@ class CodeOptimizationTests {
 	}
 	
 	@Test
+	void test1() {
+		String fileToTest = "test1";
+		String code = Common.getGeneratedCode(fileToTest, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		assertTrue(output.get(0).equals("9"));
+	}
+	
+	@Test
 	void increment_positive_2() {
 		String fileToTest = "increment_positive_2";
 		String code = Common.getGeneratedCode(fileToTest, false, folder);
