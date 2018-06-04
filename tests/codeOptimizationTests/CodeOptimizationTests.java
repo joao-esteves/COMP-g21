@@ -23,6 +23,8 @@ class CodeOptimizationTests {
 	@BeforeEach
 	public void beforeEach() throws Exception {
 		Utils.resetLabels();
+		Yal2jvm.setMaxVars(0);
+		
 	}
 	
 	
