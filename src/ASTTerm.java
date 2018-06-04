@@ -88,7 +88,7 @@ public class ASTTerm extends SimpleNode {
 					}
 				}
 				
-				if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+				if(var.isPropagated()) {
 					int value = (Integer)var.value;
 					if(!this.isPositive) value = -value;
 					Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);

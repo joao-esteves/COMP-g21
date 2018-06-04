@@ -12,10 +12,12 @@ class ASTDeclaration extends SimpleNode {
 	
 	public ASTDeclaration(int id) {
 		super(id);
+		value = 0;
 	}
 
 	public ASTDeclaration(Yal2jvm p, int id) {
 		super(p, id);
+		value = 0;
 	}
 	public Variable getSymbolInfo(SymbolTable parent) {
 		Variable res = new Variable();
