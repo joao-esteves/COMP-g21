@@ -145,7 +145,7 @@ class CodeOptimizationTests {
 		
 		// output tests
 		assertEquals("2",output.get(0));
-		assertEquals("0",output.get(1));
+		assertEquals("2",output.get(1));
 		assertEquals("2",output.get(2));
 	}
 	

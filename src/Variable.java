@@ -89,6 +89,14 @@ public class Variable {
 		a.isArray = false;
 		return a;
 	}
+	
+	public static Variable getInt(int value) {
+		Variable a = new Variable();
+		a.name = "" + value;
+		a.value = value;
+		a.isArray = false;
+		return a;
+	}
 
 	/**
 	 * Only propagated when compiler is in optimized mode

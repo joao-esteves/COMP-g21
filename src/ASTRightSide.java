@@ -44,15 +44,15 @@ class ASTRightSide extends SimpleNode {
 					ASTTerm term2 = (ASTTerm) children[1];
 					try {
 						String name = term1.name != null ? term1.name : term2.name;
-						ASTTerm valueTerm = term1.value != null ? term1 : term2;
-						if (name != null && name.equals(leftName) && valueTerm.value != null) {
-							incValue.val = Integer.parseInt(valueTerm.value.toString());
+						ASTTerm valueTerm = term1.getRealValue() != null ? term1 : term2;
+						if (name != null && name.equals(leftName) && valueTerm.getRealValue() != null) {
+							incValue.val = valueTerm.getRealValue();
 							if (this.op.equals("-")) {
 								incValue.val = -incValue.val;
 							}
-							if (!valueTerm.isPositive) {
-								incValue.val = -incValue.val;
-							}
+//							if (!valueTerm.isPositive) {
+//								incValue.val = -incValue.val;
+//							}
 							return true;
 						}
 					}catch(Exception e) {
@@ -116,7 +116,7 @@ class ASTRightSide extends SimpleNode {
 		if (this.op != null) {
 			Variable var1, var2;
 			if(children[0].name == null) { // constant
-				var1 = Variable.getInt((String) children[0].value);
+				var1 = Variable.getInt(((ASTTerm) children[0]).getRealValue());
 			} else { // variable
 				var1 = parentTable.get(children[0].name);
 				if(!var1.isPropagated()) {
@@ -124,7 +124,7 @@ class ASTRightSide extends SimpleNode {
 				}
 			}
 			if(children[1].name == null) { // constant
-				var2 = Variable.getInt((String) children[1].value);
+				var2 = Variable.getInt(((ASTTerm) children[1]).getRealValue());
 			} else { // variable
 				var2 = parentTable.get(children[1].name);
 				if(!var2.isPropagated()) {
@@ -210,14 +210,9 @@ class ASTRightSide extends SimpleNode {
 			}
 			}
 		} else { // no arithmetic operations
-			if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
+			//if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
+			if (children[0].name == null && ((ASTTerm) children[0]).getRealValue() != null) { // constant
 				stackPushIsScalar = true;
-			} else {
-				Variable var = parentTable.get(children[0].name);
-				Variable func = null;
-				if (children[0] instanceof ASTCall) {
-					func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
-				}
 			}
 
 		}
@@ -278,7 +273,7 @@ class ASTRightSide extends SimpleNode {
 		}
 		Variable var;
 		if (children[0].name == null) {
-			var = Variable.getInt((String) children[0].value);
+			var = Variable.getInt(((ASTTerm) children[0]).getRealValue());
 		} else {
 			var = parentTable.get(children[0].name);
 		}

@@ -10,7 +10,7 @@ module const_propagation_6 {
 		a = 2;
 		c = a;
 		io.println(a); // 2
-		io.println(b); // 0
+		io.println(b); // 2
 		io.println(c); // 2
 	}
 
