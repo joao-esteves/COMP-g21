@@ -1,0 +1,11 @@
+module push_negatives {
+
+	function main(){
+		a=-1;
+		b=-128;
+		c=-256;
+		io.println(a);
+		io.println(b);
+		io.println(c);
+	}
+}

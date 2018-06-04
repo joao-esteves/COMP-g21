@@ -61,26 +61,23 @@ public class Utils {
 	}
 	
 	public static void jasminLoadConstant(StringBuilder file, int value, IntRef currStackDepth, IntRef maxStackDepth) {
-		if(value == -1) {
-			file.append("iconst_m1\r\n");
-			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
-		} else if(value <= 5 && value >= 0) {
-			file.append("iconst_"+ value + "\r\n");
-			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
-		} else {
-			file.append("bipush "+ value + "\r\n");
-			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
-		}
+		file.append(jasminLoadConstant(value,currStackDepth,maxStackDepth));
 	}
 	
-	public static String jasminLoadConstant(int value, IntRef currStackDepth, IntRef maxStackDepth) {
-		if(value <= 5) {
+	private static String jasminLoadConstant(int value, IntRef currStackDepth, IntRef maxStackDepth ) {
+		if(value <= 5 && value >= 0) {
 			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 			return "iconst_"+ value + "\r\n";
-		} else {
+		} else if(value == -1) {
+			InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
+			return "iconst_m1\r\n";
+		} else if (value >= -128 && value < 128) {
 			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
 			return "bipush "+ value + "\r\n";
-		}
+		} else {
+			InstructionCost.updateStackDepth("sipush", currStackDepth, maxStackDepth);
+			return "sipush " + value + "\r\n";
+		} 
 	}
 	
 	/**

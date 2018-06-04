@@ -1,6 +1,6 @@
 package tests.codeGenerationTests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -156,12 +156,6 @@ class CodeGenerationTests {
 	}
 
 	@Test
-	void call1() throws MalformedURLException, ClassNotFoundException {
-		String filename = "call1";
-		Common.getGeneratedCode(filename, false, folder);
-	}
-
-	@Test
 	void static1() throws MalformedURLException, ClassNotFoundException {
 		String filename = "static1";
 		Common.getGeneratedCode(filename, false, folder);;
@@ -174,6 +168,42 @@ class CodeGenerationTests {
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals("10", output.get(0));
 
+	}
+	
+	@Test
+	void pushShort() {
+		String filename = "push_short";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("256", output.get(0));
+	}
+	
+	@Test
+	void pushNegatives() {
+		String filename = "push_negatives";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("-1", output.get(0));
+		assertEquals("-128", output.get(1));
+		assertEquals("-256", output.get(2));
+	}
+	
+	@Test
+	void negVariable() {
+		String filename = "neg_variable";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals( "2", output.get(0));
+		assertEquals("-2", output.get(1));
+		assertEquals("-5", output.get(2));
+		assertEquals("5", output.get(3));
+	}
+	
+	@Test
+	void functionReturn() {
+		String filename = "function_return";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		assertTrue(code.indexOf("invokestatic io/read()I") != -1);
 	}
 
 }

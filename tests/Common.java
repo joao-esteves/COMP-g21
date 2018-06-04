@@ -69,6 +69,7 @@ public class Common {
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
+		assertEquals(0, semanticErrors.size());
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file, optimized);
 		return file.toString().replaceAll("\r", "");
@@ -102,6 +103,7 @@ public class Common {
 		byte[] errors = out.toByteArray();
 		String s = new String(errors).replace("\r", "").trim();
 		if (s.isEmpty()) return 0;
+		System.err.println(s);
 		return s.split("\n").length;
 	}
 	
