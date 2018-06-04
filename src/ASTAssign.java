@@ -69,7 +69,6 @@ class ASTAssign extends SimpleNode {
 
 		if (parent.get(left.name) == null) { // if not already in table
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
-			res.add(left.name);
 			Variable leftVar = parent.get(left.name);
 			leftVar.isArray = rightIsArray;
 
@@ -80,6 +79,7 @@ class ASTAssign extends SimpleNode {
 				Variable var = parent.get(right.children[0].name);
 				ASTTerm firstChild = (ASTTerm) right.children[0];
 				
+//				System.err.println(firstChild);
 				if(firstChild.value != null && !firstChild.isArray) {
 					//constant
 					initializationValue = Integer.parseInt(firstChild.value.toString());
@@ -89,15 +89,15 @@ class ASTAssign extends SimpleNode {
 				}
 				if (initializationValue != null) {
 					leftVar.value = positive ? initializationValue : -initializationValue;
+					//System.err.println(firstChild + " | " + leftVar.value);
 				}
 			}				
 		} else {
-			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
-			res.add(left.name);
 			Variable leftVar = parent.get(left.name);
 			leftVar.valueChanged = true;
 		}
-		
+
+		res.add(left.name);
 		res.addAll(left.checkSymbolsTable(parent, errorList));
 		
 		return res;
@@ -113,23 +113,23 @@ class ASTAssign extends SimpleNode {
 		Variable leftVar = table.get(left.name);
 		SimpleNode ancestor = this.parent.parent;
 		if(ancestor instanceof ASTIf || ancestor instanceof ASTWhile) {
-			if (left.name != null) {
-				leftVar.value = null;
-			}
-		}
-		
-		if(!right.isRightSidePropagation()) {
 			leftVar.value = null;
-		} else if (right.isSinglePropagation()) {
-			Variable rightVar;
-			if (right.children[0].name == null) {
-				rightVar = Variable.getInt((String) right.children[0].value);
-			} else {
-				rightVar = table.get(right.children[0].name);
+		} else {
+			if(!right.isRightSidePropagation()) {
+				leftVar.value = null;
+			} else if (right.isSinglePropagation()) {
+				int rightValue;
+				if (right.children[0].name == null) {
+					Variable rightVar = Variable.getInt(((ASTTerm) right.children[0]).getRealValue());
+					rightValue = (int) rightVar.value;
+				} else {
+					Variable rightVar = table.get(right.children[0].name);
+					rightValue = (((ASTTerm) right.children[0]).isPositive ? 1 : -1) * Integer.parseInt(rightVar.value.toString());
+				}
+				leftVar.value = rightValue;
 			}
-			leftVar.value = rightVar.value;
 		}
-		
+
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
 		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {
