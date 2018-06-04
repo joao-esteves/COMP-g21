@@ -70,7 +70,7 @@ class CodeOptimizationTests {
 
 	@Test
 	void constPropagation1() {
-		String filename = "constant_prop_1";
+		String filename = "const_propagation_1";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
 		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
@@ -83,7 +83,7 @@ class CodeOptimizationTests {
 	
 	@Test
 	void constPropagation2() {
-		String filename = "constant_prop_2";
+		String filename = "const_propagation_2";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
 		assertTrue(code.indexOf("iconst_m1\niconst_5\niadd") > 0);
@@ -96,7 +96,7 @@ class CodeOptimizationTests {
 	
 	@Test
 	void constPropagation3() {
-		String fileToTest = "constant_prop_3";
+		String fileToTest = "const_propagation_3";
 		String code = Common.getOptimizedCode(fileToTest, folder);
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		assertEquals("6",output.get(0));
