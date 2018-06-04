@@ -1,4 +1,4 @@
-module constant_prop_1{
+module const_propagation_1{
 
 	function main(){
 		a=1;
