@@ -103,6 +103,12 @@ class ASTCall extends SimpleNode {
 	}
 	
 	private String getReturnJasmin() {
+		if (method != null && func == null) {
+			if (this.parent.parent.parent instanceof ASTAssign) {
+				return "I";
+			}
+			return "V";
+		}
 		if (func == null || func.isArray == null) {
 			return "V";
 		} else if (func.isArray) {

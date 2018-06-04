@@ -2,9 +2,7 @@ package src;
 
 import java.util.ArrayList;
 import java.util.BitSet;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Stack;
 
 import src.graph.Graph;
 
@@ -44,7 +42,6 @@ class ASTFunction extends SimpleNode {
 		return res;
 	}
 
-	//TODO: erro mas funcoes com returnos
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
 		table = new SymbolTable(parent);
