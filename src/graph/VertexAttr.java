@@ -40,7 +40,7 @@ public class VertexAttr {
 				if(mapCopy_used_to_create_map_again.get(entry).color == null) {
 					continue;
 				}
-				if(mapCopy_used_to_create_map_again.get(entry).color == i) {
+				if(mapCopy_used_to_create_map_again.get(entry).color.intValue() == i) {
 					flag = false;
 					break;
 				}

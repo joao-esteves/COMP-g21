@@ -46,8 +46,6 @@ public class Graph {
 	}
 
 	public boolean coloring(int k) {
-		mapCopy_used_to_create_map_again = copy(map);
-		System.out.println(map);
 		Stack<Integer> stack = new Stack<Integer>();
 		while(map.size()!=0) {
 			Integer node = this.getNodeK(k);
@@ -58,6 +56,7 @@ public class Graph {
 			disconnect(node);
 			map.remove(node);
 		}
+		System.out.println(mapCopy_used_to_create_map_again);
 		System.err.println("STACK"+ stack);
 		while(!stack.isEmpty()) {
 			int node = stack.pop();
@@ -100,5 +99,15 @@ public class Graph {
 
 	public int getColor(int var) {
 		return this.mapCopy_used_to_create_map_again.get(var).color;
+	}
+
+	public void addColor(Integer register) {
+		this.mapCopy_used_to_create_map_again.get(register).color = register;
+		
+	}
+
+	public void getCopy() {
+		mapCopy_used_to_create_map_again = copy(map);
+		
 	}
 }

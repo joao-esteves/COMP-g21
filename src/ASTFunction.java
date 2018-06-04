@@ -157,7 +157,6 @@ class ASTFunction extends SimpleNode {
 	 */
 	private boolean variableAllocationK(StringBuilder newBody, final StringBuilder oldBody, int targetNumVars, int inputNumVars) {
 		
-		System.err.println("AQJHHJHQJHVD");
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
@@ -174,7 +173,7 @@ class ASTFunction extends SimpleNode {
 		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
 		inferenceGraph.coloring(targetNumVars);
 		
-		newBody.insert(0, buildNewBody(oldBody,inferenceGraph));
+		newBody.insert(0, buildNewBody(oldBody,inferenceGraph,defs,live_outs));
 //
 //		char[] a = oldBody.toString().toCharArray();
 //		newBody.delete(0, newBody.length());
@@ -183,10 +182,16 @@ class ASTFunction extends SimpleNode {
 	}
 
 
-	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph) {
+	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph,BitSet[] def, BitSet[] out) {
 		String res = new String();
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
-		for(String line: bodyLines) {
+		for(int i =0; i < bodyLines.length;i++) {
+			String line = bodyLines[i];
+			if(!def[i].isEmpty() && !def[i].intersects(out[i])) {
+				int aux = res.lastIndexOf("\r\n\r\n");
+				res = res.substring(0, (aux==-1)?0:aux);
+				continue;
+			}
 			String[] lineElems = line.split(" ");
 			String op = lineElems[0];
 			int var;
@@ -207,7 +212,9 @@ class ASTFunction extends SimpleNode {
 				res += line;
 			}
 			res +="\r\n";
+
 		}
+
 		return res;
 	}
 
@@ -265,6 +272,10 @@ class ASTFunction extends SimpleNode {
 			ArrayList<Integer> interferingOutVars = Utils.getSetBits(live_outs[i]);
 			graph.connectNodes(interferingInVars);
 			graph.connectNodes(interferingOutVars);
+		}
+		graph.getCopy();
+		if(parameterNode != null) {
+			parameterNode.addColor(graph);
 		}
 		return graph;
 	}

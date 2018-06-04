@@ -1,10 +1,13 @@
 module folding {
-function c=folding(a){
-
-b=0+5;
-c=0+3;
-io.println(a);
-io.println(b);
-
+function d=folding(a){
+a=0;b=8;c=8;
+a=c;
+ a=0;
+ c=9;
+ b=8;
+ io.println(a);
+ io.println(b);
+d=10;
+ 
 }
 }
