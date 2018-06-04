@@ -55,6 +55,13 @@ class SemanticTests {
 			System.out.println(a.get(i));
 		}
 	}
+	
+	@Test
+	void arrayFillGlobal() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_fill_global.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected 0 semantic errors");
+	}
 
 	@Test
 	void functionsWithSameSignature_1() {

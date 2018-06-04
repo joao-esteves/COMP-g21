@@ -466,7 +466,7 @@ Token Index() #void: {Token t;} {
 ASTArgument Elem() #void: {Token t;
 	ASTArgument sn = new ASTArgument(JJTARGUMENT); } {
 	
-  t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
+  t=<ID> { sn.name = t.image; sn.tokenPosition= new TokenPosition(t.beginLine,t.beginColumn); } ("[" "]" { sn.isArray = true;})?
   { return sn;
   }
 }

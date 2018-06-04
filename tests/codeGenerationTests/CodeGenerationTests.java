@@ -213,7 +213,7 @@ class CodeGenerationTests {
 	}
 	
 	@Test
-	void arrayFillGlobal() {
+	void arrayFillGlobal1() {
 		String filename = "array_fill_global_1";
 		String code = Common.getGeneratedCode(filename, false, folder);
 		System.out.println(code);
@@ -221,7 +221,17 @@ class CodeGenerationTests {
 		assertEquals( "1", output.get(0));
 		assertEquals( "1", output.get(1));
 		assertEquals( "1", output.get(2));
-		
+	}
+	
+	@Test
+	void arrayFillGlobal2() {
+		String filename = "array_fill_global_2";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		System.out.println(code);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals( "1", output.get(0));
+		assertEquals( "1", output.get(1));
+		assertEquals( "1", output.get(2));
 	}
 
 }
