@@ -106,11 +106,26 @@ class ASTAssign extends SimpleNode {
 
 	@Override
 	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
-
 		Variable leftVar = table.get(left.name);
+		SimpleNode ancestor = this.parent.parent;
+		if(ancestor instanceof ASTIf || ancestor instanceof ASTWhile) {
+			if (left.name != null) {
+				leftVar.value = null;
+			}
+		}
+		
 		if(!right.isRightSidePropagation()) {
 			leftVar.value = null;
+		} else if (right.isSinglePropagation()) {
+			Variable rightVar;
+			if (right.children[0].name == null) {
+				rightVar = Variable.getInt((String) right.children[0].value);
+			} else {
+				rightVar = table.get(right.children[0].name);
+			}
+			leftVar.value = rightVar.value;
 		}
+		
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
 		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {

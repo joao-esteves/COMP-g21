@@ -272,6 +272,19 @@ class ASTRightSide extends SimpleNode {
 		return !stackPushIsScalar;
 	}
 
+	public boolean isSinglePropagation() {
+		if (children.length != 1) {
+			return false;
+		}
+		Variable var;
+		if (children[0].name == null) {
+			var = Variable.getInt((String) children[0].value);
+		} else {
+			var = parentTable.get(children[0].name);
+		}
+		return var.isPropagated();
+	}
+
 
 }
 /* JavaCC - OriginalChecksum=a73e8b9c6cc860027b9ab058ddc6849c (do not edit this line) */
