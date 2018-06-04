@@ -102,6 +102,9 @@ class ASTFunction extends SimpleNode {
 		buildHeader(header, optimized);
 		bodyNode.createJasminFile(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
 		writeReturn(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
+		if (this.name.equals("main") && numVarsUsed.val == 0 ) {
+			numVarsUsed.val = 1;
+		}
 		int maxVars = Yal2jvm.getMaxVars();
 		if (maxVars >= 1) {
 			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
