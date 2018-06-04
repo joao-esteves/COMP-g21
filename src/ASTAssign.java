@@ -79,8 +79,8 @@ class ASTAssign extends SimpleNode {
 				positive = ((ASTTerm)right.children[0]).isPositive;
 				if(right.children[0].value != null && !right.children[0].isArray) {//constant
 					initializationValue = Integer.parseInt(right.children[0].value.toString());
-				} else {//variable
-					initializationValue = (Integer) parent.get(right.children[0].name).value;
+				} else {
+					initializationValue = Integer.parseInt(parent.get(right.children[0].name).value.toString());
 				}
 
 				if (initializationValue != null) {
