@@ -122,7 +122,7 @@ class CodeOptimizationTests {
 		
 		// instruction tests
 		String globalDeclaration = ".field static";
-		assertEquals(code.indexOf(globalDeclaration), -1, "Propagated global shouldn't be declared");
+		assertEquals(-1, code.indexOf(globalDeclaration), "Propagated global shouldn't be declared");
 		String store = "iconst_2";
 		assertTrue(code.indexOf(store) > 0);
 		
