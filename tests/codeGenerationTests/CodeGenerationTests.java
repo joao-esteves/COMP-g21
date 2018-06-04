@@ -203,6 +203,7 @@ class CodeGenerationTests {
 	void functionReturn() {
 		String filename = "function_return";
 		String code = Common.getGeneratedCode(filename, false, folder);
+		System.out.println(code);
 		assertTrue(code.indexOf("invokestatic io/read()I") != -1);
 	}
 
