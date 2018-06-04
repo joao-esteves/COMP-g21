@@ -66,7 +66,6 @@ public class ASTTerm extends SimpleNode {
 			file.append(Utils.getIndexJasmin(this.value.toString(), s, currStackDepth, maxStackDepth));
 			file.append("iaload\r\n");
 			InstructionCost.updateStackDepth("iaload", currStackDepth, maxStackDepth);
-			
 		} else {
 			if (this.value != null) {
 				int value;
@@ -75,7 +74,9 @@ public class ASTTerm extends SimpleNode {
 				} else {
 					value = (Integer) this.value;
 				}
-				if(!this.isPositive) value = -value;
+				if(!this.isPositive) {
+					value = -value;
+				}
 				Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);
 			}
 			if (this.name != null && this.children.length == 0) { // no children, isn't function call
@@ -94,7 +95,6 @@ public class ASTTerm extends SimpleNode {
 					Utils.jasminLoadConstant(file, value, currStackDepth, maxStackDepth);
 					return;
 				}
-				
 				if (var.register != -1) {
 					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
 					InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
@@ -108,6 +108,7 @@ public class ASTTerm extends SimpleNode {
 					}
 					file.append("I\n");
 				}
+				if (!this.isPositive) file.append("ineg\r\n"); 
 			}
 		}
 		

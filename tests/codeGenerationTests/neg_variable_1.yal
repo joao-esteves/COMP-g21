@@ -1,4 +1,4 @@
-module neg_variable {
+module neg_variable_1 {
 
 	function main(){
 		a=2;

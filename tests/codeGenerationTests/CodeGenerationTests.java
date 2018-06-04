@@ -189,14 +189,23 @@ class CodeGenerationTests {
 	}
 	
 	@Test
-	void negVariable() {
-		String filename = "neg_variable";
+	void negVariable1() {
+		String filename = "neg_variable_1";
 		String code = Common.getGeneratedCode(filename, false, folder);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals( "2", output.get(0));
 		assertEquals("-2", output.get(1));
 		assertEquals("-5", output.get(2));
 		assertEquals("5", output.get(3));
+	}
+	
+	@Test
+	void negVariable2() {
+		String filename = "neg_variable_2";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals( "2", output.get(0));
+		assertEquals("-2", output.get(1));
 	}
 	
 	@Test
