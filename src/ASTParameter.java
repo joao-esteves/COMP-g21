@@ -30,7 +30,6 @@ class ASTParameter extends SimpleNode {
 			if(parent.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
 				res.add(children[i].name);
 			}
-//			TODO: see order
 			parent.get(children[i].name).register = i;
 		}
 		return res;

@@ -1,0 +1,9 @@
+module folding {
+function folding(){
+
+c=9;
+a=c+6;
+io.println(a);
+io.println(c);
+}
+}
