@@ -1,0 +1,6 @@
+module function_return {
+	
+	function main() {
+		a = io.read();
+	}
+}

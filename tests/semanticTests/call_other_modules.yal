@@ -1,0 +1,5 @@
+module call_other_modules {
+    function main() {
+        c=io.read();
+    }
+}

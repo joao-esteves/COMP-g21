@@ -210,4 +210,15 @@ class CodeOptimizationTests {
 		assertTrue(output.get(0).equals("10"));
 		assertTrue(output.get(1).equals("5"));
 	}
+	
+	@Test
+	void negVariable() {
+		String filename = "neg_variable";
+		String code = Common.getOptimizedCode(filename, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("2", output.get(0));
+		assertEquals("-2", output.get(1));
+		assertEquals("-5", output.get(2));
+		assertEquals("5", output.get(3));
+	}
 }

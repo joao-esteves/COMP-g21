@@ -442,9 +442,16 @@ class SemanticTests {
 		
 		assertEquals(0, semanticErrors.size());
 	}
+	
 	@Test
 	void teste6() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste6.yal");
 		assertEquals(1, semanticErrors.size());
+	}
+	
+	@Test
+	void callOtherModules() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("call_other_modules.yal");
+		assertEquals(0, semanticErrors.size());
 	}
 }
