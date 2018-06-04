@@ -1,4 +1,4 @@
-module constant_prop_2{
+module constant_prop_3 {
 
 	function main(){
 		a=[10];

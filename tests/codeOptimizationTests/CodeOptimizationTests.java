@@ -80,8 +80,8 @@ class CodeOptimizationTests {
 	void constPropagation1() {
 		String filename = "constant_prop_1";
 		String code = Common.getOptimizedCode(filename, folder);
-		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
 		int numErrors = Common.generateClassFile(code, filename, folder);
+		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
 		assertEquals(0,numErrors);
 		ArrayList<String> output = new ArrayList<String>();
 		numErrors = Common.runCode(filename, output);
@@ -93,8 +93,8 @@ class CodeOptimizationTests {
 	void constPropagation2() {
 		String filename = "constant_prop_2";
 		String code = Common.getOptimizedCode(filename, folder);
-		assertTrue(code.indexOf("bipush -1\niconst_5\niadd") > 0);
 		int numErrors = Common.generateClassFile(code, filename, folder);
+		assertTrue(code.indexOf("iconst_m1\niconst_5\niadd") > 0);
 		assertEquals(0,numErrors);
 		ArrayList<String> output = new ArrayList<String>();
 		numErrors = Common.runCode(filename, output);
@@ -105,10 +105,50 @@ class CodeOptimizationTests {
 	@Test
 	void constPropagation3() {
 		String fileToTest = "constant_prop_3";
-		String code = Common.getGeneratedCode(fileToTest, false, folder);
-		System.out.println(code);
+		String code = Common.getOptimizedCode(fileToTest, folder);
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		assertEquals("6",output.get(0));
+	}
+	
+	@Test
+	void constFolding1() {
+		String fileToTest = "const_folding_1";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		String firstStore = "iconst_3\nistore";
+		String finalStore = "bipush 6\nistore";
+		assertTrue(code.indexOf(firstStore) != -1);
+		assertTrue(code.indexOf(finalStore) != -1);
+		int firstStoreIndex = code.indexOf(firstStore);
+		int finalStoreIndex = code.indexOf(finalStore);
+		assertTrue(firstStoreIndex < finalStoreIndex);
+		
+		// output tests
+		assertEquals("3", output.get(0));
+		assertEquals("2", output.get(1));
+		assertEquals("6", output.get(2));
+	}
+	
+	@Test
+	void constFolding2() {
+		String fileToTest = "const_folding_2";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		String firstStore = "iconst_2\nistore";
+		String finalStore = "iconst_1\nistore";
+		assertTrue(code.indexOf(firstStore) != -1);
+		assertTrue(code.indexOf(finalStore) != -1);
+		int firstStoreIndex = code.indexOf(firstStore);
+		int finalStoreIndex = code.indexOf(finalStore);
+		assertTrue(firstStoreIndex < finalStoreIndex);
+		
+		// output tests
+		assertEquals("2", output.get(0));
+		assertEquals("1", output.get(1));
 	}
 	
 	@Test
@@ -124,4 +164,27 @@ class CodeOptimizationTests {
 		assertTrue(output.get(0).equals("10"));
 	}
 
+	@Test
+	void loopInversion2() {
+		String filename = "loop_inversion_2";
+		String code = Common.getOptimizedCode(filename, folder);
+		int whileIfIndex = code.indexOf("if_icmpge while_0_out");
+		int whileBeginIndex = code.indexOf("while_0_begin:");
+		int whileInnerIfIndex = code.indexOf("if_icmpge while_1_out");
+		int whileInnerBeginIndex = code.indexOf("while_1_begin:");
+		int finalInnerIfIndex = code.indexOf("if_icmplt while_1_begin");
+		int whileInnerOutLabel = code.indexOf("while_1_out:");
+		int finalIfIndex = code.indexOf("if_icmplt while_0_begin");
+		int whileOutLabel = code.indexOf("while_0_out:");
+		assertTrue(whileIfIndex < whileBeginIndex);
+		assertTrue(whileBeginIndex < whileInnerIfIndex);
+		assertTrue(whileInnerIfIndex < whileInnerBeginIndex);
+		assertTrue(whileInnerBeginIndex < finalInnerIfIndex);
+		assertTrue(finalInnerIfIndex < whileInnerOutLabel);
+		assertTrue(whileInnerOutLabel < finalIfIndex);
+		assertTrue(finalIfIndex < whileOutLabel);
+		ArrayList<String> output = Common.createAndRun(code,filename, folder);
+		assertTrue(output.get(0).equals("10"));
+		assertTrue(output.get(1).equals("5"));
+	}
 }

@@ -1,0 +1,11 @@
+module const_folding_1 {
+	function main() {
+		a = 1 + 2;
+		b = 2;
+		c = b + 4;
+		
+		io.println(a); // 3
+		io.println(b); // 2
+		io.println(c); // 6
+	}
+}
