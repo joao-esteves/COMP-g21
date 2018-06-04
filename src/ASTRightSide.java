@@ -100,7 +100,6 @@ class ASTRightSide extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
-		System.err.println("WHAT");
 		if (this.isArray) {
 			file.append(Utils.getArraySizeJasmin(this.op, this.parentTable, currStackDepth, maxStackDepth));
 			file.append("newarray int\r\n");
@@ -111,18 +110,18 @@ class ASTRightSide extends SimpleNode {
 			stackPushIsScalar = false;
 			return;
 		}
+
 		boolean flag = true;
 		if(optimized) {
-			
+
 			for (int i = 0; i < children.length; i++) {
 				if(children[i].value == null) {
 					flag = false;
 					break;
 				}
 			}
-			
+
 			if(flag) {
-				
 				int v1 = (((ASTTerm)children[0]).isPositive)?Integer.parseInt(children[0].value.toString()):-Integer.parseInt(children[0].value.toString());
 				int v2 = (((ASTTerm)children[1]).isPositive)?Integer.parseInt(children[1].value.toString()):-Integer.parseInt(children[1].value.toString());
 				if (this.op != null) {
@@ -173,90 +172,91 @@ class ASTRightSide extends SimpleNode {
 					}
 				}
 			}
-		} else if(!optimized ||(optimized && !flag)){
-		for (int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
-		}
-System.err.println("FOLDING TEST");
-		if (this.op != null) {
-			stackPushIsScalar = true;
-			switch (this.op) {
-			case "+": {
-				file.append("iadd\r\n");
-				InstructionCost.updateStackDepth("iadd", currStackDepth, maxStackDepth);
-
-				break;
+		} 
+			if(!optimized || (optimized && !flag)){
+			for (int i = 0; i < children.length; i++) {
+				children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
 			}
-			case "*": {
-				file.append("imul\r\n");
-				InstructionCost.updateStackDepth("imul", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case "-": {
-				file.append("isub\r\n");
-				InstructionCost.updateStackDepth("isub", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case "/": {
-				file.append("idiv\r\n");
-				InstructionCost.updateStackDepth("idiv", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case "|": {
-				file.append("ior\r\n");
-				InstructionCost.updateStackDepth("ior", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case "&": {
-				file.append("iand\r\n");
-				InstructionCost.updateStackDepth("iand", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case "^": {
-				file.append("ixor\r\n");
-				InstructionCost.updateStackDepth("ixor", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case "<<": {
-				file.append("ishl\r\n");
-				InstructionCost.updateStackDepth("ishl", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case ">>": {
-				file.append("ishr\r\n");
-				InstructionCost.updateStackDepth("ishr", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			case ">>>": {
-				file.append("iushr\r\n");
-				InstructionCost.updateStackDepth("iushr", currStackDepth, maxStackDepth);
-
-				break;
-			}
-			default: {
-				Utils.errorMessage("Unexpected OP: " + this.op);
-			}
-			}
-		} else { // no arithmetic operations
-			if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
+			
+			if (this.op != null) {
 				stackPushIsScalar = true;
-			} else {
-				Variable var = parentTable.get(children[0].name);
-				Variable func = null;
-				if (children[0] instanceof ASTCall) {
-					func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
-				}
-			}
+				switch (this.op) {
+				case "+": {
+					file.append("iadd\r\n");
+					InstructionCost.updateStackDepth("iadd", currStackDepth, maxStackDepth);
 
-		}}
+					break;
+				}
+				case "*": {
+					file.append("imul\r\n");
+					InstructionCost.updateStackDepth("imul", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "-": {
+					file.append("isub\r\n");
+					InstructionCost.updateStackDepth("isub", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "/": {
+					file.append("idiv\r\n");
+					InstructionCost.updateStackDepth("idiv", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "|": {
+					file.append("ior\r\n");
+					InstructionCost.updateStackDepth("ior", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "&": {
+					file.append("iand\r\n");
+					InstructionCost.updateStackDepth("iand", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "^": {
+					file.append("ixor\r\n");
+					InstructionCost.updateStackDepth("ixor", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case "<<": {
+					file.append("ishl\r\n");
+					InstructionCost.updateStackDepth("ishl", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case ">>": {
+					file.append("ishr\r\n");
+					InstructionCost.updateStackDepth("ishr", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				case ">>>": {
+					file.append("iushr\r\n");
+					InstructionCost.updateStackDepth("iushr", currStackDepth, maxStackDepth);
+
+					break;
+				}
+				default: {
+					Utils.errorMessage("Unexpected OP: " + this.op);
+				}
+				}
+			} else { // no arithmetic operations
+				if (children[0].name == null && Utils.isNumeric((String) children[0].value)) { // constant
+					stackPushIsScalar = true;
+				} else {
+					Variable var = parentTable.get(children[0].name);
+					Variable func = null;
+					if (children[0] instanceof ASTCall) {
+						func = parentTable.getFunction(children[0].name, (ASTCall) children[0]);
+					}
+				}
+
+			}}
 	}
 
 	/**
