@@ -75,7 +75,7 @@ class CodeOptimizationTests {
 		String filename = "const_propagation_1";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
-		assertTrue(code.indexOf("iconst_1\niconst_5\niadd") > 0);
+		assertTrue(code.indexOf("bipush 6\n") > 0);
 		assertEquals(0,numErrors);
 		ArrayList<String> output = new ArrayList<String>();
 		numErrors = Common.runCode(filename, output);
@@ -88,7 +88,7 @@ class CodeOptimizationTests {
 		String filename = "const_propagation_2";
 		String code = Common.getOptimizedCode(filename, folder);
 		int numErrors = Common.generateClassFile(code, filename, folder);
-		assertTrue(code.indexOf("iconst_m1\niconst_5\niadd") > 0);
+		assertTrue(code.indexOf("iconst_4") > 0);
 		assertEquals(0,numErrors);
 		ArrayList<String> output = new ArrayList<String>();
 		numErrors = Common.runCode(filename, output);
@@ -113,7 +113,7 @@ class CodeOptimizationTests {
 		// instruction tests
 		String globalDeclaration = ".field static";
 		assertEquals(code.indexOf(globalDeclaration), -1, "Propagated global shouldn't be declared");
-		String store = "iconst_1\n" + "iconst_1\n" + "iadd\n" + "istore";
+		String store = "iconst_2";
 		assertTrue(code.indexOf(store) > 0);
 		
 		// output tests
