@@ -237,6 +237,32 @@ class ASTRightSide extends SimpleNode {
 		int result = Calculator.calculate(op, (Integer) var1.value, (Integer) var2.value);
 		Utils.jasminLoadConstant(file, result, currStackDepth, maxStackDepth);
 	}
+	
+	public boolean isRightSidePropagation() {
+		if (children.length == 0 || hasCall()) {
+			return false;
+		}
+		Variable var;
+		if(children[0].name != null) {
+			var = parentTable.get(children[0].name);
+			if(!var.isPropagated()) {
+				return false;
+			}
+		}
+		if(this.op != null) {
+			if(children[1].name != null) {
+				var = parentTable.get(children[1].name);
+				if(!var.isPropagated()) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private boolean hasCall() {
+		return children.length > 0 && children[0].children.length > 0 && children[0].children[0] instanceof ASTCall;
+	}
 
 	/**
 	 * Can only be called after calling createJasminFile().
