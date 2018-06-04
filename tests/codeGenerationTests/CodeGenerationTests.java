@@ -211,5 +211,17 @@ class CodeGenerationTests {
 		System.out.println(code);
 		assertTrue(code.indexOf("invokestatic io/read()I") != -1);
 	}
+	
+	@Test
+	void arrayFillGlobal() {
+		String filename = "array_fill_global_1";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		System.out.println(code);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals( "1", output.get(0));
+		assertEquals( "1", output.get(1));
+		assertEquals( "1", output.get(2));
+		
+	}
 
 }
