@@ -1,5 +1,6 @@
 module sum_negative {
 	function main(){
 		a = 5 + -2;
+		io.println(a);
 	}
 }
