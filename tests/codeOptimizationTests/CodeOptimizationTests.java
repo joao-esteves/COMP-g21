@@ -136,6 +136,20 @@ class CodeOptimizationTests {
 	}
 	
 	@Test
+	void constPropagation6() {
+		String fileToTest = "const_propagation_6";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		
+		// output tests
+		assertEquals("2",output.get(0));
+		assertEquals("0",output.get(1));
+		assertEquals("2",output.get(2));
+	}
+	
+	@Test
 	void constFolding1() {
 		String fileToTest = "const_folding_1";
 		String code = Common.getOptimizedCode(fileToTest, folder);
