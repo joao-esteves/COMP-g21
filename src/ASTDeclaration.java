@@ -52,7 +52,6 @@ class ASTDeclaration extends SimpleNode {
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable var = table.get(this.name);
-		// enter in all cases except when optimized and is a propagated constant
 		if (!var.isPropagated()) {
 			file.append(".field static "+this.name+" ");
 			if(this.isArray) {
