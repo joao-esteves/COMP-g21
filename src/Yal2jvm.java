@@ -47,6 +47,10 @@
                         return maxVars;
                 }
 
+                public static void setMaxVars(int v) {
+                        maxVars = v;
+                }
+
                 public static boolean isOptimized() {
                         return optimized;
                 }

@@ -11,7 +11,6 @@ public class VertexAttr {
 	}
 
 	public VertexAttr() {
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override

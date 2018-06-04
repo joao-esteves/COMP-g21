@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
+
+import src.Yal2jvm;
 import tests.Common;
 
 class CodeOptimizationTests {
@@ -220,5 +222,23 @@ class CodeOptimizationTests {
 		assertEquals("-2", output.get(1));
 		assertEquals("-5", output.get(2));
 		assertEquals("5", output.get(3));
+	}
+	
+	@Test
+	void registerAllocation1() {
+		String filename = "register_allocation_1";
+		Yal2jvm.setMaxVars(1);
+		String code = Common.getOptimizedCode(filename, folder, true);
+		System.out.println(code);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("1",output.get(0));
+	}
+	
+	@Test
+	void registerAllocation2() {
+		String filename = "register_allocation_2";
+		Yal2jvm.setMaxVars(1);
+		String code = Common.getOptimizedCode(filename, folder, false);
+		System.out.println(code);
 	}
 }

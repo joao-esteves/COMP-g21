@@ -17,7 +17,7 @@ class ASTReturn extends SimpleNode {
 
 	SymbolTable s;
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
 			if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
@@ -29,7 +29,7 @@ class ASTReturn extends SimpleNode {
 				InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 				maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
 			}
-			return;	
+			return true;
 		}
 		file.append("getstatic "+Variable.moduleName+"/"+var.name+" ");
 		InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);
@@ -37,6 +37,7 @@ class ASTReturn extends SimpleNode {
 			file.append("[");
 		}
 		file.append("I\n");
+		return true;
 	}
 		
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {

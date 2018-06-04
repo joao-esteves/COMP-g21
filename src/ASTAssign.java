@@ -16,8 +16,6 @@ class ASTAssign extends SimpleNode {
 		super(id);
 	}
 
-	
-	//TODO: token POsition pode estar mal em alguns put da tabela de simbolos
 	public ASTAssign(Yal2jvm p, int id) {
 		super(p, id);
 	}
@@ -60,10 +58,6 @@ class ASTAssign extends SimpleNode {
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		table = parent;
 		HashSet<String> res = new HashSet<String>();
-		if(children.length != 2) {
-			System.err.println("ASTAssign should not have a number of childs != 2.");
-		}
-		
 		left = (ASTLeftSide) children[0];
 		right = (ASTRightSide) children[1];
 		
@@ -111,11 +105,11 @@ class ASTAssign extends SimpleNode {
 
 
 	@Override
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 
 		Variable leftVar = table.get(left.name);
 		if(Yal2jvm.isOptimized() && !leftVar.valueChanged && leftVar.value != null) {
-			return;
+			return true;
 		}
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
@@ -134,6 +128,7 @@ class ASTAssign extends SimpleNode {
 			}
 		}
 		file.append("\r\n");
+		return true;
 	}
 }
 /* JavaCC - OriginalChecksum=c2ffb17c74b8715328a8320d57b57770 (do not edit this line) */

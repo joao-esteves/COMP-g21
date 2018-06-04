@@ -66,7 +66,7 @@ class ASTCall extends SimpleNode {
 
 	@Override
 
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		int numArgs = children.length;
 		for (int i = 0; i < numArgs; i++) {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
@@ -100,6 +100,7 @@ class ASTCall extends SimpleNode {
 		file.append(")");
 		file.append(getReturnJasmin());
 		file.append("\r\n");
+		return true;
 	}
 	
 	private String getReturnJasmin() {

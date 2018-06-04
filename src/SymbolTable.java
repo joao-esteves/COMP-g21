@@ -145,7 +145,6 @@ public class SymbolTable {
 		System.out.println();
 	}
 
-	//TODO: needs to iterate funcTable too? was iterating all before
 	public void defineRegisters(int numberOfParameters) {
 		Iterator<Entry<String, Variable>> it = varTable.entrySet().iterator();
 		while (it.hasNext()) {

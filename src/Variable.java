@@ -45,22 +45,6 @@ public class Variable {
 				+ ", isInitialized=" + isInitialized + ", mayBeUninitialized=" + mayBeUninitialized + ", register="
 				+ register + ", parameters=" + parameters + "]";
 	}
-	
-//	public String toString() {
-//		String res = new String();
-//		res += "Type: "+ type;
-//		if(this.isArray == null) {
-//			res += " nullARRAY ";
-//		} else {
-//			if(this.isArray) {
-//				res += " ARRAY ";
-//			}
-//		}
-//		if(this.isInitialized) {
-//			res += " Esta inicializado";
-//		}
-//		return res;
-//	}
 
 	public void checkArguments(int i, Variable arg, ArrayList<String> errorList) {
 		if(this.type != JJTFUNCTION) {
