@@ -114,9 +114,12 @@ class ASTAssign extends SimpleNode {
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 
 		Variable leftVar = table.get(left.name);
-		if(Yal2jvm.isOptimized() && !leftVar.valueChanged && leftVar.value != null) {
-			return;
+		if(!right.isRightSidePropagation()) {
+			leftVar.value = null;
 		}
+//		if(Yal2jvm.isOptimized() && !leftVar.valueChanged && leftVar.value != null) {
+//			return;
+//		}
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
 		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {

@@ -56,6 +56,12 @@ public class ASTTerm extends SimpleNode {
 
 	@Override
 	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+		SimpleNode grandFather = this.parent.parent;
+		if(grandFather instanceof ASTIf || grandFather instanceof ASTWhile) {
+			if(this.name != null) {
+				s.get(this.name).value = null;
+			}
+		}
 		if (this.isArray) {
 			Variable array = s.get(this.name);
 			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
