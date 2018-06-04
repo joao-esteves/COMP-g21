@@ -113,10 +113,34 @@ class ASTRightSide extends SimpleNode {
 
 		boolean flag = true;
 		if(optimized) {
-
+			if(children.length<2) {
+				flag = false;
+			}
 			for (int i = 0; i < children.length; i++) {
-				if(children[i].value == null) {
+				ASTTerm t=(ASTTerm) children[i];
+				if(t.value == null || t.isArray) {
 					flag = false;
+					break;
+				}
+				if (t.name != null && t.children.length == 0) { // no children, isn't function call
+					Variable var = t.s.get(t.name);
+					if (var == null) {
+						try {
+							var = Variable.getInt(t.name);
+						} catch (NumberFormatException e) {
+							System.err.println("ASTTerm createJasminFile(): Shouldn't arrive here.");
+						}
+					}
+
+					if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+
+					}
+					else{
+						flag=false;
+						break;
+					}
+				} else{
+					flag=false;
 					break;
 				}
 			}
@@ -173,11 +197,11 @@ class ASTRightSide extends SimpleNode {
 				}
 			}
 		} 
-			if(!optimized || (optimized && !flag)){
+		if(!optimized || (optimized && !flag)){
 			for (int i = 0; i < children.length; i++) {
 				children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
 			}
-			
+
 			if (this.op != null) {
 				stackPushIsScalar = true;
 				switch (this.op) {
