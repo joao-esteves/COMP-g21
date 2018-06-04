@@ -109,11 +109,28 @@ class CodeOptimizationTests {
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		
 		// instruction tests
+		String globalDeclaration = ".field static";
+		assertEquals(code.indexOf(globalDeclaration), -1, "Propagated global shouldn't be declared");
+		String store = "iconst_1\n" + "iconst_1\n" + "iadd\n" + "istore";
+		assertTrue(code.indexOf(store) > 0);
 		
 		// output tests
 		assertEquals("1",output.get(0));
 		assertEquals("1",output.get(1));
 		assertEquals("2",output.get(2));
+	}
+	
+	@Test
+	void constPropagation5() {
+		String fileToTest = "const_propagation_5";
+		String code = Common.getOptimizedCode(fileToTest, folder);
+		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
+		
+		// instruction tests
+		
+		// output tests
+		assertEquals("-1",output.get(0));
+		assertEquals("1",output.get(1));
 	}
 	
 	@Test
