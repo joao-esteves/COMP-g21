@@ -1,0 +1,13 @@
+module neg_variable {
+
+	function main(){
+		a=2;
+		b=-a;
+		c=-5;
+		d=-c;
+		io.println(a);
+		io.println(b);
+		io.println(c);
+		io.println(d);
+	}
+}

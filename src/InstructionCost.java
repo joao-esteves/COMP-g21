@@ -20,7 +20,8 @@ public class InstructionCost {
 		instructionCost.put("astore", -1); //pop arrayref to var
 		instructionCost.put("iaload", -1); // push array elem
 		instructionCost.put("iastore", -3); // store array elem
-		instructionCost.put("bipush", 1); // push any int
+		instructionCost.put("bipush", 1); // push any byte
+		instructionCost.put("sipush", 1); // push any short
 		instructionCost.put("iadd", -1);
 		instructionCost.put("isub", -1);
 		instructionCost.put("imul", -1);

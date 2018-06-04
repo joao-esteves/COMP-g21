@@ -1,0 +1,6 @@
+module push_short {
+	function main(){
+		a=256;
+		io.println(a);
+	}
+}

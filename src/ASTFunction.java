@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Stack;
 
 import src.graph.Graph;
 
@@ -103,6 +104,7 @@ class ASTFunction extends SimpleNode {
 		StringBuilder unoptimizedBody = new StringBuilder();
 		buildHeader(header, optimized);
 		bodyNode.createJasminFile(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
+		writeReturn(unoptimizedBody, numVarsUsed, currStackDepth, maxStackDepth, optimized);
 		int maxVars = Yal2jvm.getMaxVars();
 		if (maxVars >= 1) {
 			variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed);
@@ -126,7 +128,8 @@ class ASTFunction extends SimpleNode {
 	private void variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars, IntRef numVarsUsed) {
 
 		boolean success = false;
-
+		System.err.println("AQJHHJHQJHVD"+ maxVars+numVarsUsed.val);
+		
 		for (int currVars = maxVars; currVars < numVarsUsed.val; currVars++) {
 
 			success = variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val);
@@ -155,9 +158,6 @@ class ASTFunction extends SimpleNode {
 	 */
 	private boolean variableAllocationK(StringBuilder newBody, final StringBuilder oldBody, int targetNumVars, int inputNumVars) {
 		
-//		do {
-//			
-//		} while (spilled);
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
@@ -172,23 +172,51 @@ class ASTFunction extends SimpleNode {
 		livenessAnalysis(uses, defs, live_outs, live_ins, succ);
 
 		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
-//		HashMap<Integer, Integer> newVarMapping = inferenceGraph.coloring();
-//		newBody.insert(0, buildNewBody(oldBody, newVarMapping));
-
-		char[] a = oldBody.toString().toCharArray();
-		newBody.delete(0, newBody.length());
-		newBody.insert(0, a);
+		inferenceGraph.coloring(targetNumVars);
+		
+		newBody.insert(0, buildNewBody(oldBody,inferenceGraph,defs,live_outs));
+//
+//		char[] a = oldBody.toString().toCharArray();
+//		newBody.delete(0, newBody.length());
+//		newBody.insert(0, a);
 		return true;
 	}
 
 
-	/**
-	 * 
-	 * @param newVarMapping
-	 * @return
-	 */
-	private StringBuilder buildNewBody(HashMap<Integer, Integer> newVarMapping) {
-		return null;
+	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph,BitSet[] def, BitSet[] out) {
+		String res = new String();
+		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
+		for(int i =0; i < bodyLines.length;i++) {
+			String line = bodyLines[i];
+			if(!def[i].isEmpty() && !def[i].intersects(out[i])) {
+				int aux = res.lastIndexOf("\r\n\r\n");
+				res = res.substring(0, (aux==-1)?0:aux);
+				continue;
+			}
+			String[] lineElems = line.split(" ");
+			String op = lineElems[0];
+			int var;
+			
+			if (op.equals("iinc")) {
+				var = Integer.parseInt(lineElems[1]);
+				int newChar = inferenceGraph.getColor(var);
+				res += "iinc " + newChar + " " + lineElems[2];
+			} else if (op.matches("^.load.*")) {
+				var = Integer.parseInt(line.split("[\\s_]")[1]);
+				int newChar= inferenceGraph.getColor(var);
+				res += line.replace("" + var, "" + newChar);
+			} else if (op.matches("^.store.*")) {
+				var = Integer.parseInt(line.split("[\\s_]")[1]);
+				int newChar= inferenceGraph.getColor(var);
+				res += line.replace("" + var, "" + newChar);
+			} else {
+				res += line;
+			}
+			res +="\r\n";
+
+		}
+
+		return res;
 	}
 
 	private void init_Succ_in_and_out(String[] bodyLines, ArrayList<ArrayList<Integer>> succ, BitSet[] in,
@@ -245,6 +273,10 @@ class ASTFunction extends SimpleNode {
 			ArrayList<Integer> interferingOutVars = Utils.getSetBits(live_outs[i]);
 			graph.connectNodes(interferingInVars);
 			graph.connectNodes(interferingOutVars);
+		}
+		graph.getCopy();
+		if(parameterNode != null) {
+			parameterNode.addColor(graph);
 		}
 		return graph;
 	}
@@ -354,7 +386,6 @@ class ASTFunction extends SimpleNode {
 		function.append(".limit stack " + maxStackDepth + "\r\n");
 		function.append(".limit locals " + maxVarNum + "\r\n");
 		function.append(body);
-		writeReturn(function, maxVarNum, currStackDepth, maxStackDepth, optimized);
 	}
 
 	private void writeReturn(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {

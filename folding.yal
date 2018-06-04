@@ -1,7 +1,8 @@
 module folding {
-function folding(){
-
-a=9+0;
-io.println(a);
+function folding(a, b, c){
+ io.println(a);
+ io.println(b);
+ io.println(c);
+ 
 }
 }
