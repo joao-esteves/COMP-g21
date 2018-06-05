@@ -28,7 +28,10 @@ PARSER_BEGIN(Yal2jvm)
 		private static int maxVars = 0; // 0 means JVM maximum
 
 		private static void parseArgs(String args[]) {
-		  	filename = args[0] + ".yal";
+		  	filename = args[0];
+		  	if(!filename.matches("(.*).yal")) {
+			filename = filename + ".yal";
+		}
 			for (int i = 1; i < args.length; i++) {
 			  	String arg = args[i];
 				if (arg.equals("-o")) {
@@ -872,7 +875,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;

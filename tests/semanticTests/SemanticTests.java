@@ -64,6 +64,7 @@ class SemanticTests {
 		assertEquals(1,semanticErrors.size(),"Expected 1 semantic errors");
 	}
 	
+	
 	@Test
 	void errorResizeArray() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-resize-array.yal");

@@ -18,7 +18,10 @@
                 private static int maxVars = 0; // 0 means JVM maximum
 
                 private static void parseArgs(String args[]) {
-                        filename = args[0] + ".yal";
+                        filename = args[0];
+                        if(!filename.matches("(.*).yal")) {
+                        filename = filename + ".yal";
+                }
                         for (int i = 1; i < args.length; i++) {
                                 String arg = args[i];
                                 if (arg.equals("-o")) {
