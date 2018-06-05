@@ -44,7 +44,9 @@ class ASTSize extends SimpleNode {
 	@Override
 	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable arrayVar = table.get(this.name);
-		file.append("aload" + (arrayVar.register > 3 ? " " : "_") + arrayVar.register + "\r\n");
+		String aload = arrayVar.register > 3 ? "aload " + arrayVar.register + "\r\n" : "aload_" + arrayVar.register + "\r\n";
+		aload = (arrayVar.register == -1)?"getstatic "+Variable.moduleName+"/"+arrayVar.name+" [I\r\n":aload; 
+		file.append(aload);
 		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 		maxVarNum.val = maxVarNum.val == arrayVar.register ? maxVarNum.val++ : maxVarNum.val;
 		

@@ -1,4 +1,4 @@
-module stackSize {
+module stack_size {
 	function f(a) {
 		if (a > h(a, a, a, a)) {
 			io.println("Greater");

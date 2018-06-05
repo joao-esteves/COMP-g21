@@ -497,24 +497,4 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("sum_negative.yal");
 		assertEquals(0, semanticErrors.size());
 	}
-	
-	@Test
-	void errArrayCompare() {
-		
-	}
-	
-	@Test
-	void errResizeArray() {
-		
-	}
-	
-	@Test
-	void errSharedScope() {
-		
-	}
-	
-	@Test
-	void errUninitializedOutput() {
-		
-	}
 }
