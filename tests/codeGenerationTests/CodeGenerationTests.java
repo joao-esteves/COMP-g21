@@ -247,8 +247,8 @@ class CodeGenerationTests {
 		String filename = "call_main";
 		String code = Common.getGeneratedCode(filename, false, folder);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
-		assertEquals(output.get(0),"Call main");
-		assertEquals(output.get(1),"Call main");
+		assertEquals(output.get(0),"call main");
+		assertEquals(output.get(1),"call main");
 	}
 	
 	@Test

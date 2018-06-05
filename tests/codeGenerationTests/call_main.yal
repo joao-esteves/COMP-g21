@@ -8,7 +8,7 @@ module call_main {
 	}
 
 	function main() {
-		io.println("Call main");
+		io.println("call main");
 		f();
 	}
 }
