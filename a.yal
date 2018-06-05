@@ -1,4 +1,6 @@
-module successor {
+modulae successor {
+	b -= 5;
+
 	function t() {
 		a=0;
 		b=a;

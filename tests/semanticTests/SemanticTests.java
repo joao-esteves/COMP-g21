@@ -12,6 +12,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import src.*;
@@ -19,6 +20,11 @@ import src.*;
 class SemanticTests {
 
 	private final String folder = "tests/semanticTests/";
+	
+	@BeforeEach
+	public void beforeEach() throws Exception {
+		Yal2jvm.resetErrorsCounter();
+	}
 	
 	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename);

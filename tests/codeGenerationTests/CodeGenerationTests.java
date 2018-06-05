@@ -6,8 +6,10 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import src.Yal2jvm;
 import tests.Common;
 
 class CodeGenerationTests {
@@ -19,10 +21,10 @@ class CodeGenerationTests {
 		Common.clearFilesGenerated();
 	}
 	
-	/*
-	private void printArrayList(ArrayList<String> a) {
-		a.forEach(i->System.out.println(i));
-	}*/
+	@BeforeEach
+	public void beforeEach() {
+		Yal2jvm.resetErrorsCounter();
+	}
 
 	
 	@Test

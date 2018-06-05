@@ -5,7 +5,6 @@
         import java.nio.file.Path;
         import java.nio.file.Paths;
         import java.io.IOException;
-        import java.io.File;
         import java.util.ArrayList;
         import jasmin.Main;
 
@@ -16,12 +15,13 @@
                 private static String filename;
                 private static boolean optimized = false;
                 private static int maxVars = 0; // 0 means JVM maximum
+                private static int errorsCounter = 0;
 
                 private static void parseArgs(String args[]) {
                         filename = args[0];
                         if(!filename.matches("(.*).yal")) {
-                        filename = filename + ".yal";
-                }
+                                filename = filename + ".yal";
+                        }
                         for (int i = 1; i < args.length; i++) {
                                 String arg = args[i];
                                 if (arg.equals("-o")) {
@@ -57,6 +57,10 @@
                         return optimized;
                 }
 
+                public static void resetErrorsCounter() {
+                        errorsCounter = 0;
+                }
+
                 public static void main(String args[]) throws IOException, ParseException, FileNotFoundException {
                         if(args.length < 1) {
                                 printUsage();
@@ -68,7 +72,10 @@
                         Yal2jvm parser = new Yal2jvm(inputFile);
                         ASTModule root = parser.Module();
                         root.dump("");
-
+                        if (errorsCounter > 0) {
+                                System.err.println("Halting execution due to " + errorsCounter + " sintatic error" + (errorsCounter > 1 ? "s" : ""));
+                                return;
+                        }
                         System.out.println();
                         System.out.println("Starting semantic analysis");
                         System.out.println();
@@ -103,6 +110,7 @@
                 }
 
                 public void skip_to(int kind){
+                        errorsCounter++;
                         Token t;
                         do {
                                 t=getNextToken();
@@ -152,8 +160,8 @@
                       jjtn000.name=t.image; jjtn000.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);
         jj_consume_token(LCHAVETA);
       } catch (ParseException e) {
-          System.out.println("2");
-          System.out.println(e);
+          printErrorLocation(e);
+          printExpectingTokens(e);
           skip_to(LCHAVETA);
       }
       try {
@@ -262,8 +270,8 @@
         }
         jj_consume_token(PVIRG);
       } catch (ParseException e) {
-          System.out.println("4");
-    System.out.println(e);
+        printErrorLocation(e);
+        printExpectingTokens(e);
     skip_to(PVIRG);
       }
     } catch (Throwable jjte000) {
@@ -961,6 +969,7 @@
       jj_consume_token(LPAR);
     } catch (ParseException e) {
                 printErrorLocation(e);
+                printExpectingTokens(e);
                 System.out.format("\u005ct\u005c"%s\u005c" is not a function call.\u005cn", e.currentToken.image);
                 {if (true) return;}
     }
@@ -1002,6 +1011,7 @@
       }
     } catch (ParseException e) {
           printErrorLocation(e);
+          printExpectingTokens(e);
           System.out.println("\u005ctInvalid arguments.");
 
     skip_to(RPAR);
