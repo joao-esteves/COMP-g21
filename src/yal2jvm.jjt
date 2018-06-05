@@ -321,11 +321,12 @@ void Stmt() #void:
 }
 
 ASTLeftSide Lhs(Token t) #void: {Token v;
-	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE); 
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE);
+	ASTSize size = new ASTSize(JJTSIZE); 
 } {
 	(
     v=ArrayAccess() { lhs.isArray = true; lhs.value = v;}
-    | ScalarAccess()
+    | size = ScalarAccess() {if (size != null) lhs.jjtAddChild(size, lhs.jjtGetNumChildren()); } 
 	)#LeftSide(false)
 	{ lhs.name = t.image; lhs.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);
 	return lhs;
@@ -384,7 +385,7 @@ void Exprtest() #Condition :
 }
 {
   try {
-    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
+    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtThis.op = t.image; jjtThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); }
     rhs = Rhs() <RPAR>
     { jjtThis.jjtAddChild(lhs, jjtThis.jjtGetNumChildren());
       jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }
@@ -450,8 +451,10 @@ Token ArrayAccess() #void: {Token t;} {
   { return t;}
 }
 
-void ScalarAccess() #void: {} {
-  ("." <SIZE> )? #Size(>0)
+ASTSize ScalarAccess() #void: {ASTSize size= new ASTSize(JJTSIZE);} {
+  ("." <SIZE> { return size; })? #Size(false)
+  {
+    return null; }
 }
 
 Token Index() #void: {Token t;} {

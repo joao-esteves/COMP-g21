@@ -73,6 +73,9 @@ class ASTLeftSide extends SimpleNode {
 			InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 			String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
 			file.append(load);
+			if (var.isArray && this.children.length > 0) {
+				file.append("arraylength\r\n"); // load array.size
+			}
 			if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
 
 			return true;
