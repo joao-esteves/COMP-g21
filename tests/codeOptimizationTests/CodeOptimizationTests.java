@@ -263,4 +263,9 @@ class CodeOptimizationTests {
 		String code = Common.getOptimizedCode(filename, folder, false);
 		System.out.println(code);
 	}
+	
+	@Test
+	void regTest() {
+		
+	}
 }
