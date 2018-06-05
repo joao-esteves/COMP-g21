@@ -1,0 +1,32 @@
+* With the "call-main" example: Exception in thread "main" java.lang.NoSuchMethodError: callmain.main()V
+  - this means that the invocation of "main" is not correct", it should be:
+      aconst_null
+      invokestatic callMain/main([Ljava/lang/String;)V
+* if the input file already ends with ".yal" do not append again ".yal" to the file name,i.e., try to accept input file names already ending with ".yal"
+* global arrays have problems:
+   a = [10]; //global declaration
+   
+   a[i] = i; //code in main
+
+  - access is generated as 
+	aload_0 (this is for locals!)
+	iload_0
+	iload_0
+	iastore 
+  - it should be:
+	getstatic mod/a [I
+	iload_0
+	iload_0
+	iastore
+	
+  foo(a) //code in main
+  - access is generated as 
+	aload_0 (this is for locals!)
+	invokestatic mod/foo([I)V
+  - it should be:
+	getstatic mod/a [I
+	getstatic mod/foo([I)V
+* also look to global initializations:
+	a =[10]
+	a = 1 //init all 10 positions with value 1
+* ifs and whiles appear to work properly!
