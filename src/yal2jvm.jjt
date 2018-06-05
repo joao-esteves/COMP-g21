@@ -47,7 +47,7 @@ PARSER_BEGIN(Yal2jvm)
 		}
 
 		private static void printUsage() {
-		  	System.out.println("Usage: java Yal2jvm <input_file> [-o] [-r=<num>]\n");
+		  	System.out.println("Usage: java -jar YalCompiler <input_file> [-o] [-r=<num>]\n");
 		}
 
 		public static int getMaxVars() {
