@@ -95,7 +95,7 @@
                         System.out.println();
 
                         StringBuilder stringBuilder = new StringBuilder();
-                        root.createJasminFile(stringBuilder, optimized);
+                        root.createJasminFile(stringBuilder);
                         byte data[] = stringBuilder.toString().getBytes();
                         Path p = Paths.get(args[0]+".j");
                         try {
@@ -495,7 +495,6 @@
     }
   }
 
-// Error: 
   final public void Stmt() throws ParseException {
   Token t = new Token();
   Token v;
@@ -1091,12 +1090,12 @@
                            Token t;
         ASTArgument sn = new ASTArgument(JJTARGUMENT);
     t = jj_consume_token(ID);
-           sn.name = t.image;
+           sn.name = t.image; sn.tokenPosition= new TokenPosition(t.beginLine,t.beginColumn);
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case 31:
       jj_consume_token(31);
       jj_consume_token(32);
-                                           sn.isArray = true;
+                                                                                                           sn.isArray = true;
       break;
     default:
       jj_la1[31] = jj_gen;

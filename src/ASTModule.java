@@ -34,17 +34,17 @@ class ASTModule extends SimpleNode {
 		return res;
 	}
 
-	public boolean createJasminFile(StringBuilder file, boolean optimized) {
-		return createJasminFile(file, new IntRef(0), new IntRef(0), new IntRef(0), optimized);
+	public boolean createJasminFile(StringBuilder file) {
+		return createJasminFile(file, new IntRef(0), new IntRef(0), new IntRef(0));
 	}
 	
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		file.append(".class public " + this.name + "\r\n");
 		file.append(".super java/lang/Object\r\n");
 		file.append("\r\n");
 		for( int i = 0; i < children.length; i++) {
-			if (!(children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized))) {
+			if (!(children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth))) {
 				return false;
 			}
 		}

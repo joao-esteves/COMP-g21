@@ -30,6 +30,7 @@ class ASTDeclaration extends SimpleNode {
 		res.isInitialized = true;
 		return res;
 	}
+
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		table = parent;
 		HashSet<String> res = new HashSet<String>();
@@ -49,10 +50,8 @@ class ASTDeclaration extends SimpleNode {
 		}
 		return res;
 	}
-
-
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable var = table.get(this.name);
 		if(var.isArray != this.isArray) { //fill
 			return true;
@@ -147,5 +146,7 @@ class ASTDeclaration extends SimpleNode {
 		// loop exit
 		file.append("while_" + whileLabel + "_out:\r\n");
 	}
+
+
 }
 /* JavaCC - OriginalChecksum=232ef208345fb989d3f15f5a7ea2fc52 (do not edit this line) */

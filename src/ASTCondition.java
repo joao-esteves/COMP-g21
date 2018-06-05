@@ -48,11 +48,11 @@ class ASTCondition extends SimpleNode {
 	 * @param optimized
 	 * @param jumpIfTrue If true, jumps when condition is true. Otherwise, jumps when condition is false.
 	 */
-	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized, boolean jumpIfTrue) {
+	public void createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean jumpIfTrue) {
 		if (jumpIfTrue) {
-			createJasminJumpTrue(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			createJasminJumpTrue(file, maxVarNum, currStackDepth, maxStackDepth);
 		} else {
-			createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 	}
 	
@@ -64,10 +64,9 @@ class ASTCondition extends SimpleNode {
 	 * @param maxStackDepth
 	 * @param optimized
 	 */
-	private void createJasminJumpTrue(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth,
-			boolean optimized) {
+	private void createJasminJumpTrue(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		for(int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		if(operatorJump(file, true) == 0) {
 			InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);
@@ -78,9 +77,9 @@ class ASTCondition extends SimpleNode {
 	 * Jumps when condition is false.
 	 */
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		for(int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		if(operatorJump(file, false) == 0) {
 			InstructionCost.updateStackDepth("if", currStackDepth, maxStackDepth);

@@ -242,4 +242,28 @@ class CodeGenerationTests {
 		assertEquals(output.get(0),"3");
 	}
 
+	@Test
+	void callMain() {
+		
+	}
+	
+	@Test
+	void constantRanges() {
+		
+	}
+	
+	@Test
+	void inputAsOutput() {
+		
+	}
+	
+	@Test
+	void nestedBranch() {
+		
+	}
+	
+	@Test
+	void stackSize() {
+		
+	}
 }

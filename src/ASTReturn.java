@@ -17,7 +17,7 @@ class ASTReturn extends SimpleNode {
 
 	SymbolTable s;
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
 			if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {

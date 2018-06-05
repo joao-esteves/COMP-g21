@@ -110,7 +110,7 @@ class ASTAssign extends SimpleNode {
 
 
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable leftVar = table.get(left.name);
 		SimpleNode ancestor = this.parent.parent;
 		if(ancestor instanceof ASTIf || ancestor instanceof ASTWhile) {
@@ -138,9 +138,9 @@ class ASTAssign extends SimpleNode {
 			left.incrementJasmin(incrementValue.val, file);
 		}else {
 			if(left.isArray) {
-				left.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+				left.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 			}
-			right.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			right.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 			if (!right.isArray() && left.isArrayWithoutIndex()) { // if assigning scalar to array without index access
 				left.fillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth);
 			} else {

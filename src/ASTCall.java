@@ -66,10 +66,10 @@ class ASTCall extends SimpleNode {
 
 	@Override
 
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		int numArgs = children.length;
 		for (int i = 0; i < numArgs; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		file.append("invokestatic ");
 		InstructionCost.updateStackDepth_invoke(numArgs, currStackDepth, maxStackDepth);

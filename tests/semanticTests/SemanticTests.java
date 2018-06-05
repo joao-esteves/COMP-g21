@@ -277,7 +277,7 @@ class SemanticTests {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(0, semanticErrors.size());
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file, false);
+		root.createJasminFile(file);
 		byte data[] = file.toString().getBytes();
 		Path p = Paths.get("test_array_1.j");
 		try {
@@ -468,5 +468,25 @@ class SemanticTests {
 	void sumANegative() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("sum_negative.yal");
 		assertEquals(0, semanticErrors.size());
+	}
+	
+	@Test
+	void errArrayCompare() {
+		
+	}
+	
+	@Test
+	void errResizeArray() {
+		
+	}
+	
+	@Test
+	void errSharedScope() {
+		
+	}
+	
+	@Test
+	void errUninitializedOutput() {
+		
 	}
 }

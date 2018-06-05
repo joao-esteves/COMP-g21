@@ -105,7 +105,7 @@ PARSER_BEGIN(Yal2jvm)
 			System.out.println();
 			
 			StringBuilder stringBuilder = new StringBuilder();
-			root.createJasminFile(stringBuilder, optimized);
+			root.createJasminFile(stringBuilder);
 			byte data[] = stringBuilder.toString().getBytes();
 			Path p = Paths.get(args[0]+".j");
 			try {
@@ -449,7 +449,6 @@ void Stmtlst()      : {/*@bgen(jjtree) Body */
 /*@egen*/
 }
 
-// Error: 
 void Stmt()      :
 {
   Token t = new Token();
@@ -850,7 +849,7 @@ Token Index()      : {Token t;} {
 ASTArgument Elem()      : {Token t;
 	ASTArgument sn = new ASTArgument(JJTARGUMENT); } {
 	
-  t=<ID> { sn.name = t.image; } ("[" "]" { sn.isArray = true;})?
+  t=<ID> { sn.name = t.image; sn.tokenPosition= new TokenPosition(t.beginLine,t.beginColumn); } ("[" "]" { sn.isArray = true;})?
   { return sn;
   }
 }
@@ -868,7 +867,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00f3;
+/*@egen*/ //Returnar n\u00c3\u00b3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;
