@@ -1,4 +1,4 @@
-package tests.semanticTests;
+package testsuite.semanticTests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,7 +18,7 @@ import src.*;
 
 class SemanticTests {
 
-	private final String folder = "tests/semanticTests/";
+	private final String folder = "testsuite/semanticTests/";
 	
 	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename);

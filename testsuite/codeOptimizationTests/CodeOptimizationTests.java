@@ -1,4 +1,4 @@
-package tests.codeOptimizationTests;
+package testsuite.codeOptimizationTests;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
@@ -8,12 +8,12 @@ import org.junit.jupiter.api.Test;
 
 import src.Utils;
 import src.Yal2jvm;
-import tests.Common;
+import testsuite.Common;
 
 class CodeOptimizationTests {
 	
 	
-	private final String folder = "tests/codeOptimizationTests/";
+	private final String folder = "testsuite/codeOptimizationTests/";
 	
 	@AfterAll
 	static void tearDownAfterClass() throws Exception {

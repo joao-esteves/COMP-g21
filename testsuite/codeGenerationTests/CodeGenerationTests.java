@@ -1,4 +1,4 @@
-package tests.codeGenerationTests;
+package testsuite.codeGenerationTests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
-import tests.Common;
+import testsuite.Common;
 
 class CodeGenerationTests {
 	
-	private final static String folder = "tests/codeGenerationTests/";
+	private final static String folder = "testsuite/codeGenerationTests/";
 	
 	@AfterAll
 	static void tearDownAfterClass() throws Exception {
