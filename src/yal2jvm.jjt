@@ -387,7 +387,7 @@ void Exprtest() #Condition :
 }
 {
   try {
-    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtThis.op = t.image;}
+    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtThis.op = t.image; jjtThis.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); }
     rhs = Rhs() <RPAR>
     { jjtThis.jjtAddChild(lhs, jjtThis.jjtGetNumChildren());
       jjtThis.jjtAddChild(rhs, jjtThis.jjtGetNumChildren()); }

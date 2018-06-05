@@ -28,11 +28,19 @@ class ASTCondition extends SimpleNode {
 	}
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
-		for( int i = 0; i < children.length; i++) {
-			if(parent.put(children[i].name, children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
-				res.add(children[i].name);
+		for( int i = 0; i < 2; i++) {
+			SimpleNode child = children[i];
+			if(parent.put(child.name, child.getSymbolInfo(parent), false, errorList, tokenPosition)) {
+				res.add(child.name);
 			}
-			res.addAll(children[i].checkSymbolsTable(parent, errorList));
+			res.addAll(child.checkSymbolsTable(parent, errorList));
+		}
+		Variable leftVar = parent.get(children[0].name);
+		Variable rightVar = parent.get(children[1].children[0].name);
+		if (leftVar != null && rightVar != null) {
+			if (leftVar.isArray || rightVar.isArray) {
+				errorList.add(Utils.getErrorMsg("Can not compare arrays", tokenPosition));
+			}
 		}
 		return res;
 	}

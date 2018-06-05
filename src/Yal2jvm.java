@@ -837,7 +837,7 @@
         v = jj_consume_token(ID);
         lhs = Lhs(v);
         t = jj_consume_token(RELA_OP);
-                                             jjtn000.op = t.image;
+                                             jjtn000.op = t.image; jjtn000.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);
         rhs = Rhs();
         jj_consume_token(RPAR);
       jjtn000.jjtAddChild(lhs, jjtn000.jjtGetNumChildren());

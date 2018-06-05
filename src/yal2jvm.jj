@@ -659,7 +659,7 @@ void Exprtest()            :
   try {
 /*@egen*/
   try {
-    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtn000.op = t.image;}
+    <LPAR> v=<ID> lhs = Lhs(v) t=<RELA_OP> { jjtn000.op = t.image; jjtn000.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn); }
     rhs = Rhs() <RPAR>
     { jjtn000.jjtAddChild(lhs, jjtn000.jjtGetNumChildren());
       jjtn000.jjtAddChild(rhs, jjtn000.jjtGetNumChildren()); }
@@ -867,7 +867,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00c3\u00b3;
+/*@egen*/ //Returnar n\u00f3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;
