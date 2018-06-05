@@ -6,6 +6,7 @@ package src;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Map.Entry;
 
 /**
@@ -175,5 +176,18 @@ public class SymbolTable {
 
 	public final HashMap<String, Variable> getData() {
 		return varTable;
+	}
+
+	/**
+	 * Maps JVM variables to their respective Yal variables.
+	 * It maps the "register" attribute of each Variable to their "name".
+	 * @return New map.
+	 */
+	public HashMap<Integer, String> buildJvmVarMap() {
+		HashMap<Integer, String> map = new HashMap<Integer, String>();
+		for (Map.Entry<String, Variable> elem : varTable.entrySet()) {
+			map.put(elem.getValue().register, elem.getKey());
+		}
+		return map;
 	}
 }

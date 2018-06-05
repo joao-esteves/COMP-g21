@@ -2,7 +2,9 @@ package src;
 
 import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 import src.graph.Graph;
 
@@ -188,13 +190,24 @@ class ASTFunction extends SimpleNode {
 	}
 
 
-	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph,BitSet[] def, BitSet[] out) {
+	/**
+	 * Returns new function body with variables replaced by the inference graph's results.
+	 * @param oldBody Old code of function's body.
+	 * @param inferenceGraph Inference graph already colored.
+	 * @param def Array with "def" set for each line.
+	 * @param out Array with "live out" set for each line.
+	 * @return New code of function's body.
+	 */
+	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph, BitSet[] def, BitSet[] out) {
 		String res = new String();
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
 		
 		ArrayList<Integer> assignedLocalVariables = new ArrayList<Integer>(); 
 		System.out.println("\n**Register Assignment for funtion " + this.name + "**\n");
-		for(int i =0; i < bodyLines.length;i++) {
+		
+		HashMap<Integer, String> jvmVarMap = table.buildJvmVarMap();
+		
+		for(int i = 0; i < bodyLines.length; i++) {
 			String line = bodyLines[i];
 			if(!def[i].isEmpty() && !def[i].intersects(out[i])) {
 				int aux = res.lastIndexOf("\r\n\r\n");
@@ -355,10 +368,6 @@ class ASTFunction extends SimpleNode {
 				}
 				live_in[i] = in_clone;
 			}
-//			System.out.println("LIVENESS ANALYSIS");
-//			for (int i = 0; i < defs.length; i++) {
-//				System.out.println(i + ": " + defs[i] + " | " + uses[i] + " | " +live_in[i] + " | " + live_out[i]);
-//			}
 		}
 	}
 	private void buildHeader(StringBuilder header) {
