@@ -133,7 +133,7 @@ class ASTAssign extends SimpleNode {
 
 		file.append("\r\n");
 		IntRef incrementValue = new IntRef(0);
-		if (!left.isArray && right.isIncrement(left.name,incrementValue)) {
+		if (!left.isArray && !leftVar.isGlobal() && right.isIncrement(left.name,incrementValue)) {
 			//if is increment
 			left.incrementJasmin(incrementValue.val, file);
 		}else {
