@@ -65,11 +65,14 @@ class ASTCall extends SimpleNode {
 
 
 	@Override
-
 	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		int numArgs = children.length;
-		for (int i = 0; i < numArgs; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+		if (isMainFunction()) {
+			pushMainArg(file, currStackDepth, maxStackDepth);
+		} else { // main does not have extra arguments
+			for (int i = 0; i < numArgs; i++) {
+				children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+			}
 		}
 		file.append("invokestatic ");
 		InstructionCost.updateStackDepth_invoke(numArgs, currStackDepth, maxStackDepth);
@@ -78,31 +81,60 @@ class ASTCall extends SimpleNode {
 		} else {
 			file.append(Variable.moduleName + "/" + this.name);
 		}
+		
 		file.append("(");
-		for (int i = 0; i < numArgs; i++) {
-			Variable arg = table.get(children[i].name);
-			if (arg == null) {
-				try {
-					arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable
-				} catch (NumberFormatException e) {
-					// argument isn't scalar, it's an unknown variable or String
-					if (children[i].name.charAt(0)=='"') {
-						file.append("Ljava/lang/String;");
+		
+		// Insert argument types in function call.
+		if (isMainFunction()) {
+			insertMainType(file);
+		} else { // main does not have extra arguments
+			for (int i = 0; i < numArgs; i++) {
+				Variable arg = table.get(children[i].name);
+				if (arg == null) {
+					try {
+						arg = Variable.getInt(children[i].name); // create "variable" with scalar properties if argument is a constant rather than a variable
+					} catch (NumberFormatException e) {
+						// argument isn't scalar, it's an unknown variable or String
+						if (children[i].name.charAt(0)=='"') {
+							file.append("Ljava/lang/String;");
+						}
+						continue;
 					}
-					continue;
 				}
+				if (arg.isArray) {
+					file.append("[");
+				}
+				file.append("I");
 			}
-			if (arg.isArray) {
-				file.append("[");
-			}
-			file.append("I");
 		}
+		
 		file.append(")");
 		file.append(getReturnJasmin());
 		file.append("\r\n");
 		return true;
 	}
 	
+	private void insertMainType(StringBuilder file) {
+		file.append("[Ljava/lang/String;");
+	}
+
+	/**
+	 * Main requires a String array as its argument.
+	 * Since this language does not use it, only a null reference is passed.
+	 */
+	private void pushMainArg(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {
+		file.append("aconst_null\r\n");
+		InstructionCost.updateStackDepth("aconst_null", currStackDepth, maxStackDepth);
+	}
+
+	/**
+	 * Checks if this is a call to the module's "main" function.
+	 * @return True if main, false otherwise.
+	 */
+	private boolean isMainFunction() {
+		return name.equals("main");
+	}
+
 	private String getReturnJasmin() {
 		if (method != null && func == null) {
 			if (this.parent.parent.parent instanceof ASTAssign) {
