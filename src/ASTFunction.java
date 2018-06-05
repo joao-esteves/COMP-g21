@@ -138,11 +138,9 @@ class ASTFunction extends SimpleNode {
 	private boolean variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars, IntRef numVarsUsed) {
 
 		boolean success = true;
-		boolean flag;
 		int currVars = maxVars;
 		for (; currVars < numVarsUsed.val; currVars++) {
-			flag = variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val);
-			if (flag) {
+			if (variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val)) {
 				break;
 			}else {
 				success = false;
@@ -174,9 +172,9 @@ class ASTFunction extends SimpleNode {
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
 		initDefsUses(bodyLines, defs, uses, inputNumVars);
-		for (int i = 0; i < defs.length; i++) {
-			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
-		}
+//		for (int i = 0; i < defs.length; i++) {
+//			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
+//		}
 		BitSet[] live_ins = new BitSet[bodyLines.length];
 		BitSet[] live_outs = new BitSet[bodyLines.length];
 		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
@@ -185,7 +183,7 @@ class ASTFunction extends SimpleNode {
 
 		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
 		if(!inferenceGraph.coloring(targetNumVars)) return false;
-		System.out.println(inferenceGraph.mapCopy_used_to_create_map_again);
+//		System.out.println(inferenceGraph.mapCopy);
 		newBody.insert(0, buildNewBody(oldBody,inferenceGraph,defs,live_outs));
 
 		return true;
@@ -195,6 +193,9 @@ class ASTFunction extends SimpleNode {
 	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph,BitSet[] def, BitSet[] out) {
 		String res = new String();
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
+		
+		ArrayList<Integer> assignedLocalVariables = new ArrayList<Integer>(); 
+		System.out.println("\n**Register Assignment for funtion " + this.name + "**\n");
 		for(int i =0; i < bodyLines.length;i++) {
 			String line = bodyLines[i];
 			if(!def[i].isEmpty() && !def[i].intersects(out[i])) {
@@ -204,24 +205,29 @@ class ASTFunction extends SimpleNode {
 			}
 			String[] lineElems = line.split(" ");
 			String op = lineElems[0];
-			int var;
+			int var = -1, newChar = -1;
 			
 			if (op.equals("iinc")) {
 				var = Integer.parseInt(lineElems[1]);
-				int newChar = inferenceGraph.getColor(var);
+				newChar = inferenceGraph.getColor(var);
 				res += "iinc " + newChar + " " + lineElems[2];
 			} else if (op.matches("^.load.*")) {
 				var = Integer.parseInt(line.split("[\\s_]")[1]);
-				int newChar= inferenceGraph.getColor(var);
+				newChar= inferenceGraph.getColor(var);
 				res += line.replace("" + var, "" + newChar);
 			} else if (op.matches("^.store.*")) {
 				var = Integer.parseInt(line.split("[\\s_]")[1]);
-				int newChar= inferenceGraph.getColor(var);
+				newChar= inferenceGraph.getColor(var);
 				res += line.replace("" + var, "" + newChar);
 			} else {
 				res += line;
 			}
+			
 			res +="\r\n";
+			if(newChar != -1 && !assignedLocalVariables.contains(var)) {
+				System.out.println("   ->Local variable " + var + " assigned to " + newChar +  ", local variable of the JVM.");
+				assignedLocalVariables.add(var);
+			}
 
 		}
 
@@ -230,7 +236,7 @@ class ASTFunction extends SimpleNode {
 
 	private void init_Succ_in_and_out(String[] bodyLines, ArrayList<ArrayList<Integer>> succ, BitSet[] in,
 			BitSet[] out, int inputNumVars) {
-		System.out.println("SUCESSORES");
+		//System.out.println("SUCESSORES");
 		for (int i = 0; i < bodyLines.length; i++) {
 			in[i] = new BitSet(inputNumVars);
 			out[i] = new BitSet(inputNumVars);
@@ -352,10 +358,10 @@ class ASTFunction extends SimpleNode {
 				}
 				live_in[i] = in_clone;
 			}
-			System.out.println("LIVENESS ANALYSIS");
-			for (int i = 0; i < defs.length; i++) {
-				System.out.println(i + ": " + defs[i] + " | " + uses[i] + " | " +live_in[i] + " | " + live_out[i]);
-			}
+//			System.out.println("LIVENESS ANALYSIS");
+//			for (int i = 0; i < defs.length; i++) {
+//				System.out.println(i + ": " + defs[i] + " | " + uses[i] + " | " +live_in[i] + " | " + live_out[i]);
+//			}
 		}
 	}
 	private void buildHeader(StringBuilder header) {
@@ -407,7 +413,7 @@ class ASTFunction extends SimpleNode {
 
 	@Override
 	public void printSymbolTable() {
-		System.out.println("SymbolTable of "+name+": ");
+		//System.out.println("SymbolTable of "+name+": ");
 		table.print();
 	}
 

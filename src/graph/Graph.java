@@ -11,7 +11,7 @@ import java.util.Stack;
 public class Graph {
 
 	private HashMap<Integer, VertexAttr> map = new HashMap<Integer, VertexAttr>();
-	public HashMap<Integer, VertexAttr> mapCopy_used_to_create_map_again = new HashMap<Integer, VertexAttr>();
+	public HashMap<Integer, VertexAttr> mapCopy = new HashMap<Integer, VertexAttr>();
 
 	/**
 	 * Builds Graph with a certain number of nodes with ID's in [0, numNodes-1].
@@ -56,12 +56,12 @@ public class Graph {
 			disconnect(node);
 			map.remove(node);
 		}
-		System.out.println(mapCopy_used_to_create_map_again);
+		System.out.println(mapCopy);
 		while(!stack.isEmpty()) {
 			int node = stack.pop();
-			mapCopy_used_to_create_map_again.get(node).color(mapCopy_used_to_create_map_again, k);
+			mapCopy.get(node).color(mapCopy, k);
 		}
-		System.out.println(mapCopy_used_to_create_map_again);
+		System.out.println(mapCopy);
 		return true;
 	}
 
@@ -93,16 +93,16 @@ public class Graph {
 	}
 
 	public int getColor(int var) {
-		return this.mapCopy_used_to_create_map_again.get(var).color;
+		return this.mapCopy.get(var).color;
 	}
 
 	public void addColor(Integer register) {
-		this.mapCopy_used_to_create_map_again.get(register).color = register;
+		this.mapCopy.get(register).color = register;
 		
 	}
 
 	public void getCopy() {
-		mapCopy_used_to_create_map_again = copy(map);
+		mapCopy = copy(map);
 		
 	}
 }
