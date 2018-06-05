@@ -72,7 +72,7 @@ public class Common {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(0, semanticErrors.size());
 		StringBuilder file = new StringBuilder();
-		root.createJasminFile(file, optimized);
+		root.createJasminFile(file);
 		return file.toString().replaceAll("\r", "");
 	}
 	
@@ -86,7 +86,7 @@ public class Common {
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(0, semanticErrors.size());
 		StringBuilder file = new StringBuilder();
-		boolean worked = root.createJasminFile(file, true);
+		boolean worked = root.createJasminFile(file);
 		assertEquals(expectedToWork, worked);
 		return file.toString().replaceAll("\r", "");
 	}

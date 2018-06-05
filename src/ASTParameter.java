@@ -38,7 +38,7 @@ class ASTParameter extends SimpleNode {
 	}
 	
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		for(int i = 0; i < children.length; i++) {
 			Variable param = table.get(children[i].name);
 			if (param.isArray) {

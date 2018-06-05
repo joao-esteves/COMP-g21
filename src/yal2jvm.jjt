@@ -101,7 +101,7 @@ PARSER_BEGIN(Yal2jvm)
 			System.out.println();
 			
 			StringBuilder stringBuilder = new StringBuilder();
-			root.createJasminFile(stringBuilder, optimized);
+			root.createJasminFile(stringBuilder);
 			byte data[] = stringBuilder.toString().getBytes();
 			Path p = Paths.get(args[0]+".j");
 			try {
