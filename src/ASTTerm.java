@@ -33,7 +33,7 @@ public class ASTTerm extends SimpleNode {
 		}
 		return (isPositive ? 1 : -1) * Integer.parseInt(this.value.toString());
 	}
-	
+
 	public String toString() {
 		String res = super.toString();
 		if (this.isPositive == false)
@@ -74,10 +74,11 @@ public class ASTTerm extends SimpleNode {
 		if (this.isArray) {
 			Variable array = s.get(this.name);
 			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
+			aload = (array.register == -1)?"getstatic "+Variable.moduleName+"/"+array.name+" [I\r\n":aload; 
 			file.append(aload);
 			InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 			if(maxVarNum.val <= array.register) maxVarNum.val++;
-			
+
 			file.append(Utils.getIndexJasmin(this.value.toString(), s, currStackDepth, maxStackDepth));
 			file.append("iaload\r\n");
 			InstructionCost.updateStackDepth("iaload", currStackDepth, maxStackDepth);
@@ -95,7 +96,7 @@ public class ASTTerm extends SimpleNode {
 						System.err.println("ASTTerm createJasminFile(): Shouldn't arrive here.");
 					}
 				}
-				
+
 				if(var.isPropagated()) {
 					int value = (Integer)var.value;
 					if(!this.isPositive) value = -value;
@@ -118,13 +119,14 @@ public class ASTTerm extends SimpleNode {
 				if (!this.isPositive) file.append("ineg\r\n"); 
 			}
 		}
-		
+
 		for (int i = 0; i < children.length; i++) {
 			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		return true;
 	}
 }
+
 /*
  * JavaCC - OriginalChecksum=95bbbb360cfb293f41d60a3f68600d2d (do not edit this
  * line)
