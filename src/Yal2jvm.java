@@ -41,8 +41,7 @@
                 }
 
                 private static void printUsage() {
-                        System.out.println("Usage: java Yal2jvm <input_file>\u005cn");
-                        System.out.println("\u005ctOptions: -o, -r=<n>\u005cn");
+                        System.out.println("Usage: java -jar YalCompiler <input_file> [-o] [-r=<num>]\u005cn");
                 }
 
                 public static int getMaxVars() {
@@ -73,7 +72,7 @@
                         ASTModule root = parser.Module();
                         root.dump("");
                         if (errorsCounter > 0) {
-                                System.err.println("Halting execution due to " + errorsCounter + " sintatic error" + (errorsCounter > 1 ? "s" : ""));
+                                System.err.println("Halting execution due to " + errorsCounter + " syntatic error" + (errorsCounter > 1 ? "s" : ""));
                                 return;
                         }
                         System.out.println();
