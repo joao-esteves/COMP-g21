@@ -476,7 +476,8 @@ void Stmt()      :
 }
 
 ASTLeftSide Lhs(Token t)      : {Token v;
-	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE); 
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE);
+	ASTSize size = new ASTSize(JJTSIZE); 
 } {/*@bgen(jjtree) #LeftSide( false) */
         {
           ASTLeftSide jjtn001 = new ASTLeftSide(JJTLEFTSIDE);
@@ -492,7 +493,12 @@ ASTLeftSide Lhs(Token t)      : {Token v;
                       jjtc001 = false;
                     }
 /*@egen*/ { lhs.isArray = true; lhs.value = v;}
-    | ScalarAccess()
+    | size = ScalarAccess()/*@bgen(jjtree)*/
+                            {
+                              jjtree.closeNodeScope(jjtn001,  false);
+                              jjtc001 = false;
+                            }
+/*@egen*/ {if (size != null) lhs.jjtAddChild(size, lhs.jjtGetNumChildren()); } 
 	)/*@bgen(jjtree)*/
         } catch (Throwable jjte001) {
           if (jjtc001) {
@@ -823,7 +829,7 @@ Token ArrayAccess()      : {Token t;} {
   { return t;}
 }
 
-void ScalarAccess()      : {} {/*@bgen(jjtree) #Size(> 0) */
+ASTSize ScalarAccess()      : {ASTSize size= new ASTSize(JJTSIZE);} {/*@bgen(jjtree) #Size( false) */
   {
     ASTSize jjtn001 = new ASTSize(JJTSIZE);
     boolean jjtc001 = true;
@@ -831,13 +837,15 @@ void ScalarAccess()      : {} {/*@bgen(jjtree) #Size(> 0) */
   }
   try {
 /*@egen*/
-  ("." <SIZE> )?/*@bgen(jjtree)*/
+  ("." <SIZE> { return size; })?/*@bgen(jjtree)*/
   } finally {
     if (jjtc001) {
-      jjtree.closeNodeScope(jjtn001, jjtree.nodeArity() > 0);
+      jjtree.closeNodeScope(jjtn001,  false);
     }
   }
-/*@egen*/          
+/*@egen*/             
+  {
+    return null; }
 }
 
 Token Index()      : {Token t;} {

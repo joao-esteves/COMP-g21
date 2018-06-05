@@ -223,7 +223,7 @@ class SemanticTests {
 	@Test
 	void example2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error6.yal");
-		//printArrayList(semanticErrors);
+		printArrayList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 

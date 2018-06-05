@@ -562,6 +562,7 @@
   final public ASTLeftSide Lhs(Token t) throws ParseException {
                                  Token v;
         ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE);
+        ASTSize size = new ASTSize(JJTSIZE);
           ASTLeftSide jjtn001 = new ASTLeftSide(JJTLEFTSIDE);
           boolean jjtc001 = true;
           jjtree.openNodeScope(jjtn001);
@@ -575,7 +576,10 @@
         break;
       default:
         jj_la1[14] = jj_gen;
-        ScalarAccess();
+        size = ScalarAccess();
+                              jjtree.closeNodeScope(jjtn001,  false);
+                              jjtc001 = false;
+                             if (size != null) lhs.jjtAddChild(size, lhs.jjtGetNumChildren());
       }
     } catch (Throwable jjte001) {
           if (jjtc001) {
@@ -1047,7 +1051,8 @@
     throw new Error("Missing return statement in function");
   }
 
-  final public void ScalarAccess() throws ParseException {
+  final public ASTSize ScalarAccess() throws ParseException {
+                               ASTSize size= new ASTSize(JJTSIZE);
     ASTSize jjtn001 = new ASTSize(JJTSIZE);
     boolean jjtc001 = true;
     jjtree.openNodeScope(jjtn001);
@@ -1056,6 +1061,7 @@
       case 33:
         jj_consume_token(33);
         jj_consume_token(SIZE);
+                {if (true) return size;}
         break;
       default:
         jj_la1[29] = jj_gen;
@@ -1063,9 +1069,11 @@
       }
     } finally {
     if (jjtc001) {
-      jjtree.closeNodeScope(jjtn001, jjtree.nodeArity() > 0);
+      jjtree.closeNodeScope(jjtn001,  false);
     }
     }
+    {if (true) return null;}
+    throw new Error("Missing return statement in function");
   }
 
   final public Token Index() throws ParseException {

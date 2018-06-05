@@ -324,11 +324,12 @@ void Stmt() #void:
 }
 
 ASTLeftSide Lhs(Token t) #void: {Token v;
-	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE); 
+	ASTLeftSide lhs = new ASTLeftSide(JJTLEFTSIDE);
+	ASTSize size = new ASTSize(JJTSIZE); 
 } {
 	(
     v=ArrayAccess() { lhs.isArray = true; lhs.value = v;}
-    | ScalarAccess()
+    | size = ScalarAccess() {if (size != null) lhs.jjtAddChild(size, lhs.jjtGetNumChildren()); } 
 	)#LeftSide(false)
 	{ lhs.name = t.image; lhs.tokenPosition = new TokenPosition(t.beginLine,t.beginColumn);
 	return lhs;
@@ -453,8 +454,10 @@ Token ArrayAccess() #void: {Token t;} {
   { return t;}
 }
 
-void ScalarAccess() #void: {} {
-  ("." <SIZE> )? #Size(>0)
+ASTSize ScalarAccess() #void: {ASTSize size= new ASTSize(JJTSIZE);} {
+  ("." <SIZE> { return size; })? #Size(false)
+  {
+    return null; }
 }
 
 Token Index() #void: {Token t;} {
