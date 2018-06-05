@@ -53,6 +53,7 @@ class ASTReturn extends SimpleNode {
 		res.type = Variable.JJTRETURN;
 		res.value =this.value;
 		res.isArray = this.isArray;
+		res.isInitialized = false;
 		return res;
 	}
 }

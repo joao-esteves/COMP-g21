@@ -56,6 +56,12 @@ class ASTFunction extends SimpleNode {
 			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
 				numberOfParameters = children[i].children.length;
 			}
+			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+				Variable var = table.get(children[i].name);
+				if(!var.isInitialized) {
+					errorList.add(Utils.getErrorMsg("Return not initialized.",children[i].tokenPosition));
+				}
+			}
 		}
 		table.defineRegisters(numberOfParameters);
 		return res;
