@@ -219,7 +219,6 @@ class CodeGenerationTests {
 	void functionReturn() {
 		String filename = "function_return";
 		String code = Common.getGeneratedCode(filename, false, folder);
-		System.out.println(code);
 		assertTrue(code.indexOf("invokestatic io/read()I") != -1);
 	}
 	
@@ -227,7 +226,6 @@ class CodeGenerationTests {
 	void arrayFillGlobal1() {
 		String filename = "array_fill_global_1";
 		String code = Common.getGeneratedCode(filename, false, folder);
-		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals( "1", output.get(0));
 		assertEquals( "1", output.get(1));
@@ -238,7 +236,6 @@ class CodeGenerationTests {
 	void arrayFillGlobal2() {
 		String filename = "array_fill_global_2";
 		String code = Common.getGeneratedCode(filename, false, folder);
-		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals( "1", output.get(0));
 		assertEquals( "1", output.get(1));
@@ -249,7 +246,6 @@ class CodeGenerationTests {
 	void arrayFillGlobal3() {
 		String filename = "array_fill_global_3";
 		String code = Common.getGeneratedCode(filename, false, folder);
-		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals( "2", output.get(0));
 	}
@@ -258,7 +254,6 @@ class CodeGenerationTests {
 	void globalArrayAsArg() {
 		String filename = "global_array_as_arg";
 		String code = Common.getGeneratedCode(filename, false, folder);
-		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals( "0", output.get(0));
 	}

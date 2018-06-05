@@ -2,7 +2,9 @@ package src;
 
 import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 import src.graph.Graph;
 
@@ -172,9 +174,7 @@ class ASTFunction extends SimpleNode {
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
 		initDefsUses(bodyLines, defs, uses, inputNumVars);
-//		for (int i = 0; i < defs.length; i++) {
-//			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
-//		}
+		
 		BitSet[] live_ins = new BitSet[bodyLines.length];
 		BitSet[] live_outs = new BitSet[bodyLines.length];
 		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
@@ -183,22 +183,33 @@ class ASTFunction extends SimpleNode {
 
 		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
 		if(!inferenceGraph.coloring(targetNumVars)) return false;
-//		System.out.println(inferenceGraph.mapCopy);
+		
 		newBody.insert(0, buildNewBody(oldBody,inferenceGraph,defs,live_outs));
 
 		return true;
 	}
 
 
-	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph,BitSet[] def, BitSet[] out) {
+	/**
+	 * Returns new function body with variables replaced by the inference graph's results.
+	 * @param oldBody Old code of function's body.
+	 * @param inferenceGraph Inference graph already colored.
+	 * @param def Array with "def" set for each line.
+	 * @param out Array with "live out" set for each line.
+	 * @return New code of function's body.
+	 */
+	private String buildNewBody(StringBuilder oldBody, Graph inferenceGraph, BitSet[] def, BitSet[] out) {
 		String res = new String();
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
 		
 		ArrayList<Integer> assignedLocalVariables = new ArrayList<Integer>(); 
 		System.out.println("\n**Register Assignment for funtion " + this.name + "**\n");
-		for(int i =0; i < bodyLines.length;i++) {
+		
+		HashMap<Integer, String> jvmVarMap = table.buildJvmVarMap();
+		
+		for(int i = 0; i < bodyLines.length; i++) {
 			String line = bodyLines[i];
-			if(!def[i].isEmpty() && !def[i].intersects(out[i])) {
+			if(isDeadAssign(def[i], out[i])) {
 				int aux = res.lastIndexOf("\r\n\r\n");
 				res = res.substring(0, (aux==-1)?0:aux);
 				continue;
@@ -234,9 +245,18 @@ class ASTFunction extends SimpleNode {
 		return res;
 	}
 
+	/**
+	 * Checks if line is an assign to a variable which is not used afterwards.
+	 * @param def "Def" set of line.
+	 * @param out "Live out" set of line.
+	 * @return True if line is a dead assign, false otherwise.
+	 */
+	private boolean isDeadAssign(BitSet def, BitSet out) {
+		return !def.intersects(out);
+	}
+
 	private void init_Succ_in_and_out(String[] bodyLines, ArrayList<ArrayList<Integer>> succ, BitSet[] in,
 			BitSet[] out, int inputNumVars) {
-		//System.out.println("SUCESSORES");
 		for (int i = 0; i < bodyLines.length; i++) {
 			in[i] = new BitSet(inputNumVars);
 			out[i] = new BitSet(inputNumVars);
@@ -358,10 +378,6 @@ class ASTFunction extends SimpleNode {
 				}
 				live_in[i] = in_clone;
 			}
-//			System.out.println("LIVENESS ANALYSIS");
-//			for (int i = 0; i < defs.length; i++) {
-//				System.out.println(i + ": " + defs[i] + " | " + uses[i] + " | " +live_in[i] + " | " + live_out[i]);
-//			}
 		}
 	}
 	private void buildHeader(StringBuilder header) {

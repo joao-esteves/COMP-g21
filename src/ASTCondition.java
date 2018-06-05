@@ -39,9 +39,6 @@ class ASTCondition extends SimpleNode {
 		Variable rightVar = parent.get(children[1].children[0].name);
 		ASTLeftSide leftChild = (ASTLeftSide) children[0];
 		ASTTerm rightChild = (ASTTerm) children[1].children[0];
-		this.dump("");
-		System.out.println(leftVar);
-		System.out.println(rightVar);
 		if (leftVar != null && rightVar!= null) {
 			if ((leftVar.isArray && leftChild.children.length == 0 && leftChild.value == null) 
 					|| (rightVar.isArray && rightChild.children.length == 0 && rightChild.value == null)) {
