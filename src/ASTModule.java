@@ -48,19 +48,30 @@ class ASTModule extends SimpleNode {
 				return false;
 			}
 		}
-		initializeArrays(file, currStackDepth, maxStackDepth);
+		initializeArrays(file);
 		return true;
 	}
 
-	private void initializeArrays(StringBuilder file, IntRef currStackDepth, IntRef maxStackDepth) {
-		file.append(".method public static <clinit>()V\r\n");
-		file.append(".limit stack 10\r\n");
-		file.append(".limit locals 10\r\n");
-		for( int i = 0; i < children.length; i++) {
-			if(children[i].id == Yal2jvmTreeConstants.JJTDECLARATION) {
-				((ASTDeclaration) children[i]).initializeArrays(file, currStackDepth, maxStackDepth);
+	private void initializeArrays(StringBuilder file) {
+		IntRef currStackDepth = new IntRef(0);
+		IntRef maxStackDepth = new IntRef(0);
+		IntRef maxVarNum = new IntRef(0); //VER
+		ArrayList<ASTDeclaration>declarations = new ArrayList<ASTDeclaration>();
+		for (int i = 0; i < children.length; i++) {
+			if (children[i].id == Yal2jvmTreeConstants.JJTDECLARATION) {
+				declarations.add((ASTDeclaration)children[i]);
 			}
 		}
+		StringBuilder initializeArraysCode = new StringBuilder();
+		StringBuilder clinitMethodDeclaration = new StringBuilder();
+		if (declarations.size() == 0) return;
+		
+		declarations.forEach(d->d.initializeArrays(initializeArraysCode, maxVarNum, currStackDepth, maxStackDepth));
+		clinitMethodDeclaration.append(".method public static <clinit>()V\r\n");
+		clinitMethodDeclaration.append(".limit stack " + maxStackDepth + "\r\n");
+		clinitMethodDeclaration.append(".limit locals " + maxVarNum + "\r\n");
+		file.append(clinitMethodDeclaration);
+		file.append(initializeArraysCode);
 
 		file.append("return\r\n");
 		file.append(".end method\r\n");
