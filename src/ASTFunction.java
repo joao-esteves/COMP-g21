@@ -209,7 +209,7 @@ class ASTFunction extends SimpleNode {
 		
 		for(int i = 0; i < bodyLines.length; i++) {
 			String line = bodyLines[i];
-			if(!def[i].isEmpty() && !def[i].intersects(out[i])) {
+			if(isDeadAssign(def[i], out[i])) {
 				int aux = res.lastIndexOf("\r\n\r\n");
 				res = res.substring(0, (aux==-1)?0:aux);
 				continue;
@@ -243,6 +243,16 @@ class ASTFunction extends SimpleNode {
 		}
 
 		return res;
+	}
+
+	/**
+	 * Checks if line is an assign to a variable which is not used afterwards.
+	 * @param def "Def" set of line.
+	 * @param out "Live out" set of line.
+	 * @return True if line is a dead assign, false otherwise.
+	 */
+	private boolean isDeadAssign(BitSet def, BitSet out) {
+		return !def.intersects(out);
 	}
 
 	private void init_Succ_in_and_out(String[] bodyLines, ArrayList<ArrayList<Integer>> succ, BitSet[] in,
