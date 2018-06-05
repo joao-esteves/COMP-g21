@@ -2,6 +2,7 @@
   - this means that the invocation of "main" is not correct", it should be:
       aconst_null
       invokestatic callMain/main([Ljava/lang/String;)V
+Done
 * if the input file already ends with ".yal" do not append again ".yal" to the file name,i.e., try to accept input file names already ending with ".yal"
 * global arrays have problems:
    a = [10]; //global declaration
@@ -18,7 +19,7 @@
 	iload_0
 	iload_0
 	iastore
-	
+Done	
   foo(a) //code in main
   - access is generated as 
 	aload_0 (this is for locals!)
@@ -26,7 +27,9 @@
   - it should be:
 	getstatic mod/a [I
 	getstatic mod/foo([I)V
+Done
 * also look to global initializations:
 	a =[10]
 	a = 1 //init all 10 positions with value 1
+Done
 * ifs and whiles appear to work properly!

@@ -135,6 +135,7 @@ class CodeGenerationTests {
 	
 	@Test
 	void programa1() {
+		// cannot run because it invokes library 1
 		String filename = "programa1";
 		Common.getGeneratedCode(filename, false, folder);
 	}
@@ -241,6 +242,24 @@ class CodeGenerationTests {
 		assertEquals( "1", output.get(0));
 		assertEquals( "1", output.get(1));
 		assertEquals( "1", output.get(2));
+	}
+	
+	@Test
+	void arrayFillGlobal3() {
+		String filename = "array_fill_global_3";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		System.out.println(code);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals( "2", output.get(0));
+	}
+	
+	@Test
+	void globalArrayAsArg() {
+		String filename = "global_array_as_arg";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		System.out.println(code);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals( "0", output.get(0));
 	}
 	
 	@Test

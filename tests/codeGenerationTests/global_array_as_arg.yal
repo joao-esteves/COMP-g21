@@ -1,0 +1,13 @@
+module global_array_as_arg{
+	a[] = [10];
+	
+	function y=foo(b[]){
+		y=b[0];
+	}
+	
+	function main(){
+		x=foo(a);
+		io.println(x);
+	}
+
+}

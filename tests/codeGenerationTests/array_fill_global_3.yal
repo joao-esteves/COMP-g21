@@ -1,0 +1,10 @@
+module array_fill_global_3{
+	a[] = [10];
+	function main(){
+		i = 2;
+		a[i] = i;
+		b=a[i];
+		io.println(b);
+	}
+
+}
