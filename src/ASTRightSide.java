@@ -101,7 +101,7 @@ class ASTRightSide extends SimpleNode {
 	}
 
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		if (this.isArray) {
 			file.append(Utils.getArraySizeJasmin(this.op, this.parentTable, currStackDepth, maxStackDepth));
 			file.append("newarray int\r\n");
@@ -139,7 +139,7 @@ class ASTRightSide extends SimpleNode {
 		}
 
 		for (int i = 0; i < children.length; i++) {
-			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			children[i].createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 
 		if (this.op != null) {

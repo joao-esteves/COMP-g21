@@ -34,46 +34,46 @@ class ASTWhile extends SimpleNode {
 
 
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		ASTCondition condition = (ASTCondition) children[0];
 		ASTBody body = (ASTBody) children[1];
 
 		int whileLabel = Utils.getNewWhileLabelNum();
-		if (optimized) {
-			createJasminOptimized(file, maxVarNum, currStackDepth, maxStackDepth, optimized, condition, body, whileLabel);
+		if (Yal2jvm.isOptimized()) {
+			createJasminOptimized(file, maxVarNum, currStackDepth, maxStackDepth, condition, body, whileLabel);
 		} else {
-			createJasminUnoptimized(file, maxVarNum, currStackDepth, maxStackDepth, optimized, condition, body, whileLabel);
+			createJasminUnoptimized(file, maxVarNum, currStackDepth, maxStackDepth, condition, body, whileLabel);
 		}
 		return true;
 	}
 
 	private void createJasminOptimized(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth,
-			IntRef maxStackDepth, boolean optimized, ASTCondition condition, ASTBody body, int whileLabel) {
+			IntRef maxStackDepth, ASTCondition condition, ASTBody body, int whileLabel) {
 		
-		buildJasminCondition(file, maxVarNum, currStackDepth, maxStackDepth, optimized, condition,
+		buildJasminCondition(file, maxVarNum, currStackDepth, maxStackDepth, condition,
 				String.format("while_%d_out", whileLabel), false);
 		file.append(String.format("while_%d_begin:", whileLabel) + "\r\n");
-		body.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
-		buildJasminCondition(file, maxVarNum, currStackDepth, maxStackDepth, optimized, condition,
+		body.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
+		buildJasminCondition(file, maxVarNum, currStackDepth, maxStackDepth, condition,
 				String.format("while_%d_begin", whileLabel), true);
 		file.append(String.format("while_%d_out:", whileLabel) + "\r\n");
 	}
 
 	private void createJasminUnoptimized(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth,
-			IntRef maxStackDepth, boolean optimized, ASTCondition condition, ASTBody body, int whileLabel) {
+			IntRef maxStackDepth, ASTCondition condition, ASTBody body, int whileLabel) {
 		
 		file.append(String.format("while_%d_begin:", whileLabel) + "\r\n");
-		buildJasminCondition(file, maxVarNum, currStackDepth, maxStackDepth, optimized, condition,
+		buildJasminCondition(file, maxVarNum, currStackDepth, maxStackDepth, condition,
 				String.format("while_%d_out", whileLabel), false);
-		body.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		body.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		file.append(String.format("goto while_%d_begin", whileLabel) + "\r\n");
 		file.append(String.format("while_%d_out:", whileLabel) + "\r\n");
 	}
 
 	private void buildJasminCondition(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth,
-			IntRef maxStackDepth, boolean optimized, ASTCondition condition, String jumpLabel, boolean jumpIfTrue) {
+			IntRef maxStackDepth, ASTCondition condition, String jumpLabel, boolean jumpIfTrue) {
 		
-		condition.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized, jumpIfTrue);
+		condition.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, jumpIfTrue);
 		file.append(jumpLabel + "\r\n");
 	}
 }

@@ -70,7 +70,7 @@ class ASTIf extends SimpleNode {
 	}
 
 	@Override
-	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
+	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		ASTCondition condition = null;
 		ASTBody thenBlock = null;
 		ASTBody elseBlock = null;
@@ -92,13 +92,13 @@ class ASTIf extends SimpleNode {
 		}
 
 		int ifLabel = Utils.getNewIfLabelNum();
-		condition.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		condition.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		file.append(String.format("if_%d_else", ifLabel) + "\r\n");
-		thenBlock.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+		thenBlock.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		file.append(String.format("goto if_%d_out", ifLabel) + "\r\n");
 		file.append(String.format("if_%d_else:\r\n", ifLabel) + "\r\n");
 		if (elseBlock != null) {
-			elseBlock.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth, optimized);
+			elseBlock.createJasminFile(file, maxVarNum, currStackDepth, maxStackDepth);
 		}
 		file.append(String.format("if_%d_out:", ifLabel) + "\r\n");
 		return true;

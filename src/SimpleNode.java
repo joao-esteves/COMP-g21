@@ -106,7 +106,7 @@ class SimpleNode implements Node {
 	 * @param optimized
 	 * @return False if register allocation fails, True otherwise.
 	 */
-	abstract public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized);
+	abstract public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth);
 
 	public void printSymbolTable() {
 		
