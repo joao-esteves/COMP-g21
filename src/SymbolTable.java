@@ -39,13 +39,13 @@ public class SymbolTable {
 			}
 			return false;
 		} else { // key is in table
+			boolean x = (!var.isArray && (var.type == Variable.JJTLEFTSIDE || var.type == Variable.JJTDECLARATION) && previousVar.isInitialized);
 			if (previousVar.isArray != var.isArray) { // if already exists in table with different type
-				boolean x = (!var.isArray && var.type == Variable.JJTLEFTSIDE && previousVar.isInitialized);
 				if (var.type != Variable.JJTCALL && !x || previousVar.mayBeUninitialized) { // if not specific case of filling array with a scalar var
 					semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " can be either a scalar or an array.",pos));
 				}
 			}
-			if (var.type == Variable.JJTDECLARATION) {
+			if (var.type == Variable.JJTDECLARATION && (previousVar.isArray == var.isArray)) {
 				semanticErrorList.add(Utils.getErrorMsg("Error: " + previousVar.name + " has been redeclared.",pos));
 			}
 			if (var.isInitialized) {
