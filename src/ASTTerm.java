@@ -74,8 +74,9 @@ public class ASTTerm extends SimpleNode {
 		if (this.isArray) {
 			Variable array = s.get(this.name);
 			String aload = array.register > 3 ? "aload " + array.register + "\r\n" : "aload_" + array.register + "\r\n";
-			file.append(aload);
-			InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
+					aload = (array.register == -1)?"getstatic "+Variable.moduleName+"/"+array.name+" [I\r\n":aload; 
+			 			file.append(aload);
+			 			InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
 			if(maxVarNum.val <= array.register) maxVarNum.val++;
 			
 			file.append(Utils.getIndexJasmin(this.value.toString(), s, currStackDepth, maxStackDepth));
