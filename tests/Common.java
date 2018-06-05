@@ -70,7 +70,9 @@ public class Common {
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
+		semanticErrors.forEach(e->System.out.println(e));
 		assertEquals(0, semanticErrors.size());
+		
 		StringBuilder file = new StringBuilder();
 		root.createJasminFile(file);
 		return file.toString().replaceAll("\r", "");

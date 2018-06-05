@@ -24,6 +24,15 @@ class CodeGenerationTests {
 		a.forEach(i->System.out.println(i));
 	}*/
 
+	
+	@Test
+	void arrayCompare() throws ClassNotFoundException, IOException {
+		String filename = "array_compare";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("2", output.get(0));
+	}
+	
 	@Test
 	void array1() throws ClassNotFoundException, IOException {
 		String filename = "array1";

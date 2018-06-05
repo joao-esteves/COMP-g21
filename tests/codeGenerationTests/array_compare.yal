@@ -1,0 +1,15 @@
+module array_compare {
+	function y = f(a[], b[]) {
+		if (a.size > b.size) {
+			y = 1;
+		} else {
+			y = 2;
+		}
+	}
+	function main(){
+		a = [10];
+		b = [20];
+		c = f(a,b);
+		io.println(c); // result: 2
+	}
+}
