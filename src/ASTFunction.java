@@ -172,9 +172,7 @@ class ASTFunction extends SimpleNode {
 		BitSet[] defs = new BitSet[bodyLines.length];
 		BitSet[] uses = new BitSet[bodyLines.length];
 		initDefsUses(bodyLines, defs, uses, inputNumVars);
-//		for (int i = 0; i < defs.length; i++) {
-//			System.out.println(i + ": " + defs[i] + " | " + uses[i]);
-//		}
+		
 		BitSet[] live_ins = new BitSet[bodyLines.length];
 		BitSet[] live_outs = new BitSet[bodyLines.length];
 		ArrayList<ArrayList<Integer>> succ = new ArrayList<ArrayList<Integer>>();
@@ -183,7 +181,7 @@ class ASTFunction extends SimpleNode {
 
 		Graph inferenceGraph = buildGraph(inputNumVars, live_ins, live_outs);
 		if(!inferenceGraph.coloring(targetNumVars)) return false;
-//		System.out.println(inferenceGraph.mapCopy);
+		
 		newBody.insert(0, buildNewBody(oldBody,inferenceGraph,defs,live_outs));
 
 		return true;
@@ -236,7 +234,6 @@ class ASTFunction extends SimpleNode {
 
 	private void init_Succ_in_and_out(String[] bodyLines, ArrayList<ArrayList<Integer>> succ, BitSet[] in,
 			BitSet[] out, int inputNumVars) {
-		//System.out.println("SUCESSORES");
 		for (int i = 0; i < bodyLines.length; i++) {
 			in[i] = new BitSet(inputNumVars);
 			out[i] = new BitSet(inputNumVars);

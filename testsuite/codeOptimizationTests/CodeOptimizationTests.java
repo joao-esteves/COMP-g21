@@ -50,7 +50,6 @@ class CodeOptimizationTests {
 	void increment_negative() {
 		String fileToTest = "increment_negative";
 		String code = Common.getGeneratedCode(fileToTest, false, folder);
-		//System.out.println(code);
 		assertTrue(code.indexOf("iinc 0 -1") > 0,"iinc not detected in code");
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		assertTrue(output.get(0).equals("0"));
@@ -70,7 +69,6 @@ class CodeOptimizationTests {
 	void arrayFill1() {
 		String filename = "arrayfill1";
 		String code = Common.getOptimizedCode(filename, folder);
-		//System.out.println(code);
 		assertTrue(code.indexOf("iinc") != -1, "iinc not found");
 		int numErrors = Common.generateClassFile(code,filename, folder);
 		assertEquals(0, numErrors, "Errors generating class file");
@@ -251,7 +249,6 @@ class CodeOptimizationTests {
 		String filename = "register_allocation_1";
 		Yal2jvm.setMaxVars(1);
 		String code = Common.getOptimizedCode(filename, folder, true);
-		System.out.println(code);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals("1",output.get(0));
 	}
@@ -261,7 +258,6 @@ class CodeOptimizationTests {
 		String filename = "register_allocation_2";
 		Yal2jvm.setMaxVars(1);
 		String code = Common.getOptimizedCode(filename, folder, false);
-		System.out.println(code);
 	}
 	
 	@Test

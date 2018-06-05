@@ -56,12 +56,10 @@ public class Graph {
 			disconnect(node);
 			map.remove(node);
 		}
-		System.out.println(mapCopy);
 		while(!stack.isEmpty()) {
 			int node = stack.pop();
 			mapCopy.get(node).color(mapCopy, k);
 		}
-		System.out.println(mapCopy);
 		return true;
 	}
 
