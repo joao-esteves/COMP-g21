@@ -48,7 +48,7 @@ class ASTSize extends SimpleNode {
 		aload = (arrayVar.register == -1)?"getstatic "+Variable.moduleName+"/"+arrayVar.name+" [I\r\n":aload; 
 		file.append(aload);
 		InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
-		maxVarNum.val = maxVarNum.val == arrayVar.register ? maxVarNum.val++ : maxVarNum.val;
+		if(maxVarNum.val <= arrayVar.register) maxVarNum.val = arrayVar.register + 1;
 		
 		file.append("arraylength\r\n");
 		InstructionCost.updateStackDepth("arraylength", currStackDepth, maxStackDepth);
