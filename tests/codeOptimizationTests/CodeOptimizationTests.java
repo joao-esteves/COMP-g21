@@ -265,7 +265,11 @@ class CodeOptimizationTests {
 	}
 	
 	@Test
-	void regTest() {
-		
+	void registerTest() {
+		String filename = "register_test";
+		Yal2jvm.setMaxVars(1);
+		String code = Common.getOptimizedCode(filename, folder, true);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("8",output.get(0));
 	}
 }

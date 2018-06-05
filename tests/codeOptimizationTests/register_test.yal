@@ -1,6 +1,6 @@
 // Should work with -r=1, use a single local
 
-module registerTest {
+module register_test {
 	function y = f(a) {
 		b = a + 1;
 		c = b + 2;
