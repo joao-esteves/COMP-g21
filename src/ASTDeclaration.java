@@ -9,7 +9,7 @@ public
 class ASTDeclaration extends SimpleNode {
 
 	private SymbolTable table;
-	
+
 	public ASTDeclaration(int id) {
 		super(id);
 		value = 0;
@@ -25,7 +25,7 @@ class ASTDeclaration extends SimpleNode {
 		res.type = Variable.JJTDECLARATION;
 		res.isArray = this.isArray;
 		res.value = this.value;
-		
+
 		res.register = -1;
 		res.isInitialized = true;
 		return res;
@@ -34,7 +34,7 @@ class ASTDeclaration extends SimpleNode {
 		table = parent;
 		HashSet<String> res = new HashSet<String>();
 		try {
-		this.value = Integer.valueOf((String) this.value);}
+			this.value = Integer.valueOf((String) this.value);}
 		catch(Exception e) {}
 		if(this.value != null && this.value.getClass() == String.class) {
 			Variable var = parent.get(this.value.toString());
@@ -54,8 +54,11 @@ class ASTDeclaration extends SimpleNode {
 	@Override
 	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth, boolean optimized) {
 		Variable var = table.get(this.name);
+		if(var.isArray != this.isArray) { //fill
+			return true;
+		}
 		file.append(".field static "+this.name+" ");
-		if(this.isArray) {
+		if(var.isArray) {
 			file.append("[");
 		}
 		file.append("I");
@@ -71,7 +74,78 @@ class ASTDeclaration extends SimpleNode {
 			Utils.jasminLoadConstant(file, (int) value, currStackDepth, maxStackDepth);
 			file.append("newarray int\r\n");
 			file.append("putstatic "+Variable.moduleName+"/"+name+" [I\r\n");
+		} else {
+			Variable var = table.get(this.name);
+			if(var.isArray != this.isArray) { //fill
+				fillArrayJasmin(file);
+			}
 		}
+	}
+
+	private void fillArrayJasmin(StringBuilder file) {
+		Variable var = table.get(this.name);	
+		int whileLabel = Utils.getNewWhileLabelNum();
+		int valueVar = table.lowestFreeVar;
+		table.lowestFreeVar++;
+		int indexVar = table.lowestFreeVar;
+		table.lowestFreeVar++;
+		IntRef currStackDepth = new IntRef(-1);
+		IntRef maxStackDepth = new IntRef(-1);
+		if (this.value != null && !isArray) {
+			Utils.jasminLoadConstant(file, (Integer)this.value, currStackDepth, maxStackDepth);
+		}
+		file.append("istore" + (valueVar > 3 ? " " : "_") + valueVar + "\r\n");
+
+		file.append("iconst_0\r\n");
+
+		
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			// i = 0
+			file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); 
+		}
+
+		file.append("while_" + whileLabel + "_begin:\r\n");
+		// condition
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+		}
+		
+		String aload = "getstatic "+Variable.moduleName+"/"+var.name+" [I\r\n";
+		file.append(aload);
+
+		file.append("arraylength\r\n"); // load array.size
+
+		file.append("if_icmpge while_" + whileLabel + "_out\r\n"); // exit 'while' if i >= array.size
+		System.out.println(var.register);
+		aload = "getstatic "+Variable.moduleName+"/"+var.name+" [I\r\n";
+		file.append(aload);
+
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
+		}
+
+		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+		} else {
+			file.append("iload" + (valueVar > 3 ? " ": "_") + valueVar + "\r\n"); // load value
+		}
+
+		file.append("iastore\r\n");
+
+		// i++
+		file.append("iinc " + indexVar + " 1\r\n"); // store index+1
+
+		// next iteration
+		file.append("goto while_" + whileLabel + "_begin\r\n");
+
+		// loop exit
+		file.append("while_" + whileLabel + "_out:\r\n");
 	}
 }
 /* JavaCC - OriginalChecksum=232ef208345fb989d3f15f5a7ea2fc52 (do not edit this line) */
