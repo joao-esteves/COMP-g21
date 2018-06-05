@@ -121,8 +121,6 @@ class CodeOptimizationTests {
 		ArrayList<String> output = Common.createAndRun(code, fileToTest, folder);
 		
 		// instruction tests
-		String globalDeclaration = ".field static";
-		assertEquals(-1, code.indexOf(globalDeclaration), "Propagated global shouldn't be declared");
 		String store = "iconst_2";
 		assertTrue(code.indexOf(store) > 0);
 		
