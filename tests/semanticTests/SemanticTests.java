@@ -58,6 +58,34 @@ class SemanticTests {
 	}
 	
 	@Test
+	void errorArrayCompare() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-array-compare.yal");
+		printArrayList(semanticErrors);
+		assertEquals(1,semanticErrors.size(),"Expected 1 semantic errors");
+	}
+	
+	@Test
+	void errorResizeArray() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-resize-array.yal");
+		printArrayList(semanticErrors);
+		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
+	}
+	
+	@Test
+	void errorSharedScope() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-shared-scope.yal");
+		printArrayList(semanticErrors);
+		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
+	}
+	
+	@Test
+	void errorUninitializedOutput() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-uninitialized-output.yal");
+		printArrayList(semanticErrors);
+		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
+	}
+	
+	@Test
 	void arrayFillGlobal() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_fill_global.yal");
 		printArrayList(semanticErrors);
