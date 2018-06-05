@@ -1,4 +1,4 @@
-module callMain {
+module call_main {
 	x = 1;
 	function f() {
 		if (x > 0) {

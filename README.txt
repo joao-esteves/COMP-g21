@@ -8,4 +8,8 @@ Group 21:
 
 Entrega final - 05/06/2018
 
-Realizamos a "register alocation", em consequencia apagamos algumas secções de "dead code".
+Realizamos...
+	..., usando o algoritmo de coloração de grafo, a "register alocation" e, consequentemente, apagamos algumas secções de "dead code".
+	... "constant propagation".
+	... "constant folding".
+	... "loop inversion" que substitui um while loop por um if do while, o que nos permite evitar dois saltos desnecessários.

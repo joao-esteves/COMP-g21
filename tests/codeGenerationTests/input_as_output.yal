@@ -1,4 +1,4 @@
-module inputAsOutput {
+module input_as_output {
 	function y = f(y) {
 		// Ok
 	}

@@ -1,4 +1,4 @@
-module constantRanges {
+module constant_ranges {
 	function f() {
 		a = 5; // iconst
 		b = -1; // iconst
