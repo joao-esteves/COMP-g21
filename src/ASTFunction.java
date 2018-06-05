@@ -132,11 +132,14 @@ class ASTFunction extends SimpleNode {
 	private boolean variableAllocation(StringBuilder newBody, StringBuilder oldBody, int maxVars, IntRef numVarsUsed) {
 
 		boolean success = true;
-		
-		for (int currVars = maxVars; currVars < numVarsUsed.val; currVars++) {
-			success = variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val);
-			if (success) {
+		boolean flag;
+		int currVars = maxVars;
+		for (; currVars < numVarsUsed.val; currVars++) {
+			flag = variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val);
+			if (flag) {
 				break;
+			}else {
+				success = false;
 			}
 			char[] a = newBody.toString().toCharArray();
 			oldBody.delete(0, oldBody.length());
@@ -146,7 +149,7 @@ class ASTFunction extends SimpleNode {
 		newBody.delete(0, newBody.length());
 		newBody.insert(0, a);
 		if (!success) {
-			System.err.println("Error: number of locals insufficient!");
+			System.err.println("Insuficient locals: " + maxVars + ". You should use " + currVars);
 		}
 		return success;
 	}
