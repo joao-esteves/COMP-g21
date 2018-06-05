@@ -50,9 +50,6 @@ class ASTRightSide extends SimpleNode {
 							if (this.op.equals("-")) {
 								incValue.val = -incValue.val;
 							}
-//							if (!valueTerm.isPositive) {
-//								incValue.val = -incValue.val;
-//							}
 							return true;
 						}
 					}catch(Exception e) {
@@ -127,7 +124,6 @@ class ASTRightSide extends SimpleNode {
 				var2 = Variable.getInt(((ASTTerm) children[1]).getRealValue());
 			} else { // variable
 				var2 = parentTable.get(children[1].name);
-				System.err.println(this + " | " + children[1].name);
 				if(var2 != null && !var2.isPropagated()) {
 					var2 = null; // do not fold
 				}
