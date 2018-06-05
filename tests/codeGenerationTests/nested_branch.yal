@@ -1,4 +1,4 @@
-module nestedBranch {
+module nested_branch {
 	function y=sign(a) {
 		if (a < 0) {
 			y = -1;
@@ -19,8 +19,8 @@ module nestedBranch {
 		b2 = sign(a2);
 		b3 = sign(a3);
 
-		io.println(b1);
-		io.println(b2);
-		io.println(b3);
+		io.println(b1); // -1
+		io.println(b2); // 0
+		io.println(b3); // 1
 	}
 }

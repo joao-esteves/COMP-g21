@@ -244,26 +244,50 @@ class CodeGenerationTests {
 
 	@Test
 	void callMain() {
-		
+		String filename = "call_main";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals(output.get(0),"call main");
+		assertEquals(output.get(1),"call main");
 	}
 	
 	@Test
 	void constantRanges() {
-		
+		String filename = "constant_ranges";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals(output.get(0),"5");
+		assertEquals(output.get(1),"-1");
+		assertEquals(output.get(2),"6");
+		assertEquals(output.get(3),"128");
+		assertEquals(output.get(4),"-129");
+		assertEquals(output.get(5),"32768");
+		assertEquals(output.get(6), "-32769");
 	}
 	
 	@Test
 	void inputAsOutput() {
-		
+		String filename = "input_as_output";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals(output.get(0),"1");
 	}
 	
 	@Test
 	void nestedBranch() {
-		
+		String filename = "nested_branch";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals(output.get(0),"-1");
+		assertEquals(output.get(1),"0");
+		assertEquals(output.get(2),"1");
 	}
 	
 	@Test
 	void stackSize() {
-		
+		String filename = "stack_size";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals(output.get(0),"Greater");
 	}
 }

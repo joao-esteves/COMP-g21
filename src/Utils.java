@@ -74,9 +74,12 @@ public class Utils {
 		} else if (value >= -128 && value < 128) {
 			InstructionCost.updateStackDepth("bipush", currStackDepth, maxStackDepth);
 			return "bipush "+ value + "\r\n";
-		} else {
+		} else if(value >= -32768 && value < 32768){
 			InstructionCost.updateStackDepth("sipush", currStackDepth, maxStackDepth);
 			return "sipush " + value + "\r\n";
+		} else {
+			InstructionCost.updateStackDepth("ldc", currStackDepth, maxStackDepth);
+			return "ldc " + value + "\r\n";
 		} 
 	}
 	

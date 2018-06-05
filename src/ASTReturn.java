@@ -27,7 +27,7 @@ class ASTReturn extends SimpleNode {
 				String load = var.register > 3 ? loadOp + " " + var.register + "\r\n" : loadOp + "_" + var.register + "\r\n";
 				file.append(load);
 				InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
-				maxVarNum.val = maxVarNum.val == var.register ? maxVarNum.val++ : maxVarNum.val;
+				if(maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
 			}
 			return true;
 		}
@@ -53,6 +53,7 @@ class ASTReturn extends SimpleNode {
 		res.type = Variable.JJTRETURN;
 		res.value =this.value;
 		res.isArray = this.isArray;
+		res.isInitialized = false;
 		return res;
 	}
 }
