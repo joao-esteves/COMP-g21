@@ -49,9 +49,9 @@ public interface Yal2jvmConstants {
   /** RegularExpression Id. */
   int SIZE = 25;
   /** RegularExpression Id. */
-  int INTEGER = 26;
+  int ID = 26;
   /** RegularExpression Id. */
-  int ID = 27;
+  int INTEGER = 27;
   /** RegularExpression Id. */
   int LETTER = 28;
   /** RegularExpression Id. */
@@ -90,8 +90,8 @@ public interface Yal2jvmConstants {
     "\"function\"",
     "\"module\"",
     "\"size\"",
-    "<INTEGER>",
     "<ID>",
+    "<INTEGER>",
     "<LETTER>",
     "<DIGIT>",
     "<STRING>",

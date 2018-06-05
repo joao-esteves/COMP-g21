@@ -69,6 +69,11 @@ public class SymbolTable {
 		return false;
 	}
 
+	/**
+	 * Only gets variables, not functions.
+	 * @param value
+	 * @return
+	 */
 	public Variable get(String value) {
 		Variable res = varTable.get(value);
 		if (res != null) {

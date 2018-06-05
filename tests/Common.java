@@ -1,14 +1,15 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.PipedInputStream;
-import java.io.PipedOutputStream;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,7 +18,6 @@ import java.util.ArrayList;
 
 import jasmin.Main;
 import src.ASTModule;
-import src.FileLowercaser;
 import src.ParseException;
 import src.SimpleNode;
 import src.Utils;
@@ -32,20 +32,9 @@ public class Common {
 		filesGenerated.clear();
 	}
 	
-	public static SimpleNode getRootNodeFromFile(String filename, boolean optimized) {
-		PipedOutputStream outputStream = new PipedOutputStream();
-		PipedInputStream inputStream = null;
-		try {
-			inputStream = new PipedInputStream(outputStream);
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
-		File file = new File(filename);
-		
-		Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
-		fileLowercaser.start();
-		
-		Yal2jvm parser = new Yal2jvm(inputStream);
+	public static SimpleNode getRootNodeFromFile(String filename, boolean optimized) throws FileNotFoundException {
+		FileInputStream inputFile = new FileInputStream(filename);
+		Yal2jvm parser = new Yal2jvm(inputFile);
 		if (optimized) {
 			Yal2jvm.setOptimized();
 		}
@@ -63,9 +52,12 @@ public class Common {
 	}
 	
 	public static String getGeneratedCode(String filename, boolean optimized, String folder) {
-		ASTModule root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal", optimized);
-		if (root == null) {
-			return null;
+		ASTModule root = null;
+		try {
+			root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal", optimized);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+			fail("File not found");
 		}
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();
@@ -77,9 +69,12 @@ public class Common {
 	}
 	
 	public static String getOptimizedCode(String filename, String folder, Boolean expectedToWork) {
-		ASTModule root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal", true);
-		if (root == null) {
-			return null;
+		ASTModule root = null;
+		try {
+			root = (ASTModule) getRootNodeFromFile(folder + filename + ".yal", true);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+			fail("File not found");
 		}
 		Utils.resetLabels();
 		ArrayList<String> semanticErrors = new ArrayList<String>();

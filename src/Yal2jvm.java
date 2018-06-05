@@ -9,8 +9,7 @@
         import java.util.ArrayList;
         import jasmin.Main;
 
-        import java.io.PipedOutputStream;
-        import java.io.PipedInputStream;
+        import java.io.FileInputStream;
 
         public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants, Yal2jvmConstants {/*@bgen(jjtree)*/
   protected JJTYal2jvmState jjtree = new JJTYal2jvmState();
@@ -62,14 +61,8 @@
                         }
                         parseArgs(args);
 
-                        PipedOutputStream outputStream = new PipedOutputStream();
-                        PipedInputStream inputStream = new PipedInputStream(outputStream);
-                        File file = new File(filename);
-
-                        Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
-                        fileLowercaser.start();
-
-                        Yal2jvm parser = new Yal2jvm(inputStream);
+                        FileInputStream inputFile = new FileInputStream(filename);
+                        Yal2jvm parser = new Yal2jvm(inputFile);
                         ASTModule root = parser.Module();
                         root.dump("");
 
@@ -611,8 +604,8 @@
     try {
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
       case ADDSUB_OP:
-      case INTEGER:
       case ID:
+      case INTEGER:
         term = Term();
                     sn.jjtAddChild(term, sn.jjtGetNumChildren());
         switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
@@ -966,8 +959,8 @@
     }
     try {
       switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
-      case INTEGER:
       case ID:
+      case INTEGER:
       case STRING:
         elem = Argument();
                          call.jjtAddChild(elem, call.jjtGetNumChildren());
@@ -1183,7 +1176,7 @@
       jj_la1_init_1();
    }
    private static void jj_la1_init_0() {
-      jj_la1_0 = new int[] {0x8000000,0x800000,0x100,0x84000100,0x8000,0x80000000,0x8000000,0x8000000,0x80028000,0x80000,0x8003000,0xa000000,0x80028000,0x8003000,0x80000000,0x700,0x700,0x8c000100,0xc000000,0x100,0x80020000,0x80020000,0xc000000,0xa000000,0x20000,0x4000,0x80000,0x4c000000,0x4c000000,0x0,0xc000000,0x80000000,};
+      jj_la1_0 = new int[] {0x4000000,0x800000,0x100,0x88000100,0x8000,0x80000000,0x4000000,0x4000000,0x80028000,0x80000,0x4003000,0x6000000,0x80028000,0x4003000,0x80000000,0x700,0x700,0x8c000100,0xc000000,0x100,0x80020000,0x80020000,0xc000000,0x6000000,0x20000,0x4000,0x80000,0x4c000000,0x4c000000,0x0,0xc000000,0x80000000,};
    }
    private static void jj_la1_init_1() {
       jj_la1_1 = new int[] {0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x2,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x2,0x0,0x0,};

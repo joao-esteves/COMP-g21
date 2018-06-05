@@ -154,7 +154,7 @@ class CodeGenerationTests {
 	@Test
 	void static1() throws MalformedURLException, ClassNotFoundException {
 		String filename = "static1";
-		Common.getGeneratedCode(filename, false, folder);;
+		Common.getGeneratedCode(filename, false, folder);
 	}
 	
 	@Test

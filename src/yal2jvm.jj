@@ -16,8 +16,7 @@ PARSER_BEGIN(Yal2jvm)
 	import java.util.ArrayList;
 	import jasmin.Main;
 
-	import java.io.PipedOutputStream;
-	import java.io.PipedInputStream;
+	import java.io.FileInputStream;
 	
 	public class Yal2jvm/*@bgen(jjtree)*/implements Yal2jvmTreeConstants/*@egen*/ {/*@bgen(jjtree)*/
   protected JJTYal2jvmState jjtree = new JJTYal2jvmState();
@@ -71,15 +70,9 @@ PARSER_BEGIN(Yal2jvm)
 				return;
 			}
 			parseArgs(args);
-		
-			PipedOutputStream outputStream = new PipedOutputStream();
-			PipedInputStream inputStream = new PipedInputStream(outputStream);
-			File file = new File(filename);
-			
-			Thread fileLowercaser = new Thread(new FileLowercaser(file, outputStream));
-			fileLowercaser.start();
-			
-			Yal2jvm parser = new Yal2jvm(inputStream);
+
+			FileInputStream inputFile = new FileInputStream(filename);
+			Yal2jvm parser = new Yal2jvm(inputFile);
 			ASTModule root = parser.Module();
 			root.dump("");
 	
@@ -164,7 +157,7 @@ PARSER_END(Yal2jvm)
 	| <"/*" (~["*"])* "*" ("*" | ~["*","/"] (~["*"])* "*")* "/">
 }
 /* reserved words */
-<DEFAULT> TOKEN : {
+<DEFAULT> TOKEN[IGNORE_CASE] : {
 	<RELA_OP: ">" | "<" | "<=" | ">=" | "==" | "!=">
 	| <ADDSUB_OP: "+" | "-">
 	| <ARITH_OP: "*" | "/" | "<<" | ">>" | ">>>">
@@ -186,9 +179,13 @@ PARSER_END(Yal2jvm)
 	| <SIZE: "size">
 }
 
+/* case-insensitive variables */
+<DEFAULT> TOKEN: {
+  <ID: <LETTER> (<LETTER> | <DIGIT>)*> { matchedToken.image = matchedToken.image.toLowerCase(); }
+}
+
 <DEFAULT> TOKEN : {
 	<INTEGER: (<DIGIT>)+>
-	| <ID: <LETTER> (<LETTER> | <DIGIT>)*>
 	| <#LETTER: ["$","A"-"Z","_","a"-"z"]>
 	| <#DIGIT: ["0"-"9"]>
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">
@@ -867,7 +864,7 @@ void AssignRhs(ASTLeftSide sn)         : {/*@bgen(jjtree) Assign */
      jjtree.closeNodeScope(jjtn000, true);
      jjtc000 = false;
    }
-/*@egen*/ //Returnar n\u00f3;
+/*@egen*/ //Returnar n\u00c3\u00b3;
    { 
    if(rhs.isArray && !sn.isArray) {
      sn.isArray = rhs.isArray;

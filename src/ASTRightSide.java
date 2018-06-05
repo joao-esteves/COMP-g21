@@ -127,7 +127,8 @@ class ASTRightSide extends SimpleNode {
 				var2 = Variable.getInt(((ASTTerm) children[1]).getRealValue());
 			} else { // variable
 				var2 = parentTable.get(children[1].name);
-				if(!var2.isPropagated()) {
+				System.err.println(this + " | " + children[1].name);
+				if(var2 != null && !var2.isPropagated()) {
 					var2 = null; // do not fold
 				}
 			}
