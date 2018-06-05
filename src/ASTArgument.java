@@ -69,7 +69,7 @@ class ASTArgument extends SimpleNode {
 			}
 			if (var.register != -1) {
 				String loadOp = (var.isArray ? "aload" : "iload");
-				String load = loadOp + (var.register > 3 ? " " : "_") + var.register + "\r\n";
+				String load = loadOp + (var.register > 3 ? " " : "_") + var.register + "\r\n"; 
 				file.append(load);
 				InstructionCost.updateStackDepth(loadOp, currStackDepth, maxStackDepth);
 				if(maxVarNum.val <= var.register) maxVarNum.val++;
