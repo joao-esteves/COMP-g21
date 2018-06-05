@@ -70,6 +70,12 @@ class SemanticTests {
 		printArrayList(semanticErrors);
 		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
 	}
+	@Test
+	void igual() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("igual.yal");
+		printArrayList(semanticErrors);
+		assertEquals(0,semanticErrors.size(),"Expected 0 semantic error");
+	}
 	
 	@Test
 	void errorSharedScope() {

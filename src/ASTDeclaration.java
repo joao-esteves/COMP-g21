@@ -99,7 +99,7 @@ class ASTDeclaration extends SimpleNode {
 
 		
 		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
-			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+			Utils.jasminLoadConstant(file, Integer.valueOf((String) var.value), currStackDepth, maxStackDepth);
 		} else {
 			// i = 0
 			file.append("istore" + (indexVar > 3 ? " " : "_") + indexVar + "\r\n"); 
@@ -108,7 +108,7 @@ class ASTDeclaration extends SimpleNode {
 		file.append("while_" + whileLabel + "_begin:\r\n");
 		// condition
 		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
-			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+			Utils.jasminLoadConstant(file, Integer.valueOf((String) var.value), currStackDepth, maxStackDepth);
 		} else {
 			file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
 		}
@@ -119,18 +119,18 @@ class ASTDeclaration extends SimpleNode {
 		file.append("arraylength\r\n"); // load array.size
 
 		file.append("if_icmpge while_" + whileLabel + "_out\r\n"); // exit 'while' if i >= array.size
-		System.out.println(var.register);
+		
 		aload = "getstatic "+Variable.moduleName+"/"+var.name+" [I\r\n";
 		file.append(aload);
 
 		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
-			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+			Utils.jasminLoadConstant(file, Integer.valueOf((String)var.value), currStackDepth, maxStackDepth);
 		} else {
 			file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
 		}
 
 		if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
-			Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
+			Utils.jasminLoadConstant(file, Integer.valueOf((String)var.value), currStackDepth, maxStackDepth);
 		} else {
 			file.append("iload" + (valueVar > 3 ? " ": "_") + valueVar + "\r\n"); // load value
 		}
