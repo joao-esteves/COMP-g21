@@ -2,16 +2,23 @@ module ultimate_array_fill{
 	a[] = [5];
 	a[] = 1;
 	b[] = [5];
+	CSIZE = 5;
 	function main(){
 		b = 2;
-		c = [5];
+		c = [CSIZE];
 		c = 3;
-		d = a[0];
-		io.println(d); // expected 1
-		d = b[0];
-		io.println(d); // expected 2
-		d = c[0];
-		io.println(d); // expected 3
+		d = [c.size];
+		d = 4;
+		e = a[0];
+		io.println(e); // expected 1
+		e = b[0];
+		io.println(e); // expected 2
+		e = c[0];
+		io.println(e); // expected 3
+		e = d[0];
+		io.println(e); // expected 4
+		
+		
 	}
 
 }
