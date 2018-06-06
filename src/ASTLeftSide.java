@@ -143,6 +143,7 @@ class ASTLeftSide extends SimpleNode {
 	
 	private void optimizedFillArrayJasmin(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth,
 			IntRef maxStackDepth, int whileLabel, int valueVar, int indexVar) {
+		
 		file.append("iconst_0\r\n");
 		InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 		if (maxVarNum.val <= 0) maxVarNum.val = 1;
@@ -255,7 +256,7 @@ class ASTLeftSide extends SimpleNode {
 		//load i
 		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
 		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
-		if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
+		if (maxVarNum.val <= indexVar) maxVarNum.val = indexVar + 1;
 		
 		//load size
 		String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
