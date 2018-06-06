@@ -4,6 +4,7 @@ Este teste demostra a nossa implementação de "constant folding", nota-se que n
 
 java -jar yal2jvm.jar examples/loop_inversion.yal -o
 
+Este teste demonstra a nossa implementação de "loop inversion", que permite poupar dois jumps na última iteração de qualquer loop.
 
 java -jar yal2jvm.jar examples/ultimate_array_fill.yal
 
