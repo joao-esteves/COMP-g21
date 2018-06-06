@@ -280,8 +280,8 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste3.yal");
 		assertEquals(1, semanticErrors.size());
 		printList(semanticErrors);
-
 	}
+	
 	@Test
 	void teste4() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste4.yal");

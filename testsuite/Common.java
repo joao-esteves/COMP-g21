@@ -30,6 +30,7 @@ public class Common {
 	public static void clearFilesGenerated() {
 		filesGenerated.forEach(f -> f.delete());
 		filesGenerated.clear();
+		System.out.println("Class files deleted");
 	}
 	
 	public static SimpleNode getRootNodeFromFile(String filename, boolean optimized) throws FileNotFoundException {
@@ -104,7 +105,6 @@ public class Common {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
 
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);
@@ -113,7 +113,8 @@ public class Common {
 		System.setErr(ps);
 
 		Main.main(new String[] {folder+filename+".j"});
-
+		filesGenerated.add(new File(filename+".class"));
+		
 		System.setErr(console);
 		ps.close();
 		byte[] errors = out.toByteArray();
