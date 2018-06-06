@@ -143,6 +143,7 @@ class ASTLeftSide extends SimpleNode {
 	
 	private void optimizedFillArrayJasmin(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth,
 			IntRef maxStackDepth, int whileLabel, int valueVar, int indexVar) {
+		
 		file.append("iconst_0\r\n");
 		InstructionCost.updateStackDepth("iconst", currStackDepth, maxStackDepth);
 		if (maxVarNum.val <= 0) maxVarNum.val = 1;
