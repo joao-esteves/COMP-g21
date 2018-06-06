@@ -100,8 +100,8 @@ class SemanticTests {
 	}
 	
 	@Test
-	void arrayFillGlobal() {
-		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_fill_global.yal");
+	void ultimateArrayFill() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("ultimate_array_fill.yal");
 		printList(semanticErrors);
 		assertEquals(0,semanticErrors.size(),"Expected 0 semantic errors");
 	}
