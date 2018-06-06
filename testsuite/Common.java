@@ -21,7 +21,7 @@ import src.ASTModule;
 import src.ParseException;
 import src.SimpleNode;
 import src.Utils;
-import src.Yal2jvm;
+import src.yal2jvm;
 
 public class Common {
 	
@@ -30,13 +30,14 @@ public class Common {
 	public static void clearFilesGenerated() {
 		filesGenerated.forEach(f -> f.delete());
 		filesGenerated.clear();
+		System.out.println("Class files deleted");
 	}
 	
 	public static SimpleNode getRootNodeFromFile(String filename, boolean optimized) throws FileNotFoundException {
 		FileInputStream inputFile = new FileInputStream(filename);
-		Yal2jvm parser = new Yal2jvm(inputFile);
+		yal2jvm parser = new yal2jvm(inputFile);
 		if (optimized) {
-			Yal2jvm.setOptimized();
+			yal2jvm.setOptimized();
 		}
 		try {
 			return parser.Module();
@@ -104,7 +105,6 @@ public class Common {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
 
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);
@@ -113,7 +113,8 @@ public class Common {
 		System.setErr(ps);
 
 		Main.main(new String[] {folder+filename+".j"});
-
+		filesGenerated.add(new File(filename+".class"));
+		
 		System.setErr(console);
 		ps.close();
 		byte[] errors = out.toByteArray();

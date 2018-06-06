@@ -12,7 +12,7 @@ class ASTIf extends SimpleNode {
 		super(id);
 	}
 
-	public ASTIf(Yal2jvm p, int id) {
+	public ASTIf(yal2jvm p, int id) {
 		super(p, id);
 	}
 	public Variable getSymbolInfo(SymbolTable parent) {
@@ -75,17 +75,17 @@ class ASTIf extends SimpleNode {
 		ASTBody thenBlock = null;
 		ASTBody elseBlock = null;
 		if(children.length >= 1) {
-			if(children[0].id == Yal2jvmTreeConstants.JJTCONDITION) {
+			if(children[0].id == yal2jvmTreeConstants.JJTCONDITION) {
 				condition = (ASTCondition) children[0];
 			}
 		}
 		if(children.length >= 2) {
-			if(children[1].id == Yal2jvmTreeConstants.JJTBODY) {
+			if(children[1].id == yal2jvmTreeConstants.JJTBODY) {
 				thenBlock = (ASTBody) children[1];
 			}
 		}
 		if(children.length >= 3) {
-			if(children[2].id == Yal2jvmTreeConstants.JJTBODY) {
+			if(children[2].id == yal2jvmTreeConstants.JJTBODY) {
 				elseBlock = (ASTBody) children[2];
 			} 
 

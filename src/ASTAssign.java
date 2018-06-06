@@ -16,7 +16,7 @@ class ASTAssign extends SimpleNode {
 		super(id);
 	}
 
-	public ASTAssign(Yal2jvm p, int id) {
+	public ASTAssign(yal2jvm p, int id) {
 		super(p, id);
 	}
 	public Variable getSymbolInfo(SymbolTable parent) {

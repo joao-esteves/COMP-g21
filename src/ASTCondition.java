@@ -12,7 +12,7 @@ class ASTCondition extends SimpleNode {
 	  super(id);
 	}
 	
-	public ASTCondition(Yal2jvm p, int id) {
+	public ASTCondition(yal2jvm p, int id) {
 	  super(p, id);
 	}
 	

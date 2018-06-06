@@ -23,7 +23,7 @@ class SemanticTests {
 	
 	@BeforeEach
 	public void beforeEach() throws Exception {
-		Yal2jvm.resetErrorsCounter();
+		yal2jvm.resetErrorsCounter();
 	}
 	
 	
@@ -44,7 +44,7 @@ class SemanticTests {
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		Yal2jvm parser = new Yal2jvm(input_file);
+		yal2jvm parser = new yal2jvm(input_file);
 		try {
 			return parser.Module();
 		} catch (ParseException e) {
@@ -280,8 +280,8 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste3.yal");
 		assertEquals(1, semanticErrors.size());
 		printList(semanticErrors);
-
 	}
+	
 	@Test
 	void teste4() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste4.yal");

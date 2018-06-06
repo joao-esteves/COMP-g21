@@ -17,7 +17,7 @@ class ASTRightSide extends SimpleNode {
 		super(id);
 	}
 
-	public ASTRightSide(Yal2jvm p, int id) {
+	public ASTRightSide(yal2jvm p, int id) {
 		super(p, id);
 	}
 

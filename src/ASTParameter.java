@@ -15,7 +15,7 @@ class ASTParameter extends SimpleNode {
 	 public ASTParameter(int id) {
 	  super(id);
 	 }
-	 public ASTParameter(Yal2jvm p, int id) {
+	 public ASTParameter(yal2jvm p, int id) {
 	  super(p, id);
 	 }
 

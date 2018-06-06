@@ -14,7 +14,7 @@ class ASTModule extends SimpleNode {
 		super(id);
 	}
 
-	public ASTModule(Yal2jvm p, int id) {
+	public ASTModule(yal2jvm p, int id) {
 		super(p, id);
 
 	}
@@ -25,7 +25,7 @@ class ASTModule extends SimpleNode {
 		boolean isFunction;
 		table = new SymbolTable(parent);
 		for( int i = 0; i < children.length; i++) {
-			isFunction = children[i].id == Yal2jvmTreeConstants.JJTFUNCTION;
+			isFunction = children[i].id == yal2jvmTreeConstants.JJTFUNCTION;
 			table.put(children[i].name, children[i].getSymbolInfo(parent), isFunction, errorList,this.tokenPosition);
 		}
 		for( int i = 0; i < children.length; i++) {
@@ -58,7 +58,7 @@ class ASTModule extends SimpleNode {
 		IntRef maxVarNum = new IntRef(0); //VER
 		ArrayList<ASTDeclaration>declarations = new ArrayList<ASTDeclaration>();
 		for (int i = 0; i < children.length; i++) {
-			if (children[i].id == Yal2jvmTreeConstants.JJTDECLARATION) {
+			if (children[i].id == yal2jvmTreeConstants.JJTDECLARATION) {
 				declarations.add((ASTDeclaration)children[i]);
 			}
 		}

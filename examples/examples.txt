@@ -1,0 +1,19 @@
+java -jar yal2jvm.jar -o examples/const_folding_1.yal
+
+Este teste demostra a nossa implementação de "constant folding", nota-se que no código gerado a variavel a é logo iniciada com 3 e a c com 6 sem ser necessario realizar a adição.
+
+java -jar yal2jvm.jar examples/loop_inversion.yal -o
+
+Este teste demonstra a nossa implementação de "loop inversion", que permite poupar dois jumps na última iteração de qualquer loop.
+
+java -jar yal2jvm.jar examples/ultimate_array_fill.yal
+
+Este teste demostra como a inicialização de arrays é feita.
+
+java -jar yal2jvm.jar -r=2 examples/register_allocation_1.yal
+
+Este teste demostra a alocação de registos. Assim nota-se que duas variaveis partilham a mesmo "local variable".
+
+java -jar yal2jvm.jar -r=1 examples/register_allocation_1.yal
+
+Aqui nota-se que o nosso projecto consegue descobrir quantas "local variables" são necessarias se nos não lhe dermos as suficientes.

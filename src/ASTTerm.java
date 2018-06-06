@@ -18,7 +18,7 @@ public class ASTTerm extends SimpleNode {
 		super(id);
 	}
 
-	public ASTTerm(Yal2jvm p, int id) {
+	public ASTTerm(yal2jvm p, int id) {
 		super(p, id);
 	}
 
