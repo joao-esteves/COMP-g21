@@ -26,6 +26,14 @@ class CodeGenerationTests {
 	}
 
 	@Test
+	void callFunctionInsideLoop() {
+		String filename = "call_function_inside_loop";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("9", output.get(0));
+	}
+	
+	@Test
 	void arrayRef() {
 		String filename = "array_ref";
 		String code = Common.getGeneratedCode(filename, false, folder);

@@ -1,0 +1,16 @@
+module call_function_inside_loop {
+
+
+	function y=callMe(y){}
+
+	function main(){
+		a = [10];
+		i = 0;
+		while (i < a.size){
+			x=callMe(i);
+			i = i + 1; 
+		}
+		io.println(x); // expected 9 
+	}
+
+}
