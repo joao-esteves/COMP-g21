@@ -141,17 +141,12 @@ class ASTFunction extends SimpleNode {
 
 		boolean success = true;
 		int currVars = maxVars;
-		System.out.println("numVarsUsed = " + numVarsUsed.val);
 		for (; currVars < numVarsUsed.val; currVars++) {
 			if (variableAllocationK(newBody, oldBody, currVars, numVarsUsed.val)) {
-				System.out.println(currVars + ": breaking");
 				break;
 			}else {
 				success = false;
 			}
-			char[] a = newBody.toString().toCharArray();
-			oldBody.delete(0, oldBody.length());
-			oldBody.insert(0, a);
 		}
 		char[] a = oldBody.toString().toCharArray();
 		newBody.delete(0, newBody.length());
