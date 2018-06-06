@@ -97,7 +97,8 @@
                                 System.out.println();
 
                                 StringBuilder stringBuilder = new StringBuilder();
-                                root.createJasminFile(stringBuilder);
+                                boolean isAllOk = root.createJasminFile(stringBuilder);
+                                if (!isAllOk) return;
                                 byte data[] = stringBuilder.toString().getBytes();
                                 String filename = file.getName();
                                 if (filename.lastIndexOf(".") != -1) {
