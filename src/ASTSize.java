@@ -13,7 +13,7 @@ class ASTSize extends SimpleNode {
 	  super(id);
 	}
 	
-	public ASTSize(Yal2jvm p, int id) {
+	public ASTSize(yal2jvm p, int id) {
 	  super(p, id);
 	}
 	

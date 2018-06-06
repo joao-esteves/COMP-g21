@@ -15,7 +15,7 @@ class ASTLeftSide extends SimpleNode {
 		super(id);
 	}
 
-	public ASTLeftSide(Yal2jvm p, int id) {
+	public ASTLeftSide(yal2jvm p, int id) {
 		super(p, id);
 	}
 	
@@ -132,7 +132,7 @@ class ASTLeftSide extends SimpleNode {
 		InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
 		if (maxVarNum.val <= valueVar) maxVarNum.val = valueVar + 1;
 		
-		if (Yal2jvm.isOptimized()) {
+		if (yal2jvm.isOptimized()) {
 			optimizedFillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth, whileLabel, valueVar, indexVar);
 		} else {
 			unoptimizedFillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth, whileLabel, valueVar, indexVar);

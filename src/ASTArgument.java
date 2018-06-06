@@ -13,7 +13,7 @@ class ASTArgument extends SimpleNode {
 		super(id);
 	}
 
-	public ASTArgument(Yal2jvm p, int id) {
+	public ASTArgument(yal2jvm p, int id) {
 		super(p, id);
 	}
 	SymbolTable s;
@@ -63,7 +63,7 @@ class ASTArgument extends SimpleNode {
 			k=Integer.parseInt(this.name);
 		} catch(NumberFormatException e) {
 			Variable var=s.get(this.name);
-			if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			if(!var.valueChanged && var.value != null && yal2jvm.isOptimized()) {
 				Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
 				return true;
 			}

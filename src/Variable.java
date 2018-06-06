@@ -104,7 +104,7 @@ public class Variable {
 	 * @return True if variable is propagated, false otherwise.
 	 */
 	public boolean isPropagated() {
-		return Yal2jvm.isOptimized() && !isArray && value != null;
+		return yal2jvm.isOptimized() && !isArray && value != null;
 	}
 
 	public boolean isGlobal() {

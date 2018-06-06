@@ -21,7 +21,7 @@ import src.ASTModule;
 import src.ParseException;
 import src.SimpleNode;
 import src.Utils;
-import src.Yal2jvm;
+import src.yal2jvm;
 
 public class Common {
 	
@@ -35,9 +35,9 @@ public class Common {
 	
 	public static SimpleNode getRootNodeFromFile(String filename, boolean optimized) throws FileNotFoundException {
 		FileInputStream inputFile = new FileInputStream(filename);
-		Yal2jvm parser = new Yal2jvm(inputFile);
+		yal2jvm parser = new yal2jvm(inputFile);
 		if (optimized) {
-			Yal2jvm.setOptimized();
+			yal2jvm.setOptimized();
 		}
 		try {
 			return parser.Module();

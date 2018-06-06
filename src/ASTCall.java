@@ -15,7 +15,7 @@ class ASTCall extends SimpleNode {
 		super(id);
 	}
 	
-	public ASTCall(Yal2jvm p, int id) {
+	public ASTCall(yal2jvm p, int id) {
 		super(p, id);
 	}
 	public String toString() {

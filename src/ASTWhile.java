@@ -11,7 +11,7 @@ class ASTWhile extends SimpleNode {
 		super(id);
 	}
 
-	public ASTWhile(Yal2jvm p, int id) {
+	public ASTWhile(yal2jvm p, int id) {
 		super(p, id);
 	}
 
@@ -61,7 +61,7 @@ class ASTWhile extends SimpleNode {
 		ASTBody body = (ASTBody) children[1];
 
 		int whileLabel = Utils.getNewWhileLabelNum();
-		if (Yal2jvm.isOptimized()) {
+		if (yal2jvm.isOptimized()) {
 			createJasminOptimized(file, maxVarNum, currStackDepth, maxStackDepth, condition, body, whileLabel);
 		} else {
 			createJasminUnoptimized(file, maxVarNum, currStackDepth, maxStackDepth, condition, body, whileLabel);

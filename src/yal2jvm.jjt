@@ -4,7 +4,7 @@ options {
 	STATIC = false;
 }
 
-PARSER_BEGIN(Yal2jvm)
+PARSER_BEGIN(yal2jvm)
 	package src;
 	import java.io.FileNotFoundException;
 	import java.nio.file.Files;
@@ -12,11 +12,9 @@ PARSER_BEGIN(Yal2jvm)
 	import java.nio.file.Paths;
 	import java.io.IOException;
 	import java.util.ArrayList;
-	import jasmin.Main;
-
 	import java.io.FileInputStream;
 	
-	public class Yal2jvm {
+	public class yal2jvm {
 
 		private static String filename;
 		private static boolean optimized = false;
@@ -24,11 +22,7 @@ PARSER_BEGIN(Yal2jvm)
 		private static int errorsCounter = 0;
 
 		private static void parseArgs(String args[]) {
-		  	filename = args[0];
-		  	if(!filename.matches("(.*).yal")) {
-				filename = filename + ".yal";
-			}
-			for (int i = 1; i < args.length; i++) {
+			for (int i = 0; i < args.length-1; i++) {
 			  	String arg = args[i];
 				if (arg.equals("-o")) {
 					optimized = true;
@@ -44,10 +38,17 @@ PARSER_BEGIN(Yal2jvm)
 					printUsage();
 				}
 			}
+			filename = args[args.length-1];
+		  	if(!filename.matches("(.*).yal")) {
+				filename = filename + ".yal";
+			}
 		}
 
 		private static void printUsage() {
-		  	System.out.println("Usage: java -jar YalCompiler <input_file> [-o] [-r=<num>]\n");
+		  	System.out.println("Usage: ");
+		  	System.out.println("java -jar yal2jvm.jar [-o] [-r=<num>] <input_file>");
+		  	System.out.println("or");
+		  	System.out.println("java yal2jvm [-o] [-r=<num>] <input_file >\n");
 		}
 
 		public static int getMaxVars() {
@@ -74,7 +75,7 @@ PARSER_BEGIN(Yal2jvm)
 			parseArgs(args);
 
 			FileInputStream inputFile = new FileInputStream(filename);
-			Yal2jvm parser = new Yal2jvm(inputFile);
+			yal2jvm parser = new yal2jvm(inputFile);
 			ASTModule root = parser.Module();
 			root.dump("");
 			if (errorsCounter > 0) {
@@ -111,7 +112,6 @@ PARSER_BEGIN(Yal2jvm)
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-			Main.main(new String[] {args[0]+".j"});
 		}
 		
 		public void skip_to(int kind){
@@ -152,7 +152,7 @@ PARSER_BEGIN(Yal2jvm)
 			System.out.println(s);
 		}
 	}
-PARSER_END(Yal2jvm)
+PARSER_END(yal2jvm)
 
 <DEFAULT> SKIP : {
 	" "

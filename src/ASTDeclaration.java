@@ -16,7 +16,7 @@ class ASTDeclaration extends SimpleNode {
 		value = 0;
 	}
 
-	public ASTDeclaration(Yal2jvm p, int id) {
+	public ASTDeclaration(yal2jvm p, int id) {
 		super(p, id);
 		value = 0;
 	}
@@ -97,7 +97,7 @@ class ASTDeclaration extends SimpleNode {
 		InstructionCost.updateStackDepth("istore", currStackDepth, maxStackDepth);
 		if(maxVarNum.val <= valueVar) maxVarNum.val = valueVar + 1;
 		
-		if (Yal2jvm.isOptimized()) {
+		if (yal2jvm.isOptimized()) {
 			optimizedFillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth, whileLabel, valueVar, indexVar);
 		} else {
 			unoptimizedFillArrayJasmin(file, maxVarNum, currStackDepth, maxStackDepth, whileLabel, valueVar, indexVar);

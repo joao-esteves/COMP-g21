@@ -12,7 +12,7 @@ class SimpleNode implements Node {
 	public SimpleNode[] children = new SimpleNode[0];
 	protected int id;
 	protected Object value;
-	protected Yal2jvm parser;
+	protected yal2jvm parser;
 
 	protected String name = null;
 	protected Boolean isArray = false;
@@ -22,7 +22,7 @@ class SimpleNode implements Node {
 		id = i;
 	}
 
-	public SimpleNode(Yal2jvm p, int i) {
+	public SimpleNode(yal2jvm p, int i) {
 		this(i);
 		parser = p;
 	}
@@ -65,7 +65,7 @@ class SimpleNode implements Node {
 
 	public String toString() { 
 		String res = new String();
-		res = Yal2jvmTreeConstants.jjtNodeName[this.id];
+		res = yal2jvmTreeConstants.jjtNodeName[this.id];
 		if (this.name != null) res += "(" + this.name + ")";
 		if (this.isArray == true) res += "[]";
 		if (this.value != null) res += "->" + this.value;

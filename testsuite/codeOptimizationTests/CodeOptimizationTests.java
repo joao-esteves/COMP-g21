@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import src.Utils;
-import src.Yal2jvm;
+import src.yal2jvm;
 import testsuite.Common;
 
 class CodeOptimizationTests {
@@ -23,8 +23,8 @@ class CodeOptimizationTests {
 	@BeforeEach
 	public void beforeEach() throws Exception {
 		Utils.resetLabels();
-		Yal2jvm.setMaxVars(0);
-		Yal2jvm.resetErrorsCounter();
+		yal2jvm.setMaxVars(0);
+		yal2jvm.resetErrorsCounter();
 	}
 	
 	
@@ -257,7 +257,7 @@ class CodeOptimizationTests {
 	@Test
 	void registerAllocation1() {
 		String filename = "register_allocation_1";
-		Yal2jvm.setMaxVars(1);
+		yal2jvm.setMaxVars(1);
 		String code = Common.getOptimizedCode(filename, folder, true);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals("1",output.get(0));
@@ -266,14 +266,14 @@ class CodeOptimizationTests {
 	@Test
 	void registerAllocation2() {
 		String filename = "register_allocation_2";
-		Yal2jvm.setMaxVars(1);
+		yal2jvm.setMaxVars(1);
 		String code = Common.getOptimizedCode(filename, folder, false);
 	}
 	
 	@Test
 	void registerTest() {
 		String filename = "register_test";
-		Yal2jvm.setMaxVars(1);
+		yal2jvm.setMaxVars(1);
 		String code = Common.getOptimizedCode(filename, folder, true);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
 		assertEquals("8",output.get(0));

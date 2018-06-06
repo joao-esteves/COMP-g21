@@ -11,7 +11,7 @@ class ASTBody extends SimpleNode {
 		 super(id);
 	 }
 	
-	 public ASTBody(Yal2jvm p, int id) {
+	 public ASTBody(yal2jvm p, int id) {
 		 super(p, id);
 	 }
 	 

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import src.Yal2jvm;
+import src.yal2jvm;
 import testsuite.Common;
 
 class CodeGenerationTests {
@@ -22,7 +22,7 @@ class CodeGenerationTests {
 	
 	@BeforeEach
 	public void beforeEach() {
-		Yal2jvm.resetErrorsCounter();
+		yal2jvm.resetErrorsCounter();
 	}
 
 	@Test

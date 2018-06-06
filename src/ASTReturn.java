@@ -11,7 +11,7 @@ class ASTReturn extends SimpleNode {
 		super(id);
 	}
 
-	public ASTReturn(Yal2jvm p, int id) {
+	public ASTReturn(yal2jvm p, int id) {
 		super(p, id);
 	}
 
@@ -20,7 +20,7 @@ class ASTReturn extends SimpleNode {
 	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		Variable var = s.get(this.name);
 		if(var.register != -1) {
-			if(!var.valueChanged && var.value != null && Yal2jvm.isOptimized()) {
+			if(!var.valueChanged && var.value != null && yal2jvm.isOptimized()) {
 				Utils.jasminLoadConstant(file, (Integer)var.value, currStackDepth, maxStackDepth);
 			} else {
 				String loadOp = this.isArray ? "aload" : "iload";

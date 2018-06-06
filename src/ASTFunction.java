@@ -24,7 +24,7 @@ class ASTFunction extends SimpleNode {
 		super(id);
 	}
 
-	public ASTFunction(Yal2jvm p, int id) {
+	public ASTFunction(yal2jvm p, int id) {
 		super(p, id);
 	}
 
@@ -34,10 +34,10 @@ class ASTFunction extends SimpleNode {
 		res.type = Variable.JJTFUNCTION;
 		res.isArray = null;
 		for( int i = 0; i < children.length; i++) {
-			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
+			if(children[i].id == yal2jvmTreeConstants.JJTPARAMETER) {
 				res.parameters = (ASTParameter) this.children[i];
 			}
-			else if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+			else if(children[i].id == yal2jvmTreeConstants.JJTRETURN) {
 				res.isArray = this.children[i].isArray;
 			}
 		}
@@ -55,10 +55,10 @@ class ASTFunction extends SimpleNode {
 		}
 		int numberOfParameters = 0;
 		for (int i = 0; i < children.length; i++) {
-			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
+			if(children[i].id == yal2jvmTreeConstants.JJTPARAMETER) {
 				numberOfParameters = children[i].children.length;
 			}
-			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+			if(children[i].id == yal2jvmTreeConstants.JJTRETURN) {
 				Variable var = table.get(children[i].name);
 				if(!var.isInitialized) {
 					errorList.add(Utils.getErrorMsg("Return not initialized.",children[i].tokenPosition));
@@ -72,19 +72,19 @@ class ASTFunction extends SimpleNode {
 	@Override
 	public boolean createJasminFile(StringBuilder function, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
 		for (int i = 0; i < children.length; i++) {
-			if(children[i].id == Yal2jvmTreeConstants.JJTRETURN) {
+			if(children[i].id == yal2jvmTreeConstants.JJTRETURN) {
 				if(returnNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
 				returnNode = (ASTReturn) children[i];
 			}
-			if(children[i].id == Yal2jvmTreeConstants.JJTPARAMETER) {
+			if(children[i].id == yal2jvmTreeConstants.JJTPARAMETER) {
 				if(parameterNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
 				parameterNode = (ASTParameter) children[i];
 			}
-			if(children[i].id == Yal2jvmTreeConstants.JJTBODY) {
+			if(children[i].id == yal2jvmTreeConstants.JJTBODY) {
 				if(bodyNode != null) {
 					Utils.errorMessage("Error in the creation of the function!");
 				}
@@ -114,7 +114,7 @@ class ASTFunction extends SimpleNode {
 		if (this.name.equals("main") && numVarsUsed.val == 0 ) {
 			numVarsUsed.val = 1;
 		}
-		int maxVars = Yal2jvm.getMaxVars();
+		int maxVars = yal2jvm.getMaxVars();
 		if (maxVars >= 1) {
 			if (!variableAllocation(body, unoptimizedBody, maxVars, numVarsUsed)) {
 				return false;
