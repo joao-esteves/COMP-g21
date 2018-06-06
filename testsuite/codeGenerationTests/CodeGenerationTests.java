@@ -30,7 +30,7 @@ class CodeGenerationTests {
 		String filename = "call_function_inside_loop";
 		String code = Common.getGeneratedCode(filename, false, folder);
 		ArrayList<String> output = Common.createAndRun(code, filename, folder);
-		assertEquals("9", output.get(0));
+		assertEquals("10", output.get(0));
 	}
 	
 	@Test
