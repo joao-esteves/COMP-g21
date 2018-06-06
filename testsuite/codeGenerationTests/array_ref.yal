@@ -1,0 +1,12 @@
+module array_ref{
+
+function main(){
+	a = [10];
+	a[1] = 8;
+	b = a;
+	c = b[1];
+	io.println(c);
+
+}
+
+}

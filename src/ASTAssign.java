@@ -61,11 +61,9 @@ class ASTAssign extends SimpleNode {
 		left = (ASTLeftSide) children[0];
 		right = (ASTRightSide) children[1];
 		
-		if(parent.put(right.name,right.getSymbolInfo(parent), false, errorList, this.tokenPosition)) {
-			res.add(right.name);
-		}
 		res.addAll(right.checkSymbolsTable(parent, errorList));
-		boolean rightIsArray = right.isArray || checkCallRet(parent, errorList);
+		boolean rightSymbolIsArray = rightsideIsArray();
+		boolean rightIsArray = rightSymbolIsArray || right.isArray || checkCallRet(parent, errorList);
 
 		if (parent.get(left.name) == null) { // if not already in table
 			parent.put(left.name, left.getSymbolInfo(parent), false, errorList, left.tokenPosition);
@@ -101,6 +99,22 @@ class ASTAssign extends SimpleNode {
 		return res;
 	}
 	
+	/**
+	 * Whole right side evaluates to an array, not array.size, array[index] nor call.
+	 * @return True if array, false otherwise.
+	 */
+	private boolean rightsideIsArray() {
+		if (right.children.length == 1 && right.children[0].value == null && right.children[0].children.length == 0) {
+			Variable rightVar = table.get(right.children[0].name);
+			if (rightVar == null) {
+				return false;
+			}
+			return rightVar.isArray;
+		} else {
+			return false;
+		}
+	}
+
 	private boolean rightsideIsCall() {
 		return right.children[0].children.length == 1 && right.children[0].children[0] instanceof ASTCall;
 	}

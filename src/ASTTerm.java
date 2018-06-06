@@ -104,10 +104,16 @@ public class ASTTerm extends SimpleNode {
 					return true;
 				}
 				if (var.register != -1) {
-					String iload = var.register > 3 ? "iload " + var.register + "\r\n" : "iload_" + var.register + "\r\n";
+					String loadOp;
+					if (var.isArray) {
+						loadOp = "aload";
+					} else {
+						loadOp = "iload";
+					}
+					String load = loadOp + (var.register > 3 ? " " : "_") + var.register + "\r\n";
 					InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
 					if(maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
-					file.append(iload);
+					file.append(load);
 				} else {
 					file.append("getstatic " + Variable.moduleName + "/" + var.name + " ");
 					InstructionCost.updateStackDepth("getstatic", currStackDepth, maxStackDepth);

@@ -25,6 +25,13 @@ class CodeGenerationTests {
 		Yal2jvm.resetErrorsCounter();
 	}
 
+	@Test
+	void arrayRef() {
+		String filename = "array_ref";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("8", output.get(0));
+	}
 	
 	@Test
 	void arrayCompare() throws ClassNotFoundException, IOException {
