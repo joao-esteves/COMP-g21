@@ -7,10 +7,12 @@
         import java.io.IOException;
         import java.util.ArrayList;
         import java.io.FileInputStream;
+        import java.io.File;
 
         public class yal2jvm/*@bgen(jjtree)*/implements yal2jvmTreeConstants, yal2jvmConstants {/*@bgen(jjtree)*/
   protected JJTyal2jvmState jjtree = new JJTyal2jvmState();
-                private static String filename;
+                private static File file;
+                //private static String filename;
                 private static boolean optimized = false;
                 private static int maxVars = 0; // 0 means JVM maximum
                 private static int errorsCounter = 0;
@@ -32,10 +34,7 @@
                                         printUsage();
                                 }
                         }
-                        filename = args[args.length-1];
-                        if(!filename.matches("(.*).yal")) {
-                                filename = filename + ".yal";
-                        }
+                        file = Paths.get(args[args.length-1]).toFile();
                 }
 
                 private static void printUsage() {
@@ -66,45 +65,50 @@
                                 printUsage();
                                 return;
                         }
-                        parseArgs(args);
-
-                        FileInputStream inputFile = new FileInputStream(filename);
-                        yal2jvm parser = new yal2jvm(inputFile);
-                        ASTModule root = parser.Module();
-                        root.dump("");
-                        if (errorsCounter > 0) {
-                                System.err.println("Halting execution due to " + errorsCounter + " syntatic error" + (errorsCounter > 1 ? "s" : ""));
-                                return;
-                        }
-                        System.out.println();
-                        System.out.println("Starting semantic analysis");
-                        System.out.println();
-
-                        ArrayList<String> semanticErrorList = new ArrayList<String>();
-                        root.checkSymbolsTable(null, semanticErrorList);
-
-                        for (int i = 0; i < semanticErrorList.size(); i++) {
-                                System.out.println(semanticErrorList.get(i));
-                        }
-
-                        System.out.println();
-
-                        if (!semanticErrorList.isEmpty()) {
-                                System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
-                                return;
-                        }
-                        root.printSymbolTable();
-                        System.out.println("Generating bytecode");
-                        System.out.println();
-
-                        StringBuilder stringBuilder = new StringBuilder();
-                        root.createJasminFile(stringBuilder);
-                        byte data[] = stringBuilder.toString().getBytes();
-                        Path p = Paths.get(args[0]+".j");
                         try {
+                                parseArgs(args);
+                                FileInputStream inputFile = new FileInputStream(file.toString());
+                                yal2jvm parser = new yal2jvm(inputFile);
+                                ASTModule root = parser.Module();
+                                root.dump("");
+                                if (errorsCounter > 0) {
+                                        System.err.println("Halting execution due to " + errorsCounter + " syntatic error" + (errorsCounter > 1 ? "s" : ""));
+                                        return;
+                                }
+                                System.out.println();
+                                System.out.println("Starting semantic analysis");
+                                System.out.println();
+
+                                ArrayList<String> semanticErrorList = new ArrayList<String>();
+                                root.checkSymbolsTable(null, semanticErrorList);
+
+                                for (int i = 0; i < semanticErrorList.size(); i++) {
+                                        System.out.println(semanticErrorList.get(i));
+                                }
+
+                                System.out.println();
+
+                                if (!semanticErrorList.isEmpty()) {
+                                        System.out.format("Compilation failed with %d semantic errors.", semanticErrorList.size());
+                                        return;
+                                }
+                                root.printSymbolTable();
+                                System.out.println("Generating bytecode");
+                                System.out.println();
+
+                                StringBuilder stringBuilder = new StringBuilder();
+                                root.createJasminFile(stringBuilder);
+                                byte data[] = stringBuilder.toString().getBytes();
+                                String filename = file.getName();
+                                if (filename.lastIndexOf(".") != -1) {
+                                        filename = filename.substring(0, filename.lastIndexOf("."));
+                                }
+                                Path p = Paths.get(filename+".j");
                                 Files.write(p, data);
-                        } catch (IOException e) {
-                                e.printStackTrace();
+                                System.out.println("JVM code has been output to: " + p.toAbsolutePath() + "\u005cn");
+
+                        } catch(Exception e) {
+                                System.err.println(e.getMessage());
                         }
                 }
 
