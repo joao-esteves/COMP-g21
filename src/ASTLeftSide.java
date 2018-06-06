@@ -256,7 +256,7 @@ class ASTLeftSide extends SimpleNode {
 		//load i
 		file.append("iload" + (indexVar > 3 ? " ": "_") + indexVar + "\r\n"); // load i
 		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
-		if (maxVarNum.val <= var.register) maxVarNum.val = var.register + 1;
+		if (maxVarNum.val <= indexVar) maxVarNum.val = indexVar + 1;
 		
 		//load size
 		String aload = var.register > 3 ? "aload " + var.register + "\r\n" : "aload_" + var.register + "\r\n";
