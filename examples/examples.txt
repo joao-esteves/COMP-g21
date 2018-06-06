@@ -1,6 +1,10 @@
-A folder named "examples" with 5 representative selected test examples that can be used to run your tool. Include in a examples.txt the command line syntax to run each of the example and an explanation of the intention of each example and the expected results. Select 5 "examples" that best help to show the potential of your compiler/tool;
-
 java -jar yal2jvm.jar examples/const_folding_1.yal -o
+
 Este teste demostra a nossa implementação de "constant folding", nota-se que no código gerado a variavel a é logo iniciada com 3 e a c com 6 sem ser necessario realizar a adição.
+
 java -jar yal2jvm.jar examples/loop_inversion.yal -o
-java -jar yal2jvm.jar examples/ultimate_array_fill.yal -o
+
+
+java -jar yal2jvm.jar examples/ultimate_array_fill.yal
+
+Este teste demostra como a inicialização de arrays é feita.
