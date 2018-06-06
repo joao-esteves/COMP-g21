@@ -190,4 +190,13 @@ public class SymbolTable {
 		}
 		return map;
 	}
+
+	/**
+	 * Checks if given variable name exists in variables' symbol table.
+	 * @param name Variable name.
+	 * @return True if exists, false otherwise.
+	 */
+	public boolean varExists(String name) {
+		return get(name) != null;
+	}
 }

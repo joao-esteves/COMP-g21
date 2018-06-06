@@ -10,7 +10,9 @@ public class ASTTerm extends SimpleNode {
 	 * this.value is always positive. When it is in fact negative, one must take into account this Boolean.
 	 */
 	public Boolean isPositive = true;
-	public Boolean isInRightside = parent instanceof ASTRightSide;
+	public Boolean isInRightside;
+
+	SymbolTable s;
 
 	public ASTTerm(int id) {
 		super(id);
@@ -20,7 +22,9 @@ public class ASTTerm extends SimpleNode {
 		super(p, id);
 	}
 
-	SymbolTable s;
+	private void initAttributes() {
+		isInRightside = parent instanceof ASTRightSide;
+	}
 
 	/**
 	 * Value must be read always with this function,
@@ -49,14 +53,16 @@ public class ASTTerm extends SimpleNode {
 	}
 
 	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+		initAttributes();
 		HashSet<String> res = new HashSet<String>();
 		s = parent;
+		
 		if (children.length == 0) {
 			if (this.value == null) {
 				Variable var = parent.get(this.name);
 				if (var == null) {
 					errorList.add(Utils.getErrorMsg(this.name + " is undefined", this.tokenPosition));
-				} else if (var.mayBeUninitialized && !isInRightside) {
+				} else if (var.mayBeUninitialized && isInRightside) {
 					errorList.add(Utils.getErrorMsg(this.name + " may not be initialized", this.tokenPosition));
 				} else if (!var.isInitialized) {
 					errorList.add(Utils.getErrorMsg(this.name + " is uninitialized", this.tokenPosition));

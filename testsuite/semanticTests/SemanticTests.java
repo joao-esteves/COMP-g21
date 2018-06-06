@@ -438,6 +438,7 @@ class SemanticTests {
 	void if_else_test1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("if_else_test1.yal");
 		assertEquals(1, semanticErrors.size());
+		System.err.println(semanticErrors.get(0));
 	}
 	
 

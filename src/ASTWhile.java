@@ -15,23 +15,45 @@ class ASTWhile extends SimpleNode {
 		super(p, id);
 	}
 
-	public Variable getSymbolInfo(SymbolTable parent) {
+	public Variable getSymbolInfo(SymbolTable parentTable) {
 		Variable res = new Variable();
 		res.type = Variable.JJTWHILE;
 		return res;
 	}
-	public HashSet<String> checkSymbolsTable(SymbolTable parent, ArrayList<String> errorList) {
+	public HashSet<String> checkSymbolsTable(SymbolTable parentTable, ArrayList<String> errorList) {
 		HashSet<String> res = new HashSet<String>();
+		HashSet<String> varsDeclared = new HashSet<String>();
 		for( int i = 0; i < children.length; i++) {
-			if(parent.put(children[i].name,children[i].getSymbolInfo(parent), false, errorList,this.tokenPosition)) {
+			// add all left sides of assigns to hashset
+			if (children[i] instanceof ASTBody) {
+				ASTBody body = (ASTBody) children[i];
+				for (int j = 0; j < body.children.length; j++) {
+					if (isAssign(body.children[j]) && !parentTable.varExists(body.children[j].children[0].name)) {
+						varsDeclared.add(body.children[j].children[0].name);
+					}
+				}
+			}
+
+			if(parentTable.put(children[i].name,children[i].getSymbolInfo(parentTable), false, errorList,this.tokenPosition)) {
 				res.add(children[i].name);
 			}
-			children[i].checkSymbolsTable(parent, errorList);
+			children[i].checkSymbolsTable(parentTable, errorList);
 		}
+		
+		// declarations in 'while' may be uninitialized, semantic error if used outside
+		for (String varName : varsDeclared) {
+			Variable var = parentTable.get(varName);
+			var.mayBeUninitialized = true;
+		}
+			
 		return res;
 	}
 
 
+
+	private boolean isAssign(SimpleNode assign) {
+		return assign instanceof ASTAssign;
+	}
 
 	@Override
 	public boolean createJasminFile(StringBuilder file, IntRef maxVarNum, IntRef currStackDepth, IntRef maxStackDepth) {
