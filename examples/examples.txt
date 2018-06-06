@@ -8,3 +8,7 @@ java -jar yal2jvm.jar examples/loop_inversion.yal -o
 java -jar yal2jvm.jar examples/ultimate_array_fill.yal
 
 Este teste demostra como a inicialização de arrays é feita.
+
+java -jar yal2jvm.jar examples/register_allocation_1.yal -r=2
+
+Este teste demostra a alocação de registos. Assim nota-se que duas variaveis partilham a mesmo "local variable".
