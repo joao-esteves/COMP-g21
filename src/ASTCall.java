@@ -109,11 +109,16 @@ class ASTCall extends SimpleNode {
 		}
 		
 		file.append(")");
-		file.append(getReturnJasmin());
+		String returnType = getReturnJasmin();
+		file.append(returnType);
 		file.append("\r\n");
+		if (!returnType.equals("V") && !isInAssign() && !isInCondition()) {
+			file.append("pop\r\n");
+			InstructionCost.updateStackDepth("pop", currStackDepth, maxStackDepth);
+		}
 		return true;
 	}
-	
+
 	private void insertMainType(StringBuilder file) {
 		file.append("[Ljava/lang/String;");
 	}
@@ -136,8 +141,9 @@ class ASTCall extends SimpleNode {
 	}
 
 	private String getReturnJasmin() {
+		// if not in symbol table
 		if (method != null && func == null) {
-			if (this.parent.parent.parent instanceof ASTAssign) {
+			if (isInAssign()) {
 				return "I";
 			}
 			return "V";
@@ -150,6 +156,22 @@ class ASTCall extends SimpleNode {
 			return "I";
 		}
 		
+	}
+
+	/**
+	 * Checks wether node is in an assign operation.
+	 * @return True if in an ASTAssign, false otherwise.
+	 */
+	private boolean isInAssign() {
+		return this.parent.parent.parent instanceof ASTAssign;
+	}
+	
+	/**
+	 * Checks wether node is in a compare operation.
+	 * @return True if in an ASTCondition, false otherwise.
+	 */
+	private boolean isInCondition() {
+		return this.parent.parent.parent instanceof ASTCondition;
 	}
 
 }

@@ -185,13 +185,10 @@ PARSER_END(Yal2jvm)
 	| <SIZE: "size">
 }
 
-/* case-insensitive variables */
-<DEFAULT> TOKEN: {
-  <ID: <LETTER> (<LETTER> | <DIGIT>)*> { matchedToken.image = matchedToken.image.toLowerCase(); }
-}
-
 <DEFAULT> TOKEN : {
 	<INTEGER: (<DIGIT>)+>
+	/* case-insensitive variables */
+	| <ID: <LETTER> (<LETTER> | <DIGIT>)*> { matchedToken.image = matchedToken.image.toLowerCase(); }
 	| <#LETTER: ["$","A"-"Z","_","a"-"z"]>
 	| <#DIGIT: ["0"-"9"]>
 	| <STRING: "\"" (["a"-"z","A"-"Z","0"-"9",":"," ","="])+ "\"">

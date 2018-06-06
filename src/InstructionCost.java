@@ -39,6 +39,7 @@ public class InstructionCost {
 		instructionCost.put("getstatic", 1); // push global var
 		instructionCost.put("putstatic", -1); // store global var
 		instructionCost.put("if", -2); // compare two values
+		instructionCost.put("pop",  -1); // pop stack without using popped value
 	}
 	
 	@Deprecated
