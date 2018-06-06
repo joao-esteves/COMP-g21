@@ -26,11 +26,10 @@ class CodeGenerationTests {
 	}
 
 	@Test
-	void callFunctionInsideLoop() {
-		String filename = "call_function_inside_loop";
+	void callFunctionAndPop() {
+		String filename = "call_function_and_pop";
 		String code = Common.getGeneratedCode(filename, false, folder);
-		ArrayList<String> output = Common.createAndRun(code, filename, folder);
-		assertEquals("10", output.get(0));
+		Common.createAndRun(code, filename, folder);
 	}
 	
 	@Test

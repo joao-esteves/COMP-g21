@@ -1,0 +1,11 @@
+module error_declare_variable_in_loop {
+	function main(){
+		a = [10];
+		i = 0;
+		while(i < a.size){
+			x = a[i];
+			i = i + 1;
+		}
+		i = x; //semantic error, x may not be initialized	
+	}
+}

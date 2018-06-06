@@ -1,4 +1,0 @@
-module array_fill_global {
-	a[] = [10];
-	a[] = 1;
-}

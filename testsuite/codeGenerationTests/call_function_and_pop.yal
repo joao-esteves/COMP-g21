@@ -1,0 +1,10 @@
+module call_function_and_pop {
+
+
+	function y=callMe(y){}
+
+	function main(){
+		callMe(0);		
+	}
+
+}

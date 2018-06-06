@@ -26,6 +26,7 @@ class SemanticTests {
 		Yal2jvm.resetErrorsCounter();
 	}
 	
+	
 	private ArrayList<String> getSemanticErrorsFromFile(String filename) {
 		SimpleNode root = getRootNodeFromFile(filename);
 		if (root != null) {
@@ -51,16 +52,22 @@ class SemanticTests {
 		}
 		return null;
 	}
-	void printArrayList(ArrayList<String> a) {
-		for (int i = 0; i < a.size(); i++) {
-			System.out.println(a.get(i));
-		}
+	void printList(Iterable<String> a) {
+		a.forEach(i->System.out.println(i));
 	}
+	
+	@Test
+	void errorDeclareVariableInLoop() {
+		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error_declare_variable_in_loop.yal");
+		printList(semanticErrors);
+		assertEquals(1,semanticErrors.size(),"Expected 1 semantic errors");
+	}
+	
 	
 	@Test
 	void errorArrayCompare() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-array-compare.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1,semanticErrors.size(),"Expected 1 semantic errors");
 	}
 	
@@ -68,55 +75,55 @@ class SemanticTests {
 	@Test
 	void errorResizeArray() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-resize-array.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
 	}
 	@Test
 	void igual() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("igual.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0,semanticErrors.size(),"Expected 0 semantic error");
 	}
 	
 	@Test
 	void errorSharedScope() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-shared-scope.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
 	}
 	
 	@Test
 	void errorUninitializedOutput() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error-uninitialized-output.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1,semanticErrors.size(),"Expected 1 semantic error");
 	}
 	
 	@Test
 	void arrayFillGlobal() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_fill_global.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0,semanticErrors.size(),"Expected 0 semantic errors");
 	}
 
 	@Test
 	void functionsWithSameSignature_1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("functions_with_same_signature_1.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1,semanticErrors.size(),"Expected one semantic error");
 	}
 	
 	@Test
 	void functionsWithSameSignature_2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("functions_with_same_signature_2.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
 	}
 	
 	@Test
 	void functionsWithSameSignature_3() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("functions_with_same_signature_3.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0,semanticErrors.size(),"Expected zero semantic errors");
 	}
 	
@@ -156,14 +163,14 @@ class SemanticTests {
 	@Test
 	void changeArraySize() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error3.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
 
 	@Test
 	void variableTypeIsUndefined() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("error4.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
 
@@ -201,7 +208,7 @@ class SemanticTests {
 	@Test
 	void checkYouCanCallOtherFunctions() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error2.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 
@@ -230,7 +237,7 @@ class SemanticTests {
 	@Test
 	void example2() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error6.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 
@@ -241,14 +248,14 @@ class SemanticTests {
 		ArrayList<String> semanticErrors = new ArrayList<String>();
 		root.checkSymbolsTable(null, semanticErrors);
 		assertEquals(true, ((ASTFunction)root.children[0]).table.get("a").isArray);
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0,semanticErrors.size());
 	}
 
 	@Test
 	void sumConstantWithArrayElem() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("no_error8.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 
@@ -260,7 +267,7 @@ class SemanticTests {
 	@Test
 	void teste1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste1.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
 	@Test
@@ -272,14 +279,14 @@ class SemanticTests {
 	void teste3() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste3.yal");
 		assertEquals(1, semanticErrors.size());
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 
 	}
 	@Test
 	void teste4() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste4.yal");
 		assertEquals(1, semanticErrors.size());
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 	}
 	@Test
 	void teste5() {
@@ -289,13 +296,13 @@ class SemanticTests {
 	@Test
 	void teste7() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste7.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 	@Test
 	void teste8() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste8.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 
 		assertEquals(2, semanticErrors.size());
 
@@ -325,7 +332,7 @@ class SemanticTests {
 	@Test
 	void test_cond1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("cond1.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 	
@@ -350,7 +357,7 @@ class SemanticTests {
 	@Test
 	void array_or_scalar_test() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("array_or_scalar_test.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(1, semanticErrors.size());
 	}
 	
@@ -371,7 +378,7 @@ class SemanticTests {
 	}@Test
 	void assume_scalar_return_test() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("assume_scalar_return_test.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		
 		assertEquals(0, semanticErrors.size());
 	}@Test
@@ -383,7 +390,7 @@ class SemanticTests {
 	@Test
 	void aval5() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("aval5.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 	
@@ -399,7 +406,7 @@ class SemanticTests {
 	@Test
 	void call_sum1() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("call_sum1.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		
 		assertEquals(4, semanticErrors.size());
 	}
@@ -415,7 +422,7 @@ class SemanticTests {
 	@Test
 	void example() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("example.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		assertEquals(0, semanticErrors.size());
 	}
 	
@@ -458,7 +465,7 @@ class SemanticTests {
 	@Test
 	void return_function() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("return_function.yal");
-		printArrayList(semanticErrors);
+		printList(semanticErrors);
 		assertEquals(3, semanticErrors.size());
 	}
 	
@@ -473,7 +480,7 @@ class SemanticTests {
 	@Test
 	void sumArrays() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("sumArrays.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		
 		assertEquals(2, semanticErrors.size());
 	}
@@ -482,7 +489,7 @@ class SemanticTests {
 	@Test
 	void teste1_erro() {
 		ArrayList<String> semanticErrors = getSemanticErrorsFromFile("teste1_erro.yal");
-		this.printArrayList(semanticErrors);
+		this.printList(semanticErrors);
 		
 		assertEquals(0, semanticErrors.size());
 	}
