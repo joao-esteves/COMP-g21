@@ -77,6 +77,16 @@ class CodeOptimizationTests {
 		assertEquals(0,numErrors, "Errors running class file");
 		assertTrue(output.get(0).equals("1"),"Unexpected output");
 	}
+	
+	@Test
+	void ultimateArrayFill() {
+		String filename = "ultimate_array_fill";
+		String code = Common.getOptimizedCode(filename, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("1",output.get(0));
+		assertEquals("2",output.get(1));
+		assertEquals("3",output.get(2));
+	}
 
 	@Test
 	void constPropagation1() {

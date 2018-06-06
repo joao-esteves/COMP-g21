@@ -1,0 +1,2 @@
+array_fill_global_2 -> Initalize and fill static array.
+const_folding_1 -> 

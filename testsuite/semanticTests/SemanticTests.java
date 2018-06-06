@@ -51,12 +51,6 @@ class SemanticTests {
 		}
 		return null;
 	}
-
-
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
-	}
-
 	void printArrayList(ArrayList<String> a) {
 		for (int i = 0; i < a.size(); i++) {
 			System.out.println(a.get(i));

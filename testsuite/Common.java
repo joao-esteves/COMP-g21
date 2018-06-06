@@ -104,6 +104,7 @@ public class Common {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+		
 
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		PrintStream ps = new PrintStream(out);
