@@ -134,8 +134,27 @@ public class Utils {
 		if (sizeVar == null) {
 			return jasminLoadConstant(Integer.parseInt(size), currStackDepth, maxStackDepth);
 		}
-		InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
-		return "iload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
+
+		if (sizeVar.register != -1) {
+			if (sizeVar.isArray) {
+				InstructionCost.updateStackDepth("aload", currStackDepth, maxStackDepth);
+				InstructionCost.updateStackDepth("arraylength", currStackDepth, maxStackDepth);
+				String aload = "aload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
+				return aload + "arraylength\r\n";
+			} else {
+				InstructionCost.updateStackDepth("iload", currStackDepth, maxStackDepth);
+				return "iload" + (sizeVar.register > 3 ? " " : "_") + sizeVar.register + "\r\n";
+			}
+		} else {
+			String res = "getstatic " + Variable.moduleName + "/" + sizeVar.name + " ";
+			if (sizeVar.isArray) {
+				res += "[I\r\n";
+				res += "arraylength\r\n";
+			} else {
+				res += "I\r\n";
+			}
+			return res;
+		}
 	}
 	
 	public static boolean isNumeric(String str) {  
