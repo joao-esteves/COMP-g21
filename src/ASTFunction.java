@@ -155,7 +155,7 @@ class ASTFunction extends SimpleNode {
 		newBody.delete(0, newBody.length());
 		newBody.insert(0, a);
 		if (!success) {
-			System.err.println("Insuficient locals: " + maxVars + ". You should use " + currVars);
+			System.err.println("Insufficient locals: " + maxVars + ". You should use " + currVars);
 		}
 		return success;
 	}
@@ -203,7 +203,7 @@ class ASTFunction extends SimpleNode {
 		String[] bodyLines = oldBody.toString().replace("\r", "").trim().split("\n");
 		
 		ArrayList<Integer> assignedLocalVariables = new ArrayList<Integer>(); 
-		System.out.println("\n**Register Assignment for funtion " + this.name + "**\n");
+		System.out.println("\n**JVM Variable Assignment for function " + this.name + "**");
 		
 		HashMap<Integer, String> jvmVarMap = table.buildJvmVarMap();
 		
@@ -216,31 +216,32 @@ class ASTFunction extends SimpleNode {
 			}
 			String[] lineElems = line.split(" ");
 			String op = lineElems[0];
-			int var = -1, newChar = -1;
+			int var = -1, newJvmVar = -1;
 			
 			if (op.equals("iinc")) {
 				var = Integer.parseInt(lineElems[1]);
-				newChar = inferenceGraph.getColor(var);
-				res += "iinc " + newChar + " " + lineElems[2];
+				newJvmVar = inferenceGraph.getColor(var);
+				res += "iinc " + newJvmVar + " " + lineElems[2];
 			} else if (op.matches("^.load.*")) {
 				var = Integer.parseInt(line.split("[\\s_]")[1]);
-				newChar= inferenceGraph.getColor(var);
-				res += line.replace("" + var, "" + newChar);
+				newJvmVar= inferenceGraph.getColor(var);
+				res += line.replace("" + var, "" + newJvmVar);
 			} else if (op.matches("^.store.*")) {
 				var = Integer.parseInt(line.split("[\\s_]")[1]);
-				newChar= inferenceGraph.getColor(var);
-				res += line.replace("" + var, "" + newChar);
+				newJvmVar= inferenceGraph.getColor(var);
+				res += line.replace("" + var, "" + newJvmVar);
 			} else {
 				res += line;
 			}
 			
 			res +="\r\n";
-			if(newChar != -1 && !assignedLocalVariables.contains(var)) {
-				System.out.println("   ->Local variable " + var + " assigned to " + newChar +  ", local variable of the JVM.");
+			if(newJvmVar != -1 && !assignedLocalVariables.contains(var)) {
+				String yalVarName = jvmVarMap.get(var);
+				System.out.println(yalVarName + " -> " + newJvmVar);
 				assignedLocalVariables.add(var);
 			}
-
 		}
+		System.out.println();
 
 		return res;
 	}
