@@ -251,6 +251,16 @@ class CodeGenerationTests {
 	}
 	
 	@Test
+	void ultimateArrayFill() {
+		String filename = "ultimate_array_fill";
+		String code = Common.getGeneratedCode(filename, false, folder);
+		ArrayList<String> output = Common.createAndRun(code, filename, folder);
+		assertEquals("1",output.get(0));
+		assertEquals("2",output.get(1));
+		assertEquals("3",output.get(2));
+	}
+	
+	@Test
 	void globalArrayAsArg() {
 		String filename = "global_array_as_arg";
 		String code = Common.getGeneratedCode(filename, false, folder);
